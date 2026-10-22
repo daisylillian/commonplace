@@ -52,7 +52,8 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - Third-pass storage, all under `U.notes`: `trail` (list of "key\ttitle\tiso" strings, newest first, max 30), `seen` (poem ids opened), `drc.<poem>.d|r|c`, `clinic.c<n>`.
 - Classroom boards are `BOARDS` ([key, label, group]); the poem picker (`V.clsP`) drives every board in `CLS_POEM`. `doNow(p)` builds a Do Now for any poem.
 - The footer has no links: `ABOUT_LINKS` (help, teachers, resources, credits) appear in the Menu and in Settings. The copy number (x.copy) sits in My book's kicker.
-- Play also has `play.who` (Which poem are you?, `AL_WHO_Q`/`AL_WHO_A`; ‘Porphyria’s Lover’ is deliberately never a result). My book shows the seals (`alSeals`), computed from saved work, nothing new stored.
+- The footer knot (`#col-knot`, a button holding `KNOT`) unties to open the history (x.seal). The crest gains `.lit` (purple) when pressed.
+- Play also has `play.card` (revision postcards; notes under `U.notes.cards.c_<poem>_<line>`) and `play.who` (Which poem are you?, `AL_WHO_Q`/`AL_WHO_A`; ‘Porphyria’s Lover’ is deliberately never a result). My book shows the seals (`alSeals`), computed from saved work, nothing new stored.
 - Wrapped views: `VIEWS.quotes` and `VIEWS.write` are wrapped in `almanac.js` to add their modes strip; `VIEWS.book` gains Your trail.
 
 ## Known gaps

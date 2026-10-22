@@ -1369,12 +1369,14 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 /* ---------- colophon ---------- */
 .colophon{max-width:1280px;margin:80px auto 0;padding:0 0 12px;text-align:center;display:grid;justify-items:center;gap:6px;color:var(--ink-3)}
 .col-band{width:100%;height:26px;background-color:var(--board);background-image:var(--endpaper);background-size:44px 62px;border-block:1px solid var(--ink);margin-bottom:26px}
-.col-tie{position:relative;width:200px;margin:0 auto 8px}
-.col-knot{display:block;width:200px}
-.col-knot .tie path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:knotdraw 1.6s cubic-bezier(.5,0,.2,1) forwards}
-.col-knot .tie .r{stroke:var(--rose)} .col-knot .tie .b{stroke:var(--cornflower)}
-.col-knot .tie .tail{stroke-width:2.2;animation-delay:1.3s;animation-duration:.6s}
-:root[data-calm] .col-knot .tie path{animation:none;stroke-dashoffset:0}
+.col-knot{display:block;width:180px;margin:0 auto 8px;padding:4px;border-radius:6px;cursor:pointer}
+.col-knot svg{display:block;width:100%;height:auto;overflow:visible}
+.col-knot .knot path{stroke-width:4;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.col-knot:hover .knot .r{transform:translate(2px,2px)} .col-knot:hover .knot .b{transform:translate(-2px,-2px)}
+.col-knot.untied .knot .r{transform:translate(10px,16px)} .col-knot.untied .knot .b{transform:translate(-10px,-16px)}
+.col-knot:focus-visible{outline:2px solid var(--gilt-b);outline-offset:4px}
+.col-crest.lit .seal,.col-crest:active .seal{background-color:#4B2A7B;box-shadow:0 0 0 1px #B79CE0,0 0 0 4px var(--cloth),0 0 0 5px #8E6CC4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.col-crest .seal{transition:transform .2s,background-color .35s,box-shadow .35s}
 .col-knot svg{display:block;width:100%;height:auto}
 
 .col-crest{display:block;border-radius:50%}
@@ -2556,6 +2558,28 @@ details.panel[open] .pn-peek{display:none}
 .al-seals b{font-family:var(--f-display);font-weight:500;font-size:1.02rem}
 .al-seals span:not(.al-seal):not(.sr){font-size:.82rem;color:var(--ink-3);font-style:italic;line-height:1.25}
 :root[data-calm] .who-card{animation:none}
+/* revision postcards */
+.pcp-c{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}.pcp-s{fill:none;stroke:var(--rose);stroke-width:1.6;stroke-dasharray:2 2}.pcp-l{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-linecap:round}.pcp-m{fill:none;stroke:var(--cornflower);stroke-width:1.4}
+.pc-wrap{perspective:1600px;margin:18px auto 0;max-width:640px}
+.pc{position:relative;display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.pc.flip{transform:rotateY(180deg)}
+.pc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:300px;padding:26px 28px 22px;background:var(--leaf);border:1px solid var(--rule);box-shadow:3px 5px 0 var(--navy-wash),0 10px 24px rgba(0,0,0,.08);position:relative}
+.pc-front{display:grid;align-content:center;gap:12px;background-image:linear-gradient(90deg,transparent 0 6px,var(--pc) 6px 10px,transparent 10px)}
+.pc-back{transform:rotateY(180deg);display:grid;gap:10px;align-content:start;background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+.pc-q{font-family:var(--f-display);font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;padding-right:96px}
+.pc-by{font-style:italic;color:var(--ink-3)}
+.pc-stamp{position:absolute;right:18px;top:16px;width:78px;padding:6px 6px 2px;background:var(--paper);border:2px dashed var(--pc);transform:rotate(3deg);display:grid;justify-items:center}
+.pc-stamp svg{width:100%;height:auto;display:block}.pc-stamp i{font-family:var(--f-mono);font-style:normal;font-size:.62rem;color:var(--ink-3)}
+.pc-mark{position:absolute;right:76px;top:58px;width:92px;height:92px;border:1.5px solid var(--cornflower);border-radius:50%;display:grid;place-content:center;text-align:center;transform:rotate(-14deg);opacity:.55;color:var(--cornflower);font-size:.66rem;line-height:1.15;padding:8px;pointer-events:none}
+.pc-mark b{font-weight:500;font-family:var(--f-body)}.pc-mark i{font-family:var(--f-mono);font-style:normal}
+.pc-dear,.pc-sig{font-family:var(--f-hand);font-size:1.5rem;color:var(--ink)}
+.pc-sig{justify-self:end;font-size:1.25rem;color:var(--ink-2)}
+.pc-back .ta{font-family:var(--f-hand);font-size:1.3rem;line-height:32px;background:transparent;border:0;padding:0}
+.pc-tools{justify-content:center;margin-top:16px;align-items:center}
+@media (max-width:640px){.pc-q{padding-right:0;padding-top:70px}.pc-mark{display:none}.pc-face{padding:20px 18px}}
+:root[data-calm] .pc{transition:none}
+@media (prefers-reduced-motion:reduce){.pc{transition:none}}
+@media print{body:has(.pc-wrap) *{visibility:hidden}.pc-wrap,.pc-wrap *{visibility:visible}.pc-wrap{position:absolute;left:0;top:0;width:100%}.pc{transform:none!important}.pc-face{position:relative;grid-area:auto;transform:none!important;backface-visibility:visible;margin-bottom:14px;box-shadow:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -2574,7 +2598,7 @@ details.panel[open] .pn-peek{display:none}
 <main id="main" tabindex="-1"></main>
 <footer class="colophon" id="colophon">
   <div class="col-band" aria-hidden="true"></div>
-  <span class="col-knot" id="col-knot" aria-hidden="true"></span>
+  <button type="button" class="col-knot" id="col-knot" data-act="dSeal" aria-expanded="false" aria-controls="d-hist" aria-label="Two threads tied in a knot. Untie them?"></button>
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
   <p class="col-name"><span class="sc">Fisher More RC High School</span><span class="mono">Fides · Labore · Caritas</span></p>
 </footer>
@@ -8821,8 +8845,6 @@ function begunText(iso){let d=new Date((iso||"")+"T12:00:00");if(isNaN(d))d=new 
 function slipsHTML(lines){let k=0;return lines.map(l=>l.split(" ").map(w=>{k++;const r=(((k*37)%9)-4)*.38;return `<span class="slip" style="--r:${r.toFixed(2)}deg" aria-hidden="true">${esc(w)}</span>`}).join(" ")).join("<br>")}
 const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7Z" fill="currentColor"/></svg>';
 const KNOT='<svg class="knot" viewBox="0 0 480 150"><defs><filter id="crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><g filter="url(#crayon)"><path class="r" pathLength="1" d="M6 118C60 120 92 46 150 40C204 35 222 92 258 104C298 116 316 66 282 46C246 26 202 70 226 104C244 130 300 128 336 110C380 88 420 70 474 72"/><path class="b" pathLength="1" d="M474 30C420 28 388 96 330 104C278 111 258 58 222 46C182 33 164 84 198 104C234 124 278 80 254 46C236 20 186 22 152 40C110 62 60 80 6 78"/></g></svg>';
-/* the footer tie: a cornflower thread and a rose thread gathered under the wax seal in the middle (they meet only there), with two loose tails below it */
-const TIE_SVG='<svg class="tie" viewBox="0 0 220 60"><defs><filter id="crayon2" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#crayon2)"><path class="b" pathLength="1" d="M4 12C46 10 78 24 110 30C142 24 174 10 216 12"/><path class="r" pathLength="1" d="M4 50C46 52 78 36 110 30C142 36 174 52 216 50"/><path class="b tail" pathLength="1" d="M104 34C100 44 94 50 86 58"/><path class="r tail" pathLength="1" d="M116 34C120 44 126 50 134 58"/></g></svg>';
 const BLACKOUT='<svg class="blackout" viewBox="0 0 460 156"><g class="bo"><rect x="10" y="10" width="120" height="13" rx="2"/><rect x="176" y="10" width="274" height="13" rx="2"/><rect x="10" y="35" width="290" height="13" rx="2"/><rect x="356" y="35" width="64" height="13" rx="2"/><rect x="10" y="60" width="58" height="13" rx="2"/><rect x="134" y="60" width="316" height="13" rx="2"/><rect x="10" y="85" width="380" height="13" rx="2"/><rect x="10" y="110" width="176" height="13" rx="2"/><rect x="238" y="110" width="212" height="13" rx="2"/><rect x="10" y="135" width="244" height="13" rx="2"/><rect x="310" y="135" width="66" height="13" rx="2"/></g><path class="thread" d="M168 22L310 36M322 50L132 62M100 76L196 112M226 122L270 134"/><text x="153" y="22" text-anchor="middle">you</text><text x="328" y="47" text-anchor="middle">have</text><text x="101" y="72" text-anchor="middle">never</text><text x="212" y="122" text-anchor="middle">read</text><text x="282" y="147" text-anchor="middle">this.</text><ellipse class="ring" cx="101" cy="66" rx="32" ry="13" transform="rotate(-5 101 66)"/></svg>';
 
 /* ---------- title page ---------- */
@@ -10083,7 +10105,7 @@ function dSticker(word){const s=document.createElement("div");s.className="d-sti
 /* the flyleaf: every secret beyond the hands, each with a pencilled riddle (shown on the Play shelf, #play.flyleaf) */
 const D_FLY=[
  ["x.flower","Something pressed","Study five, then visit the fifteen: / a flower is pressed where the poems are seen."],
- ["x.seal","Something sealed","Down at the foot, where the threads are tied, / break the seal and look inside."],
+ ["x.seal","Something tied","Down at the foot, two threads are tied: / untie the knot and look inside."],
  ["x.p16","Something missing","Fifteen poems stand in line; / the sixteenth slot is yours, not mine."],
  ["x.copy","Something numbered","Your own book is numbered by what you keep: / find the number, and tap it to peep."],
  ["x.night","A word said to the dark","Type the book’s own name in the air, / and night will fall for a moment there."],
@@ -10149,17 +10171,14 @@ function dSixteen(){if(ROUTE.v!=="poems")return;const root=$("#v-poems");if(!roo
    ${ta("notes.p16","Four lines of your own …",5,"Your sixteenth poem")}</div>`;root.append(d)}
 ACT.dP16=b=>{const x=b.nextElementSibling;const open=x.hidden;x.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){dEgg("x.p16");const t=$("textarea",x);t&&t.focus()}};
 
-/* 5. the wax seal on the knot in the footer, which opens a short history of commonplace books */
+/* 5. the knot in the footer: untie it to open a short history of commonplace books (the two threads loosen and part) */
 const D_HIST=`<p class="d-hand">A short history of the commonplace</p>
  <p><b>The name.</b> A “common place” is a translation of the Latin <i>locus communis</i>: a shared heading under which arguments and examples could be gathered.</p>
  <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils did exactly this.</p>
  <p><b>The index.</b> John Locke published his own method for indexing a commonplace book, so that a line could be found again years later.</p>
  <p><b>The point.</b> You are not storing quotations; you are sorting them under ideas so you can use them. That is Section B in one sentence.</p>`;
-function dSeal(){const k=$("#col-knot");if(!k||$("#d-seal"))return;const b=document.createElement("button");b.type="button";b.id="d-seal";b.className="d-wax";b.dataset.act="dSeal";
-  b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","d-hist");b.setAttribute("aria-label","A wax seal on the knot. Break it?");b.innerHTML='<span aria-hidden="true">✳</span>';
-  /* the seal sits exactly on the point where the two threads cross (the middle of the tie) */
-  const w=document.createElement("div");w.className="col-tie";k.before(w);w.append(k,b);const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;w.after(h)}
-ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.add("broken");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
+function dSeal(){const k=$("#col-knot");if(!k||$("#d-hist"))return;const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;k.after(h)}
+ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.toggle("untied",open);b.setAttribute("aria-label",open?"The threads, untied. Tie them again?":"Two threads tied in a knot. Untie them?");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
 
 /* 6. the copy number in the colophon: a roman numeral for the lines kept */
 const dRoman=n=>{if(!n)return "nil";let s="";[[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]].forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});return s};
@@ -10461,7 +10480,7 @@ function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
 function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return whoPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
+  return whoPiece()+cardPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
@@ -10704,6 +10723,34 @@ function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">Small things done well, pressed into wax.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
+
+/* ---------- the school crest turns Fisher More purple when pressed ---------- */
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".col-crest");if(c)c.classList.add("lit")});
+
+/* ---------- revision postcards (Play): a quotation on the front, your note on the back ---------- */
+function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
+  const P=POEM(V.pcP)||POEM(S.lastPoem)||POEMS[0];const anch=P.anchors.map(a=>({p:P.id,q:a[0],l:String(a[1])}));
+  return V.pcSrc==="kept"&&kept.length?kept:anch}
+function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key="c_"+c.p+"_"+String(c.l).replace(/[^\w]/g,"_");const kept=U.saved.length;
+  return `<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>
+  <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">A quotation on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself; print the ones worth keeping.</p></header>
+  <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"poem",[["poem","A poem’s anchors"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
+   ${V.pcSrc==="kept"&&kept?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
+  <div class="pc-wrap"><div class="pc${V.pcFlip?" flip":""}" style="--pc:${esc(p.colour||"var(--rose)")}">
+   <div class="pc-face pc-front"><span class="pc-stamp">${emb(p.id)}<i>P${p.n}</i></span><span class="pc-mark" aria-hidden="true"><b>${esc(p.title)}</b><i>line ${esc(c.l)}</i></span>
+    <p class="pc-q">${esc(c.q).replace(/ \/ /g,"<br>")}</p><p class="pc-by">‘${esc(p.title)}’ · ${esc(p.poet)}</p></div>
+   <div class="pc-face pc-back"><p class="pc-dear">Dear future me,</p>${ta("notes.cards."+key,"What does this line show? Which one word would you zoom in on, and why?",5,"Your note on the back")}<p class="pc-sig">Love, me (revising, ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"})})</p></div>
+  </div></div>
+  <div class="row pc-tools"><button type="button" class="btn sm" data-act="pcMove" data-d="-1" aria-label="Previous card">←</button><span class="mono muted">${i+1} of ${L.length}</span><button type="button" class="btn sm" data-act="pcMove" data-d="1" aria-label="Next card">→</button>
+   <button type="button" class="btn sm pri" data-act="pcFlip">${V.pcFlip?"Turn to the front":"Turn it over"}</button><button type="button" class="btn sm" data-act="explode" data-p="${c.p}" data-l="${parseInt(c.l)||1}">✳ Explode it</button><button type="button" class="btn sm" data-act="dPrint">Print</button></div>`}
+ACT.pcSrc=b=>{V.pcSrc=b.dataset.v;V.pcI=0;V.pcFlip=false;rerender()};
+CH.pcP=t=>{V.pcP=t.value;V.pcI=0;V.pcFlip=false;rerender();const s=$("#pc-p");s&&s.focus()};
+ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
+ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip){const t=$(".pc-back textarea");t&&setTimeout(()=>t.focus({preventScroll:true}),500)}}};
+{const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="card"?cardView():_p(a,b)}
+function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
+  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="pcp-c" d="M22 10H138V62H22Z"/><path class="pcp-s" d="M112 16H130V36H112Z"/><path class="pcp-l" d="M32 30C50 28 70 31 92 29M32 40C52 38 66 41 84 39M32 50C46 49 60 51 74 49"/><circle class="pcp-m" cx="104" cy="44" r="9"/></svg></span>
+  <h3 class="h3">Revision postcards</h3><p>A quotation on the front, a note to your future self on the back. Turn, test, print.</p></button>`}
 /* =====================================================================
    STEP BY STEP
    A calmer route through Paper 2 poetry for pupils working towards a 4.
@@ -11457,7 +11504,7 @@ function boot(){
   $(".bar-in").insertAdjacentHTML("beforeend",'<span class="mobtools" id="mobtools"></span><button type="button" class="tog ttog" data-act="ttog" aria-expanded="false" aria-controls="tools">More</button>');
   $("#tabs").innerHTML=tabsHTML(false);
   $("#menu").innerHTML=TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${["The poems","The unseen","Writing and the exam","Yours"][i]}</p>${g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">About the book</p>${ABOUT_LINKS.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`;
-  {const k=$("#col-knot");if(k)k.innerHTML=TIE_SVG}
+  {const k=$("#col-knot");if(k)k.innerHTML=KNOT.replace('id="crayon"','id="crayon2"').replace('url(#crayon)','url(#crayon2)').replace('<svg class="knot"','<svg class="knot" aria-hidden="true" focusable="false"')}
   applySettings();render(false);
 }
 boot();

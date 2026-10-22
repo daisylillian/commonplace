@@ -186,7 +186,7 @@ function dSticker(word){const s=document.createElement("div");s.className="d-sti
 /* the flyleaf: every secret beyond the hands, each with a pencilled riddle (shown on the Play shelf, #play.flyleaf) */
 const D_FLY=[
  ["x.flower","Something pressed","Study five, then visit the fifteen: / a flower is pressed where the poems are seen."],
- ["x.seal","Something sealed","Down at the foot, where the threads are tied, / break the seal and look inside."],
+ ["x.seal","Something tied","Down at the foot, two threads are tied: / untie the knot and look inside."],
  ["x.p16","Something missing","Fifteen poems stand in line; / the sixteenth slot is yours, not mine."],
  ["x.copy","Something numbered","Your own book is numbered by what you keep: / find the number, and tap it to peep."],
  ["x.night","A word said to the dark","Type the book’s own name in the air, / and night will fall for a moment there."],
@@ -252,17 +252,14 @@ function dSixteen(){if(ROUTE.v!=="poems")return;const root=$("#v-poems");if(!roo
    ${ta("notes.p16","Four lines of your own …",5,"Your sixteenth poem")}</div>`;root.append(d)}
 ACT.dP16=b=>{const x=b.nextElementSibling;const open=x.hidden;x.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){dEgg("x.p16");const t=$("textarea",x);t&&t.focus()}};
 
-/* 5. the wax seal on the knot in the footer, which opens a short history of commonplace books */
+/* 5. the knot in the footer: untie it to open a short history of commonplace books (the two threads loosen and part) */
 const D_HIST=`<p class="d-hand">A short history of the commonplace</p>
  <p><b>The name.</b> A “common place” is a translation of the Latin <i>locus communis</i>: a shared heading under which arguments and examples could be gathered.</p>
  <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils did exactly this.</p>
  <p><b>The index.</b> John Locke published his own method for indexing a commonplace book, so that a line could be found again years later.</p>
  <p><b>The point.</b> You are not storing quotations; you are sorting them under ideas so you can use them. That is Section B in one sentence.</p>`;
-function dSeal(){const k=$("#col-knot");if(!k||$("#d-seal"))return;const b=document.createElement("button");b.type="button";b.id="d-seal";b.className="d-wax";b.dataset.act="dSeal";
-  b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","d-hist");b.setAttribute("aria-label","A wax seal on the knot. Break it?");b.innerHTML='<span aria-hidden="true">✳</span>';
-  /* the seal sits exactly on the point where the two threads cross (the middle of the tie) */
-  const w=document.createElement("div");w.className="col-tie";k.before(w);w.append(k,b);const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;w.after(h)}
-ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.add("broken");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
+function dSeal(){const k=$("#col-knot");if(!k||$("#d-hist"))return;const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;k.after(h)}
+ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.toggle("untied",open);b.setAttribute("aria-label",open?"The threads, untied. Tie them again?":"Two threads tied in a knot. Untie them?");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
 
 /* 6. the copy number in the colophon: a roman numeral for the lines kept */
 const dRoman=n=>{if(!n)return "nil";let s="";[[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]].forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});return s};

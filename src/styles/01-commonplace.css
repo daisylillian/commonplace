@@ -1364,12 +1364,14 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 /* ---------- colophon ---------- */
 .colophon{max-width:1280px;margin:80px auto 0;padding:0 0 12px;text-align:center;display:grid;justify-items:center;gap:6px;color:var(--ink-3)}
 .col-band{width:100%;height:26px;background-color:var(--board);background-image:var(--endpaper);background-size:44px 62px;border-block:1px solid var(--ink);margin-bottom:26px}
-.col-tie{position:relative;width:200px;margin:0 auto 8px}
-.col-knot{display:block;width:200px}
-.col-knot .tie path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:knotdraw 1.6s cubic-bezier(.5,0,.2,1) forwards}
-.col-knot .tie .r{stroke:var(--rose)} .col-knot .tie .b{stroke:var(--cornflower)}
-.col-knot .tie .tail{stroke-width:2.2;animation-delay:1.3s;animation-duration:.6s}
-:root[data-calm] .col-knot .tie path{animation:none;stroke-dashoffset:0}
+.col-knot{display:block;width:180px;margin:0 auto 8px;padding:4px;border-radius:6px;cursor:pointer}
+.col-knot svg{display:block;width:100%;height:auto;overflow:visible}
+.col-knot .knot path{stroke-width:4;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.col-knot:hover .knot .r{transform:translate(2px,2px)} .col-knot:hover .knot .b{transform:translate(-2px,-2px)}
+.col-knot.untied .knot .r{transform:translate(10px,16px)} .col-knot.untied .knot .b{transform:translate(-10px,-16px)}
+.col-knot:focus-visible{outline:2px solid var(--gilt-b);outline-offset:4px}
+.col-crest.lit .seal,.col-crest:active .seal{background-color:#4B2A7B;box-shadow:0 0 0 1px #B79CE0,0 0 0 4px var(--cloth),0 0 0 5px #8E6CC4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.col-crest .seal{transition:transform .2s,background-color .35s,box-shadow .35s}
 .col-knot svg{display:block;width:100%;height:auto}
 
 .col-crest{display:block;border-radius:50%}

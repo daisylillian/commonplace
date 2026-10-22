@@ -39,7 +39,7 @@ function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
 function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return whoPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
+  return whoPiece()+cardPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
@@ -282,3 +282,31 @@ function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">Small things done well, pressed into wax.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
+
+/* ---------- the school crest turns Fisher More purple when pressed ---------- */
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".col-crest");if(c)c.classList.add("lit")});
+
+/* ---------- revision postcards (Play): a quotation on the front, your note on the back ---------- */
+function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
+  const P=POEM(V.pcP)||POEM(S.lastPoem)||POEMS[0];const anch=P.anchors.map(a=>({p:P.id,q:a[0],l:String(a[1])}));
+  return V.pcSrc==="kept"&&kept.length?kept:anch}
+function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key="c_"+c.p+"_"+String(c.l).replace(/[^\w]/g,"_");const kept=U.saved.length;
+  return `<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>
+  <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">A quotation on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself; print the ones worth keeping.</p></header>
+  <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"poem",[["poem","A poem’s anchors"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
+   ${V.pcSrc==="kept"&&kept?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
+  <div class="pc-wrap"><div class="pc${V.pcFlip?" flip":""}" style="--pc:${esc(p.colour||"var(--rose)")}">
+   <div class="pc-face pc-front"><span class="pc-stamp">${emb(p.id)}<i>P${p.n}</i></span><span class="pc-mark" aria-hidden="true"><b>${esc(p.title)}</b><i>line ${esc(c.l)}</i></span>
+    <p class="pc-q">${esc(c.q).replace(/ \/ /g,"<br>")}</p><p class="pc-by">‘${esc(p.title)}’ · ${esc(p.poet)}</p></div>
+   <div class="pc-face pc-back"><p class="pc-dear">Dear future me,</p>${ta("notes.cards."+key,"What does this line show? Which one word would you zoom in on, and why?",5,"Your note on the back")}<p class="pc-sig">Love, me (revising, ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"})})</p></div>
+  </div></div>
+  <div class="row pc-tools"><button type="button" class="btn sm" data-act="pcMove" data-d="-1" aria-label="Previous card">←</button><span class="mono muted">${i+1} of ${L.length}</span><button type="button" class="btn sm" data-act="pcMove" data-d="1" aria-label="Next card">→</button>
+   <button type="button" class="btn sm pri" data-act="pcFlip">${V.pcFlip?"Turn to the front":"Turn it over"}</button><button type="button" class="btn sm" data-act="explode" data-p="${c.p}" data-l="${parseInt(c.l)||1}">✳ Explode it</button><button type="button" class="btn sm" data-act="dPrint">Print</button></div>`}
+ACT.pcSrc=b=>{V.pcSrc=b.dataset.v;V.pcI=0;V.pcFlip=false;rerender()};
+CH.pcP=t=>{V.pcP=t.value;V.pcI=0;V.pcFlip=false;rerender();const s=$("#pc-p");s&&s.focus()};
+ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
+ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip){const t=$(".pc-back textarea");t&&setTimeout(()=>t.focus({preventScroll:true}),500)}}};
+{const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="card"?cardView():_p(a,b)}
+function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
+  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="pcp-c" d="M22 10H138V62H22Z"/><path class="pcp-s" d="M112 16H130V36H112Z"/><path class="pcp-l" d="M32 30C50 28 70 31 92 29M32 40C52 38 66 41 84 39M32 50C46 49 60 51 74 49"/><circle class="pcp-m" cx="104" cy="44" r="9"/></svg></span>
+  <h3 class="h3">Revision postcards</h3><p>A quotation on the front, a note to your future self on the back. Turn, test, print.</p></button>`}

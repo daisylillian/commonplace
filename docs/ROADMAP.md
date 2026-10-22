@@ -34,6 +34,10 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 ## Phase 1d: fourth pass (Daisy, 22 Oct)
 - ✓ Footer links and copy number removed (About the book is now in the Menu and Settings; the copy number moved to My book) · ✓ the seal now gathers the two threads, which meet only under it, at every width · ✓ Which poem are you? on Play · ✓ the seals of the book in My book
 
+
+## Phase 1e: fifth pass (Daisy, 22 Oct)
+- ✓ The footer seal is gone: the footer has the title page's knot of two threads, and untying it is the secret · ✓ the school crest turns Fisher More purple when pressed · ✓ Revision postcards on Play (quotation front, note to your future self on the back, flip, print)
+
 - Next: Daisy reads the rival readings and the Weigh claims for tone (121 readings, 30 claims, 30 clinic sentences, all checked against the text but not yet read by a teacher).
 
 ## Phase 2

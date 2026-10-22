@@ -9,10 +9,12 @@ function begunText(iso){let d=new Date((iso||"")+"T12:00:00");if(isNaN(d))d=new 
 function slipsHTML(lines){let k=0;return lines.map(l=>l.split(" ").map(w=>{k++;const r=(((k*37)%9)-4)*.38;return `<span class="slip" style="--r:${r.toFixed(2)}deg" aria-hidden="true">${esc(w)}</span>`}).join(" ")).join("<br>")}
 const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7Z" fill="currentColor"/></svg>';
 const KNOT='<svg class="knot" viewBox="0 0 480 150"><defs><filter id="crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><g filter="url(#crayon)"><path class="r" pathLength="1" d="M6 118C60 120 92 46 150 40C204 35 222 92 258 104C298 116 316 66 282 46C246 26 202 70 226 104C244 130 300 128 336 110C380 88 420 70 474 72"/><path class="b" pathLength="1" d="M474 30C420 28 388 96 330 104C278 111 258 58 222 46C182 33 164 84 198 104C234 124 278 80 254 46C236 20 186 22 152 40C110 62 60 80 6 78"/></g></svg>';
+/* the footer tie: a rose thread and a cornflower thread that cross once, in the middle, where the wax seal goes */
+const TIE_SVG='<svg class="tie" viewBox="0 0 220 60"><defs><filter id="crayon2" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#crayon2)"><path class="r" pathLength="1" d="M4 46C40 50 62 18 110 30C150 40 176 6 216 14"/><path class="b" pathLength="1" d="M4 14C44 8 66 42 110 30C154 18 180 52 216 46"/></g></svg>';
 const BLACKOUT='<svg class="blackout" viewBox="0 0 460 156"><g class="bo"><rect x="10" y="10" width="120" height="13" rx="2"/><rect x="176" y="10" width="274" height="13" rx="2"/><rect x="10" y="35" width="290" height="13" rx="2"/><rect x="356" y="35" width="64" height="13" rx="2"/><rect x="10" y="60" width="58" height="13" rx="2"/><rect x="134" y="60" width="316" height="13" rx="2"/><rect x="10" y="85" width="380" height="13" rx="2"/><rect x="10" y="110" width="176" height="13" rx="2"/><rect x="238" y="110" width="212" height="13" rx="2"/><rect x="10" y="135" width="244" height="13" rx="2"/><rect x="310" y="135" width="66" height="13" rx="2"/></g><path class="thread" d="M168 22L310 36M322 50L132 62M100 76L196 112M226 122L270 134"/><text x="153" y="22" text-anchor="middle">you</text><text x="328" y="47" text-anchor="middle">have</text><text x="101" y="72" text-anchor="middle">never</text><text x="212" y="122" text-anchor="middle">read</text><text x="282" y="147" text-anchor="middle">this.</text><ellipse class="ring" cx="101" cy="66" rx="32" ry="13" transform="rotate(-5 101 66)"/></svg>';
 
 /* ---------- title page ---------- */
-function lotdPick(){const day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1))/DAY);return LOTD_POOL[((day+(V.lotdOff||0))%LOTD_POOL.length+LOTD_POOL.length)%LOTD_POOL.length]}
+function lotdPick(){const P=lotdPool(),day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1))/DAY);return P[((day*7+(V.lotdOff||0))%P.length+P.length)%P.length]}
 ACT.lotdNext=()=>{V.lotdOff=(V.lotdOff||0)+1;rerender()};
 /* the ex libris: ways into the book, like Hereafter's */
 function waysHTML(){
@@ -53,7 +55,7 @@ VIEWS.home=()=>{
       <figure class="lotd" style="margin:0"><span class="mono">Line of the day</span>
         <blockquote class="slips" aria-label="${esc(L.q.replace(/ \/ /g," "))}">${slipsHTML(L.q.split(" / "))}${STAR}</blockquote>
         <figcaption class="src">‘${esc(LP.title)}’ · ${esc(LP.poet)} · line${/[–-]/.test(L.l)?"s":""} ${esc(L.l)}</figcaption>
-        <div class="row" style="margin-top:12px"><button type="button" class="btn sm pri" data-act="explode" data-p="${L.p}" data-u="${L.m}">${IC.burst} Explode it</button>${keepBtn(L.p,L.q,L.l)}<button type="button" class="btn sm" data-act="lotdNext">Another line</button></div></figure>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn sm pri" data-act="explode" data-p="${L.p}"${L.m?` data-u="${L.m}"`:` data-l="${parseInt(L.l)}"`}>${IC.burst} Explode it</button>${keepBtn(L.p,L.q,L.l)}<button type="button" class="btn sm" data-act="lotdNext">Another line</button></div></figure>
     </div>
   </section>
   <div class="doors">
@@ -142,7 +144,7 @@ function fullPanels(p){
   const mom=m=>`<div class="mom"${m.must?"":' data-d="2"'}><blockquote>${gapQ(m.q,m.k)}</blockquote>
     <div class="mt"><span class="mono muted">Line${m.ln.length>1?"s":""} ${esc(m.l)}</span>${m.must?'<span class="chip" style="border-color:var(--navy);color:var(--navy)">Must know</span>':""}${hds(m.heads)}${m.methods.map(x=>`<span class="chip" data-d="2">${esc(x)}</span>`).join("")}</div>
     ${m.ann?`<p class="m-ann">${esc(m.ann)}</p>`:""}
-    <div class="row"><button type="button" class="btn pri sm" data-act="explode" data-p="${id}" data-m="${m.id}"><span class="ast" aria-hidden="true">✳</span> Explode</button><button type="button" class="btn sm" data-act="showLines" data-p="${id}" data-ln="${m.ln.join(",")}">Show on the poem</button>${keepBtn(id,m.q,m.l)}</div></div>`;
+    <div class="row"><button type="button" class="btn pri sm" data-act="explode" data-p="${id}" data-m="${m.id}"><span class="ast" aria-hidden="true">✳</span> Explode</button><button type="button" class="btn sm" data-act="showLines" data-p="${id}" data-ln="${m.ln.join(",")}">Show on the poem</button>${keepBtn(id,m.q,m.l)}</div>${rvHTML(m.rv)}</div>`;
   MCQ["chk."+id]=P.check.map((c,i)=>Object.assign({id:"chk."+id+"."+i,order:shuffle(c.o.map((_,j)=>j))},c));
   const models=P.write.models;const W=p.whole||{};
   const nMust=P.moments.filter(m=>m.must).length;
@@ -242,11 +244,11 @@ VIEWS.method=()=>{
   const pocket=`<div class="pocket" aria-label="Pocket card: the six steps">${METHOD.map(m=>`<div><b>${m.n}</b><span>${esc(m.t)}</span><i>${esc(m.ask)}</i></div>`).join("")}</div>`;
   let body="";
   if(sp==="learn"){
-    const p=POEM("wwtp");
-    body=`<div class="pg"><div class="pcol">${poemCard(p)}</div><div class="panels"><div class="msteps">${METHOD.map((s,i)=>`<div class="ms" id="ms-${s.n}"><span class="n">${s.n}</span><div><p class="s">${s.s}</p><h3>${esc(s.t)}</h3><div style="display:grid;gap:6px;margin-top:6px"><p>${esc(s.q)}</p><p class="ask">${esc(s.ask)}</p><p class="frame">${esc(s.frame)}</p>
-      <details class="wk-more"${s.n===1?" open":""}><summary>See step ${s.n} worked on real poems</summary><div class="wk"><b>Worked on ‘When We Two Parted’ (anthology)</b>${esc(p.page.method[i]||"")}</div>${s.unseen?`<div class="wk wk2"><b>The same step on an unseen poem</b>${esc(s.unseen)}</div>`:""}${s.anth?`<div class="wk wk3" data-d="2"><b>And on ‘Follower’</b>${esc(s.anth)}</div>`:""}</details><p class="stretch" data-d="3">Stretch: ${esc(s.stretch)}</p>
+    const p=POEM(V.mLearn)||POEM(S.lastPoem)||POEM("wwtp"),pid=p.id;
+    body=`<div class="frow" style="margin:6px 0 14px"><label class="lab" for="m-learn">Worked on</label><select class="inp" id="m-learn" data-ch="mLearn">${POEMS.map(x=>`<option value="${x.id}"${x.id===pid?" selected":""}>${esc(x.title)} · ${esc(x.poet)}</option>`).join("")}</select></div><div class="pg"><div class="pcol">${poemCard(p)}</div><div class="panels"><div class="msteps">${METHOD.map((s,i)=>`<div class="ms" id="ms-${s.n}"><span class="n">${s.n}</span><div><p class="s">${s.s}</p><h3>${esc(s.t)}</h3><div style="display:grid;gap:6px;margin-top:6px"><p>${esc(s.q)}</p><p class="ask">${esc(s.ask)}</p><p class="frame">${esc(s.frame)}</p>
+      <details class="wk-more"${s.n===1?" open":""}><summary>See step ${s.n} worked on real poems</summary><div class="wk"><b>Worked on ‘${esc(p.title)}’ (anthology)</b>${esc(p.page.method[i]||"")}</div>${s.unseen?`<div class="wk wk2"><b>The same step on an unseen poem</b>${esc(s.unseen)}</div>`:""}${s.anth&&pid!=="fol"?`<div class="wk wk3" data-d="2"><b>And on ‘Follower’</b>${esc(s.anth)}</div>`:""}</details><p class="stretch" data-d="3">Stretch: ${esc(s.stretch)}</p>
       ${s.n===5?`<div class="m5">${silSVG(p)}</div>`:""}
-      ${s.n===6?`<div class="row"><button type="button" class="btn sm pri" data-act="explode" data-p="wwtp" data-l="2">${IC.burst} Explode the opening</button><button type="button" class="btn sm pri" data-act="explode" data-p="wwtp" data-l="${(p.turn&&p.turn.l)||13}">${IC.burst} Explode the turn</button><button type="button" class="btn sm pri" data-act="explode" data-p="wwtp" data-l="${allLines(p).length}">${IC.burst} Explode the ending</button></div>`:""}</div></div></div>`).join("")}</div>
+      ${s.n===6?`<div class="row"><button type="button" class="btn sm pri" data-act="explode" data-p="${pid}" data-l="1">${IC.burst} Explode the opening</button>${p.turn&&p.turn.l?`<button type="button" class="btn sm pri" data-act="explode" data-p="${pid}" data-l="${p.turn.l}">${IC.burst} Explode the turn</button>`:""}<button type="button" class="btn sm pri" data-act="explode" data-p="${pid}" data-l="${allLines(p).length}">${IC.burst} Explode the ending</button></div>`:""}</div></div></div>`).join("")}</div>
       <div class="box" style="margin-top:16px"><p class="kick">Then write</p><p style="margin-top:6px">Turn step 4 into a thesis and steps 5–6 into paragraphs: <span class="frame">The poem seems to suggest … . At first … ; later, … . By the end, … .</span></p><div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-go="u271">Write a 27.1 answer</button><button type="button" class="btn sm" data-go="write">Plan a Section B answer</button></div></div></div></div>`;
   }else{
     const pid=V.mPoem;const p=ANY(pid)||POEM("wwtp");
@@ -259,14 +261,14 @@ VIEWS.method=()=>{
    <p class="rule">${esc(METHOD_RULE)}</p>
    ${depthSVG()}
    <div class="filters"><div class="frow"><span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("mSpeed",sp,[["learn","Learn"],["practise","Practise"]].concat(timedOn()?[["timed","Timed"]]:[]))}</span>
-   <span class="note">${{learn:"Each step explained and worked on ‘When We Two Parted’.",practise:"Any poem; steps unlock one at a time, each with a worked example to compare.",timed:"Steps 1–6 in 7 minutes, then write for 26."}[sp]}</span></div></div>
+   <span class="note">${{learn:"Each step explained, then worked on the poem you choose.",practise:"Any poem; steps unlock one at a time, each with a worked example to compare.",timed:"Steps 1–6 in 7 minutes, then write for 26."}[sp]}</span></div></div>
    <div style="margin-top:16px">${body}</div>
    <section class="home-sec"><p class="kick">Pocket card</p>${pocket}<p class="note">The same six steps are the exam reminder: jot the numbers at the top of your answer booklet. Classroom shows this card full-screen.</p></section>`;
 };
 
 /* ---------- quotes ---------- */
 function quoteBank(){
-  return POEMS.flatMap(p=>p.page.moments.map(m=>({p:p.id,q:m.q,l:m.l,heads:m.heads,methods:m.methods,must:m.must,m:m.id,k:m.k})));
+  return POEMS.flatMap(p=>p.page.moments.map(m=>({p:p.id,q:m.q,l:m.l,heads:m.heads,methods:m.methods,must:m.must,m:m.id,k:m.k,rv:m.rv})));
 }
 VIEWS.quotes=()=>{
   const f=V.qf;const all=quoteBank();
@@ -281,7 +283,7 @@ VIEWS.quotes=()=>{
    </div>
    <p class="mono muted" style="margin-top:14px" id="q-count">${list.length} quotation${list.length===1?"":"s"}${S.recall?" · Recall is on: tap a gap to check":""}</p>
    ${(()=>{const card=x=>{const P=POEM(x.p);return `<div class="qc${isKept(x.p,x.q)?" kept":""}" style="--hc:var(--th-${x.heads[0].toLowerCase()})"><span class="qc-emb">${emb(x.p)}</span><blockquote><span>${gapText(x.q,x.k)}</span></blockquote><p class="src">P${P.n} · ${esc(P.title)} · line ${esc(x.l)}</p><div class="row" style="gap:4px">${hds(x.heads)}${x.methods.map(m=>`<span class="chip">${esc(m)}</span>`).join("")}</div>
-     <div class="row"><button type="button" class="btn sm pri" data-act="explode" data-p="${x.p}"${x.m?` data-m="${x.m}"`:` data-a="${x.a}"`}>${IC.burst} Explode</button>${keepBtn(x.p,x.q,x.l)}<button type="button" class="btn sm" data-go="poem.${x.p}${x.m?".moments":""}">Open</button></div></div>`};
+     <div class="row"><button type="button" class="btn sm pri" data-act="explode" data-p="${x.p}"${x.m?` data-m="${x.m}"`:` data-a="${x.a}"`}>${IC.burst} Explode</button>${keepBtn(x.p,x.q,x.l)}<button type="button" class="btn sm" data-go="poem.${x.p}${x.m?".moments":""}">Open</button></div>${rvHTML(x.rv)}</div>`};
      if(!list.length)return `<div class="empty"><b>No matches</b>Try another word, or clear the filters.</div>`;
      const filtered=f.p||f.h||f.m||f.s||f.kept;
      if(filtered)return `<div class="qcards">${list.map(card).join("")}</div>`;
@@ -693,24 +695,68 @@ ACT.copyBook=()=>{
 };
 
 /* ---------- classroom ---------- */
-const BOARDS=[["donow","Do Now"],["quote","Big quotation"],["explode","Explosion board"],["turn","The turn"],["method","Method card"],["pair","Pair board"],["timer","Timer"]];
+/* boards in four groups; most follow the poem chosen at the top, so every board works for all fifteen */
+const BOARDS=[["donow","Do Now","Start"],["call","Cold call","Start"],["quote","Big quotation","Teach"],["explode","Explosion board","Teach"],["turn","The turn","Teach"],["method","Method card","Teach"],["pair","Pair board","Teach"],["unseen","Unseen poem","Teach"],["hinge","Hinge question","Check"],["debate","Debate line","Check"],["exit","Exit ticket","Check"],["timer","Timer","Time"]];
+const CLS_POEM=["donow","quote","explode","turn","hinge","debate","exit"];
+const clsPoem=()=>POEM(V.clsP)||POEM(S.lastPoem)||POEM("wwtp");
+/* a Do Now for any poem: who and when, finish the line, the turn, the idea, and one line from another poem */
+function doNow(p){
+  if(p.id==="wwtp"&&typeof DONOW!=="undefined")return DONOW;
+  const A=p.anchors||[],a0=A[0],w0=a0?a0[0].split(" "):[],cut=Math.max(1,Math.ceil(w0.length/2));
+  const o=POEMS[(p.n+4)%POEMS.length],oa=(o.anchors||[])[1]||(o.anchors||[])[0];
+  const t=p.page.turn.turns[0];
+  return [
+   {q:`Who wrote ‘${p.title}’, and when did the poet live?`,a:`${p.poet} (${p.life})`},
+   a0?{q:`Finish the quotation: ‘${w0.slice(0,cut).join(" ")} …’`,a:`‘${a0[0]}’ (line ${a0[1]})`}:null,
+   t?{q:"Where does the poem turn, and what changes?",a:`Line ${t.line}: ${t.label}`}:null,
+   {q:"What is the big idea of the poem, in one sentence?",a:p.idea},
+   oa?{q:`From memory: which poem is this from? ‘${oa[0]}’`,a:`‘${o.title}’, ${o.poet}`}:null
+  ].filter(Boolean)}
 VIEWS.classroom=()=>{
-  const b=V.cls;let body="";
-  if(b==="donow")body=`<p class="kick">Do Now · ‘When We Two Parted’</p><ol class="dn">${DONOW.map(d=>`<li><span>${esc(d.q)}</span>${V.dnA?`<span class="a">${esc(d.a)}</span>`:""}</li>`).join("")}</ol><div class="row cls-top"><button type="button" class="btn" data-act="dnA">${V.dnA?"Hide answers":"Show answers"}</button>${clockHTML("donow",5,"",true)}</div>`;
-  else if(b==="quote"||b==="explode"){const m=POEM(V.clsP||S.lastPoem||"wwtp").page.moments.find(x=>x.id===V.clsQ)||POEM(V.clsP||S.lastPoem||"wwtp").page.moments[0];
-    const pick=`<div class="row cls-top"><select class="inp" id="cls-q" data-ch="clsQ" aria-label="Choose a quotation">${POEM(V.clsP||S.lastPoem||"wwtp").page.moments.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.q)}</option>`).join("")}</select></div>`;
-    body=b==="quote"?`${pick}<p class="bq">${esc(m.q).replace(/ \/ /g,"<br>")}</p><p class="cap">‘${esc(POEM(V.clsP||S.lastPoem||"wwtp").title)}’ · ${esc(POEM(V.clsP||S.lastPoem||"wwtp").poet)} · line${m.ln.length>1?"s":""} ${esc(m.l)}</p>`:
-      `${pick}<div class="corner"><div class="c tl" title="Meaning">${IC.m}</div><div class="c tr" title="Imagery">${IC.i}</div><div class="cq">${esc(m.q).replace(/ \/ /g,"<br>")}</div><div class="c bl" title="Feeling">${IC.f}</div><div class="c br" title="Writer’s aims">${IC.a}</div><div class="chain">${IC.l} Link: whole poem · context · another poem</div></div><p class="cap">We are exploding the quote.</p>`}
-  else if(b==="turn"){const p=POEM(V.clsP||S.lastPoem)||POEM("wwtp");body=`<p class="bt">‘${esc(p.title)}’: where does it turn?</p>${toneSVG(p)}<div class="tones">${p.page.turn.stanzas.map((s,i)=>`<div><b>${i+1}. ${esc(s.tone)}</b>${esc(s.time)}</div>`).join("")}</div>${turnSVG(p)}<ul style="font-size:1.2rem">${p.page.turn.turns.map(t=>`<li><b>Line ${t.line}</b>: ${esc(t.label)}</li>`).join("")}</ul>`}
+  const b=V.cls,P=clsPoem();let body="";
+  const poemPick=CLS_POEM.includes(b)?`<div class="row cls-top cls-pick"><label class="lab" for="cls-p">Poem</label><select class="inp" id="cls-p" data-ch="clsP">${POEMS.map(x=>`<option value="${x.id}"${x.id===P.id?" selected":""}>${esc(x.title)} · ${esc(x.poet)}</option>`).join("")}</select></div>`:"";
+  if(b==="donow"){const D=doNow(P);body=`<p class="kick">Do Now · ‘${esc(P.title)}’</p><ol class="dn">${D.map(d=>`<li><span>${esc(d.q)}</span>${V.dnA?`<span class="a">${esc(d.a)}</span>`:""}</li>`).join("")}</ol><div class="row"><button type="button" class="btn" data-act="dnA">${V.dnA?"Hide answers":"Show answers"}</button>${clockHTML("donow",5,"",true)}</div>`}
+  else if(b==="quote"||b==="explode"){const M=P.page.moments,m=M.find(x=>x.id===V.clsQ)||M[0];
+    const pick=`<div class="row cls-top"><select class="inp" id="cls-q" data-ch="clsQ" aria-label="Choose a quotation">${M.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.q)}</option>`).join("")}</select></div>`;
+    body=b==="quote"?`${pick}<p class="bq">${esc(m.q).replace(/ \/ /g,"<br>")}</p><p class="cap">‘${esc(P.title)}’ · ${esc(P.poet)} · line${m.ln.length>1?"s":""} ${esc(m.l)}</p>${m.rv?`<details class="cls-rv"><summary>Two readings to argue about</summary><div class="side"><p>${esc(m.rv.a)}</p><p>${esc(m.rv.b)}</p></div></details>`:""}`:
+      `${pick}<div class="corner"><div class="c tl" title="Meaning">${IC.m}</div><div class="c tr" title="Imagery">${IC.i}</div><div class="cq">${esc(m.q).replace(/ \/ /g,"<br>")}</div><div class="c bl" title="Feeling">${IC.f}</div><div class="c br" title="Writer’s aims">${IC.a}</div><div class="chain">${IC.l} Link: whole poem · context · another poem</div></div><p class="cap">We are exploding the quote. ‘${esc(P.title)}’, line ${esc(m.l)}.</p>`}
+  else if(b==="turn"){const p=P;body=`<p class="bt">‘${esc(p.title)}’: where does it turn?</p>${toneSVG(p)}<div class="tones">${p.page.turn.stanzas.map((s,i)=>`<div><b>${i+1}. ${esc(s.tone)}</b>${esc(s.time)}</div>`).join("")}</div>${turnSVG(p)}<ul style="font-size:1.2rem">${p.page.turn.turns.map(t=>`<li><b>Line ${t.line}</b>: ${esc(t.label)}</li>`).join("")}</ul>`}
   else if(b==="method")body=`<p class="bt">The Method</p><div class="pocket">${METHOD.map(m=>`<div><b>${m.n}</b><span>${esc(m.t)}</span><i>${esc(m.ask)}</i></div>`).join("")}</div><p class="rule">${esc(METHOD_RULE)}</p>`;
   else if(b==="pair"){const e=STRONG_PAIRS[V.clsPair]||STRONG_PAIRS[0];const A=POEM(e.a),B=POEM(e.b);
     body=`<div class="row cls-top"><select class="inp" id="cls-pair" data-ch="clsPair" aria-label="Choose a pair">${STRONG_PAIRS.map((x,i)=>`<option value="${i}"${i===V.clsPair?" selected":""}>P${POEM(x.a).n} ↔ P${POEM(x.b).n} · ${esc(x.idea)}</option>`).join("")}</select></div>
       <p class="bt">${esc(e.idea)}</p>${pairVenn(e.a,e.b)}<div class="side" style="font-size:1.15rem">${[A,B].map(p=>`<div><span class="mono">P${p.n} · ${esc(p.poet)}</span><b class="h3">${esc(p.title)}</b><p>${esc(p.idea)}</p><ul class="anch">${p.anchors.map(a=>`<li>“${esc(a[0])}”</li>`).join("")}</ul></div>`).join("")}</div><p class="cap">Productive difference: ${esc(e.diff)}</p>`}
+  else if(b==="unseen"){const u=UNSEEN.find(x=>x.id===V.clsU)||UNSEEN[0],st=V.clsUs||0,F=u.first||[];
+    body=`<div class="row cls-top"><select class="inp" id="cls-u" data-ch="clsU" aria-label="Choose an unseen poem">${UNSEEN.map(x=>`<option value="${x.id}"${x.id===u.id?" selected":""}>${esc(x.title)} · ${esc(x.poet)}</option>`).join("")}</select></div>
+      <div class="cls-un"><div class="cls-un-poem"><p class="bt">${esc(u.title)}</p><p class="cap">${esc(u.poet)}</p>${u.stanzas.map(z=>`<p class="cls-st">${z.map(esc).join("<br>")}</p>`).join("")}</div>
+      <div class="cls-un-steps"><p class="kick">The Method, one step at a time</p><ol class="dn">${F.slice(0,st).map(f=>{const M=METHOD.find(m=>m.n===f.s)||{};return `<li><span><b>${esc(M.t||"Step "+f.s)}</b> ${esc(f.ask)}</span>${V.clsUa?`<span class="a">${esc(f.ans)}</span>`:""}</li>`}).join("")}</ol>
+      <div class="row">${st<F.length?`<button type="button" class="btn pri" data-act="clsUNext">${st?"Next step":"Begin: step 1"}</button>`:`<span class="note">All six steps done. Now write the first sentence of a 27.1 answer.</span>`}${st?`<button type="button" class="btn" data-act="clsUA">${V.clsUa?"Hide model answers":"Show model answers"}</button>`:""}</div></div></div>`}
+  else if(b==="hinge"){const C=P.page.check;const i=(V.clsH||0)%Math.max(1,C.length),c=C[i];
+    body=c?`<p class="kick">Hinge question ${i+1} of ${C.length} · ‘${esc(P.title)}’</p><p class="bt">${esc(c.q)}</p><ol class="cls-hinge" type="A">${c.o.map((o,j)=>`<li class="${V.clsHa&&j===c.a?"right":""}"><b>${"ABCD"[j]}</b><span>${esc(o)}</span></li>`).join("")}</ol>
+      <p class="note">Everyone shows a letter on their fingers or whiteboard at once. Then reveal.</p>
+      <div class="row"><button type="button" class="btn pri" data-act="clsHA">${V.clsHa?"Hide the answer":"Reveal the answer"}</button><button type="button" class="btn" data-act="clsHN">Next question</button></div>${V.clsHa?`<p class="cls-why">${esc(c.why)}</p>`:""}`:`<p class="note">No questions for this poem yet.</p>`}
+  else if(b==="debate"){const R=P.page.readings;
+    body=R?`<p class="kick">Debate line · ‘${esc(P.title)}’</p><p class="bt">${esc(R.question)}</p>
+      <div class="cls-line"><span>${esc(R.a.t)}</span><input type="range" min="0" max="10" step="1" value="${V.clsLine==null?5:V.clsLine}" data-in="clsLine" aria-label="Where does the class stand?"><span>${esc(R.b.t)}</span></div>
+      <p class="note">Stand on the line, or move the marker to where the class sits. Then hear the strongest case for each end.</p>
+      <div class="row"><button type="button" class="btn" data-act="clsDA">${V.clsDa?"Hide the cases":"Show both cases"}</button></div>
+      ${V.clsDa?`<div class="side cls-cases">${["a","b"].map(k=>`<div><b class="h3">${esc(R[k].t)}</b><p>${esc(R[k].x)}</p><ul class="anch">${R[k].ev.map(q=>`<li>“${esc(q)}”</li>`).join("")}</ul></div>`).join("")}</div>`:""}`:`<p class="note">No debate written for this poem yet.</p>`}
+  else if(b==="exit"){const W=P.whole||{};
+    body=`<p class="kick">Exit ticket · ‘${esc(P.title)}’</p><div class="cls-321"><div><b>3</b><span>words for how the speaker feels, from start to end</span></div><div><b>2</b><span>quotations you would use, and the one word in each to zoom in on</span></div><div><b>1</b><span>question you still have about the poem</span></div></div>
+      ${W.frame?`<p class="cls-frame">Or finish this sentence: <i>${esc(W.frame)}</i></p>`:""}
+      <div class="row"><button type="button" class="btn" data-act="clsXA">${V.clsXa?"Hide a model":"Show a model"}</button></div>
+      ${V.clsXa?`<div class="cls-why"><p><b>3:</b> ${P.page.turn.stanzas.map(s=>esc(s.tone)).slice(0,3).join(", ")}</p><p><b>2:</b> ${P.page.moments.filter(m=>m.must).slice(0,2).map(m=>`‘${esc(m.q)}’${m.k?` (zoom: ‘${esc(m.k)}’)`:""}`).join("; ")}</p><p><b>1:</b> ${esc(P.stretch||"Your own question.")}</p></div>`:""}`}
   else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsT" data-v="${m}" aria-pressed="${V.clsT===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsT||10,"",true)}</div><p class="note">7 plan and 26 write for 27.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
-  return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Board mode hides everything else; press Escape to leave it.</p>
+  const groups=[...new Set(BOARDS.map(x=>x[2]||"More"))];
+  return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
      <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button></div></header>
-   <div class="cls"><nav aria-label="Boards">${BOARDS.map(([k,l])=>`<button type="button" data-act="clsB" data-v="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}</nav><div class="board" id="board">${body}</div></div>`;
+   <div class="cls"><nav aria-label="Boards" class="cls-nav">${groups.map(g=>`<p class="cls-g">${esc(g)}</p>${BOARDS.filter(x=>(x[2]||"More")===g).map(([k,l])=>`<button type="button" data-act="clsB" data-v="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}`).join("")}</nav><div class="board" id="board">${poemPick}${body}</div></div>`;
 };
+CH.clsP=t=>{V.clsP=t.value;V.clsQ=null;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;S.lastPoem=t.value;save();rerender();const s=$("#cls-p");s&&s.focus()};
+CH.clsU=t=>{V.clsU=t.value;V.clsUs=0;V.clsUa=false;rerender()};
+ACT.clsUNext=()=>{V.clsUs=(V.clsUs||0)+1;rerender()};ACT.clsUA=()=>{V.clsUa=!V.clsUa;rerender()};
+ACT.clsHA=()=>{V.clsHa=!V.clsHa;rerender()};ACT.clsHN=()=>{V.clsH=(V.clsH||0)+1;V.clsHa=false;rerender()};
+ACT.clsDA=()=>{V.clsDa=!V.clsDa;rerender()};ACT.clsXA=()=>{V.clsXa=!V.clsXa;rerender()};
+IN.clsLine=t=>{V.clsLine=+t.value};
 ACT.clsB=b=>{V.cls=b.dataset.v;rerender()};
 CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsPair=t=>{V.clsPair=+t.value;rerender()};
 ACT.dnA=()=>{V.dnA=!V.dnA;rerender()};
@@ -731,7 +777,7 @@ VIEWS.help=()=>`<header class="head"><p class="kick">A short guide</p><h2 class=
    <li><b>Recall</b> hides key words in quotations and covers answers (the idea of a poem, the situation, the turn) on every page. Say it first, then tap to check. <b>Games</b>, in the anthology, has the quizzes and your review queue.</li>
    <li><b>Explode any line.</b> ${IC.burst} beside each line of a poem, and on every anchor, opens the five lenses with a model note for each. The arrows move through the poem without closing the box.</li>
    <li><b>Read the poem.</b> Plain English, Words, Notes (short notes in the margin), Patterns (a set of words traced through the poem), Rhyme, Time and Stresses all sit above the poem. The shape on the page draws each line as a bar and joins the lines that echo each other.</li>
-   <li><b>The Method</b> is six steps for meeting any poem, read from the surface down. Learn it on ‘When We Two Parted’ and ‘Follower’, practise it on any poem with a worked example for each step, then time it.</li>
+   <li><b>The Method</b> is six steps for meeting any poem, read from the surface down. Learn it worked on any of the fifteen, practise it on any poem with a worked example for each step, then time it.</li>
    <li><b>Keep lines.</b> The hand ☞ beside each line, and Keep on any quotation, puts it in My commonplace book with room for your note.</li>
    <li><b>Reading tools</b>: text size, colour overlay, clear reading, a reading ruler, calmer motion, light or dark, and Hear it.</li>
    <li><b>Classroom</b> puts any board (Do Now, a quotation, the explosion frame, the turn, the Method, a pair, a timer) on the screen.</li>

@@ -19,7 +19,7 @@ POEMS.forEach(p=>{
   p.stretch=D.q||"";p.brief=W.happens||"";
   /* the page layer */
   const moments=(p.explode||[]).map((e,i)=>({id:"m"+(i+1),q:e.q,l:String(e.l||""),ln:lineSpan(e.l),must:e.must!==false&&(e.must||i<4),heads:p.heads,methods:e.methods||[],
-    lens:{m:e.m,i:e.i,f:e.f,a:e.a,l:e.k},ann:e.ann||((e.methods||[])[0]?(e.methods||[]).slice(0,2).join(" · "):""),k:e.w||""}));
+    lens:{m:e.m,i:e.i,f:e.f,a:e.a,l:e.k},rv:e.rv&&e.rv.a?e.rv:null,ann:e.ann||((e.methods||[])[0]?(e.methods||[]).slice(0,2).join(" · "):""),k:e.w||""}));
   const lev=d=>(ctx?ctx.pts:[]).filter(x=>(x.d||1)===d).map(x=>({t:x.h||"Context",x:x.t}));
   p.page={
     situation:{line:[W.happens,W.voice].filter(Boolean).join(" "),frame:W.frame||"The speaker is talking to … about … ."},

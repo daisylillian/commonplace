@@ -49,7 +49,7 @@ const WWTP_LINES=[
         i:"A room full of talk; one man standing in it, silent.",
         f:"Tense and exposed: he has to keep his face still.",
         a:"‘They’ is a new pronoun: society enters the poem. The beloved is reduced to a ‘name’ that other people own.",
-        l:"It leads straight to ‘A knell in mine ear’ (18) and ‘They know not I knew thee’ (21)."}},
+        l:"It leads straight to ‘A knell to mine ear’ (18) and ‘They know not I knew thee’ (21)."}},
  {id:"x19",q:"A shudder comes o’er me— / Why wert thou so dear?",l:"19–20",ln:[19,20],heads:["I","D"],ann:"the cold field ends in a shudder",
   lens:{m:"He shivers when he hears her name, and asks why he loved her so much.",
         i:"A visible shiver; a man asking a question of no one.",
@@ -266,19 +266,7 @@ const VOICE_D={
  voice:{I:["I","the grieving speaker"],you:["you","the woman, now dead"],they:["breeze","or is it only the wind?"],a:"asks to see her",b:"‘call to me, call to me’",c:"‘Or is it only the breeze’"},
  birthday:{I:["My heart","the joyful speaker"],you:["my love","who has come to her"],they:["you, the reader","asked to build the dais"],a:"celebrates their arrival",b:"‘my love is come to me’",c:"‘Raise me a dais’"}
 };
-/* line of the day: a rotating pool of lines from public-domain texts */
-const LOTD_POOL=[
- {p:"wwtp",q:"In secret we met— / In silence I grieve,",l:"25–26",m:"w9"},
- {p:"wwtp",q:"A knell in mine ear;",l:"18",m:"w6"},
- {p:"wwtp",q:"Pale grew thy cheek and cold, / Colder thy kiss;",l:"5–6",m:"w3"},
- {p:"wwtp",q:"Long, long shall I rue thee, / Too deeply to tell.",l:"23–24",m:"w8"},
- {p:"voice",q:"Woman much missed, how you call to me, call to me,",l:"1",m:"m1"},
- {p:"voice",q:"Even to the original air-blue gown!",l:"8",m:"m8"},
- {p:"voice",q:"Thus I; faltering forward,",l:"13",m:"m13"},
- {p:"birthday",q:"My heart is like a singing bird",l:"1",m:"m1"},
- {p:"birthday",q:"Because the birthday of my life / Is come, my love is come to me.",l:"15–16",m:"m15"},
- {p:"wwtp",q:"How should I greet thee?— / With silence and tears.",l:"31–32",m:"x31"}
-];
+/* line of the day: drawn from the fifteen anthology poems only (lotdPool, in src/features/almanac.js) */
 
 /* ---------- emblems: one two-line drawing per poem ----------
    Drawn as two crayon lines, rose and cornflower, after the two-line love
@@ -519,7 +507,8 @@ function drawThreads(){
     else{const left=lx+r.width/2<qx+q.width/2;x=left?lx+r.width:lx;y=ly+Math.min(r.height/2,46);sx=left?qx:qx+q.width;sy=qy+q.height*(y<qy+q.height/2?.3:.7)}
     const mx=(x+sx)/2,my=(y+sy)/2+30;
     out+=`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" pathLength="1" style="stroke:var(--l-${k});animation-delay:${i*.08}s"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" style="fill:var(--l-${k})"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.4" style="fill:var(--l-${k})"/>`});
-  sv.innerHTML=out;
+  /* draw in once; later redraws (a model note opening, a level change) just move the threads */
+  sv.classList.toggle("still",sv.dataset.drawn==="1");sv.innerHTML=out;sv.dataset.drawn="1";
 }
 ACT.exLvl=b=>{V.exLvl=b.dataset.v;const ex=$("#dlg .explode");ex.dataset.lvl=V.exLvl;$$('#dlg [data-act="exLvl"]').forEach(x=>x.setAttribute("aria-pressed",String(x===b)));requestAnimationFrame(drawThreads)};
 ACT.showModel=b=>{const m=b.nextElementSibling;m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));b.textContent=m.hidden?(b.dataset.lab||"Compare with a model note"):"Hide";requestAnimationFrame(drawThreads)};

@@ -10,6 +10,8 @@ src/styles/04-exam-teach.css
 src/styles/05-delight.css
 src/styles/06-steps.css
 src/styles/07-shell.css
+src/styles/08-shelf.css
+src/styles/09-almanac.css
 > </style>
 src/markup/01-body.html
 > <script>
@@ -44,6 +46,7 @@ src/content/unseen/11-s11.js
 src/content/method.js
 src/content/exam.js
 src/content/compare.js
+src/content/clinic.js
 src/content/glossary.js
 src/content/teachers.js
 src/content/90-credits.js
@@ -55,8 +58,10 @@ src/views/03-views.js
 src/views/04-poetry.js
 src/views/05-exam-teach.js
 src/features/delight.js
+src/features/shelf.js
 src/features/firstread.js
 src/features/testsoon.js
+src/features/almanac.js
 src/core/04-steps-search.js
 src/features/savedwork.js
 src/init.js

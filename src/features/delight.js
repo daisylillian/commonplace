@@ -2,7 +2,7 @@
    DELIGHT: the Play shelf (blackout poems, the red thread, ransom notes),
    the manicule hunt and its certificate, the ribbon bookmark, the Cold call board, and a few
    small surprises. Everything kept goes under U.notes (blackout, play, ribbon, p16, cc) and U.eggs
-   (h.1–h.7 for the hands; x.flower, x.seal, x.p16, x.copy, x.night for the other secrets).
+   (h.1–h.7 for the hands; the x.… secrets listed in D_FLY).
    ===================================================================== */
 
 /* ---------- small helpers ---------- */
@@ -22,6 +22,8 @@ VIEWS.play=(a,b)=>{
   if(a==="thread")return dThreadView();
   if(a==="ransom")return dRansomView();
   if(a==="cert")return dCertView();
+  if(typeof shelfView==="function"){const h=shelfView(a,b);if(h)return h}
+  if(typeof flyleafView==="function"&&a==="flyleaf")return flyleafView();
   const P=dPlay(),f=dFound(),kept=Object.keys(U.notes.blackout||{}).filter(k=>POEM(k)&&U.notes.blackout[k]).length;
   return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Play</h2><p class="lede">Small games for tired evenings. Each one still makes you look closely at the words, which is most of what revision is.</p></header>
   <div class="d-shelf">
@@ -42,10 +44,10 @@ VIEWS.play=(a,b)=>{
       <p class="d-hand">Seven small hands point from the margins of this book.</p>
       <p class="d-hand d-sm">One waits where the book was begun. One sits beside a poet’s dates. Others hide in the quiet sentences under big headings. Look small.</p>
       <p class="mono" style="margin-top:8px">${f?`${f} of 7`:"☞ ? of 7"}</p>
-      <p class="d-hand d-sm d-more">And five things more: something pressed, something sealed, something numbered, something missing, and a word said to the dark.</p>
-      <p class="mono">${dXFound()?`${dXFound()} of 5`:"? of 5"}</p>
       ${f===7?`<button type="button" class="btn sm pri" data-go="play.cert">Your certificate</button>`:""}
     </div>
+    ${typeof flyleafPiece==="function"?flyleafPiece():""}
+    ${typeof shelfPieces==="function"?shelfPieces():""}
   </div>`;
 };
 
@@ -181,10 +183,34 @@ function dSticker(word){const s=document.createElement("div");s.className="d-sti
   R.setAttribute("data-d-night","");dEgg("x.night");toast("Goodnight, reader. The words keep watch.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
 
 /* ---------- the other secrets: x.flower, x.seal, x.p16, x.copy, x.night ---------- */
-const D_X=["x.flower","x.seal","x.p16","x.copy","x.night"];
+/* the flyleaf: every secret beyond the hands, each with a pencilled riddle (shown on the Play shelf, #play.flyleaf) */
+const D_FLY=[
+ ["x.flower","Something pressed","Study five, then visit the fifteen: / a flower is pressed where the poems are seen."],
+ ["x.seal","Something sealed","Down at the foot, where the threads are tied, / break the seal and look inside."],
+ ["x.p16","Something missing","Fifteen poems stand in line; / the sixteenth slot is yours, not mine."],
+ ["x.copy","Something numbered","Every copy has a number at the foot: / tap it, and see what your keeping has put."],
+ ["x.night","A word said to the dark","Type the book’s own name in the air, / and night will fall for a moment there."],
+ ["x.kiss","What Shelley asks","Type the thing the speaker begs at the end: / four letters, and crayon kisses descend."],
+ ["x.swans","A pair for life","Type the birds that mate for life, / and watch two glide past the strife."],
+ ["x.knell","The knell","On Byron’s page a bell is drawn: / ring it three times for a love that’s gone."],
+ ["x.tape","The tape measure","On Armitage’s page, tap the tape: / the distance will unreel and take its shape."],
+ ["x.moon","The priceless moon","Type what the bride is worth, not sold, / and a moon will rise in silver and gold."],
+ ["x.star","The little star","Beside the name a small star shines: / tap it five times between the lines."],
+ ["x.blot","The ink blot","In your own book a blot of ink: / tap it, and see what readers think."],
+ ["x.bday","The candle","On the timeline a candle waits / by the next birthday among the dates."],
+ ["x.fifteen","All fifteen","Open every poem’s page, / all fifteen, from age to age."],
+ ["x.close","The close reader","Weigh the evidence, claim by claim: / five right in a row earns a reader’s name."],
+ ["x.volta","The volta","Up twice, down twice, left, right, left, right, then B and A: / the page will turn, the sonnet’s way."],
+ ["x.iamb","Da-DUM","Type the foot that walks the line, / and the book’s own name will keep in time."],
+ ["x.enjamb","Over the edge","Select a phrase that spills across a break / in any poem, and see the shape you make."],
+ ["x.love","Counting love","Type the first word of the cluster’s name, / and count how often the poems say the same."],
+ ["x.rove","No more a roving","Open the book past the midnight chime, / and a lord will tell you it is time."]
+];
+const D_X=D_FLY.map(e=>e[0]);
 const dXFound=()=>D_X.filter(k=>(U.eggs||[]).includes(k)).length;
-function dEgg(k){if(!Array.isArray(U.eggs))U.eggs=[];if(U.eggs.includes(k))return false;U.eggs.push(k);save();
-  const n=dXFound();setTimeout(()=>toast(n===5?"5 of 5 other secrets found. The book has no more to hide (almost)":n+" of 5 other secrets found"),2300);return true}
+function dEgg(k,quiet){if(!Array.isArray(U.eggs))U.eggs=[];if(U.eggs.includes(k))return false;U.eggs.push(k);save();
+  const n=dXFound();if(!quiet)setTimeout(()=>toast(n===D_X.length?`All ${n} secrets on the flyleaf found. The book is illuminated: look in Settings`:`${n} of ${D_X.length} secrets on the flyleaf found`),2300);
+  if(n===D_X.length&&typeof flyAll==="function")flyAll();return true}
 const dQuiet=()=>!!S.calm||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 /* 1. the ribbon: a red silk bookmark hanging from the top of the page. U.notes.ribbon={h,t,at} */
@@ -234,7 +260,8 @@ const D_HIST=`<p class="d-hand">A short history of the commonplace</p>
  <p><b>The point.</b> You are not storing quotations; you are sorting them under ideas so you can use them. That is Section B in one sentence.</p>`;
 function dSeal(){const k=$("#col-knot");if(!k||$("#d-seal"))return;const b=document.createElement("button");b.type="button";b.id="d-seal";b.className="d-wax";b.dataset.act="dSeal";
   b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","d-hist");b.setAttribute("aria-label","A wax seal on the knot. Break it?");b.innerHTML='<span aria-hidden="true">✳</span>';
-  k.after(b);const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;b.after(h)}
+  /* the seal sits exactly on the point where the two threads cross (the middle of the tie) */
+  const w=document.createElement("div");w.className="col-tie";k.before(w);w.append(k,b);const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;w.after(h)}
 ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.add("broken");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
 
 /* 6. the copy number in the colophon: a roman numeral for the lines kept */

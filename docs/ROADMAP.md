@@ -25,11 +25,13 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 
 ## Phase 1b: from Hereafter (Daisy, 22 Oct)
 - ✓ Next step on each poem page · ✓ Now use it after games · ✓ Present · ✓ Undo for kept lines · ✓ I have a test soon · ✓ ribbon bookmark
-- Weigh the evidence and the interpretation clinic on Quotes
-- Draft, revise, compare under Write
-- A timeline of the fifteen poems, 1816 to 2007
-- Your trail
-- Rival readings under every key quotation
+- ✓ Weigh the evidence and the interpretation clinic on Quotes · ✓ Draft, revise, compare under Write · ✓ A timeline of the fifteen poems, 1816 to 2007 · ✓ Your trail · ✓ Rival readings under every key quotation
+
+## Phase 1c: third pass (Daisy, 22 Oct)
+- ✓ Footer type credit removed · ✓ line of the day from the anthology only · ✓ Classroom: every board follows a chosen poem, plus hinge question, debate line, exit ticket and unseen board · ✓ the Method's worked examples follow any poem
+- ✓ Fix: a model note no longer replays the explosion's threads · ✓ Fix: the footer seal sits on the threads' crossing · ✓ Fix: ‘A knell to mine ear’ (the embedded text had ‘in’)
+- ✓ The flyleaf: 20 secrets with riddles, the illuminated reward · ✓ three Play games (Emblem match, Odd one out, Matchmaker) · ✓ flair (crayon title underline, emblems that redraw, kept stamp, reading thread)
+- Next: Daisy reads the rival readings and the Weigh claims for tone (121 readings, 30 claims, 30 clinic sentences, all checked against the text but not yet read by a teacher).
 
 ## Phase 2
 - Audio: Hear it for every poem with a slower, stanza-at-a-time mode.

@@ -1,0 +1,233 @@
+/* =====================================================================
+   ALMANAC: the third pass. The line of the day (anthology only), rival readings, the timeline of the fifteen,
+   Your trail, Weigh the evidence and the interpretation clinic (on Quotes), Draft, revise, compare (on Write),
+   the flyleaf of secrets and its finds, and small bits of flair. Everything kept goes under U.notes
+   (trail, seen, drc, clinic) and U.eggs (the x.… keys in D_FLY, and x.illum for finding them all).
+   ===================================================================== */
+
+/* ---------- small helpers ---------- */
+const alLines=id=>{const p=ANY(id);return p?p.stanzas.flat():[]};
+const alFind=(id,word)=>{const L=alLines(id);const i=L.findIndex(l=>l.includes(word));return i<0?-1:i};
+const alQuote=(id,from,to)=>{const L=alLines(id);return L.slice(from,to+1).map(esc).join("<br>")};
+CH.mLearn=t=>{V.mLearn=t.value;rerender();const s=$("#m-learn");s&&s.focus()};
+
+/* ---------- the line of the day: every anchor of the fifteen ---------- */
+let AL_POOL=null;
+function lotdPool(){if(AL_POOL)return AL_POOL;
+  AL_POOL=POEMS.flatMap(p=>(p.anchors||[]).map(a=>{const u=typeof unitFor==="function"?unitFor(p.id,parseInt(a[1])):null;return {p:p.id,q:a[0],l:String(a[1]),m:u?u.id:""}}));return AL_POOL}
+
+/* ---------- rival readings under a key quotation ---------- */
+function rvHTML(rv){if(!rv||!rv.a)return "";
+  return `<details class="rv"><summary><span class="rv-ic" aria-hidden="true">⇄</span> Two readings</summary><div class="rv-2"><p><span class="rv-k">A</span>${esc(rv.a)}</p><p><span class="rv-k">B</span>${esc(rv.b)}</p></div><p class="rv-ask">Which has more evidence? Find one word that tips it.</p></details>`}
+
+/* ---------- the flyleaf card: what a secret shows when it is found ---------- */
+function flyCard(k,title,quote,src,note){
+  const isNew=dEgg(k,true);const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
+  let c=$("#fly-card");if(!c){c=document.createElement("div");c.id="fly-card";c.className="fly-card";c.setAttribute("role","status");document.body.append(c)}
+  c.innerHTML=`<span class="d-tape" aria-hidden="true"></span><p class="fly-k">${isNew?`Secret found · ${n} of ${D_X.length}`:"Found again"}</p><h3>${esc(title)}</h3>${quote?`<blockquote>${quote}</blockquote><p class="fly-src">${esc(src||"")}</p>`:""}<p>${note}</p>
+    <div class="row"><button type="button" class="btn sm" data-go="play.flyleaf">The flyleaf</button><button type="button" class="btn sm" data-act="flyClose">Close</button></div>`;
+  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");clearTimeout(flyCard.t);flyCard.t=setTimeout(()=>{c.hidden=true},12000);
+  if(isNew&&n===D_X.length)flyAll();
+}
+ACT.flyClose=()=>{const c=$("#fly-card");if(c)c.hidden=true};
+function flyAll(){if((U.eggs||[]).includes("x.illum"))return;U.eggs.push("x.illum");S.illum=true;save();applySettings();alPetals(28);
+  setTimeout(()=>{const c=$("#fly-card");if(!c)return;c.innerHTML=`<span class="d-tape" aria-hidden="true"></span><p class="fly-k">Every secret found</p><h3>The illuminated book</h3><p>Medieval scribes laid gold leaf on the pages that mattered most. Yours now has it. Turn it on or off in Settings, under How it looks.</p><div class="row"><button type="button" class="btn sm" data-act="flyClose">Close</button></div>`;c.hidden=false;clearTimeout(flyCard.t);flyCard.t=setTimeout(()=>{c.hidden=true},12000)},1400)}
+/* things that fall or float across the page (never when motion is calm) */
+function alSpawn(cls,html,n,life,style){if(dQuiet())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className="al-fx "+cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");Object.assign(d.style,style(k));document.body.append(d);setTimeout(()=>d.remove(),life)}}
+const AL_PETAL='<svg viewBox="0 0 20 20"><path d="M10 2C16 6 16 14 10 18C4 14 4 6 10 2Z"/></svg>';
+function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()*96)+"vw",animationDelay:(Math.random()*1.6)+"s",transform:`rotate(${Math.random()*360}deg)`,width:(10+Math.random()*10)+"px"}))}
+
+/* ---------- the flyleaf: the list of secrets, with riddles ---------- */
+function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
+  return `<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
+    <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
+    <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
+function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
+  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
+  <ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
+  <p class="note" style="margin-top:14px">Also hidden: seven small hands (the manicule hunt) and a sealed secret on every poem’s “Did you know?” panel.</p>`}
+
+/* ---------- secrets you type: kiss, swans, priceless ---------- */
+{let buf="";document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||"")||e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return;
+  buf=(buf+e.key.toLowerCase()).slice(-12);
+  if(buf.endsWith("kiss")){buf="";const i=alFind("lp","kissings");alSpawn("al-kiss","<span>x</span>",16,5200,k=>({left:(Math.random()*94)+"vw",animationDelay:(Math.random()*1.2)+"s",fontSize:(1.4+Math.random()*1.6)+"rem"}));
+    flyCard("x.kiss","What Shelley asks",i<0?"":alQuote("lp",i,i+1),"‘Love’s Philosophy’, Percy Bysshe Shelley","Every image in the poem is a pair that touches. The argument ends on the one pair that hasn’t yet, and the kiss is still a question.")}
+  if(buf.endsWith("swans")){buf="";alSpawn("al-swan",'<svg viewBox="0 0 80 50"><path d="M8 40C20 46 52 46 64 36C70 30 66 22 60 24C54 26 58 34 50 36C40 38 34 30 22 32C14 33 8 36 8 40Z"/><path d="M60 24C58 14 62 6 68 6C72 6 74 10 72 12L66 10"/></svg>',2,9000,k=>({bottom:(4+k*5)+"vh",animationDelay:(k*.6)+"s"}));
+    const i=alFind("ws","mate for life");flyCard("x.swans","A pair for life",i<0?"":alQuote("ws",i,i),"‘Winter Swans’, Owen Sheers","Swans are known for staying with one partner. The couple don’t answer in words; their hands answer for them by the end.")}
+  if(buf.endsWith("priceless")){buf="";alSpawn("al-moon",'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/><circle class="al-moon-c" cx="22" cy="24" r="4"/><circle class="al-moon-c" cx="36" cy="36" r="3"/></svg>',1,7000,()=>({}));
+    const L=alLines("ss");flyCard("x.moon","The priceless moon",alQuote("ss",L.length-4,L.length-1),"‘Singh Song!’, Daljit Nagra","A shopkeeper who prices everything is asked to price the moon, and for once he won’t. The joke ends as a love song.")}
+})}
+
+/* ---------- secrets you tap: the knell, the tape, the little star, the ink blot ---------- */
+{let rings=[];document.addEventListener("click",e=>{const em=e.target.closest&&e.target.closest("#v-poem .ph-emb");if(!em)return;const id=ROUTE.a||S.lastPoem;const now=Date.now();
+  if(id==="wwtp"){rings=rings.filter(t=>now-t<2600);rings.push(now);em.classList.remove("al-ring");void em.offsetWidth;em.classList.add("al-ring");
+    if(rings.length>=3){rings=[];const i=alFind("wwtp","knell");flyCard("x.knell","The knell",i<1?"":alQuote("wwtp",i-1,i),"‘When We Two Parted’, Lord Byron","A knell is the bell rung for a death. Nobody has died: the bell rings for a love that can’t be mourned in public.")}}
+  if(id==="mad"){alSpawn("al-tape",'<span></span>',1,4200,()=>({}));const i=alFind("mad","unreeling");flyCard("x.tape","The tape measure",i<0?"":alQuote("mad",i,i+1),"‘Mother, any distance’, Simon Armitage","The tape measures a house and a relationship at once: the further it unreels, the further the son goes from his mother’s hand.")}
+})}
+{let st=[];document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest(".mk-glyph")))return;const now=Date.now();st=st.filter(t=>now-t<4000);st.push(now);
+  if(st.length>=5){st=[];alSpawn("al-star",D_STAR,18,4200,k=>({left:(Math.random()*96)+"vw",animationDelay:(Math.random()*1)+"s",width:(12+Math.random()*16)+"px"}));
+    setTimeout(()=>flyCard("x.star","The little star","","","‘Asterisk’ comes from the Greek <i>asteriskos</i>, ‘little star’. In this book ✳ marks a line worth exploding, so every star is an invitation to look closer."),300)}},true)}
+const AL_BLOT='<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 8C46 18 34 10 30 20C26 30 12 24 14 36C16 46 6 50 16 58C24 64 34 56 40 62C44 66 48 62 50 58C52 62 56 66 60 62C66 56 76 64 84 58C94 50 84 46 86 36C88 24 74 30 70 20C66 10 54 18 50 8Z"/></svg>';
+function alBlot(){if(ROUTE.v!=="book")return;const root=$("#v-book");if(!root||$(".al-blot",root))return;const b=document.createElement("button");b.type="button";b.className="al-blot"+((U.eggs||[]).includes("x.blot")?" got":"");b.dataset.act="alBlot";b.setAttribute("aria-label","An ink blot on the page");b.innerHTML=AL_BLOT;($(".head",root)||root).append(b)}
+ACT.alBlot=b=>{b.classList.add("open");flyCard("x.blot","The ink blot","","","What do you see? A moth, two faces, a heart? What you see in a blot says as much about you as the blot. Poems work a little like that, which is why the exam rewards <i>your</i> interpretation, as long as the words of the poem back it up (AO1).")};
+
+/* ---------- Your trail: where you have been ---------- */
+function alTrail(){const t=U.notes.trail;return Array.isArray(t)?t.filter(x=>typeof x==="string"):[]}
+function alRecord(){const r=ROUTE;if(!r||r.v==="home")return;const key=r.key;const T=alTrail();if(T[0]&&T[0].split("\t")[0]===key)return;
+  const title=(typeof dPlace==="function"?dPlace():r.v).replace(/\t/g," ");U.notes.trail=[key+"\t"+title+"\t"+new Date().toISOString()].concat(T.filter(x=>x.split("\t")[0]!==key)).slice(0,30);
+  if(r.v==="poem"&&POEM(r.a)){if(!U.notes.seen||typeof U.notes.seen!=="object")U.notes.seen={};U.notes.seen[r.a]=true;
+    if(POEMS.every(p=>U.notes.seen[p.id])&&!(U.eggs||[]).includes("x.fifteen"))setTimeout(()=>{alPetals(14);flyCard("x.fifteen","All fifteen","","","You have opened every poem in the cluster. In 1512 Erasmus told students to read everything once before choosing what to keep. Now the keeping starts: ☞ the lines that matter.")},600)}
+  save()}
+function alAgo(iso){const d=(Date.now()-new Date(iso))/6e4;if(!(d>=0))return "";if(d<2)return "just now";if(d<60)return Math.round(d)+" min ago";if(d<1440)return Math.round(d/60)+" h ago";const n=Math.round(d/1440);return n===1?"yesterday":n+" days ago"}
+function trailHTML(){const T=alTrail().slice(0,14);
+  return `<section class="home-sec al-trail"><div class="row"><p class="kick" style="flex:1">Your trail</p>${T.length?`<button type="button" class="btn sm" data-act="alTrailClear">Clear the trail</button>`:""}</div>
+   ${T.length?`<p class="note">The last pages you opened, newest first, like footprints across the book.</p><ol class="trail">${T.map((x,i)=>{const [h,t,at]=x.split("\t");const v=h.split(".")[0];const P=v==="poem"?POEM(h.split(".")[1]):null;
+     return `<li style="--i:${i}"><button type="button" data-go="${esc(h)}">${P?`<span class="tr-emb">${emb(P.id)}</span>`:`<span class="tr-dot" aria-hidden="true"></span>`}<span class="tr-t">${esc(t||h)}</span><span class="tr-at">${esc(alAgo(at))}</span></button></li>`}).join("")}</ol>`:`<p class="note">Nothing yet. Every page you open leaves a footprint here.</p>`}
+   <p class="note">${POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length} of 15 poems opened so far.</p></section>`}
+ACT.alTrailClear=()=>{U.notes.trail=[];save();rerender()};
+{const _b=VIEWS.book;VIEWS.book=(a,b)=>_b(a,b)+trailHTML()}
+
+/* ---------- the timeline of the fifteen ---------- */
+const AL_BDAY={wwtp:[1,22],lp:[8,4],porph:[5,7],s29:[3,6],nt:[6,2],fb:[11,15],wa:[4,27],er:[8,24],fol:[4,13],mad:[5,26],bywm:[12,23]};   /* poets' birthdays, month and day */
+const AL_ERAS=[["Romantic",1780,1837],["Victorian",1837,1901],["Edwardian",1901,1914],["Modern",1914,1980],["Contemporary",1980,2030]];
+const AL_EVENTS=[
+ [1837,"Victoria becomes queen","The Victorian poems are written in an age of strict public manners and private feeling."],
+ [1857,"Divorce through the civil courts","The Matrimonial Causes Act: divorce becomes possible without an Act of Parliament, though far easier for husbands than wives."],
+ [1882,"Married women may own property","Before the Married Women’s Property Act, a wife’s property passed to her husband. Worth remembering beside ‘The Farmer’s Bride’."],
+ [1914,"The First World War","1914 to 1918."],
+ [1928,"Votes for women on equal terms","Women gain the vote at 21, the same age as men (some women over 30 could vote from 1918)."],
+ [1939,"The Second World War","1939 to 1945."],
+ [1969,"The Divorce Reform Act","A marriage can end because it has broken down, without either partner having to be proved at fault."]];
+const alYear=s=>{const m=String(s||"").match(/(\d{4})/);return m?+m[1]:null};
+function alLife(p){const m=String(p.life||"").match(/(\d{4})(?:\s*[–-]\s*(\d{4}))?/);return m?{b:+m[1],d:m[2]?+m[2]:null}:null}
+function alNextBday(){const now=new Date(),y=now.getFullYear();let best=null;Object.entries(AL_BDAY).forEach(([id,[mo,da]])=>{let d=new Date(y,mo-1,da);if(d<new Date(y,now.getMonth(),now.getDate()))d=new Date(y+1,mo-1,da);const n=Math.round((d-new Date(y,now.getMonth(),now.getDate()))/864e5);if(!best||n<best.n)best={id,n,mo,da}});return best}
+VIEWS.timeline=()=>{
+  const X0=1780,X1=2030,W=1000,x=y=>((y-X0)/(X1-X0)*W);const ord=V.tlOrd||"date";const nb=alNextBday();
+  const L=POEMS.map(p=>({p,life:alLife(p),pub:alYear(p.pub)})).sort((a,b)=>ord==="date"?((a.pub||a.life.b+40)-(b.pub||b.life.b+40)):a.p.n-b.p.n);
+  const pubs=L.filter(r=>r.pub).map(r=>r.pub),lo=Math.min(...pubs),hi=Math.max(...pubs),after60=pubs.filter(y=>y>=1960).length;
+  const rows=L.map((r,i)=>{const {p,life,pub}=r;const end=life.d||new Date().getFullYear();const lit=(U.eggs||[]).includes("x.bday")&&nb&&nb.id===p.id;
+    return `<li class="tl-row" style="--i:${i};--pc:${esc(p.colour||"var(--rose)")}"><button type="button" class="tl-lab" data-go="poem.${p.id}"><span class="tl-emb">${emb(p.id)}</span><span><b>${esc(p.title)}</b><span>${esc(p.poet)} · ${esc(p.life)}</span></span></button>
+      <div class="tl-track" aria-hidden="true"><span class="tl-life${life.d?"":" alive"}" style="left:${(x(life.b)/10).toFixed(2)}%;width:${((x(end)-x(life.b))/10).toFixed(2)}%"></span>${pub?`<span class="tl-pub" style="left:${(x(pub)/10).toFixed(2)}%"><i>${pub}</i></span>`:""}
+      ${nb&&nb.id===p.id?`<button type="button" class="tl-candle${lit?" lit":""}" data-act="alCandle" style="left:${(x(life.b)/10).toFixed(2)}%" aria-label="A candle by ${esc(p.poet)}’s birth year"><svg viewBox="0 0 20 34"><path class="fl" d="M10 2C13 7 13 10 10 12C7 10 7 7 10 2Z"/><path class="wx" d="M6 14H14V32H6Z"/></svg></button>`:""}</div>
+      <span class="sr">${esc(p.poet)}, ${esc(p.life)}. ${pub?"Published "+pub+".":"Date of first publication not verified."}</span></li>`}).join("");
+  const axis=[1800,1850,1900,1950,2000].map(y=>`<span style="left:${(x(y)/10).toFixed(2)}%">${y}</span>`).join("");
+  const eras=AL_ERAS.map(([n,a,b],i)=>`<span class="tl-era e${i}" style="left:${(x(a)/10).toFixed(2)}%;width:${((x(b)-x(a))/10).toFixed(2)}%"><i>${n}</i></span>`).join("");
+  const ev=AL_EVENTS.map(([y,t])=>`<span class="tl-ev" style="left:${(x(y)/10).toFixed(2)}%" title="${y}: ${esc(t)}"></span>`).join("");
+  return `<header class="head"><p class="kick">Context, told through dates</p><h2 class="h2">The timeline</h2><p class="lede">Fifteen poems written across ${hi-lo} years, from ${lo} to ${hi}. Each line is a poet’s life; each dot is the year the poem first appeared. Tap a poem to open it.</p></header>
+   <div class="filters"><div class="frow"><span class="lab">Order</span><span class="seg" role="group" aria-label="Order">${segBtns("tlOrd",ord,[["date","By date"],["order","Anthology order"]])}</span></div></div>
+   <div class="tl-wrap"><div class="tl-grid"><div class="tl-bg" aria-hidden="true">${eras}${ev}</div><ol class="tl-rows">${rows}</ol><div class="tl-axis" aria-hidden="true">${axis}</div></div></div>
+   <p class="note">Eras are this book’s rough groupings, not fixed dates. ‘Eden Rock’ has no dot: its first publication date is not yet verified. Living poets’ lines run on to today.</p>
+   <section class="home-sec"><p class="kick">What the dates tell you</p><ul class="tl-facts">
+     <li><b>${pubs.filter(y=>y<1901).length} poems</b> come from the nineteenth century, when the speaker’s feelings often had to be hidden or shaped by strict manners: think of the ‘secret’ in ‘When We Two Parted’.</li>
+     <li><b>${after60} poems</b> were published after 1960, and most of these turn from lovers to families: parents, children, grandparents.</li>
+     <li>Byron and Shelley were friends and both died young. Their poems are only three years apart.</li></ul></section>
+   <section class="home-sec"><p class="kick">Around the poems</p><ol class="tl-evl">${AL_EVENTS.map(([y,t,n])=>`<li><b>${y}</b><span><i>${esc(t)}.</i> ${esc(n)}</span></li>`).join("")}</ol><p class="note">Use context only when it changes how you read a line. A date on its own earns nothing.</p></section>`;
+};
+ACT.tlOrd=b=>{V.tlOrd=b.dataset.v;rerender()};
+ACT.alCandle=b=>{b.classList.add("lit");const nb=alNextBday();if(!nb)return;const p=POEM(nb.id),life=alLife(p);const when=new Date(2000,nb.mo-1,nb.da).toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+  flyCard("x.bday","The candle","","",`${esc(p.poet)} was born on ${when} ${life.b}. ${nb.n===0?"That’s today: happy birthday.":nb.n===1?"That’s tomorrow.":`That’s ${nb.n} days from now, the next poet’s birthday in the book.`}`)};
+SECTION.timeline="anth";TABOF.timeline="poems";
+
+/* ---------- Quotes: Weigh the evidence and the interpretation clinic ---------- */
+const AL_QMODES=[["","The bank"],["weigh","Weigh the evidence"],["clinic","Interpretation clinic"]];
+const alQStrip=a=>`<nav class="al-modes" aria-label="Quotes">${AL_QMODES.map(([k,l])=>`<button type="button" class="chip" data-go="quotes${k?"."+k:""}" aria-pressed="${(a||"")===k}">${l}</button>`).join("")}</nav>`;
+const alPoemSel=(id,ch,val,all)=>`<label class="lab" for="${id}">Poem</label><select class="inp" id="${id}" data-ch="${ch}">${all?`<option value="all">All fifteen, shuffled</option>`:""}${POEMS.map(p=>`<option value="${p.id}"${val===p.id?" selected":""}>${esc(p.title)}</option>`).join("")}</select>`;
+function alWg(){if(!V.wg||!V.wg.list){const pool=WEIGH.map((w,i)=>i).filter(i=>!V.wgP||V.wgP==="all"||WEIGH[i].p===V.wgP);V.wg={list:shuffle(pool),i:0,score:0,streak:0,pick:null}}return V.wg}
+function weighView(){const G=alWg(),i=G.list[G.i],w=WEIGH[i];
+  const head=`<header class="head"><p class="kick">Argue with a claim</p><h2 class="h2">Weigh the evidence</h2><p class="lede">A reader makes a claim that is too simple. Three lines from the poem: two fit the claim, one argues against it. Find the one that pushes back. That line is where a top answer starts.</p></header>${alQStrip("weigh")}
+   <div class="filters"><div class="frow">${alPoemSel("wg-p","wgP",V.wgP||"all",true)}<span class="mono muted">${G.score} right · streak ${G.streak}</span></div></div>`;
+  if(!w)return head+`<div class="box al-done"><p class="bt">${G.score} of ${G.list.length}</p><p>Every claim weighed. ${G.score===G.list.length?"Not one slip.":"Try again, or choose one poem to drill."}</p><button type="button" class="btn pri" data-act="wgNew">Weigh again</button></div>`;
+  const P=POEM(w.p);
+  return head+`<div class="al-claim"><span class="qc-emb">${emb(w.p)}</span><p class="al-c-k">Claim ${G.i+1} of ${G.list.length} · ‘${esc(P.title)}’</p><p class="al-c-q">“${esc(w.claim)}”</p>
+    <p class="note">Which line argues against it?</p><div class="al-opts">${w.o.map((o,j)=>`<button type="button" class="al-opt${G.pick!=null?(j===w.a?" right":j===G.pick?" wrong":""):""}" data-act="wgPick" data-j="${j}"${G.pick!=null?" disabled":""}>‘${esc(o).replace(/ \/ /g," / ")}’</button>`).join("")}</div>
+    ${G.pick!=null?`<p class="al-why"><b>${G.pick===w.a?"Yes.":"Not that one."}</b> ${esc(w.why)}</p><div class="row"><button type="button" class="btn pri" data-act="wgNext">Next claim</button></div>`:""}</div>`}
+ACT.wgPick=b=>{const G=alWg(),w=WEIGH[G.list[G.i]];if(G.pick!=null)return;G.pick=+b.dataset.j;if(G.pick===w.a){G.score++;G.streak++;if(G.streak>=5)setTimeout(()=>flyCard("x.close","The close reader","","","Five claims in a row, each one answered with the line that argues back. Examiners call this ‘critical’ reading: you don’t just agree with a reading, you test it."),400)}else G.streak=0;rerender()};
+ACT.wgNext=()=>{const G=alWg();G.i++;G.pick=null;rerender()};
+ACT.wgNew=()=>{V.wg=null;rerender()};
+CH.wgP=t=>{V.wgP=t.value;V.wg=null;rerender();const s=$("#wg-p");s&&s.focus()};
+const AL_BOLD=/\b(always|never|clearly|obviously|definitely|proves?|certainly|all|every|wanted|hates?|loves? him|is saying)\b/gi;
+function clinicView(){const ids=CLINIC.map((c,i)=>i).filter(i=>!V.clP||V.clP==="all"||CLINIC[i].p===V.clP);const k=Math.min(V.clI||0,ids.length-1),i=ids[k],c=CLINIC[i];const P=POEM(c.p);
+  return `<header class="head"><p class="kick">Repair a sentence</p><h2 class="h2">Interpretation clinic</h2><p class="lede">Each patient is a sentence that says too much: a reading stated as fact, a guess at what the poet ‘wanted’, a sweeping ‘always’. Rewrite it so it argues, with a quotation, and still sounds sure of itself.</p></header>${alQStrip("clinic")}
+   <div class="filters"><div class="frow">${alPoemSel("cl-p","clP",V.clP||"all",true)}<span class="mono muted">Patient ${k+1} of ${ids.length}</span></div></div>
+   <div class="al-patient"><span class="qc-emb">${emb(c.p)}</span><p class="al-c-k">‘${esc(P.title)}’</p><p class="al-bad">${esc(c.bad).replace(AL_BOLD,m=>`<mark>${m}</mark>`)}</p>
+    <div class="al-rx">${ta("notes.clinic.c"+i,"Your repaired sentence …",3,"Your repaired sentence")}
+     <ul class="al-checks" aria-live="polite"><li data-k="hedge">A tentative word (may, suggests, perhaps)</li><li data-k="quote">A quotation in quotation marks</li><li data-k="bold">No ‘always’, ‘obviously’ or ‘clearly’</li><li data-k="effect">Says what the words do (suggests, shows, makes)</li></ul></div>
+    <div class="row"><button type="button" class="btn" data-act="clFix">${V.clFix?"Hide the repair":"Compare with a repair"}</button></div>
+    ${V.clFix?`<div class="al-fix"><p><b>One repair:</b> ${esc(c.fix)}</p><p class="note">${esc(c.why)}</p></div>`:""}
+    <div class="row al-nav"><button type="button" class="btn sm" data-act="clMove" data-d="-1"${k?"":" disabled"}>← Previous</button><button type="button" class="btn sm pri" data-act="clMove" data-d="1"${k<ids.length-1?"":" disabled"}>Next patient →</button></div></div>`}
+function alClCheck(){const t=$(".al-rx textarea");if(!t)return;const v=t.value;const on={hedge:/\b(may|might|could|suggests?|perhaps|possibly|seems?|one reading|arguably|implies)\b/i.test(v),quote:/[‘“'"][^‘’“”'"]{3,}[’”'"]/.test(v),bold:v.trim().length>12&&!/\b(always|never|clearly|obviously|definitely|certainly)\b/i.test(v),effect:/\b(suggests?|shows?|makes?|implies|conveys|creates?|emphasises|presents?|reveals?|hints?)\b/i.test(v)};
+  $$(".al-checks li").forEach(li=>li.classList.toggle("on",!!on[li.dataset.k]))}
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest(".al-rx"))alClCheck();if(e.target.closest&&e.target.closest(".drc"))alDrcCount()});
+ACT.clFix=()=>{V.clFix=!V.clFix;rerender()};
+ACT.clMove=b=>{V.clI=Math.max(0,(V.clI||0)+ +b.dataset.d);V.clFix=false;rerender()};
+CH.clP=t=>{V.clP=t.value;V.clI=0;V.clFix=false;rerender();const s=$("#cl-p");s&&s.focus()};
+{const _q=VIEWS.quotes;VIEWS.quotes=(a,b)=>{if(a==="weigh")return weighView();if(a==="clinic")return clinicView();return _q(a,b).replace("</header>","</header>"+alQStrip(""))}}
+AFTER.quotes=(a)=>{if(a==="clinic")alClCheck()};
+
+/* ---------- Write: Draft, revise, compare ---------- */
+const AL_WMODES=[["","Plan an answer"],["drc","Draft, revise, compare"]];
+const alWStrip=a=>`<nav class="al-modes" aria-label="Write">${AL_WMODES.map(([k,l])=>`<button type="button" class="chip" data-go="write${k?"."+k:""}" aria-pressed="${(a||"")===k}">${l}</button>`).join("")}</nav>`;
+const AL_TASKS=[
+ ["Zoom in","Choose one word in your quotation and give it a sentence of its own: what does that word suggest, and why that word and not another?"],
+ ["A second reading","Add a sentence that begins ‘Alternatively,’ or ‘However, it could also suggest …’ and offers a different reading of the same quotation."],
+ ["Sharper verbs","Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints."],
+ ["The comparison","Add a sentence that links to the other poem with a connective (similarly, whereas, in contrast) and one short quotation from it."],
+ ["Context that matters","Add one piece of context that changes how a line reads, not one that sits beside it. Ask: so what does that make the line mean?"],
+ ["Cut it down","Cut ten words that do nothing. Retelling the story is usually where they hide."]];
+function drcView(){const p=POEM(V.drcP)||POEM(S.lastPoem)||POEMS[0],id=p.id,Wr=p.page.write,B=POEM(Wr.partner);const t=AL_TASKS[(V.drcT||0)%AL_TASKS.length];
+  const g=k=>(U.notes.drc&&U.notes.drc[id]&&U.notes.drc[id][k])||"";
+  return `<header class="head"><p class="kick">One paragraph, three goes</p><h2 class="h2">Draft, revise, compare</h2><p class="lede">Write one paragraph. Improve it with one revision task. Only then look at the models, and name one thing they do that yours doesn’t yet.</p></header>${alWStrip("drc")}
+   <div class="filters"><div class="frow">${alPoemSel("drc-p","drcP",id,false)}</div></div>
+   <div class="drc">
+    <section class="drc-s"><p class="drc-n"><span>1</span> Draft</p><p class="al-c-q">${esc(Wr.q)}</p><p class="note">One paragraph, six to eight sentences: a point, a quotation, a word to zoom in on, what it suggests${B?`, and a link to ‘${esc(B.title)}’`:""}. Ten minutes.</p>${ta(`notes.drc.${id}.d`,"Your paragraph …",8,"Your draft paragraph")}<p class="mono muted drc-wc" data-k="d"></p></section>
+    <section class="drc-s"><p class="drc-n"><span>2</span> Revise</p><div class="drc-task"><b>${esc(t[0])}</b><p>${esc(t[1])}</p><button type="button" class="btn sm" data-act="drcT">Another task</button></div>
+     <div class="row"><button type="button" class="btn sm" data-act="drcCopy"${g("r")?" disabled":""}>Start from my draft</button></div>${ta(`notes.drc.${id}.r`,"Your revised paragraph …",8,"Your revised paragraph")}<p class="mono muted drc-wc" data-k="r"></p></section>
+    <section class="drc-s"><p class="drc-n"><span>3</span> Compare</p>${V.drcM?`<div class="models">${Wr.models.map(m=>modelHTML(m,true)).join("")}</div>`:`<p class="note">Open the models only once you have revised. Read them for moves, not for words to copy.</p>`}
+     <div class="row"><button type="button" class="btn${V.drcM?"":" pri"}" data-act="drcM">${V.drcM?"Hide the models":"Compare with the models"}</button></div>
+     ${ta(`notes.drc.${id}.c`,"Which model is yours closest to? Name one move it makes that yours doesn’t yet.",3,"Your comparison")}</section>
+   </div>`}
+function alDrcCount(){$$(".drc-wc").forEach(e=>{const t=$(`textarea[data-store="notes.drc.${(POEM(V.drcP)||POEM(S.lastPoem)||POEMS[0]).id}.${e.dataset.k}"]`);if(!t)return;const v=t.value.trim(),n=v?v.split(/\s+/).length:0,h=(v.match(/\b(may|might|could|suggests?|perhaps|possibly|alternatively)\b/gi)||[]).length,q=(v.match(/[‘“][^’”]{3,}[’”]/g)||[]).length;e.textContent=n?`${n} words · ${q} quotation${q===1?"":"s"} · ${h} tentative word${h===1?"":"s"}`:""})}
+ACT.drcT=()=>{V.drcT=(V.drcT||0)+1;rerender()};ACT.drcM=()=>{V.drcM=!V.drcM;rerender()};
+ACT.drcCopy=()=>{const id=(POEM(V.drcP)||POEM(S.lastPoem)||POEMS[0]).id;const d=getPath(`notes.drc.${id}.d`)||"";if(!d.trim()){toast("Write a draft first");return}setPath(`notes.drc.${id}.r`,d);rerender()};
+CH.drcP=t=>{V.drcP=t.value;V.drcM=false;rerender();const s=$("#drc-p");s&&s.focus()};
+{const _w=VIEWS.write;VIEWS.write=(a,b)=>a==="drc"?drcView():_w(a,b).replace("</header>","</header>"+alWStrip(""))}
+{const prev=AFTER.write;AFTER.write=(a,b)=>{if(prev)prev(a,b);if(a==="drc")alDrcCount()}}
+
+/* ---------- flair ---------- */
+/* a crayon underline draws itself under each new page's title */
+const AL_UL='<svg class="al-ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C60 3 120 10 180 6S270 4 297 7"/></svg>';
+function alUnder(){const v=$("#main .view");if(!v||v.classList.contains("still"))return;const h=$(".head .h2",v);if(!h||$(".al-ul",h))return;h.insertAdjacentHTML("beforeend",AL_UL)}
+/* a poem card's emblem redraws itself in crayon when you point at it */
+document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(".card,.qc,.tl-lab");if(!c||dQuiet()||c.dataset.inked)return;const sv=$(".emb",c);if(!sv)return;c.dataset.inked="1";
+  $$("path,circle",sv).forEach((el,k)=>{if(el.getAttribute("stroke-dasharray")||el.classList.contains("f"))return;el.setAttribute("pathLength","1");el.style.setProperty("--k",k)});sv.classList.add("al-redraw");setTimeout(()=>{sv.classList.remove("al-redraw");delete c.dataset.inked},1600)});
+/* a little rubber stamp when a line is kept */
+{const orig=ACT.keep;if(orig)ACT.keep=(b,e)=>{orig(b,e);try{const btn=$(`[data-act="keep"][data-p="${b.dataset.p}"][data-q="${CSS.escape(b.dataset.q)}"]`)||b;if(btn.getAttribute("aria-pressed")!=="true"||dQuiet())return;const r=btn.getBoundingClientRect();
+  const s=document.createElement("div");s.className="al-stamp";s.setAttribute("aria-hidden","true");s.innerHTML="<span>☞ kept</span>";s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+window.scrollY-6)+"px";document.body.append(s);setTimeout(()=>s.remove(),1400)}catch(err){}}}
+/* the reading thread: a red line in the margin that fills as you read down a long page */
+let AL_THREAD=null;
+{const th=document.createElement("div");th.className="al-thread";th.setAttribute("aria-hidden","true");document.body.append(th);
+  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;th.style.setProperty("--p",h>400?Math.min(1,scrollY/h).toFixed(3):0)};addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);AL_THREAD=upd}
+
+/* ---------- after every page is drawn ---------- */
+function alPost(){try{alRecord();alUnder();alBlot();if(AL_THREAD)AL_THREAD()}catch(e){console.error(e)}}
+{const m=document.getElementById("main");if(m&&"MutationObserver" in window)new MutationObserver(alPost).observe(m,{childList:true})}
+
+/* ---------- cleverer secrets: the volta, da-DUM, over the edge, counting love, no more a roving ---------- */
+/* the Konami code turns the page, as a sonnet turns at its volta */
+{const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let k=0;
+  document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||""))return;const key=e.key.length===1?e.key.toLowerCase():e.key;k=key===K[k]?k+1:(key===K[0]?1:0);
+    if(k===K.length){k=0;const m=$("#main");if(m&&!dQuiet()){m.classList.remove("al-volta");void m.offsetWidth;m.classList.add("al-volta");setTimeout(()=>m.classList.remove("al-volta"),1500)}
+      flyCard("x.volta","The volta","","","<i>Volta</i> is Italian for ‘turn’. A sonnet turns its argument, often at line 9, and the page just did the same. ‘Sonnet 29’ turns early, on ‘Yet’ in line 5, from thinking of her lover to wanting him there instead.")}})}
+/* type "iamb" and the name on the cover keeps the beat: da-DUM */
+{let buf="";document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||"")||!e.key||e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-6);
+  if(buf.endsWith("iamb")){buf="";const w=$(".mark .wm");if(w&&!dQuiet()){const txt=w.textContent;w.innerHTML=[...txt].map((c,i)=>`<span class="al-beat${i%2?" up":""}" style="--d:${i*.09}s">${esc(c)}</span>`).join("");setTimeout(()=>{w.textContent=txt},2600)}
+    flyCard("x.iamb","Da-DUM","","","An iamb is one soft beat and one strong one: da-DUM, like a heartbeat. Five in a line make iambic pentameter, the beat of the sonnet. Say ‘I <b>think</b> of <b>thee</b>’ aloud and you can hear Barrett Browning’s heart in it.")}
+  if(buf.endsWith("love")){buf="";const tally=POEMS.map(p=>({p,n:(p.stanzas.flat().join(" ").match(/\blov(e|es|ed|er|ers|ing|ely)\b/gi)||[]).length})).sort((a,b)=>b.n-a.n);const tot=tally.reduce((s,x)=>s+x.n,0),none=tally.filter(x=>!x.n).length;
+    flyCard("x.love","Counting love","","",`Across the fifteen poems, ‘love’ and its family (loved, lover, loving…) appear <b>${tot}</b> times, most often in ‘${esc(tally[0].p.title)}’ (${tally[0].n}). <b>${none}</b> of the fifteen never use the word at all. The cluster is called Love and Relationships, but many of its poems show love without naming it.`)}})}
+/* select a phrase that runs over a line end: enjambment, done by hand */
+{let tm=0;document.addEventListener("selectionchange",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(ROUTE.v!=="poem")return;const s=getSelection();if(!s||s.isCollapsed||String(s).trim().split(/\s+/).length<3)return;
+  const a=s.anchorNode&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest('[id^="L-"]'),b=s.focusNode&&s.focusNode.parentElement&&s.focusNode.parentElement.closest('[id^="L-"]');
+  if(!a||!b||a===b)return;if(Math.abs(+a.dataset.n-(+b.dataset.n))!==1||(U.eggs||[]).includes("x.enjamb"))return;
+  flyCard("x.enjamb","Over the edge","","","You just carried a phrase over the end of a line. Poets call that <i>enjambment</i> (from the French for ‘straddling’). It can make a line hurry on, or leave a word hanging for a moment before the next line lands.")},700)})}
+/* open the book after midnight: Byron, who knew about late nights */
+setTimeout(()=>{const h=new Date().getHours();if(h<4&&!(U.eggs||[]).includes("x.rove"))flyCard("x.rove","No more a roving","So, we’ll go no more a roving<br>So late into the night,","Lord Byron, 1817 (not in the anthology)","Byron wrote this at twenty-nine, tired of late nights in Venice. Revision done after midnight is mostly forgotten by morning. Close the book; it will keep your place.")},3500);

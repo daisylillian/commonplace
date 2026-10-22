@@ -71,6 +71,7 @@ POEMS.push({
   method:["Step 1 run on this poem …","Step 2 …","Step 3 …","Step 4 …","Step 5 …","Step 6 …"],   // the six-step Method applied to this poem (see the prototype's WWTP_PAGE.method)
   onoff:{q:"exact quote", ao2:"AO2 sentence on it", bolted:"A 'bolted-on' context sentence (the weak kind)", changes:"Context that changes the reading (the strong kind)"},
 // in each explode item add:  methods:["metaphor","enjambment"],  must:true|false   (must = one of the must-know lines)
+// in each explode item add:  rv:{a:"One reading: …", b:"Another reading: …"}   (two rival readings, 20–40 words each, labelled as readings)
 // in each ao point add:      h:"Short title"  (2–5 words)
 // in each pairs item add:    sim:"what is similar", frame:"A comparative sentence starter for this pair"
 // model paras use annotated sentences instead of t:

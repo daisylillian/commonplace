@@ -29,6 +29,9 @@ The page is one HTML fragment, `dist/commonplace.html`, joined from `src/` in th
 | `features/testsoon.js` | `soon`: I have a test soon (Do Now, cover and recall, one model, next step) |
 | `features/firstread.js` | First reading (unstudied poems open cold) and content notes (`CN`) |
 | `core/04-steps-search.js` | Step by step (pick a poem or an unseen pair; five steps: Meet it, Feel it, Three lines, Write, Compare; teacher notes) and search |
+| `content/clinic.js` | `WEIGH` (claims, three exact lines, the one that argues back) and `CLINIC` (over-confident sentences, a repair, why) |
+| `features/shelf.js`, `styles/08-shelf.css` | Play games: Emblem match, Odd one out, Matchmaker (`play.match`, `play.odd`, `play.mm`) |
+| `features/almanac.js`, `styles/09-almanac.css` | Third pass: anthology line of the day (`lotdPool`), rival readings (`rvHTML`), `timeline`, Your trail (on `book`), `quotes.weigh`, `quotes.clinic`, `write.drc`, the flyleaf (`play.flyleaf`, `flyCard`), typed and tapped secrets, flair |
 | `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
 
 ## Routes
@@ -39,13 +42,16 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 
 ## Checks
 - `tools/check.mjs`: every quotation (explosions, anchors, AO points, debates, turns, context, model paragraphs, glossary examples) against the poem text; then every view at 1280 and 390, at Must know and Stretch.
-- `tools/check-journeys.mjs`: six real-click journeys (explode, keep, notes after reload, Show and Recall, secrets and content notes, unseen on a phone).
+- `tools/check-journeys.mjs`: eight real-click journeys (explode, keep and undo, notes after reload, Show and Recall, secrets and content notes, a Play game, Weigh the evidence with the timeline and a secret, unseen on a phone).
 - `tools/check-savedwork.mjs`: export, import, merge, undo, refusals, storage warning.
 - `tools/shots.mjs`: before/after images of the emblems, title page, doors and Play shelf.
 
 ## Patterns
 - Long pages fold: `foldPanels` (in `views/04-poetry.js`) turns any view with four or more `section.panel` headings into `<details>`; `FOLD_OPEN` sets which start open.
-- `U.eggs` ids: `s.<poem>` sealed secrets, `h.1`–`h.7` manicules, `x.flower`, `x.seal`, `x.p16`, `x.copy`, `x.night`.
+- `U.eggs` ids: `s.<poem>` sealed secrets, `h.1`–`h.7` manicules, and the flyleaf's `x.…` keys listed with their riddles in `D_FLY` (`features/delight.js`); `x.illum` marks all found and unlocks the Illuminated setting (`S.illum`).
+- Third-pass storage, all under `U.notes`: `trail` (list of "key\ttitle\tiso" strings, newest first, max 30), `seen` (poem ids opened), `drc.<poem>.d|r|c`, `clinic.c<n>`.
+- Classroom boards are `BOARDS` ([key, label, group]); the poem picker (`V.clsP`) drives every board in `CLS_POEM`. `doNow(p)` builds a Do Now for any poem.
+- Wrapped views: `VIEWS.quotes` and `VIEWS.write` are wrapped in `almanac.js` to add their modes strip; `VIEWS.book` gains Your trail.
 
 ## Known gaps
 - Some unseen publication dates and the 2026 past questions are marked unverified.

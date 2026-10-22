@@ -143,6 +143,7 @@ function applySettings(){
   if(S.clear)R.dataset.read="clear";else delete R.dataset.read;
   if(S.calm)R.dataset.calm="";else delete R.dataset.calm;if(S.present)R.dataset.present="";else delete R.dataset.present;
   if(S.recall)R.dataset.recall="";else delete R.dataset.recall;
+  if(S.illum&&(U.eggs||[]).includes("x.illum"))R.dataset.illum="";else delete R.dataset.illum;
   if(S.theme==="auto"){if(HOST_THEME)R.setAttribute("data-theme",HOST_THEME);else R.removeAttribute("data-theme")}else R.setAttribute("data-theme",S.theme);
   const o=$("#overlay"),on=S.ov!=="off"&&OVC[S.ov];o.hidden=!on;if(on){o.style.setProperty("--ov",OVC[S.ov]);o.style.setProperty("--ov-a",String(S.ovA/100))}
   $("#ruler").hidden=!S.ruler;
@@ -196,7 +197,7 @@ function dispPanel(){
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
-   <div class="disp-row"><span class="lab">Page</span><span class="seg" role="group" aria-label="Light or dark">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Light"],["dark","Dark"]])}</span></div>
+   <div class="disp-row"><span class="lab">Page</span><span class="seg" role="group" aria-label="Light or dark">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Light"],["dark","Dark"]])}</span></div>${(U.eggs||[]).includes("x.illum")?`<div class="disp-row"><span class="lab">Found every secret</span><button type="button" class="tog" data-act="tglS" data-k="illum" aria-pressed="${!!S.illum}" title="Gold leaf on the page: your reward for the flyleaf">Illuminated</button></div>`:""}
    <div class="row">
      <button type="button" class="tog" data-act="tglS" data-k="clear" aria-pressed="${S.clear}" title="Plainer font, larger text">Clear reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="ruler" aria-pressed="${S.ruler}" title="A band that follows your pointer">Reading ruler</button>

@@ -15,10 +15,10 @@ const bad = m => { failures++; console.log("  ✗ " + m); };
 /* ---------- 1. quotations ---------- */
 console.log("Quotations");
 const content = ["src/content/poems", "src/content/unseen"].flatMap(d => readdirSync(ROOT + d).filter(f => f.endsWith(".js")).sort().map(f => d + "/" + f))
-  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/glossary.js"]);
+  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/clinic.js", "src/content/glossary.js"]);
 const code = content.map(f => readFileSync(ROOT + f, "utf8")).join("\n;\n");
 const POEMS = [], UNSEEN = [], SETS = [];
-const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {TERMS:typeof TERMS!=='undefined'?TERMS:[]};")(POEMS, UNSEEN, SETS);
+const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[]};")(POEMS, UNSEEN, SETS);
 const norm = s => String(s).replace(/\s+/g, " ").replace(/^[“"‘']+|[”"’']+$/g, "").trim();
 const textOf = p => p.stanzas.flat().join(" / ");
 const has = (txt, q) => String(q).split(/\s*…\s*/).every(part => { part = norm(part).replace(/[.,;:!?]+$/, ""); return !part || txt.includes(part); });
@@ -50,6 +50,16 @@ for (const p of [...POEMS, ...UNSEEN]) {
   }));
 }
 C.TERMS.forEach(t => { if (t.ex && t.p && BY[t.p]) want(BY[t.p], t.ex, "glossary " + t.t); });
+C.WEIGH.forEach(x => (x.o || []).forEach(q => want(BY[x.p], q, "weigh")));
+{
+  const ttl = new Set([...POEMS, ...UNSEEN].map(x => x.title));
+  C.CLINIC.forEach(x => {
+    for (const m of String(x.fix).matchAll(/‘([^’]+(?:’[a-z][^’]*)*)’/g)) {
+      const q = m[1]; if (ttl.has(q) || /^Sonnet \d+$/.test(q) || q.split(" ").length < 2) continue;
+      want(BY[x.p], q, "clinic");
+    }
+  });
+}
 console.log(`  ${n} quotations checked across ${POEMS.length} anthology and ${UNSEEN.length} unseen poems`);
 if (POEMS.length !== 15) bad(`expected 15 anthology poems, found ${POEMS.length}`);
 
@@ -62,7 +72,7 @@ else {
   const dir = mkdtempSync(join(tmpdir(), "commonplace-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "credits", "help", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources"];
+  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "credits", "help", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources"];
   const routes = fixed.concat(POEMS.map(p => "poem." + p.id), POEMS.map(p => "ko." + p.id));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   for (const w of [1280, 390]) {

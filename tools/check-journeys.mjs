@@ -102,6 +102,22 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "weigh the evidence, the timeline and a secret"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "quotes.weigh"; }); await page.waitForTimeout(200);
+    await page.click(".al-opt");
+    ok(await until(page, () => !!document.querySelector(".al-why")), "a pick in Weigh the evidence explains itself");
+    await page.click('[data-act="wgNext"]');
+    ok((await page.textContent(".al-c-k")).includes("Claim 2"), "Next claim moves on");
+    await page.evaluate(() => { location.hash = "timeline"; }); await page.waitForTimeout(300);
+    ok(await page.$$eval(".tl-row", r => r.length) === 15, "the timeline has fifteen poems");
+    for (const k of ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]) await page.keyboard.press(k);
+    ok(await until(page, () => (localStorage.getItem("cp-u-eggs") || "").includes("x.volta")), "the Konami code finds the volta");
+    await page.evaluate(() => { location.hash = "book"; }); await page.waitForTimeout(300);
+    ok((await page.textContent(".al-trail")).includes("The timeline"), "Your trail remembers the timeline");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "unseen on a phone"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "unseen"; }); await page.waitForTimeout(200);
@@ -110,6 +126,19 @@ const JOURNEYS = {
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Read cold fits a phone");
     await page.evaluate(() => { location.hash = "u272"; }); await page.waitForTimeout(200);
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "27.2 fits a phone");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "a Play game plays through"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);
+    for (let i = 0; i < 8; i++) {
+      await page.click('.d-opt[data-act="shMmPick"]');
+      await page.click('[data-act="shMmNext"]');
+    }
+    ok(await page.$$eval(".d-win .d-st", s => s.length) === 8, "a result with eight star slots appears");
+    ok(/of 8/.test(await page.textContent("#main")), "the score shows");
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },

@@ -1,0 +1,215 @@
+POEMS.push({
+  id:"lfy", n:6,
+  title:"Letters from Yorkshire", poet:"Maura Dooley", life:"b. 1957", pub:"collected 2002",
+  book:"Sound Barrier: Poems 1982–2002 (a selection; first publication not verified)",
+  era:"Contemporary",
+  rights:"daisy",
+  source:"AQA anthology (2015), p. 12",
+  heads:["D","I"],
+  mx:{I:1,D:2,P:0,F:0,M:1},
+  emblem:"envelope",
+  colour:"#4F7C8A",
+  form:"Five tercets of free verse: no regular rhyme or metre, but a steady three-line shape",
+  stanzas:[
+    ["In February, digging his garden, planting potatoes,","he saw the first lapwings return and came","indoors to write to me, his knuckles singing"],
+    ["as they reddened in the warmth.","It’s not romance, simply how things are.","You out there, in the cold, seeing the seasons"],
+    ["turning, me with my heartful of headlines","feeding words onto a blank screen.","Is your life more real because you dig and sow?"],
+    ["You wouldn’t say so, breaking ice on a waterbutt,","clearing a path through snow. Still, it’s you","who sends me word of that other world"],
+    ["pouring air and light into an envelope. So that","at night, watching the same news in different houses,","our souls tap out messages across the icy miles."]
+  ],
+  gloss:{
+    "lapwings":["wading birds with a crest, which return to fields in spring","must"],
+    "knuckles":["the joints of the fingers","" ],
+    "romance":["a love affair, or an over-sweet, idealised picture of something","must"],
+    "headlines":["the big titles of news stories","must"],
+    "heartful":["a made-up word: as much as a heart can hold","must"],
+    "real":["genuine, solid, true to life (the speaker asks if digging is more so)",""],
+    "waterbutt":["a barrel that collects rainwater from a roof","must"],
+    "Still":["here: even so; despite that","must"],
+    "envelope":["the paper cover a letter is sent in",""],
+    "souls":["the deep, inner selves of people",""],
+    "tap out":["send in small, patterned taps, like typing or signalling",""]
+  },
+  para:[
+    "In February, he was digging his garden and planting potatoes,",
+    "when he saw the first lapwings of the year come back, and went",
+    "inside to write me a letter, his hands tingling",
+    "as they turned red in the warm room.",
+    "This isn’t a love story; it’s just how things are.",
+    "You are out there in the cold, watching the seasons",
+    "change, while I am here, full of news stories,",
+    "typing words onto an empty screen.",
+    "Is your life more genuine because you dig and plant?",
+    "You wouldn’t say so, as you smash the ice on the water barrel",
+    "and clear a path through the snow. Even so, you are the one",
+    "who sends me news of that other world,",
+    "pouring fresh air and light into an envelope. So that",
+    "in the evening, watching the same news in different houses,",
+    "our inner selves send messages to each other over the freezing miles."
+  ],
+  tone:[
+    {at:1, v:1, w:"attentive, warm"},
+    {at:5, v:0, w:"matter-of-fact"},
+    {at:8, v:-1, w:"questioning, uncertain"},
+    {at:11, v:1, w:"grateful"},
+    {at:15, v:1, w:"tender, but cold"}
+  ],
+  turn:{l:11, w:"Still, it’s you", why:"After doubting whether the gardener’s life is ‘more real’, the speaker turns with ‘Still’ to what matters: his letters bring that world to her."},
+  whole:{
+    happens:"A man digs his garden in February, sees the first lapwings return and goes indoors to write to the speaker. She is in a different place, working with words on a screen, and wonders which of them lives the ‘more real’ life. His letters, and the news they both watch, join them.",
+    voice:"A speaker (we are not told who she is, or how she is related to the writer) addresses a letter-writer as ‘you’ after first describing him as ‘he’. The voice is conversational, honest and a little self-doubting.",
+    tone:"Quiet and matter-of-fact at the start → questioning in the middle → warm, tender and still a little cold at the end.",
+    idea:"Distance does not have to cut people off: small, honest acts of attention (a letter, the same news) can keep two different lives close.",
+    frame:"Dooley presents closeness across distance as something that is … , shown when the speaker …"
+  },
+  ao:[
+    {ao:"AO2", h:"Language", pts:[
+      {q:"his knuckles singing", l:3, h:"Singing knuckles", t:"Cold hands warming up can sting or throb, so ‘singing’ may turn that discomfort into sound. It shows the body speaking, and suggests that the hand that digs is already the hand that writes.", d:1},
+      {q:"my heartful of headlines", l:7, h:"A heartful of headlines", t:"‘Heartful’ is a made-up word that puts public news inside the speaker’s feelings. The repeated /h/ sound links heart and headlines, so the speaker is full of other people’s troubles as well as her own.", d:2},
+      {q:"pouring air and light into an envelope", l:13, h:"The impossible envelope", t:"You cannot really fit air and light into an envelope. The verb ‘pouring’ makes a letter sound generous and overflowing, so words become a way to give someone a whole world. The poem does this itself by letting us see the garden in words.", d:3},
+      {q:"icy miles", l:15, h:"Icy miles", t:"‘Icy’ keeps the cold of February, snow and ice alive in the last line. Connection is real, but the distance has not gone away.", d:2}
+    ]},
+    {ao:"AO2", h:"Structure", pts:[
+      {q:"You out there", l:6, h:"He becomes ‘you’", t:"The poem moves from ‘he’ (line 2) to ‘You’ (line 6). Speaking directly to him brings him closer, as if the poem has become a letter written back.", d:1},
+      {q:"Is your life more real because you dig and sow?", l:9, h:"The question at the centre", t:"The question sits on the last line of the middle stanza, like a hinge. The answer begins in the next stanza, so the stanza gap holds a pause for thought. The poem does not settle which life is ‘more real’; it moves on to what they share.", d:2},
+      {q:"Still, it’s you", l:11, h:"The turn", t:"‘Still’ is a concession: even if neither life is ‘more real’, he is the one who gives her something. The sentence then runs on across a stanza break, so the gift keeps flowing into the final stanza.", d:3},
+      {q:"in different houses", l:14, h:"Same news, different houses", t:"‘Same’ and ‘different’ sit in one line. The ending joins the two lives without making them identical.", d:2}
+    ]},
+    {ao:"AO2", h:"Form", pts:[
+      {t:"Five equal tercets give the poem a steady shape, but there is no rhyme scheme and the lines vary in length. This lets it sound like natural speech, as if the speaker is thinking aloud to the person she is writing to.", h:"Even stanzas, free verse", d:1},
+      {t:"Sentences run on over line and stanza breaks (‘came / indoors’, ‘seasons / turning’, ‘world / pouring’). The grammar keeps crossing the gaps, which may echo the way letters cross distance. This is one reading, not a rule for every break.", h:"Sentences that cross gaps", d:2},
+      {t:"It is a lyric about letters rather than a full letter: there is no ‘Dear …’ or signature. It reads like a reply the speaker is composing in her head.", h:"A poem about a letter", d:3}
+    ]},
+    {ao:"AO3", h:"Context", pts:[
+      {t:"The title puts the letters in Yorkshire. Dooley has described moving from Yorkshire to London, so a country-city contrast has a real background. But the poem never says the speaker is the poet, or that she lives in London.", h:"Country and city", d:1},
+      {t:"The poem sits in a world of screens and news, where people spend a lot of time ‘feeding words onto a blank screen’. A handwritten letter set beside that shows how a personal message differs from public news, and the ending reminds us that news can also be a shared experience.", h:"Letters and screens", d:2},
+      {t:"The poem never says how the two people are related. ‘It’s not romance’ could refuse a love-story label, or could refuse an over-sweet picture of country life. Do not guess a relationship; say what the text allows.", h:"Careful with the relationship", d:3}
+    ]},
+    {ao:"AO1", h:"Interpretations", pts:[
+      {t:"Reading A: the poem celebrates closeness at a distance. Small things (a letter, shared news) join two different lives, and ‘our souls’ shows a deep bond.", h:"Connection survives", d:1},
+      {t:"Reading B: the poem is more uneasy. ‘Heartful of headlines’ and a ‘blank screen’ suggest a speaker who feels hemmed in and unsure her life is as ‘real’ as his, so the ending is a hope more than a fact.", h:"Hope rather than fact", d:2},
+      {t:"Reading C: the poem questions the idea that country life is more real than city life. The gardener also writes and watches the news, so the poem suggests the two lives overlap more than the speaker first feared.", h:"No simple contrast", d:3}
+    ]}
+  ],
+  explode:[
+    {q:"digging his garden, planting potatoes", l:"1",
+     m:"Two ongoing actions open the poem before we learn what ‘he’ does next. They are practical, ordinary jobs: digging, planting.",
+     i:"Hands in soil, preparing for growth and food. ‘Potatoes’ is plain and humble.",
+     f:"Respect and affection for ordinary work, without gushing.",
+     a:"Dooley begins with real, physical detail, so the feelings that follow grow out of daily life.",
+     k:"‘Dig and sow’ (l. 9) returns in the speaker’s question. Yet this worker also writes, so the two lives are linked from the start.",
+     w:"potatoes", methods:["participles","concrete detail"], must:false},
+    {q:"the first lapwings return and came / indoors to write to me", l:"2–3",
+     m:"He sees something return in spring and goes inside to write. Seeing leads straight to sharing.",
+     i:"Birds coming back; a man crossing from the cold garden into a warm room.",
+     f:"Closeness: the small news is a gift, and he wants her to have it.",
+     a:"The letter grows out of nature rather than being set against it.",
+     k:"The enjambment holds ‘indoors’ back to the next line, as if he is crossing a threshold. The ending sends messages ‘across’ the miles in the same spirit.",
+     w:"return", methods:["enjambment","verb sequence"], must:true},
+    {q:"his knuckles singing / as they reddened in the warmth", l:"3–4",
+     m:"His cold hands warm up and redden. ‘Singing’ may mean they sting or throb.",
+     i:"Touch turned into sound: pain that is also lively and musical.",
+     f:"Discomfort and energy at once.",
+     a:"Dooley shows the body at work and makes the plain physical moment feel lyrical.",
+     k:"The phrase runs across the first stanza break, so the body keeps moving despite the gap, like the letters later.",
+     w:"singing", methods:["synaesthesia","enjambment"], must:true},
+    {q:"It’s not romance, simply how things are.", l:"5",
+     m:"The speaker rejects the word ‘romance’ and claims to be stating plain fact. ‘Romance’ may mean a love affair, or a sentimental, over-sweet picture of country life.",
+     i:"There is no strong picture here; it is a spoken, thinking-aloud sentence.",
+     f:"Matter-of-fact, a little defensive, as if she does not want to over-claim.",
+     a:"The line checks the poem’s own lyrical tone and stops us jumping to a love-story reading.",
+     k:"‘Our souls’ later makes the bond deep without ever naming it.",
+     w:"romance", methods:["direct statement","ambiguity"], must:true},
+    {q:"my heartful of headlines / feeding words onto a blank screen", l:"7–8",
+     m:"The speaker’s head and heart are full of news, while she types words into a screen that is still empty.",
+     i:"A heart as a container; words fed in like food or coins.",
+     f:"Crowded and pressured, perhaps tired, though she keeps working (‘feeding’).",
+     a:"Dooley gives the ‘city’ speaker a heart and body too, so the contrast with the gardener is not simple.",
+     k:"‘The same news’ at the end brings headlines back as something shared, not only a burden.",
+     w:"heartful", methods:["neologism","alliteration","metaphor"], must:true},
+    {q:"Is your life more real because you dig and sow?", l:"9",
+     m:"She asks whether his life is more genuine because it is physical and close to the land.",
+     i:"Digging and sowing stand for a simple, rooted way of living.",
+     f:"Self-doubt, mixed with admiration, and perhaps a little envy.",
+     a:"The poem questions its own temptation to praise country life.",
+     k:"‘You wouldn’t say so’ answers her; but it is her version of his reply, not his own words.",
+     w:"real", methods:["rhetorical question","comparative"], must:true},
+    {q:"pouring air and light into an envelope", l:"13",
+     m:"His letter brings his world to her: fresh air and daylight, packed into paper.",
+     i:"Liquid poured into a small container: generous, overflowing, and impossible.",
+     f:"Gratitude and delight.",
+     a:"Dooley shows that words can carry sensations across distance, and the poem itself does that.",
+     k:"It follows ‘word of that other world’ (l. 12); ‘word’ and ‘world’ are almost the same sound.",
+     w:"pouring", methods:["metaphor","impossible image","near-echo"], must:true},
+    {q:"our souls tap out messages across the icy miles", l:"15",
+     m:"The two people send each other messages, with ‘our’ making it two-way. ‘Tap out’ suggests small, patterned taps, perhaps keys or signals.",
+     i:"Inner selves behaving like hands at a keyboard or a signal-lamp.",
+     f:"Tender and hopeful; ‘icy’ keeps it fragile.",
+     a:"Dooley ends on connection in progress, not on reunion.",
+     k:"It gathers up knuckles, screen and envelope into one image of communication.",
+     w:"tap", methods:["personification","connotation"], must:true}
+  ],
+  debate:{q:"Does the poem end with real closeness, or only with the hope of it?",
+    a:{h:"Real closeness", pts:["‘Our’ is plural and shared, so the two people act together.","They watch ‘the same news’ at night, so they share the same moment even in ‘different houses’.","The letter does what the poem says: it brings the garden to her."], ev:["our souls tap out messages across the icy miles.","watching the same news in different houses,","pouring air and light into an envelope."]},
+    b:{h:"Only hope", pts:["‘Icy miles’ keeps the distance in the final line.","The speaker is still full of ‘headlines’ in front of a ‘blank screen’.","The shared news is something they watch separately, not together."], ev:["across the icy miles.","feeding words onto a blank screen.","in different houses,"]}},
+  facts:[
+    "In a 2016 interview Maura Dooley described moving from Yorkshire to London, leaving neighbours three fields away for a suburban flat.",
+    "In an interview she said she had to learn to value London’s green spaces, such as Tooting Common, after first missing the countryside.",
+    "Her parents gave each other poetry, and she went to the library regularly as a child.",
+    "Her translation of Azita Ghahreman’s Negative of a Group Photograph (made with Elhum Shakerifar) was published in 2018.",
+    "Her collection Sound Barrier: Poems 1982–2002 is a retrospective selection, so its date is not the poem’s first publication."
+  ],
+  pairs:[
+    {w:"mad", idea:"love across distance", sim:"Both poems use a physical object (an envelope, a tape measure) to hold two people together across a gap.", frame:"Both Dooley and Armitage present distance as … , but where Dooley … , Armitage …", diff:"Dooley’s distance is bridged by words and shared news; Armitage’s tape measure stretches out until the speaker faces a drop."},
+    {w:"s29", idea:"longing and presence", sim:"Both poems are about reaching someone who is not in the room.", frame:"Both poems present absence, but Dooley’s speaker … whereas Barrett Browning’s …", diff:"Dooley accepts letters as enough to keep contact; Sonnet 29 insists that thinking of the beloved is not enough and wants a body present."},
+    {w:"wa", idea:"closeness and separation", sim:"Both poems treat distance as part of a loving relationship.", frame:"Dooley and Day-Lewis both suggest that … , but …", diff:"In Walking Away distance is something love must allow; in Letters it is something love reaches across."}
+  ],
+  anchors:[["his knuckles singing", 3], ["It’s not romance, simply how things are.", 5], ["Is your life more real because you dig and sow?", 9], ["pouring air and light into an envelope", 13], ["our souls tap out messages across the icy miles", 15]],
+  mcq:[
+    {q:"What does the gardener do immediately after seeing the first lapwings?", o:["He telephones the speaker","He goes indoors to write to her","He plants more potatoes","He watches the news"], a:1, why:"He ‘came / indoors to write to me’: seeing leads straight to sharing."},
+    {q:"Which word turns the poem from doubt to gratitude in line 11?", o:["Because","Still","Simply","Across"], a:1, why:"‘Still’ concedes the doubt and moves on: even so, it’s you who sends me word of that world."},
+    {q:"What is unusual about the phrase ‘pouring air and light into an envelope’?", o:["It is a literal description of the envelope","It describes something impossible, to show how vividly letters can give another world","It is a list of three nouns","It is a question"], a:1, why:"You can’t pour air and light into an envelope; the impossible image shows how much a letter can carry."},
+    {q:"What does the poem tell us about the relationship between the speaker and the letter-writer?", o:["They are married","He is her father","It does not say exactly","They are old friends from school"], a:2, why:"The poem uses ‘he’, ‘me’, ‘you’ and ‘our’ but never names the relationship. ‘It’s not romance’ leaves it open."}
+  ],
+  model:{q:"Compare how poets present love across distance in ‘Letters from Yorkshire’ and in one other poem from ‘Love and relationships’.", w:"mad",
+    paras:[
+      {g:"4", word:"Clear", s:[
+        ["Both poets show closeness between people who are apart.","point"],
+        ["In ‘Letters from Yorkshire’, the gardener writes a letter that sends ‘air and light’ to the speaker.","quotation"],
+        ["This shows his letter is full of life, so it makes her feel close to him even when they are far apart.","because: method → effect"],
+        ["In ‘Mother, any distance’, Armitage uses a tape measure that is ‘unreeling / years between us’.","quotation"],
+        ["Similarly, this shows the speaker and his mother are joined by the tape, but it also shows the distance getting bigger.","comparison connective + effect"]]},
+      {g:"6", word:"Convincing, exploratory", s:[
+        ["Both poets use an everyday object to hold two people together across a gap, but they feel differently about what the gap means.","comparative idea first"],
+        ["Dooley makes the envelope an impossible container: the gardener sends ‘pouring air and light’, and ‘pouring’ suggests a generous, overflowing gift.","precise reference"],
+        ["Words become a way of giving someone a whole world, which may be why the speaker’s doubt about whether his life is ‘more real’ gives way to gratitude.","AO2 · verb zoom ‘pouring’"],
+        ["By contrast, Armitage’s tape feeds out ‘years between us’, so the same object that links mother and son also measures how far apart they are growing.","comparison of outcomes"],
+        ["The ending of Dooley’s poem is two-way, with ‘our souls’ sending messages, whereas Armitage ends on the speaker alone, reaching for a hatch ‘to fall or fly’.","structure and ending compared"]]},
+      {g:"8", word:"Convincing, conceptual", s:[
+        ["Dooley and Armitage both ask whether distance has to divide, but Dooley suggests that attention can turn separation into a kind of companionship, while Armitage presents distance as the necessary price of independence.","AO1 · conceptual thesis"],
+        ["Dooley’s grammar enacts this: sentences cross line and stanza breaks (‘world / pouring’), and the ‘he’ of the opening becomes the addressed ‘You’, so the poem itself becomes a reply.","AO2 · syntax and shift of pronoun"],
+        ["The final image holds connection and difficulty together: ‘tap out’ suggests patient, patterned effort, and ‘icy’ refuses to let the miles melt.","AO2 · word-level zoom ‘icy’"],
+        ["Armitage’s two-part metaphor, ‘Anchor. Kite.’, splits the pair into someone who holds and someone who lifts away, and the tape’s extension turns a tender job into a test at ‘breaking point’.","AO2 · minor sentences and metaphor"],
+        ["Where Dooley’s shared ‘news’ turns what first felt like a burden (‘headlines’) into common ground, Armitage’s ending leaves the question open: connection is possible in Dooley’s poem, but in Armitage’s it is a risk.","AO1 · evaluative contrast"]]}
+    ],
+    fix:"To lift the 4 to a 6, name a method (like ‘pouring’ or the tape measure) and explain what it does to the meaning, then make the comparison an argument about difference, not just a match."},
+  formfacts:[["Stanzas","5 tercets (three-line stanzas), 15 lines"],["Rhyme","none; there is no regular end-rhyme"],["Rhythm","free verse: speech-like, with varied line lengths and no fixed metre"],["Shape","sentences run across line and stanza breaks; the question sits at the end of the middle stanza"],["Voice","a speaker who describes ‘he’, then addresses ‘You’, then says ‘our’"]],
+  formwhy:{"4":"The stanzas are all the same size, but the lines sound like someone talking, as if the speaker is writing a friendly reply.","56":"The sentences keep running over the ends of lines and stanzas, which may show how a letter carries a thought across a gap.","7":"A steady frame (five tercets) holds a loose, speech-like voice, so the poem feels both considered and natural, like a letter that has been thought about.","89":"Free verse inside a tight frame lets the poem enact its argument: the gaps are real (the stanza breaks, the miles), but syntax keeps crossing them, so connection is shown as continual effort, not a finished state."},
+  method:[
+    "Title: letters, and a place far away. Five even stanzas of three lines, no rhyme. Practice focus: how does the poet present closeness across distance?",
+    "A man in Yorkshire writes to the speaker, who lives somewhere else and works with words on a screen; she wonders whose life is more real, then sees what they share.",
+    "Line 5 checks the mood (‘It’s not romance’); line 9 asks the central question; line 11 turns with ‘Still, it’s you’; the last line joins their souls across ‘icy miles’.",
+    "The poem seems to suggest that distance does not stop closeness when people keep paying attention to each other.",
+    "Patterns: ‘he’ becomes ‘you’ and then ‘our’; outside (cold, garden) moves indoors (letter, news); ‘headlines’ and ‘screen’ return as ‘the same news’. Sharpen it: the two lives are different but not opposed.",
+    "Opening ‘digging his garden’ (1) · turn ‘Still, it’s you’ (11) · ending ‘our souls tap out messages’ (15). Methods: enjambment, a made-up word (‘heartful’), an impossible image (‘pouring air and light’), pronoun shift."
+  ],
+  onoff:{q:"pouring air and light into an envelope",
+    ao2:"The verb ‘pouring’ and the impossible image of air and light in an envelope make the gardener’s letter sound generous and full of life, so it can carry his world to her.",
+    bolted:"Maura Dooley moved from Yorkshire to London.",
+    changes:"Because the poem sets a cold, outdoor, physical life against a screen-based, news-filled one, and the poet herself knew both places, the question ‘Is your life more real?’ feels like a real, honest worry that the poem does not answer too neatly."},
+  lines:[
+    {l:5, w:"The poem’s check on itself", t:"‘It’s not romance’ stops us reading the poem as a love story and shows the speaker is wary of sweetness."},
+    {l:11, w:"The pivot", t:"‘Still’ turns doubt into gratitude and leads the sentence into the last stanza."}
+  ],
+  secret:"The words ‘word’ and ‘world’ in lines 12 and 13 differ by a single letter, as if a letter really could carry a whole world."
+});

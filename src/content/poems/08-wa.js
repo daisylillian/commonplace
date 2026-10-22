@@ -1,0 +1,218 @@
+POEMS.push({
+  id:"wa", n:8,
+  title:"Walking Away", poet:"Cecil Day-Lewis", life:"1904–1972", pub:"1962",
+  book:"The Gate and Other Poems",
+  era:"Modern",
+  rights:"daisy",
+  source:"AQA anthology (2015), p. 15",
+  heads:["F","D"],
+  mx:{I:0,D:2,P:1,F:2,M:1},
+  emblem:"seed",
+  colour:"#5B8A5A",
+  form:"Four stanzas of five lines, with a rhyme pattern (ABACA) that resets in each stanza and a flexible, mostly five-beat rhythm",
+  stanzas:[
+    ["It is eighteen years ago, almost to the day –","A sunny day with leaves just turning,","The touch-lines new-ruled – since I watched you play","Your first game of football, then, like a satellite","Wrenched from its orbit, go drifting away"],
+    ["Behind a scatter of boys. I can see","You walking away from me towards the school","With the pathos of a half-fledged thing set free","Into a wilderness, the gait of one","Who finds no path where the path should be."],
+    ["That hesitant figure, eddying away","Like a winged seed loosened from its parent stem,","Has something I never quite grasp to convey","About nature’s give-and-take – the small, the scorching","Ordeals which fire one’s irresolute clay."],
+    ["I have had worse partings, but none that so","Gnaws at my mind still. Perhaps it is roughly","Saying what God alone could perfectly show –","How selfhood begins with a walking away,","And love is proved in the letting go."]
+  ],
+  gloss:{
+    "touch-lines":["the boundary lines of a football pitch","must"],
+    "satellite":["a body that circles a larger one, such as the moon round the earth","must"],
+    "orbit":["the curved path a satellite follows round a larger body",""],
+    "wrenched":["pulled away by a violent twist","must"],
+    "pathos":["a quality that makes you feel pity or sadness","must"],
+    "half-fledged":["a young bird whose feathers are not yet fully grown","must"],
+    "gait":["the way a person walks",""],
+    "eddying":["moving in small circles, like water or air",""],
+    "irresolute":["unsure what to do; undecided","must"],
+    "ordeals":["very hard tests or experiences","must"],
+    "selfhood":["being your own, separate person","must"],
+    "gnaws":["bites at something again and again",""]
+  },
+  para:[
+    "It is eighteen years ago now, almost exactly –",
+    "a sunny day with the leaves just starting to change,",
+    "the touch-lines freshly marked – that I watched you play",
+    "your first game of football, and then, like a satellite",
+    "torn from its orbit, drift away",
+    "behind a crowd of boys. I can see",
+    "you walking away from me towards the school",
+    "with the sad look of a young bird not yet ready to fly",
+    "let go into a wilderness, walking like someone",
+    "who can’t find a path where there should be one.",
+    "That hesitant figure, drifting about and away",
+    "like a winged seed let go from its parent plant,",
+    "has something I never quite manage to explain",
+    "about how nature gives and takes – the small, burning",
+    "tests that harden our unsure, unformed selves.",
+    "I have had worse partings, but none that",
+    "gnaws at my mind like this still. Perhaps it is roughly",
+    "saying what only God could show perfectly –",
+    "that becoming yourself begins with walking away,",
+    "and love is shown by letting go."
+  ],
+  tone:[
+    {at:1, v:0, w:"precise, remembering"},
+    {at:6, v:-2, w:"anxious, protective"},
+    {at:11, v:-1, w:"hesitant, puzzled"},
+    {at:16, v:1, w:"reflective, accepting"}
+  ],
+  turn:{l:16, w:"I have had worse partings", why:"The speaker moves from describing the memory to explaining why it still matters, and then to a tentative lesson about love."},
+  whole:{
+    happens:"A father remembers watching his young son walk away from him on his first day of football at school, eighteen years ago. The small moment still troubles him, and he tries to understand why.",
+    voice:"A father speaks to his grown-up son (‘you’). He sounds thoughtful and careful, but also hurt, unsure and honest about how little he can explain.",
+    tone:"Calm and precise at first → anxious as he imagines his son as a ‘half-fledged thing’ → puzzled → tentatively wise at the end.",
+    idea:"Loving your child means letting them go, even though it hurts, and growing up begins with a separation.",
+    frame:"Day-Lewis presents parental love as … , shown when the father …"
+  },
+  ao:[
+    {ao:"AO2", h:"Language", pts:[
+      {q:"like a satellite / Wrenched from its orbit", l:"4–5", h:"Satellite", t:"‘Wrenched’ is violent: the son seems torn away from the father’s centre. A tiny walk across a playground becomes a huge, cosmic event, which shows how big it feels to the father.", d:2},
+      {q:"a half-fledged thing set free", l:8, h:"Half-fledged thing", t:"A young bird that is not ready to fly is exposed. ‘Thing’ is a tender word for how small and breakable the boy seems to his father. ‘Set free’ is positive, but the father is afraid.", d:1},
+      {q:"Like a winged seed loosened from its parent stem", l:12, h:"Winged seed", t:"‘Loosened’ is gentler than ‘Wrenched’. A seed has to leave the plant to grow, so the father starts to see the separation as natural. Yet a seed is blown about by the wind, so he is still anxious.", d:2},
+      {q:"the small, the scorching / Ordeals which fire one’s irresolute clay", l:"14–15", h:"Fired clay", t:"‘Fire’ means to harden clay in a kiln, so painful experiences make a person firm and finished. ‘Irresolute’ is unsure, so the clay is the unfinished self. The father also seems unfinished since he can’t explain it.", d:3}
+    ]},
+    {ao:"AO2", h:"Structure", pts:[
+      {q:"It is eighteen years ago, almost to the day –", l:1, h:"Present tense, long past", t:"‘It is’, not ‘It was’, makes the past feel present. The exact number shows how carefully he has kept the memory.", d:1},
+      {q:"I have had worse partings, but none that so", l:16, h:"The turn", t:"After three stanzas of images, the father steps back and says why it matters. The line lifts the memory above other losses, and moves the poem towards a conclusion.", d:2},
+      {q:"How selfhood begins with a walking away, / And love is proved in the letting go.", l:"19–20", h:"The balanced ending", t:"Two matching lines give two jobs: the child walks away, the parent lets go. The title returns, but ‘walking away’ now means growth and not loss. The words ‘Perhaps’ and ‘roughly’ before it show he is not completely sure.", d:3}
+    ]},
+    {ao:"AO2", h:"Form", pts:[
+      {t:"Four equal five-line stanzas give a steady frame, as if the father is trying to put order on a memory that still unsettles him. Each stanza rhymes lines 1, 3 and 5 (day / play / away; see / free / be; away / convey / clay; so / show / go).", h:"Four tidy stanzas", d:1},
+      {t:"‘Away’ appears as a rhyme in stanzas 1 and 3 and ‘go’ ends the poem. The same sound keeps coming back, like the father returning in thought to the moment of leaving.", h:"Rhyme on ‘away’", d:2},
+      {t:"It is a reflective lyric addressed to a ‘you’, but the son never answers. The poem is the father’s attempt to understand, and the ‘one’ in line 9 moves from one boy to all children, so a private memory becomes a general idea.", h:"Address and generalising", d:3}
+    ]},
+    {ao:"AO3", h:"Context", pts:[
+      {t:"The poem was published in 1962 in The Gate. The poet’s son Sean has said that the poem is based on a real memory from 1938. So the poem is personal, but it does not need to be read as autobiography.", h:"A real memory", d:1},
+      {t:"Day-Lewis was the son of a Church of Ireland minister, and he went to a boarding school himself. This may help to explain why God and separation from home matter to him, but the poem does not tell a specific religious story.", h:"A minister’s son", d:2},
+      {t:"The printed dedication is ‘For Sean’ in at least one source, but the anthology version leaves it out, so the poem can speak to any parent and child.", h:"The missing dedication", d:3}
+    ]},
+    {ao:"AO1", h:"Interpretations", pts:[
+      {t:"Reading A: the poem is a wise acceptance. The father learns that love means letting go, and the final lines express a calm truth.", h:"Wise acceptance", d:1},
+      {t:"Reading B: the poem is a father comforting himself. ‘Gnaws’ and ‘Perhaps’ show the pain has not gone, so the neat ending may be what he needs to believe.", h:"Self-comfort", d:2},
+      {t:"Reading C: the poem shows how a parent can imagine a child as helpless (‘half-fledged’, ‘no path’), and the poem is partly about the father’s fear, not the child’s feelings: we never hear the boy.", h:"The father’s version", d:3}
+    ]}
+  ],
+  explode:[
+    {q:"It is eighteen years ago, almost to the day –", l:"1",
+     m:"The speaker gives an exact period of time. ‘Is’ makes the past feel as if it is happening now; ‘almost’ is the feeling of memory, not a calendar.",
+     i:"There is no picture yet; it is a counted memory.",
+     f:"Serious and careful; the father has kept the date.",
+     a:"Day-Lewis starts with time to show the gap between years passing and feelings that don’t change.",
+     k:"‘Still’ in line 17 proves that eighteen years has not settled it.",
+     w:"is", methods:["tense","precision","dash"], must:true},
+    {q:"A sunny day with leaves just turning,", l:"2",
+     m:"It is a pleasant day, early autumn. ‘Just’ catches the moment before change.",
+     i:"Sunshine and green leaves beginning to change colour.",
+     f:"A warm ordinary day, which makes the sadness stranger.",
+     a:"The poet avoids a gloomy setting. Ordinary life carries on while the father feels something big.",
+     k:"The turning leaves look ahead to the ‘winged seed’ and to growth and change.",
+     w:"turning", methods:["pathetic fallacy (reversed)","seasonal imagery"], must:false},
+    {q:"like a satellite / Wrenched from its orbit, go drifting away", l:"4–5",
+     m:"The son is a satellite pulled out of its path round his father. ‘Wrenched’ is violent; ‘drifting’ is uncertain.",
+     i:"Something small spinning off into empty space.",
+     f:"The father’s fear and sense of loss.",
+     a:"Day-Lewis makes the father’s feeling huge by using space, though the event is a boy walking to school.",
+     k:"The ‘winged seed’ in line 12 gives a gentler picture of the same event.",
+     w:"Wrenched", methods:["simile","violent verb","enjambment"], must:true},
+    {q:"With the pathos of a half-fledged thing set free / Into a wilderness", l:"8–9",
+     m:"The boy looks like a young bird that has been released before it is ready. The school becomes a ‘wilderness’.",
+     i:"A bird with half its feathers, in an empty wild place.",
+     f:"Pity and worry; freedom is frightening.",
+     a:"The father sees danger where there is only school. We learn about his love, not the school.",
+     k:"‘Who finds no path where the path should be’ continues the idea of being lost.",
+     w:"wilderness", methods:["metaphor","abstract noun ‘pathos’","enjambment"], must:true},
+    {q:"Like a winged seed loosened from its parent stem", l:"12",
+     m:"The son is now a seed that blows away from its parent plant. ‘Loosened’ is softer than ‘Wrenched’.",
+     i:"A seed with wings drifting on the wind.",
+     f:"More hopeful: leaving may lead to growth.",
+     a:"Day-Lewis lets the father change how he sees the separation, from loss to natural growth.",
+     k:"‘Parent’ makes the family link plain; the seed is still part of the plant’s line.",
+     w:"loosened", methods:["simile","natural imagery","contrast with earlier image"], must:true},
+    {q:"the small, the scorching / Ordeals which fire one’s irresolute clay", l:"14–15",
+     m:"Small events can be painful tests, and those tests shape a person as fire shapes clay.",
+     i:"A kiln: heat that turns soft clay into something hard.",
+     f:"Serious: growing up costs something.",
+     a:"The father sees pain as part of making a person, without saying all pain is good.",
+     k:"‘Clay’ may recall God making people from earth, and God appears two lines later.",
+     w:"scorching", methods:["metaphor","contrast","alliteration"], must:false},
+    {q:"I have had worse partings, but none that so / Gnaws at my mind still.", l:"16–17",
+     m:"He has lost other things that were worse, but this one keeps hurting. ‘Gnaws’ is like an animal chewing.",
+     i:"A small animal biting at something over and over.",
+     f:"Honest, aching; he admits he is not over it.",
+     a:"This is the turn: he is honest about the gap between what should matter and what does.",
+     k:"‘Still’ goes back to ‘eighteen years’ in line 1.",
+     w:"Gnaws", methods:["verb","enjambment","comparison"], must:true},
+    {q:"How selfhood begins with a walking away, / And love is proved in the letting go.", l:"19–20",
+     m:"The child becomes himself by leaving; the parent shows love by allowing it.",
+     i:"There is no picture, just two balanced ideas.",
+     f:"Calm, accepting, but still tender.",
+     a:"The poem ends with a simple lesson, but the earlier ‘Perhaps’ keeps it humble.",
+     k:"‘Walking away’ is the title; now ‘letting go’ gives it a new meaning.",
+     w:"proved", methods:["parallelism","aphorism","title echo"], must:true}
+  ],
+  debate:{q:"Does the father truly accept his son’s independence by the end?",
+    a:{h:"Yes, he accepts it", pts:["He moves from ‘Wrenched’ to ‘loosened’, seeing separation as natural.","He ends by saying love means ‘letting go’.","He accepts that the child needs to start his own life."], ev:["Like a winged seed loosened from its parent stem","How selfhood begins with a walking away,","And love is proved in the letting go."]},
+    b:{h:"Not completely", pts:["The memory ‘Gnaws’ at him eighteen years later.","He uses ‘Perhaps’ and ‘roughly’: he is not certain.","The ending may be what he tells himself to feel better."], ev:["Gnaws at my mind still. Perhaps it is roughly","Has something I never quite grasp to convey","I have had worse partings, but none that so"]}},
+  facts:[
+    "Day-Lewis’s son Sean has said the poem remembers a real school day in 1938, though the poem was published in 1962.",
+    "The poem comes from the collection The Gate and Other Poems (1962).",
+    "Day-Lewis wrote detective novels under the name Nicholas Blake.",
+    "He became Poet Laureate in 1968, six years after the poem was published.",
+    "His father was a Church of Ireland minister, and he himself attended Sherborne School as a boarder."
+  ],
+  pairs:[
+    {w:"mad", idea:"parent–child separation and independence", sim:"Both poems are about a child moving away from a parent, and both use physical images of leaving.", frame:"Both poets present … , but Day-Lewis speaks as the parent whereas Armitage …", diff:"Day-Lewis speaks as the parent letting go; Armitage speaks as the child who leaves."},
+    {w:"fol", idea:"changing roles in a family", sim:"Both poems follow a figure walking away from or behind a parent in a remembered scene.", frame:"While Day-Lewis shows … , Heaney …", diff:"Walking Away stresses the parent letting the child go; Follower ends with the parent following the child."},
+    {w:"bywm", idea:"a parent’s separate identity", sim:"Both poems are written years later about a parent-child relationship, and both think about identity.", frame:"Both poems explore how … , but …", diff:"Day-Lewis looks at the child’s growing self; Duffy imagines the mother’s life before the child."}
+  ],
+  anchors:[["like a satellite / Wrenched from its orbit", 4], ["a half-fledged thing set free", 8], ["Like a winged seed loosened from its parent stem", 12], ["Gnaws at my mind still", 17], ["love is proved in the letting go", 20]],
+  mcq:[
+    {q:"What does ‘Wrenched’ suggest about the father’s feelings?", o:["That he is pleased","That the separation feels violent and forced","That the boy is clumsy","That the boy is angry"], a:1, why:"‘Wrenched’ means pulled away violently, so the separation hurts the father."},
+    {q:"What changes between the satellite and the winged seed?", o:["The father becomes angrier","The father starts to see leaving as natural growth","The boy comes home","The poem becomes a question"], a:1, why:"A seed has to leave its parent to grow, so the second image is more hopeful."},
+    {q:"What does ‘Gnaws at my mind still’ show?", o:["He has forgotten it","The memory continues to trouble him","He is angry at his son","He is hungry"], a:1, why:"‘Gnaws’ is a persistent verb and ‘still’ ties it to the eighteen years."},
+    {q:"What does the ending say about love?", o:["Love means keeping children close","Love is shown by letting a child go","Love cannot be proved","Love is a mistake"], a:1, why:"‘Love is proved in the letting go’ says love is shown by allowing independence."}
+  ],
+  model:{q:"Compare how poets present the relationship between a parent and a child in ‘Walking Away’ and in one other poem from ‘Love and relationships’.", w:"mad",
+    paras:[
+      {g:"4", word:"Clear", s:[
+        ["Both poems are about a child growing apart from a parent.","point"],
+        ["In ‘Walking Away’, the father says his son is ‘like a satellite / Wrenched from its orbit’.","quotation"],
+        ["This shows the father feels the separation is violent and that his son is far away, even though he is just walking to school.","because: method → effect"],
+        ["In ‘Mother, any distance’, Armitage uses a tape measure that is ‘unreeling / years between us’.","quotation"],
+        ["Similarly, this shows the distance between a parent and child getting longer as the child grows up.","comparison connective + effect"]]},
+      {g:"6", word:"Convincing, exploratory", s:[
+        ["Both poets present parental love as something that has to allow separation, though they speak from different sides of it.","comparative idea first"],
+        ["Day-Lewis chooses ‘Wrenched’ for the first image, and the violent verb shows how the father experiences his son’s leaving as being torn out of his orbit.","precise reference"],
+        ["He later softens this to a ‘winged seed loosened from its parent stem’, so the image gradually turns from loss to natural growth.","AO2 · verb zoom ‘loosened’"],
+        ["By contrast, Armitage’s speaker is the child, and the tape measure, ‘Anchor. Kite.’, turns the mother into someone who holds him and himself into someone who lifts away.","comparison of speaker"],
+        ["Day-Lewis ends with the parent’s wisdom, ‘love is proved in the letting go’, whereas Armitage ends with the child about to ‘fall or fly’, which leaves the outcome open.","structure and ending compared"]]},
+      {g:"8", word:"Convincing, conceptual", s:[
+        ["Day-Lewis and Armitage both suggest that independence is where love is tested, but Day-Lewis explores it as a reflection on the past, whereas Armitage stays inside the risky moment of leaving.","AO1 · conceptual thesis"],
+        ["Day-Lewis’s parent revises his own understanding in images, moving from a mechanical ‘satellite’ to a vulnerable ‘half-fledged thing’ to a ‘winged seed’, so the poem becomes a record of changing his mind.","AO2 · sequence of images"],
+        ["Yet the pattern never settles: the seed is still ‘eddying’ and the conclusion is qualified by ‘Perhaps’ and ‘roughly’, so the wisdom of ‘love is proved in the letting go’ is hard-won, not complete.","AO2 · hedging and tone"],
+        ["Armitage’s speaker has no such distance: the ‘line still feeding out’ is a present-tense action, the sentence stretches across several lines and ends at ‘breaking point’, so the form shows the strain of separation as it happens.","AO2 · form and syntax"],
+        ["Both poems end on a gap rather than a comfort, but Day-Lewis’s gap is an idea (letting go) and Armitage’s is a drop (to ‘fall or fly’).","AO1 · evaluative conclusion"]]}
+    ],
+    fix:"To lift the 4 to a 6, choose a single word (like ‘Wrenched’) and say what it makes the reader feel, then compare the poets’ choices instead of listing them."},
+  formfacts:[["Stanzas","4 quintains (five-line stanzas), 20 lines"],["Rhyme","ABACA in each stanza, resetting each time: day / play / away; see / free / be; away / convey / clay; so / show / go"],["Rhythm","often five beats a line but not strictly iambic; line lengths vary"],["Shape","memory (stanza 1) → imagined fear (2) → a new image (3) → explanation (4)"],["Voice","first person, a parent speaking to ‘you’, the grown son"]],
+  formwhy:{"4":"The stanzas are neat and the same length, like the father trying to put his feelings in order. The rhyme words keep coming back to ‘away’.","56":"The rhyme in lines 1, 3 and 5 holds each stanza together while the lines in between slip away, as if he is trying to hold on to something that is leaving.","7":"The regular frame contains a restless thought: the sentences run over line ends, and the images keep changing. The control is thin, which fits a father who has not solved his feelings.","89":"Because the stanza pattern is so steady, the poem’s final aphorism feels earned, but the hedges (‘Perhaps’, ‘roughly’) and the remaining ‘Gnaws’ show that the form is a way of containing a feeling, not curing it."},
+  method:[
+    "Title: leaving. It is a verb phrase, not a noun, so it describes an action. Four neat stanzas of five lines. Practice focus: how does the poet present a parent’s love?",
+    "A father remembers watching his son walk away on his first day of football at school eighteen years ago, and tries to understand why it still troubles him.",
+    "Line 4–5: the satellite. Line 12: the seed. Line 16: ‘I have had worse partings’. Line 20: ‘love is proved in the letting go’.",
+    "The poem seems to suggest that loving a child means letting them go, even though it hurts.",
+    "Patterns: images change from violent (‘Wrenched’) to natural (‘loosened’); ‘away’ keeps recurring; the father hedges. Sharpen it: he learns to see leaving as growth but is not fully at peace.",
+    "Opening ‘eighteen years ago’ (1) · turn ‘I have had worse partings’ (16) · ending ‘letting go’ (20). Methods: simile, a changing sequence of images, rhyme on ‘away’, aphorism."
+  ],
+  onoff:{q:"And love is proved in the letting go.",
+    ao2:"The balanced pair of phrases and the word ‘proved’ present love as something shown by action, and the title’s ‘walking away’ becomes ‘letting go’.",
+    bolted:"Day-Lewis was Poet Laureate.",
+    changes:"Because the poem was published in 1962 and is based on a real school memory, with the poet’s own son, its worry about letting go is personal and not a general idea, which explains why it ‘Gnaws’ even years later."},
+  lines:[
+    {l:1, w:"The tense", t:"‘It is’ not ‘It was’: the memory is still present."},
+    {l:17, w:"Perhaps", t:"The hedge stops the ending sounding too certain."}
+  ],
+  secret:"The title is a verb phrase, and so is the last line’s ‘the letting go’: the poem begins and ends on an action, not a thing."
+});

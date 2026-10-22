@@ -1,0 +1,60 @@
+# Commonplace: the page is these pieces joined in this order (tools/build.mjs).
+# A path line inserts that file byte for byte. A line starting ">" is literal text.
+# Layers: src/content (per-guide content), src/core + src/features + src/init.js (engine and shell), src/styles + art (look).
+src/markup/00-head.html
+> <style>
+src/styles/01-commonplace.css
+src/styles/02-savedwork.css
+src/styles/03-guide.css
+src/styles/04-exam-teach.css
+src/styles/05-delight.css
+> </style>
+src/markup/01-body.html
+> <script>
+src/core/00-open.js
+src/content/poems/01-wwtp.js
+src/content/poems/02-lp.js
+src/content/poems/03-porph.js
+src/content/poems/04-s29.js
+src/content/poems/05-nt.js
+src/content/poems/06-lfy.js
+src/content/poems/07-fb.js
+src/content/poems/08-wa.js
+src/content/poems/09-er.js
+src/content/poems/10-fol.js
+src/content/poems/11-mad.js
+src/content/poems/12-bywm.js
+src/content/poems/13-ws.js
+src/content/poems/14-ss.js
+src/content/poems/15-cmg.js
+src/content/unseen/00-s00.js
+src/content/unseen/01-s01.js
+src/content/unseen/02-s02.js
+src/content/unseen/03-s03.js
+src/content/unseen/04-s04.js
+src/content/unseen/05-s05.js
+src/content/unseen/06-s06.js
+src/content/unseen/07-s07.js
+src/content/unseen/08-s08.js
+src/content/unseen/09-s09.js
+src/content/unseen/10-s10.js
+src/content/unseen/11-s11.js
+src/content/method.js
+src/content/exam.js
+src/content/compare.js
+src/content/glossary.js
+src/content/teachers.js
+src/content/90-credits.js
+src/features/savedwork-version.js
+src/core/05-adapter.js
+src/core/01-app-core.js
+src/core/02-third-edition.js
+src/views/03-views.js
+src/views/04-poetry.js
+src/views/05-exam-teach.js
+src/features/delight.js
+src/features/firstread.js
+src/core/04-steps-search.js
+src/features/savedwork.js
+src/init.js
+> </script>

@@ -1,0 +1,98 @@
+// Content and view checks. Run: npm run check:views (builds dist/commonplace.html first).
+// 1. Quotations: every quotation in the content is an exact fragment of its poem (a line break is written " / ",
+//    and "…" may join two exact fragments). Model paragraphs are checked against both poems they compare.
+// 2. Views: every view renders at 1280 and 390 with no console errors, no "Something went wrong" and no sideways scroll.
+// Needs Playwright + Chromium for part 2 (PLAYWRIGHT_BROWSERS_PATH, or CHROMIUM=/path/to/chrome).
+import { readFileSync, writeFileSync, mkdtempSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const ROOT = new URL("../", import.meta.url).pathname;
+let failures = 0;
+const bad = m => { failures++; console.log("  ✗ " + m); };
+
+/* ---------- 1. quotations ---------- */
+console.log("Quotations");
+const content = ["src/content/poems", "src/content/unseen"].flatMap(d => readdirSync(ROOT + d).filter(f => f.endsWith(".js")).sort().map(f => d + "/" + f))
+  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/glossary.js"]);
+const code = content.map(f => readFileSync(ROOT + f, "utf8")).join("\n;\n");
+const POEMS = [], UNSEEN = [], SETS = [];
+const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {TERMS:typeof TERMS!=='undefined'?TERMS:[]};")(POEMS, UNSEEN, SETS);
+const norm = s => String(s).replace(/\s+/g, " ").replace(/^[“"‘']+|[”"’']+$/g, "").trim();
+const textOf = p => p.stanzas.flat().join(" / ");
+const has = (txt, q) => String(q).split(/\s*…\s*/).every(part => { part = norm(part).replace(/[.,;:!?]+$/, ""); return !part || txt.includes(part); });
+const BY = {}; [...POEMS, ...UNSEEN].forEach(p => (BY[p.id] = p));
+let n = 0;
+const want = (p, q, where, also) => {
+  if (!q) return; n++;
+  const txts = [p, ...(also || [])].filter(Boolean).map(textOf);
+  if (!txts.some(t => has(t, q))) bad(`${p.id} ${where}: “${q}” is not in the text`);
+};
+for (const p of [...POEMS, ...UNSEEN]) {
+  const L = p.stanzas.flat();
+  (p.explode || []).forEach((e, i) => want(p, e.q, "explode " + (i + 1)));
+  (p.anchors || []).forEach(a => want(p, a[0], "anchor"));
+  (p.ao || []).forEach(s => (s.pts || []).forEach(x => want(p, x.q, s.h)));
+  if (p.debate) ["a", "b"].forEach(k => ((p.debate[k] || {}).ev || []).forEach(q => want(p, q, "debate " + k)));
+  if (p.turn && p.turn.w) want(p, p.turn.w, "turn");
+  if (p.onoff) want(p, p.onoff.q, "context on/off");
+  (p.lines || []).forEach(x => { if (!L[x.l - 1]) bad(`${p.id} lines: no line ${x.l}`); });
+  if (p.para && p.para.length !== L.length) bad(`${p.id}: ${p.para.length} paraphrase lines for ${L.length} lines`);
+  // quotations inside model sentences: anything in ‘…’ that is not a poem title, checked against this poem and its partner
+  const titles = new Set([...POEMS, ...UNSEEN].map(x => x.title));
+  const partner = p.model && BY[p.model.w];
+  ((p.model && p.model.paras) || []).forEach(para => (para.s || []).forEach(([s]) => {
+    for (const m of String(s).matchAll(/‘([^’]+(?:’[a-z][^’]*)*)’/g)) {
+      const q = m[1]; if (titles.has(q) || /^Sonnet \d+$/.test(q) || q.split(" ").length < 2) continue;
+      want(p, q, "model grade " + para.g, [partner]);
+    }
+  }));
+}
+C.TERMS.forEach(t => { if (t.ex && t.p && BY[t.p]) want(BY[t.p], t.ex, "glossary " + t.t); });
+console.log(`  ${n} quotations checked across ${POEMS.length} anthology and ${UNSEEN.length} unseen poems`);
+if (POEMS.length !== 15) bad(`expected 15 anthology poems, found ${POEMS.length}`);
+
+/* ---------- 2. views ---------- */
+let pw; try { pw = require("playwright"); } catch { try { pw = require("/opt/npm-tools/node_modules/playwright"); } catch { pw = null; } }
+if (!pw) { console.log("Views: Playwright not found, skipped"); }
+else {
+  console.log("Views");
+  const html = readFileSync(ROOT + "dist/commonplace.html", "utf8");
+  const dir = mkdtempSync(join(tmpdir(), "commonplace-views-"));
+  const FILE = join(dir, "test.html");
+  writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
+  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.blackout.porph", "play.cert", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "credits", "help", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources"];
+  const routes = fixed.concat(POEMS.map(p => "poem." + p.id), POEMS.map(p => "ko." + p.id));
+  const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+  for (const w of [1280, 390]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+    await page.route("**/fonts.googleapis.com/**", r => r.abort());
+    await page.route("**/fonts.gstatic.com/**", r => r.abort());
+    const errs = [];
+    page.on("pageerror", e => errs.push(e.message));
+    page.on("console", m => { if (m.type() === "error" && !/fonts|net::|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    await page.goto("file://" + FILE); await page.waitForTimeout(300);
+    if (errs.length) bad(`${w}px load: ${errs.join(" | ")}`);
+    for (const show of [1, 3]) {
+      await page.evaluate(v => { const b = document.querySelector(`[data-act="setShow"][data-v="${v}"]`); if (b) b.click(); }, show);
+      for (const r of routes) {
+        errs.length = 0;
+        await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(80);
+        const info = await page.evaluate(() => {
+          const m = document.querySelector("#main"), e = m && m.querySelector(".empty b");
+          return { sx: document.documentElement.scrollWidth > innerWidth + 1, broke: !!e && e.textContent === "Something went wrong", len: m ? m.innerText.length : 0 };
+        });
+        if (errs.length) bad(`${w}px show ${show} #${r}: ${errs.slice(0, 2).join(" | ")}`);
+        if (info.broke) bad(`${w}px show ${show} #${r}: the view did not render`);
+        if (info.sx) bad(`${w}px show ${show} #${r}: the page scrolls sideways`);
+        if (info.len < 80) bad(`${w}px show ${show} #${r}: the view is nearly empty`);
+      }
+    }
+    await page.close();
+  }
+  await browser.close();
+  console.log(`  ${routes.length} views at 1280 and 390, Show at Must know and Stretch`);
+}
+console.log(failures ? `\n${failures} problem${failures === 1 ? "" : "s"}` : "\nAll clear");
+process.exit(failures ? 1 : 0);

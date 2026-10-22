@@ -1,0 +1,30 @@
+# Roadmap
+
+Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the first pass (22 Oct 2026).
+
+## Phase 0: first pass
+- ✓ Engine from Hereafter: build from pieces, checks, CI, saved work (export, import, merge, undo)
+- ✓ Literature and language explanations: full pages for all fifteen poems (whole poem first, AO-labelled language, structure, form, context, interpretations)
+- ✓ Model analyses: explosions for the best quotations in every poem; levelled model paragraphs per poem
+- ✓ Context, AOs, techniques (toolkit glossary)
+- ✓ Unseen: 22 practice poems in 12 sets with a guided first reading, 27.1 and 27.2 tasks and models
+- ✓ Past questions and an approach for each question type (Exam room)
+- ✓ Examiner feedback, including what goes wrong most at grades 3 to 5
+- ✓ Routes from grade 3 to 4, 4 to 5 and 6 to 7
+- ✓ Knowledge organisers, printable, with Test me
+- ✓ Depth for higher attainers (Stretch layer, readings in debate, stretch questions)
+- ✓ Teacher strategies, including SEND and EAL adaptations (Teachers page only), and Resources
+- ✓ Visuals: emblems, tone lines, shape on the page, pair Venns, the Play shelf
+
+## Phase 1: next small sets
+1. Daisy reviews the first pass; fix what she flags.
+2. Add *Famous* (Naomi Shihab Nye) and *Childhood Tracks* (James Berry) to complete unseen sets s06 and s07, once the texts are in the notes.
+3. Verify the unseen publication dates and the 2026 past questions (marked unverified).
+4. Writing improvement: a sentence-upgrade tool (weak → strong, with the AO it earns).
+5. Copy the four teaching references from Hereafter's `Reference/` into the project files, then re-check pupil-facing exam copy against them.
+
+## Phase 2
+- Audio: Hear it for every poem with a slower, stanza-at-a-time mode.
+- A comparison builder: pick two poems, get a scaffold that grows by Show level.
+- Classroom: a seating-plan-free "cold call" quotation picker and a 27.2 relay.
+- Art: a second emblem per poem for the knowledge organisers.

@@ -31,6 +31,9 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - ✓ Footer type credit removed · ✓ line of the day from the anthology only · ✓ Classroom: every board follows a chosen poem, plus hinge question, debate line, exit ticket and unseen board · ✓ the Method's worked examples follow any poem
 - ✓ Fix: a model note no longer replays the explosion's threads · ✓ Fix: the footer seal sits on the threads' crossing · ✓ Fix: ‘A knell to mine ear’ (the embedded text had ‘in’)
 - ✓ The flyleaf: 20 secrets with riddles, the illuminated reward · ✓ three Play games (Emblem match, Odd one out, Matchmaker) · ✓ flair (crayon title underline, emblems that redraw, kept stamp, reading thread)
+## Phase 1d: fourth pass (Daisy, 22 Oct)
+- ✓ Footer links and copy number removed (About the book is now in the Menu and Settings; the copy number moved to My book) · ✓ the seal now gathers the two threads, which meet only under it, at every width · ✓ Which poem are you? on Play · ✓ the seals of the book in My book
+
 - Next: Daisy reads the rival readings and the Weigh claims for tone (121 readings, 30 claims, 30 clinic sentences, all checked against the text but not yet read by a teacher).
 
 ## Phase 2

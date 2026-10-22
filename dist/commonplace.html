@@ -1373,6 +1373,7 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-knot{display:block;width:200px}
 .col-knot .tie path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:knotdraw 1.6s cubic-bezier(.5,0,.2,1) forwards}
 .col-knot .tie .r{stroke:var(--rose)} .col-knot .tie .b{stroke:var(--cornflower)}
+.col-knot .tie .tail{stroke-width:2.2;animation-delay:1.3s;animation-duration:.6s}
 :root[data-calm] .col-knot .tie path{animation:none;stroke-dashoffset:0}
 .col-knot svg{display:block;width:100%;height:auto}
 
@@ -1382,9 +1383,6 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-name{margin-top:12px}
 .col-name .sc{display:block;font-family:var(--f-display);font-size:1.14rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .col-name .mono{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-top:5px}
-.col-set{font-style:italic;font-size:.88rem;max-width:58ch;margin-top:10px}
-.col-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:.92rem}
-.col-links button{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 [data-board] .colophon,[data-board] .recall-ban{display:none!important}
 
 /* step by step: emblems on the fifteen */
@@ -2538,6 +2536,26 @@ details.panel[open] .pn-peek{display:none}
 @keyframes albeatup{to{transform:translateY(-6px) scale(1.12)}}
 .board{grid-template-columns:minmax(0,1fr)}
 .al-modes ~ .filters select.inp{max-width:min(420px,100%)}
+/* which poem are you */
+.who-m{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}.who-q{fill:none;stroke:var(--rose);stroke-width:2.4;stroke-linecap:round}
+.who-h{fill:var(--rose);opacity:.8}.who-h2{fill:var(--cornflower);opacity:.8}
+.who-dots{display:flex;gap:6px}.who-dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--rose)}.who-dots i.on{background:var(--rose)}
+.who-card{position:relative;margin:18px auto 0;max-width:520px;padding:28px 26px 22px;border:2px solid var(--pc);background:var(--leaf);display:grid;gap:8px;text-align:center;justify-items:center;transform:rotate(-.6deg);animation:flyin .6s cubic-bezier(.2,.9,.3,1.3)}
+.who-card .d-tape{left:50%;top:-10px}
+.who-emb{width:120px}.who-emb svg{width:100%;height:auto;display:block}
+.who-card h3{font-family:var(--f-display);font-size:clamp(1.6rem,4vw,2.2rem);font-weight:500;line-height:1.1}
+.who-by{font-style:italic;color:var(--ink-3)}
+.who-a{font-family:var(--f-hand);font-size:1.4rem;line-height:1.25;color:var(--ink);max-width:40ch}
+/* the seals of the book */
+.al-seals{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.al-seals li{display:grid;justify-items:center;text-align:center;gap:3px;padding:8px 6px;opacity:.55}
+.al-seals li.on{opacity:1}
+.al-seal{display:grid;place-items:center;width:52px;height:52px;border-radius:47% 53% 50% 48%;border:2px dashed var(--rule);font-family:var(--f-display);font-size:1.3rem;color:var(--ink-3)}
+.al-seals li.on .al-seal{border:0;color:#F6E6D8;background:radial-gradient(circle at 38% 32%,#D24A43 0 18%,#A61E25 46%,#7C1218 100%);box-shadow:0 0 0 3px #A61E25 inset,1px 2px 0 var(--shadow,rgba(0,0,0,.2));transform:rotate(-8deg)}
+.al-seals li:nth-child(even).on .al-seal{transform:rotate(6deg)}
+.al-seals b{font-family:var(--f-display);font-weight:500;font-size:1.02rem}
+.al-seals span:not(.al-seal):not(.sr){font-size:.82rem;color:var(--ink-3);font-style:italic;line-height:1.25}
+:root[data-calm] .who-card{animation:none}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -2559,8 +2577,6 @@ details.panel[open] .pn-peek{display:none}
   <span class="col-knot" id="col-knot" aria-hidden="true"></span>
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
   <p class="col-name"><span class="sc">Fisher More RC High School</span><span class="mono">Fides · Labore · Caritas</span></p>
-  <p class="col-set"></p>
-  <p class="col-links"><button type="button" data-sw-open>Save or move my work</button><span aria-hidden="true">·</span><button type="button" data-go="credits">Credits and permissions</button><span aria-hidden="true">·</span><button type="button" data-go="help">How to use</button><span aria-hidden="true">·</span><button type="button" data-go="teachers">For teachers</button><span aria-hidden="true">·</span><button type="button" data-go="resources">Resources</button><span aria-hidden="true">·</span><button type="button" data-go="home">The title page</button></p>
 </footer>
 <dialog id="dlg" aria-label="Explode the quotation"></dialog>
 <dialog id="sdlg" aria-label="Search"></dialog>
@@ -8088,6 +8104,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
+const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"],["credits","Credits and permissions","Where each poem comes from"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
@@ -8114,6 +8131,7 @@ function dispPanel(){
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
    </div>
    <div class="disp-row"><span class="lab">Hear it: speed</span><span class="seg" role="group" aria-label="Reading speed">${segBtns("setRate",S.rate,[[0.8,"Slower"],[0.95,"Normal"],[1.1,"Faster"]])}</span></div></div>
+   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
   </div>`;
 }
@@ -8803,8 +8821,8 @@ function begunText(iso){let d=new Date((iso||"")+"T12:00:00");if(isNaN(d))d=new 
 function slipsHTML(lines){let k=0;return lines.map(l=>l.split(" ").map(w=>{k++;const r=(((k*37)%9)-4)*.38;return `<span class="slip" style="--r:${r.toFixed(2)}deg" aria-hidden="true">${esc(w)}</span>`}).join(" ")).join("<br>")}
 const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7Z" fill="currentColor"/></svg>';
 const KNOT='<svg class="knot" viewBox="0 0 480 150"><defs><filter id="crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><g filter="url(#crayon)"><path class="r" pathLength="1" d="M6 118C60 120 92 46 150 40C204 35 222 92 258 104C298 116 316 66 282 46C246 26 202 70 226 104C244 130 300 128 336 110C380 88 420 70 474 72"/><path class="b" pathLength="1" d="M474 30C420 28 388 96 330 104C278 111 258 58 222 46C182 33 164 84 198 104C234 124 278 80 254 46C236 20 186 22 152 40C110 62 60 80 6 78"/></g></svg>';
-/* the footer tie: a rose thread and a cornflower thread that cross once, in the middle, where the wax seal goes */
-const TIE_SVG='<svg class="tie" viewBox="0 0 220 60"><defs><filter id="crayon2" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#crayon2)"><path class="r" pathLength="1" d="M4 46C40 50 62 18 110 30C150 40 176 6 216 14"/><path class="b" pathLength="1" d="M4 14C44 8 66 42 110 30C154 18 180 52 216 46"/></g></svg>';
+/* the footer tie: a cornflower thread and a rose thread gathered under the wax seal in the middle (they meet only there), with two loose tails below it */
+const TIE_SVG='<svg class="tie" viewBox="0 0 220 60"><defs><filter id="crayon2" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><g filter="url(#crayon2)"><path class="b" pathLength="1" d="M4 12C46 10 78 24 110 30C142 24 174 10 216 12"/><path class="r" pathLength="1" d="M4 50C46 52 78 36 110 30C142 36 174 52 216 50"/><path class="b tail" pathLength="1" d="M104 34C100 44 94 50 86 58"/><path class="r tail" pathLength="1" d="M116 34C120 44 126 50 134 58"/></g></svg>';
 const BLACKOUT='<svg class="blackout" viewBox="0 0 460 156"><g class="bo"><rect x="10" y="10" width="120" height="13" rx="2"/><rect x="176" y="10" width="274" height="13" rx="2"/><rect x="10" y="35" width="290" height="13" rx="2"/><rect x="356" y="35" width="64" height="13" rx="2"/><rect x="10" y="60" width="58" height="13" rx="2"/><rect x="134" y="60" width="316" height="13" rx="2"/><rect x="10" y="85" width="380" height="13" rx="2"/><rect x="10" y="110" width="176" height="13" rx="2"/><rect x="238" y="110" width="212" height="13" rx="2"/><rect x="10" y="135" width="244" height="13" rx="2"/><rect x="310" y="135" width="66" height="13" rx="2"/></g><path class="thread" d="M168 22L310 36M322 50L132 62M100 76L196 112M226 122L270 134"/><text x="153" y="22" text-anchor="middle">you</text><text x="328" y="47" text-anchor="middle">have</text><text x="101" y="72" text-anchor="middle">never</text><text x="212" y="122" text-anchor="middle">read</text><text x="282" y="147" text-anchor="middle">this.</text><ellipse class="ring" cx="101" cy="66" rx="32" ry="13" transform="rotate(-5 101 66)"/></svg>';
 
 /* ---------- title page ---------- */
@@ -10067,7 +10085,7 @@ const D_FLY=[
  ["x.flower","Something pressed","Study five, then visit the fifteen: / a flower is pressed where the poems are seen."],
  ["x.seal","Something sealed","Down at the foot, where the threads are tied, / break the seal and look inside."],
  ["x.p16","Something missing","Fifteen poems stand in line; / the sixteenth slot is yours, not mine."],
- ["x.copy","Something numbered","Every copy has a number at the foot: / tap it, and see what your keeping has put."],
+ ["x.copy","Something numbered","Your own book is numbered by what you keep: / find the number, and tap it to peep."],
  ["x.night","A word said to the dark","Type the book’s own name in the air, / and night will fall for a moment there."],
  ["x.kiss","What Shelley asks","Type the thing the speaker begs at the end: / four letters, and crayon kisses descend."],
  ["x.swans","A pair for life","Type the birds that mate for life, / and watch two glide past the strife."],
@@ -10145,8 +10163,8 @@ ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("
 
 /* 6. the copy number in the colophon: a roman numeral for the lines kept */
 const dRoman=n=>{if(!n)return "nil";let s="";[[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]].forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});return s};
-function dCopyNo(){const c=$("#colophon .col-set");if(!c)return;let b=$("#d-copy");
-  if(!b){b=document.createElement("button");b.type="button";b.id="d-copy";b.className="d-copy";b.dataset.act="dCopy";c.append(" ",b)}
+function dCopyNo(){if(ROUTE.v!=="book")return;const c=$("#v-book .head .kick");if(!c)return;let b=$("#d-copy");
+  if(!b){b=document.createElement("button");b.type="button";b.id="d-copy";b.className="d-copy";b.dataset.act="dCopy";c.append(" · ",b)}
   const n=U.saved.length;b.textContent="Copy no. "+dRoman(n)+".";b.setAttribute("aria-label","Copy number "+dRoman(n))}
 ACT.dCopy=()=>{const n=U.saved.length;dEgg("x.copy");toast(n?`Copy no. ${dRoman(n)}: one for each of the ${n} line${n===1?"":"s"} you have kept. A commonplace book is numbered by what its owner keeps.`:"Copy no. nil: keep a line with ☞ and the number will change.")};
 dSeal();
@@ -10443,7 +10461,7 @@ function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
 function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return `<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
+  return whoPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
@@ -10635,6 +10653,57 @@ function alPost(){try{alRecord();alUnder();alBlot();if(AL_THREAD)AL_THREAD()}cat
   flyCard("x.enjamb","Over the edge","","","You just carried a phrase over the end of a line. Poets call that <i>enjambment</i> (from the French for ‘straddling’). It can make a line hurry on, or leave a word hanging for a moment before the next line lands.")},700)})}
 /* open the book after midnight: Byron, who knew about late nights */
 setTimeout(()=>{const h=new Date().getHours();if(h<4&&!(U.eggs||[]).includes("x.rove"))flyCard("x.rove","No more a roving","So, we’ll go no more a roving<br>So late into the night,","Lord Byron, 1817 (not in the anthology)","Byron wrote this at twenty-nine, tired of late nights in Venice. Revision done after midnight is mostly forgotten by morning. Close the book; it will keep your place.")},3500);
+
+/* ---------- Which poem are you? A quiz, for fun (Play) ---------- */
+const AL_WHO_Q=[
+ ["A rainy Saturday. You…",[["write a long letter by hand",["lfy","wwtp"]],["go for a walk with someone and say nothing",["ws","nt"]],["get the old family photos out",["bywm","er"]],["build a case for staying in bed",["lp","ss"]]]],
+ ["Your love language is…",[["persuasion",["lp"]],["quiet loyalty",["fol","wa","cmg"]],["jokes",["ss","bywm"]],["thinking about them constantly",["s29","lfy"]]]],
+ ["Pick a place.",[["a frozen pond in winter",["nt","ws"]],["a field at first light",["fol","fb"]],["an empty house and a tape measure",["mad"]],["a picnic on a riverbank",["er"]]]],
+ ["Someone is leaving. You…",[["wave until they’re out of sight",["wa","mad"]],["never mention it again, and think about it for ever",["wwtp","nt"]],["write it down",["lfy","s29"]],["pretend it isn’t happening",["lp","ss"]]]],
+ ["Choose a colour.",[["grey",["nt","wwtp"]],["polka-dot red",["bywm","ss"]],["leaf green",["s29","cmg","fb"]],["sky blue",["er","wa"]]]],
+ ["In a group project you’re…",[["the one everyone follows",["fol"]],["the one who climbs over every obstacle",["cmg","mad"]],["the peacemaker",["ws","er"]],["the one with the best speech",["lp","ss"]]]]];
+const AL_WHO_A={
+ wwtp:"You keep secrets beautifully and grudges even better. You would rather say nothing than the wrong thing, and then think about it for years.",
+ lp:"You can make anything sound like a law of nature if it gets you what you want. Persuasive, musical, and a little too pleased with your own logic.",
+ s29:"You think about people so much that your thoughts grow leaves. But you would still rather have them here than in your head.",
+ nt:"Unimpressed. You remember exactly what the weather was doing on the day it all went wrong, and you are not letting it go.",
+ lfy:"You keep in touch the old-fashioned way and wonder whether other people’s lives are more real than yours. They aren’t. Write back.",
+ fb:"You need space, and you notice straight away when people don’t give you any. Quiet, watchful, and nobody’s possession.",
+ wa:"You are still waving at the school gate after everyone else has gone in. Letting go is hard; you know it is love anyway.",
+ er:"Calm, a little dreamy, fond of a picnic done properly. You believe the people you love are only just across the stream.",
+ fol:"You admire the people ahead of you. One day you will turn round and find them following you. Be kind about it.",
+ mad:"Practical with a tape measure, poetic about everything else. Ready to leave home, as long as someone is holding the other end.",
+ bywm:"You like old photos more than new ones, and you would swap places with someone at nineteen for one night out.",
+ ws:"You would rather walk in silence than talk it through, and somehow it is all mended by the end of the walk.",
+ ss:"Funny, romantic and terrible at running the shop. Some things are priceless, and you know exactly which.",
+ cmg:"Patient, curious and up for a challenge. You would climb a mountain, especially if the mountain were someone you love."};
+function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
+  if(W.i<AL_WHO_Q.length){const [q,os]=AL_WHO_Q[W.i];
+    return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2><p class="lede">Six questions. No wrong answers, only wrong poems.</p></header>
+     <div class="al-claim who"><p class="al-c-k">Question ${W.i+1} of ${AL_WHO_Q.length}</p><p class="al-c-q">${esc(q)}</p><div class="al-opts">${os.map(([t],j)=>`<button type="button" class="al-opt" data-act="whoPick" data-j="${j}">${esc(t)}</button>`).join("")}</div>
+     <div class="who-dots" aria-hidden="true">${AL_WHO_Q.map((_,k)=>`<i class="${k<W.i?"on":""}"></i>`).join("")}</div></div>`}
+  if(!W.r){const best=Math.max(...POEMS.map(p=>W.sc[p.id]||0));const top=POEMS.filter(p=>(W.sc[p.id]||0)===best);W.r=top[Math.floor(Math.random()*top.length)].id}
+  const p=POEM(W.r);
+  return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2></header>
+   <div class="who-card" style="--pc:${esc(p.colour||"var(--rose)")}"><span class="d-tape" aria-hidden="true"></span><span class="who-emb">${emb(p.id)}</span><p class="al-c-k">You are…</p><h3>‘${esc(p.title)}’</h3><p class="who-by">${esc(p.poet)}, ${esc(String(p.pub))}</p><p class="who-a">${esc(AL_WHO_A[p.id]||"")}</p>
+    <div class="row"><button type="button" class="btn pri" data-go="poem.${p.id}">Read your poem</button><button type="button" class="btn" data-act="whoAgain">Ask again</button></div></div>`}
+ACT.whoPick=b=>{const W=V.who;const [,os]=AL_WHO_Q[W.i];os[+b.dataset.j][1].forEach(id=>{W.sc[id]=(W.sc[id]||0)+1});W.i++;rerender()};
+ACT.whoAgain=()=>{V.who=null;rerender()};
+{const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="who"?whoView():_p(a,b)}
+function whoPiece(){return `<button type="button" class="d-piece d-p6 who-piece" data-go="play.who"><span class="d-tape" aria-hidden="true"></span>
+  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="who-m" d="M58 14H102V58H58Z"/><path class="who-q" d="M72 28c0-8 16-8 16 0 0 6-8 6-8 13M80 48v1"/><path class="who-h" d="M30 40c-6-8 4-14 8-6 4-8 14-2 8 6l-8 9Z"/><path class="who-h2" d="M118 26c-5-6 3-11 6-5 3-6 11-1 6 5l-6 7Z"/></svg></span>
+  <h3 class="h3">Which poem are you?</h3><p>Six silly questions, one of the poems. Then go and read it properly.</p></button>`}
+
+/* ---------- the seals of the book: small things done, shown as wax seals in My book ---------- */
+function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).length),seen=POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length,st=POEMS.filter(p=>U.studied[p.id]).length,
+  cl=Object.values(U.notes.clinic||{}).filter(v=>String(v).trim().length>15).length,drc=Object.values(U.notes.drc||{}).some(o=>o&&["d","r","c"].every(k=>String(o[k]||"").trim())),
+  fly=D_X.filter(x=>(U.eggs||[]).includes(x)).length,pl=Object.values(dPlay()).some(v=>+v>0);
+  return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
+   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["?","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Play game",pl]]}
+function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
+  return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">Small things done well, pressed into wax.</p>
+   <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
+{const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
 /* =====================================================================
    STEP BY STEP
    A calmer route through Paper 2 poetry for pupils working towards a 4.
@@ -11387,7 +11456,7 @@ function boot(){
   try{R.style.setProperty("--today",JSON.stringify(new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).replace(/,/g,"")))}catch(e){}
   $(".bar-in").insertAdjacentHTML("beforeend",'<span class="mobtools" id="mobtools"></span><button type="button" class="tog ttog" data-act="ttog" aria-expanded="false" aria-controls="tools">More</button>');
   $("#tabs").innerHTML=tabsHTML(false);
-  $("#menu").innerHTML=TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${["The poems","The unseen","Writing and the exam","Yours"][i]}</p>${g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`).join("");
+  $("#menu").innerHTML=TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${["The poems","The unseen","Writing and the exam","Yours"][i]}</p>${g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">About the book</p>${ABOUT_LINKS.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`;
   {const k=$("#col-knot");if(k)k.innerHTML=TIE_SVG}
   applySettings();render(false);
 }

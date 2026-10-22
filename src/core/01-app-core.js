@@ -178,6 +178,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
+const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"],["credits","Credits and permissions","Where each poem comes from"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
@@ -204,6 +205,7 @@ function dispPanel(){
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
    </div>
    <div class="disp-row"><span class="lab">Hear it: speed</span><span class="seg" role="group" aria-label="Reading speed">${segBtns("setRate",S.rate,[[0.8,"Slower"],[0.95,"Normal"],[1.1,"Faster"]])}</span></div></div>
+   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
   </div>`;
 }

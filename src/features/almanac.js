@@ -39,7 +39,7 @@ function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
 function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return `<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
+  return whoPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
@@ -231,3 +231,54 @@ function alPost(){try{alRecord();alUnder();alBlot();if(AL_THREAD)AL_THREAD()}cat
   flyCard("x.enjamb","Over the edge","","","You just carried a phrase over the end of a line. Poets call that <i>enjambment</i> (from the French for ‘straddling’). It can make a line hurry on, or leave a word hanging for a moment before the next line lands.")},700)})}
 /* open the book after midnight: Byron, who knew about late nights */
 setTimeout(()=>{const h=new Date().getHours();if(h<4&&!(U.eggs||[]).includes("x.rove"))flyCard("x.rove","No more a roving","So, we’ll go no more a roving<br>So late into the night,","Lord Byron, 1817 (not in the anthology)","Byron wrote this at twenty-nine, tired of late nights in Venice. Revision done after midnight is mostly forgotten by morning. Close the book; it will keep your place.")},3500);
+
+/* ---------- Which poem are you? A quiz, for fun (Play) ---------- */
+const AL_WHO_Q=[
+ ["A rainy Saturday. You…",[["write a long letter by hand",["lfy","wwtp"]],["go for a walk with someone and say nothing",["ws","nt"]],["get the old family photos out",["bywm","er"]],["build a case for staying in bed",["lp","ss"]]]],
+ ["Your love language is…",[["persuasion",["lp"]],["quiet loyalty",["fol","wa","cmg"]],["jokes",["ss","bywm"]],["thinking about them constantly",["s29","lfy"]]]],
+ ["Pick a place.",[["a frozen pond in winter",["nt","ws"]],["a field at first light",["fol","fb"]],["an empty house and a tape measure",["mad"]],["a picnic on a riverbank",["er"]]]],
+ ["Someone is leaving. You…",[["wave until they’re out of sight",["wa","mad"]],["never mention it again, and think about it for ever",["wwtp","nt"]],["write it down",["lfy","s29"]],["pretend it isn’t happening",["lp","ss"]]]],
+ ["Choose a colour.",[["grey",["nt","wwtp"]],["polka-dot red",["bywm","ss"]],["leaf green",["s29","cmg","fb"]],["sky blue",["er","wa"]]]],
+ ["In a group project you’re…",[["the one everyone follows",["fol"]],["the one who climbs over every obstacle",["cmg","mad"]],["the peacemaker",["ws","er"]],["the one with the best speech",["lp","ss"]]]]];
+const AL_WHO_A={
+ wwtp:"You keep secrets beautifully and grudges even better. You would rather say nothing than the wrong thing, and then think about it for years.",
+ lp:"You can make anything sound like a law of nature if it gets you what you want. Persuasive, musical, and a little too pleased with your own logic.",
+ s29:"You think about people so much that your thoughts grow leaves. But you would still rather have them here than in your head.",
+ nt:"Unimpressed. You remember exactly what the weather was doing on the day it all went wrong, and you are not letting it go.",
+ lfy:"You keep in touch the old-fashioned way and wonder whether other people’s lives are more real than yours. They aren’t. Write back.",
+ fb:"You need space, and you notice straight away when people don’t give you any. Quiet, watchful, and nobody’s possession.",
+ wa:"You are still waving at the school gate after everyone else has gone in. Letting go is hard; you know it is love anyway.",
+ er:"Calm, a little dreamy, fond of a picnic done properly. You believe the people you love are only just across the stream.",
+ fol:"You admire the people ahead of you. One day you will turn round and find them following you. Be kind about it.",
+ mad:"Practical with a tape measure, poetic about everything else. Ready to leave home, as long as someone is holding the other end.",
+ bywm:"You like old photos more than new ones, and you would swap places with someone at nineteen for one night out.",
+ ws:"You would rather walk in silence than talk it through, and somehow it is all mended by the end of the walk.",
+ ss:"Funny, romantic and terrible at running the shop. Some things are priceless, and you know exactly which.",
+ cmg:"Patient, curious and up for a challenge. You would climb a mountain, especially if the mountain were someone you love."};
+function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
+  if(W.i<AL_WHO_Q.length){const [q,os]=AL_WHO_Q[W.i];
+    return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2><p class="lede">Six questions. No wrong answers, only wrong poems.</p></header>
+     <div class="al-claim who"><p class="al-c-k">Question ${W.i+1} of ${AL_WHO_Q.length}</p><p class="al-c-q">${esc(q)}</p><div class="al-opts">${os.map(([t],j)=>`<button type="button" class="al-opt" data-act="whoPick" data-j="${j}">${esc(t)}</button>`).join("")}</div>
+     <div class="who-dots" aria-hidden="true">${AL_WHO_Q.map((_,k)=>`<i class="${k<W.i?"on":""}"></i>`).join("")}</div></div>`}
+  if(!W.r){const best=Math.max(...POEMS.map(p=>W.sc[p.id]||0));const top=POEMS.filter(p=>(W.sc[p.id]||0)===best);W.r=top[Math.floor(Math.random()*top.length)].id}
+  const p=POEM(W.r);
+  return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2></header>
+   <div class="who-card" style="--pc:${esc(p.colour||"var(--rose)")}"><span class="d-tape" aria-hidden="true"></span><span class="who-emb">${emb(p.id)}</span><p class="al-c-k">You are…</p><h3>‘${esc(p.title)}’</h3><p class="who-by">${esc(p.poet)}, ${esc(String(p.pub))}</p><p class="who-a">${esc(AL_WHO_A[p.id]||"")}</p>
+    <div class="row"><button type="button" class="btn pri" data-go="poem.${p.id}">Read your poem</button><button type="button" class="btn" data-act="whoAgain">Ask again</button></div></div>`}
+ACT.whoPick=b=>{const W=V.who;const [,os]=AL_WHO_Q[W.i];os[+b.dataset.j][1].forEach(id=>{W.sc[id]=(W.sc[id]||0)+1});W.i++;rerender()};
+ACT.whoAgain=()=>{V.who=null;rerender()};
+{const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="who"?whoView():_p(a,b)}
+function whoPiece(){return `<button type="button" class="d-piece d-p6 who-piece" data-go="play.who"><span class="d-tape" aria-hidden="true"></span>
+  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="who-m" d="M58 14H102V58H58Z"/><path class="who-q" d="M72 28c0-8 16-8 16 0 0 6-8 6-8 13M80 48v1"/><path class="who-h" d="M30 40c-6-8 4-14 8-6 4-8 14-2 8 6l-8 9Z"/><path class="who-h2" d="M118 26c-5-6 3-11 6-5 3-6 11-1 6 5l-6 7Z"/></svg></span>
+  <h3 class="h3">Which poem are you?</h3><p>Six silly questions, one of the poems. Then go and read it properly.</p></button>`}
+
+/* ---------- the seals of the book: small things done, shown as wax seals in My book ---------- */
+function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).length),seen=POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length,st=POEMS.filter(p=>U.studied[p.id]).length,
+  cl=Object.values(U.notes.clinic||{}).filter(v=>String(v).trim().length>15).length,drc=Object.values(U.notes.drc||{}).some(o=>o&&["d","r","c"].every(k=>String(o[k]||"").trim())),
+  fly=D_X.filter(x=>(U.eggs||[]).includes(x)).length,pl=Object.values(dPlay()).some(v=>+v>0);
+  return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
+   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["?","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Play game",pl]]}
+function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
+  return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">Small things done well, pressed into wax.</p>
+   <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
+{const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}

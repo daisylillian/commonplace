@@ -1368,6 +1368,7 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-knot{display:block;width:200px}
 .col-knot .tie path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:knotdraw 1.6s cubic-bezier(.5,0,.2,1) forwards}
 .col-knot .tie .r{stroke:var(--rose)} .col-knot .tie .b{stroke:var(--cornflower)}
+.col-knot .tie .tail{stroke-width:2.2;animation-delay:1.3s;animation-duration:.6s}
 :root[data-calm] .col-knot .tie path{animation:none;stroke-dashoffset:0}
 .col-knot svg{display:block;width:100%;height:auto}
 
@@ -1377,9 +1378,6 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-name{margin-top:12px}
 .col-name .sc{display:block;font-family:var(--f-display);font-size:1.14rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .col-name .mono{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-top:5px}
-.col-set{font-style:italic;font-size:.88rem;max-width:58ch;margin-top:10px}
-.col-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:.92rem}
-.col-links button{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 [data-board] .colophon,[data-board] .recall-ban{display:none!important}
 
 /* step by step: emblems on the fifteen */

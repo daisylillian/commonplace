@@ -188,7 +188,7 @@ const D_FLY=[
  ["x.flower","Something pressed","Study five, then visit the fifteen: / a flower is pressed where the poems are seen."],
  ["x.seal","Something sealed","Down at the foot, where the threads are tied, / break the seal and look inside."],
  ["x.p16","Something missing","Fifteen poems stand in line; / the sixteenth slot is yours, not mine."],
- ["x.copy","Something numbered","Every copy has a number at the foot: / tap it, and see what your keeping has put."],
+ ["x.copy","Something numbered","Your own book is numbered by what you keep: / find the number, and tap it to peep."],
  ["x.night","A word said to the dark","Type the book’s own name in the air, / and night will fall for a moment there."],
  ["x.kiss","What Shelley asks","Type the thing the speaker begs at the end: / four letters, and crayon kisses descend."],
  ["x.swans","A pair for life","Type the birds that mate for life, / and watch two glide past the strife."],
@@ -266,8 +266,8 @@ ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("
 
 /* 6. the copy number in the colophon: a roman numeral for the lines kept */
 const dRoman=n=>{if(!n)return "nil";let s="";[[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]].forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});return s};
-function dCopyNo(){const c=$("#colophon .col-set");if(!c)return;let b=$("#d-copy");
-  if(!b){b=document.createElement("button");b.type="button";b.id="d-copy";b.className="d-copy";b.dataset.act="dCopy";c.append(" ",b)}
+function dCopyNo(){if(ROUTE.v!=="book")return;const c=$("#v-book .head .kick");if(!c)return;let b=$("#d-copy");
+  if(!b){b=document.createElement("button");b.type="button";b.id="d-copy";b.className="d-copy";b.dataset.act="dCopy";c.append(" · ",b)}
   const n=U.saved.length;b.textContent="Copy no. "+dRoman(n)+".";b.setAttribute("aria-label","Copy number "+dRoman(n))}
 ACT.dCopy=()=>{const n=U.saved.length;dEgg("x.copy");toast(n?`Copy no. ${dRoman(n)}: one for each of the ${n} line${n===1?"":"s"} you have kept. A commonplace book is numbered by what its owner keeps.`:"Copy no. nil: keep a line with ☞ and the number will change.")};
 dSeal();

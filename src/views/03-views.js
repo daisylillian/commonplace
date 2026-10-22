@@ -694,8 +694,9 @@ ACT.copyBook=()=>{
 
 /* ---------- classroom ---------- */
 /* boards in four groups; most follow the poem chosen at the top, so every board works for all fifteen */
-const BOARDS=[["donow","Do Now","Start"],["call","Cold call","Start"],["quote","Big quotation","Teach"],["explode","Explosion board","Teach"],["turn","The turn","Teach"],["method","Method card","Teach"],["pair","Pair board","Teach"],["unseen","Unseen poem","Teach"],["hinge","Hinge question","Check"],["debate","Debate line","Check"],["exit","Exit ticket","Check"],["timer","Timer","Time"]];
-const CLS_POEM=["donow","quote","explode","turn","hinge","debate","exit"];
+const BOARDS=[["donow","Do Now","Start"],["call","Cold call","Start"],["quote","Big quotation","Teach"],["explode","Explosion board","Teach"],["turn","The turn","Teach"],["method","Method card","Teach"],["pair","Pair board","Teach"],["model","Model paragraphs","Teach"],["essay","Model essays","Teach"],["unseen","Unseen poem","Teach"],["hinge","Hinge question","Check"],["debate","Debate line","Check"],["exit","Exit ticket","Check"],["timer","Timer","Time"]];
+const CLS_POEM=["donow","quote","explode","turn","hinge","debate","exit","model"];
+const CLS_LENS=[["m","Meaning"],["i","Imagery"],["f","Feeling"],["a","Writer’s aims"],["l","Link"]];
 const clsPoem=()=>POEM(V.clsP)||POEM(S.lastPoem)||POEM("wwtp");
 /* a Do Now for any poem: who and when, finish the line, the turn, the idea, and one line from another poem */
 function doNow(p){
@@ -717,17 +718,22 @@ VIEWS.classroom=()=>{
   else if(b==="quote"||b==="explode"){const M=P.page.moments,m=M.find(x=>x.id===V.clsQ)||M[0];
     const pick=`<div class="row cls-top"><select class="inp" id="cls-q" data-ch="clsQ" aria-label="Choose a quotation">${M.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.q)}</option>`).join("")}</select></div>`;
     body=b==="quote"?`${pick}<p class="bq">${esc(m.q).replace(/ \/ /g,"<br>")}</p><p class="cap">‘${esc(P.title)}’ · ${esc(P.poet)} · line${m.ln.length>1?"s":""} ${esc(m.l)}</p>${m.rv?`<details class="cls-rv"><summary>Two readings to argue about</summary><div class="side"><p>${esc(m.rv.a)}</p><p>${esc(m.rv.b)}</p></div></details>`:""}`:
-      `${pick}<div class="corner"><div class="c tl" title="Meaning">${IC.m}</div><div class="c tr" title="Imagery">${IC.i}</div><div class="cq">${esc(m.q).replace(/ \/ /g,"<br>")}</div><div class="c bl" title="Feeling">${IC.f}</div><div class="c br" title="Writer’s aims">${IC.a}</div><div class="chain">${IC.l} Link: whole poem · context · another poem</div></div><p class="cap">We are exploding the quote. ‘${esc(P.title)}’, line ${esc(m.l)}.</p>`}
+      `${pick}<div class="corner"><div class="c tl" title="Meaning">${IC.m}</div><div class="c tr" title="Imagery">${IC.i}</div><div class="cq">${esc(m.q).replace(/ \/ /g,"<br>")}</div><div class="c bl" title="Feeling">${IC.f}</div><div class="c br" title="Writer’s aims">${IC.a}</div><div class="chain">${IC.l} Link: whole poem · context · another poem</div></div><p class="cap">We are exploding the quote. ‘${esc(P.title)}’, line ${esc(m.l)}.</p>
+      <div class="row cls-lens"><span class="lab">Model notes</span>${CLS_LENS.map(([k,l])=>`<button type="button" class="chip" data-act="clsLens" data-k="${k}" aria-pressed="${!!(V.clsLens||{})[k]}">${l}</button>`).join("")}<button type="button" class="btn sm" data-act="clsLensAll">${CLS_LENS.every(([k])=>(V.clsLens||{})[k])?"Hide all five":"All five"}</button></div>
+      ${CLS_LENS.some(([k])=>(V.clsLens||{})[k])?`<div class="cls-notes">${CLS_LENS.filter(([k])=>(V.clsLens||{})[k]&&m.lens[k]).map(([k,l])=>`<div class="cn-${k}"><b>${IC[k]} ${l}</b><p>${esc(m.lens[k])}</p></div>`).join("")}</div>`:""}`}
   else if(b==="turn"){const p=P;body=`<p class="bt">‘${esc(p.title)}’: where does it turn?</p>${toneSVG(p)}<div class="tones">${p.page.turn.stanzas.map((s,i)=>`<div><b>${i+1}. ${esc(s.tone)}</b>${esc(s.time)}</div>`).join("")}</div>${turnSVG(p)}<ul style="font-size:1.2rem">${p.page.turn.turns.map(t=>`<li><b>Line ${t.line}</b>: ${esc(t.label)}</li>`).join("")}</ul>`}
   else if(b==="method")body=`<p class="bt">The Method</p><div class="pocket">${METHOD.map(m=>`<div><b>${m.n}</b><span>${esc(m.t)}</span><i>${esc(m.ask)}</i></div>`).join("")}</div><p class="rule">${esc(METHOD_RULE)}</p>`;
   else if(b==="pair"){const e=STRONG_PAIRS[V.clsPair]||STRONG_PAIRS[0];const A=POEM(e.a),B=POEM(e.b);
     body=`<div class="row cls-top"><select class="inp" id="cls-pair" data-ch="clsPair" aria-label="Choose a pair">${STRONG_PAIRS.map((x,i)=>`<option value="${i}"${i===V.clsPair?" selected":""}>P${POEM(x.a).n} ↔ P${POEM(x.b).n} · ${esc(x.idea)}</option>`).join("")}</select></div>
       <p class="bt">${esc(e.idea)}</p>${pairVenn(e.a,e.b)}<div class="side" style="font-size:1.15rem">${[A,B].map(p=>`<div><span class="mono">P${p.n} · ${esc(p.poet)}</span><b class="h3">${esc(p.title)}</b><p>${esc(p.idea)}</p><ul class="anch">${p.anchors.map(a=>`<li>“${esc(a[0])}”</li>`).join("")}</ul></div>`).join("")}</div><p class="cap">Productive difference: ${esc(e.diff)}</p>`}
   else if(b==="unseen"){const u=UNSEEN.find(x=>x.id===V.clsU)||UNSEEN[0],st=V.clsUs||0,F=u.first||[];
+    const S2=(()=>{const s=UNSEEN_SETS.find(z=>!z.pending&&(z.a===u.id||z.b===u.id));if(!s)return null;const o=UNSEEN.find(z=>z.id===(s.a===u.id?s.b:s.a));return o?{model:s.model,q272:s.q272,pb:o}:null})();
     body=`<div class="row cls-top"><select class="inp" id="cls-u" data-ch="clsU" aria-label="Choose an unseen poem">${UNSEEN.map(x=>`<option value="${x.id}"${x.id===u.id?" selected":""}>${esc(x.title)} · ${esc(x.poet)}</option>`).join("")}</select></div>
       <div class="cls-un"><div class="cls-un-poem"><p class="bt">${esc(u.title)}</p><p class="cap">${esc(u.poet)}</p>${u.stanzas.map(z=>`<p class="cls-st">${z.map(esc).join("<br>")}</p>`).join("")}</div>
       <div class="cls-un-steps"><p class="kick">The Method, one step at a time</p><ol class="dn">${F.slice(0,st).map(f=>{const M=METHOD.find(m=>m.n===f.s)||{};return `<li><span><b>${esc(M.t||"Step "+f.s)}</b> ${esc(f.ask)}</span>${V.clsUa?`<span class="a">${esc(f.ans)}</span>`:""}</li>`}).join("")}</ol>
-      <div class="row">${st<F.length?`<button type="button" class="btn pri" data-act="clsUNext">${st?"Next step":"Begin: step 1"}</button>`:`<span class="note">All six steps done. Now write the first sentence of a 27.1 answer.</span>`}${st?`<button type="button" class="btn" data-act="clsUA">${V.clsUa?"Hide model answers":"Show model answers"}</button>`:""}</div></div></div>`}
+      <div class="row">${st<F.length?`<button type="button" class="btn pri" data-act="clsUNext">${st?"Next step":"Begin: step 1"}</button>`:`<span class="note">All six steps done. Now write the first sentence of a 27.1 answer.</span>`}${st?`<button type="button" class="btn" data-act="clsUA">${V.clsUa?"Hide model answers":"Show model answers"}</button>`:""}${(u.models||[]).length?`<button type="button" class="btn" data-act="clsUM">${V.clsUm?"Hide the model 27.1 paragraphs":"Model 27.1 paragraphs"}</button>`:""}${S2&&S2.model?`<button type="button" class="btn" data-act="clsU2">${V.clsU2?"Hide the 27.2 model":"Model 27.2 comparison"}</button>`:""}</div>
+      ${V.clsUm?`<div class="cls-um">${u.models.map(x=>`<div><b>${esc(x.level)}${x.word?" · "+esc(x.word):""}</b><p>${esc(x.text)}</p></div>`).join("")}</div>`:""}
+      ${V.clsU2&&S2&&S2.model?`<div class="cls-um"><div><b>27.2 · ‘${esc(u.title)}’ and ‘${esc(S2.pb.title)}’</b>${S2.q272?`<p class="note">${esc(S2.q272)}</p>`:""}<p>${esc(S2.model)}</p></div></div>`:""}</div></div>`}
   else if(b==="hinge"){const C=P.page.check;const i=(V.clsH||0)%Math.max(1,C.length),c=C[i];
     body=c?`<p class="kick">Hinge question ${i+1} of ${C.length} · ‘${esc(P.title)}’</p><p class="bt">${esc(c.q)}</p><ol class="cls-hinge" type="A">${c.o.map((o,j)=>`<li class="${V.clsHa&&j===c.a?"right":""}"><b>${"ABCD"[j]}</b><span>${esc(o)}</span></li>`).join("")}</ol>
       <p class="note">Everyone shows a letter on their fingers or whiteboard at once. Then reveal.</p>
@@ -743,17 +749,34 @@ VIEWS.classroom=()=>{
       ${W.frame?`<p class="cls-frame">Or finish this sentence: <i>${esc(W.frame)}</i></p>`:""}
       <div class="row"><button type="button" class="btn" data-act="clsXA">${V.clsXa?"Hide a model":"Show a model"}</button></div>
       ${V.clsXa?`<div class="cls-why"><p><b>3:</b> ${P.page.turn.stanzas.map(s=>esc(s.tone)).slice(0,3).join(", ")}</p><p><b>2:</b> ${P.page.moments.filter(m=>m.must).slice(0,2).map(m=>`‘${esc(m.q)}’${m.k?` (zoom: ‘${esc(m.k)}’)`:""}`).join("; ")}</p><p><b>1:</b> ${esc(P.stretch||"Your own question.")}</p></div>`:""}`}
+  else if(b==="model"){const Wr=P.page.write,M=Wr.models,k=Math.min(V.clsMk||0,Math.max(0,M.length-1)),x=M[k];
+    body=x?`<p class="kick">Model paragraphs · ‘${esc(P.title)}’</p><p class="cls-mq">${esc(Wr.q)}</p>
+      <div class="row">${M.map((y,j)=>`<button type="button" class="chip" data-act="clsMk" data-v="${j}" aria-pressed="${j===k}">Model ${y.k}</button>`).join("")}<button type="button" class="btn sm" data-act="clsMg">${V.clsMg?"Hide the grade":"Reveal the grade"}</button><button type="button" class="btn sm" data-act="clsMl">${V.clsMl?"Hide the labels":"Show what each sentence does"}</button></div>
+      <div class="cls-model${V.clsMl?" ann":""}">${x.parts.map(pt=>`<p>${pt.s.map(z=>`<span class="sn">${esc(z[0])}${z[1]?`<span class="tag">${esc(z[1])}</span>`:""}</span>`).join(" ")}</p>`).join("")}</div>
+      ${V.clsMg?`<p class="cls-why"><b>${esc(x.level)}${x.word?" · "+esc(x.word):""}</b>${k===0&&Wr.fix?`<br>To lift it: ${esc(Wr.fix)}`:""}</p>`:`<p class="note">Guess the grade first: what makes you think so? Then reveal.</p>`}`:`<p class="note">No model paragraphs for this poem yet.</p>`}
+  else if(b==="essay"){const k=Math.min(V.clsEg||0,MODELS_B.length-1),m=MODELS_B[k],a=xAnnotate(m.text);
+    body=`<p class="kick">Model essays · Section B · teacher-written</p><p class="cls-mq">${esc(m.q.replace(/\s*\([^)]*\)$/,""))}</p>
+      <div class="row">${MODELS_B.map((y,j)=>`<button type="button" class="chip" data-act="clsEg" data-v="${j}" aria-pressed="${j===k}">${V.clsEh?"Essay "+"ABCD"[j]:"Grade "+esc(y.g)}</button>`).join("")}<button type="button" class="btn sm" data-act="clsEh">${V.clsEh?"Show the grades":"Hide the grades"}</button></div>
+      <div class="row">${["AO1","AO2","AO3","CMP"].map(t=>`<button type="button" class="tog x-tg" data-t="${t}" data-act="xAo" data-k="${t}" aria-pressed="${!!V.xAo[t]}">${X_AO_NAME[t]}${a.counts[t]?` <b>${a.counts[t]}</b>`:""}</button>`).join("")}</div>
+      <article class="model x-model cls-essay">${a.html}</article>
+      <div class="row"><button type="button" class="btn" data-act="clsEl">${V.clsEl?"Hide":"What would lift it?"}</button></div>${V.clsEl?`<p class="cls-why"><b>Grade ${esc(m.g)}</b><br>${esc(m.lift)}</p>`:""}
+      <p class="note">${esc(MODELS_NOTE)}</p>`}
   else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsT" data-v="${m}" aria-pressed="${V.clsT===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsT||10,"",true)}</div><p class="note">7 plan and 26 write for 27.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
   const groups=[...new Set(BOARDS.map(x=>x[2]||"More"))];
   return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
      <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button></div></header>
    <div class="cls"><nav aria-label="Boards" class="cls-nav">${groups.map(g=>`<p class="cls-g">${esc(g)}</p>${BOARDS.filter(x=>(x[2]||"More")===g).map(([k,l])=>`<button type="button" data-act="clsB" data-v="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}`).join("")}</nav><div class="board" id="board">${poemPick}${body}</div></div>`;
 };
-CH.clsP=t=>{V.clsP=t.value;V.clsQ=null;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;S.lastPoem=t.value;save();rerender();const s=$("#cls-p");s&&s.focus()};
-CH.clsU=t=>{V.clsU=t.value;V.clsUs=0;V.clsUa=false;rerender()};
+CH.clsP=t=>{V.clsP=t.value;V.clsQ=null;V.clsLens={};V.clsMk=0;V.clsMg=false;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;S.lastPoem=t.value;save();rerender();const s=$("#cls-p");s&&s.focus()};
+CH.clsU=t=>{V.clsU=t.value;V.clsUs=0;V.clsUa=false;V.clsUm=false;rerender()};
+ACT.clsUM=()=>{V.clsUm=!V.clsUm;rerender()};ACT.clsU2=()=>{V.clsU2=!V.clsU2;rerender()};
+ACT.clsEg=b=>{V.clsEg=+b.dataset.v;V.clsEl=false;rerender()};ACT.clsEh=()=>{V.clsEh=!V.clsEh;rerender()};ACT.clsEl=()=>{V.clsEl=!V.clsEl;rerender()};
+ACT.clsLens=b=>{V.clsLens=V.clsLens||{};V.clsLens[b.dataset.k]=!V.clsLens[b.dataset.k];rerender()};
+ACT.clsLensAll=()=>{const all=CLS_LENS.every(([k])=>(V.clsLens||{})[k]);V.clsLens={};if(!all)CLS_LENS.forEach(([k])=>V.clsLens[k]=true);rerender()};
 ACT.clsUNext=()=>{V.clsUs=(V.clsUs||0)+1;rerender()};ACT.clsUA=()=>{V.clsUa=!V.clsUa;rerender()};
 ACT.clsHA=()=>{V.clsHa=!V.clsHa;rerender()};ACT.clsHN=()=>{V.clsH=(V.clsH||0)+1;V.clsHa=false;rerender()};
-ACT.clsDA=()=>{V.clsDa=!V.clsDa;rerender()};ACT.clsXA=()=>{V.clsXa=!V.clsXa;rerender()};
+ACT.clsDA=()=>{V.clsDa=!V.clsDa;rerender()};
+ACT.clsMk=b=>{V.clsMk=+b.dataset.v;V.clsMg=false;rerender()};ACT.clsMg=()=>{V.clsMg=!V.clsMg;rerender()};ACT.clsMl=()=>{V.clsMl=!V.clsMl;rerender()};ACT.clsXA=()=>{V.clsXa=!V.clsXa;rerender()};
 IN.clsLine=t=>{V.clsLine=+t.value};
 ACT.clsB=b=>{V.cls=b.dataset.v;rerender()};
 CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsPair=t=>{V.clsPair=+t.value;rerender()};

@@ -291,3 +291,37 @@ body{transition:filter 1.2s}
 .rp-t[aria-pressed="true"]{border-color:var(--rose)}
 .rp-t[aria-pressed="true"]::after{content:"✓";position:absolute;inset:-6px -4px auto auto;font-family:var(--f-hand);font-size:1.5rem;color:var(--rose);line-height:1}
 .al-plink{margin-top:10px}
+
+/* Classroom: model notes, model paragraphs, unseen models */
+.cls-lens{align-items:center}
+.cls-lens .lab{font-style:italic;color:var(--ink-3);margin-right:4px}
+.cls-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cls-notes>div{border-left:4px solid var(--ink-3);padding:6px 14px;font-size:clamp(1.05rem,1.7vw,1.35rem);animation:al-rise .35s ease both}
+.cls-notes p{margin:4px 0 0}
+.cls-notes .cn-m{border-color:var(--l-m)} .cls-notes .cn-i{border-color:var(--l-i)} .cls-notes .cn-f{border-color:var(--l-f)} .cls-notes .cn-a{border-color:var(--l-a)} .cls-notes .cn-l{border-color:var(--l-l)}
+.cls-mq{font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.2;margin:0}
+.cls-model{font-family:var(--f-display);font-size:clamp(1.15rem,2.1vw,1.7rem);line-height:1.45;display:grid;gap:12px}
+.cls-model p{margin:0}
+.cls-model.ann .sn{background:var(--mark-bg);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cls-model.ann .sn .tag{display:inline;margin-left:6px;font-size:.62rem;vertical-align:.3em}
+.cls-um{display:grid;gap:14px}
+.cls-um>div{border-left:3px solid var(--cornflower);padding:6px 14px;font-size:clamp(1.05rem,1.7vw,1.3rem)}
+.cls-um p{margin:4px 0 0}
+@keyframes al-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+:root[data-calm] .cls-notes>div{animation:none}
+@media (prefers-reduced-motion:reduce){.cls-notes>div{animation:none}}
+.cls-notes b{display:flex;align-items:center;gap:8px}
+.cls-notes b svg{width:1.3em;height:1.3em;flex:none}
+.cls-notes .cn-m svg{color:var(--l-m)} .cls-notes .cn-i svg{color:var(--l-i)} .cls-notes .cn-f svg{color:var(--l-f)} .cls-notes .cn-a svg{color:var(--l-a)} .cls-notes .cn-l svg{color:var(--l-l)}
+.cls-essay{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.55;max-width:none}
+.cls-essay p{margin:0 0 .8em}
+
+/* Guess the grade */
+.gg-q{font-style:italic;color:var(--ink-2);padding-right:70px;margin:0}
+.gg-para{font-family:var(--f-display);font-size:clamp(1.08rem,1.9vw,1.3rem);line-height:1.5;border-left:3px solid var(--rule);padding:4px 0 4px 16px}
+.gg-para p{margin:0}
+.gg-para.ann .sn{background:var(--mark-bg);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gg-para.ann .sn .tag{display:inline;margin-left:6px;font-size:.6rem;vertical-align:.3em}
+.gg-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gg-opts .al-opt{text-align:center}
+.gg-pg{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}.gg-ln{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-linecap:round}.gg-ring,.gg-n{fill:none;stroke:var(--rose);stroke-width:2;stroke-linecap:round}

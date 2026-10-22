@@ -118,6 +118,25 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "model answers on the board, and guess the grade"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "classroom"; }); await page.waitForTimeout(200);
+    await page.click('[data-act="clsB"][data-v="explode"]');
+    await page.click('[data-act="clsLensAll"]');
+    ok(await page.$$eval(".cls-notes > div", d => d.length) === 5, "the explosion board shows all five model notes");
+    await page.click('[data-act="clsB"][data-v="model"]');
+    await page.click('[data-act="clsMl"]');
+    ok(!!(await page.$(".cls-model.ann .tag")), "model paragraphs label each sentence");
+    await page.click('[data-act="clsB"][data-v="essay"]');
+    ok(!!(await page.$(".cls-essay .x-s")), "the model essays board shows a full answer");
+    await page.evaluate(() => { location.hash = "play.grade"; }); await page.waitForTimeout(200);
+    await page.click(".gg-opts .al-opt");
+    ok(await until(page, () => !!document.querySelector(".al-why")), "a guess reveals the grade");
+    await page.click('[data-act="ggNext"]');
+    ok((await page.textContent(".al-c-k")).includes("Paragraph 2"), "Next paragraph moves on");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "unseen on a phone"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "unseen"; }); await page.waitForTimeout(200);

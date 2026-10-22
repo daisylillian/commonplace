@@ -39,7 +39,7 @@ function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
 function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return whoPiece()+cardPiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
+  return whoPiece()+cardPiece()+gradePiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
@@ -370,3 +370,31 @@ ACT.rpTick=b=>{const R0=alRp(),k=b.dataset.k;if(R0.done[k])delete R0.done[k];els
 SECTION.planner="exam";TABOF.planner="exam";
 {const _s=VIEWS.soon;VIEWS.soon=(a,b)=>_s(a,b).replace("</header>",`</header><p class="al-plink"><button type="button" class="btn sm" data-go="planner">More than a week to go? Make a revision plan</button></p>`)}
 {const _e=VIEWS.exam;if(_e)VIEWS.exam=(a,b)=>_e(a,b).replace("</header>",`</header><p class="al-plink"><button type="button" class="btn sm pri" data-go="planner">Make a revision plan to the exam</button></p>`)}
+
+/* ---------- Guess the grade: one model paragraph, three grades to choose from ---------- */
+const AL_GG_N=8;
+/* plain-English tells: teaching heuristics drawn from these models, not AQA descriptors */
+const AL_GG_TELL={"4":"One point at a time, a quotation, and what it ‘shows’.","6":"Zooms in on a word and explores its effect, with the poems linked.","8":"An argument about the whole poem, weighing what a choice might mean."};
+function ggDeal(){const ps=shuffle(POEMS.filter(p=>(p.page.write.models||[]).length>1)).slice(0,AL_GG_N);
+  return {r:ps.map(p=>{const M=p.page.write.models,j=Math.floor(Math.random()*M.length);return {p:p.id,j}}),i:0,pick:null,sc:0,ann:false}}
+function ggView(){const G=V.gg||(V.gg=ggDeal());const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
+  const head=`<header class="head"><p class="kick">Be the examiner</p><h2 class="h2">Guess the grade</h2><p class="lede">${AL_GG_N} model paragraphs from across the anthology, each written at grade 4, 6 or 8. Read one, decide, then see what gave it away.</p></header>`;
+  if(G.i>=G.r.length){const P=dPlay(),best=+P.grade||0;if(G.sc>best){P.grade=G.sc;save()}
+    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" An examiner’s eye.":G.sc>=5?" A sharp marker.":" Try again: look for what each sentence does."}</p><div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
+  const R=G.r[G.i],p=POEM(R.p),M=p.page.write.models,x=M[R.j],g=String(x.level).replace(/\D/g,""),gs=M.map(m=>String(m.level).replace(/\D/g,""));
+  const done=G.pick!=null,ann=done&&G.ann;
+  return back+head+`<div class="al-claim gg"><span class="qc-emb" aria-hidden="true">${emb(p.id)}</span><p class="al-c-k">Paragraph ${G.i+1} of ${G.r.length} · ‘${esc(p.title)}’ · score ${G.sc}</p>
+    <p class="gg-q">${esc(p.page.write.q)}</p>
+    <div class="gg-para model${ann?" ann":""}">${x.parts.map(pt=>`<p>${pt.s.map(z=>`<span class="sn">${esc(z[0])}${z[1]?`<span class="tag">${esc(z[1])}</span>`:""}</span>`).join(" ")}</p>`).join("")}</div>
+    <div class="gg-opts">${gs.map(v=>`<button type="button" class="al-opt${done&&v===g?" right":done&&v===G.pick?" wrong":""}" data-act="ggPick" data-v="${v}"${done?" disabled":""}><b>Grade ${v}</b></button>`).join("")}</div>
+    ${done?`<div class="al-why"><p><b>${G.pick===g?"Yes":"Not quite"}: grade ${g}${x.word?", "+esc(x.word):""}.</b> ${esc(AL_GG_TELL[g]||"")}</p>
+      <div class="row"><button type="button" class="btn sm" data-act="ggAnn">${G.ann?"Hide the labels":"Show what each sentence does"}</button><button type="button" class="btn sm pri" data-act="ggNext">${G.i+1<G.r.length?"Next paragraph":"See your score"}</button></div></div>`:`<p class="note">Read it as an examiner would: what does each sentence do?</p>`}
+  </div><p class="note">The grade labels describe the quality of writing in these teacher-written models, not a guaranteed mark. The tells are rules of thumb.</p>`}
+ACT.ggPick=b=>{const G=V.gg;if(G.pick!=null)return;const R=G.r[G.i],x=POEM(R.p).page.write.models[R.j];G.pick=b.dataset.v;if(G.pick===String(x.level).replace(/\D/g,""))G.sc++;rerender()};
+ACT.ggAnn=()=>{V.gg.ann=!V.gg.ann;rerender()};
+ACT.ggNext=()=>{const G=V.gg;G.i++;G.pick=null;G.ann=false;rerender()};
+ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
+{const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="grade"?ggView():_p(a,b)}
+function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
+  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="gg-pg" d="M24 8H112V64H24Z"/><path class="gg-ln" d="M34 22H100M34 32H96M34 42H102M34 52H80"/><path class="gg-ring" d="M120 22c14-6 30 4 26 18-4 14-24 16-32 6-6-8-2-20 8-24"/><path class="gg-n" d="M128 30v14M136 30v14M128 38h10"/></svg></span>
+  <h3 class="h3">Guess the grade</h3><p>Be the examiner: a model paragraph, three grades, one red pen.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}

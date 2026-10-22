@@ -45,6 +45,11 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 
 - Next: Daisy reads the rival readings and the Weigh claims for tone (121 readings, 30 claims, 30 clinic sentences, all checked against the text but not yet read by a teacher).
 
+## Phase 1g: seventh pass (Daisy, 22 Oct)
+- ✓ Model answers in Classroom: the explosion board reveals the five model notes lens by lens · ✓ a Model paragraphs board (Models A to C for any poem: guess the grade, reveal it, label what each sentence does) · ✓ a Model essays board (the four Section B answers with AO highlights and what would lift each) · ✓ the unseen board shows the 27.1 model paragraphs and the 27.2 comparison model
+- ✓ Guess the grade on Play (`play.grade`): eight model paragraphs from across the anthology, best score kept
+- Ideas for later: a ‘spot the upgrade’ game (which sentence lifts a 4 to a 6); a printable model-paragraph sheet for a lesson.
+
 ## Phase 2
 - Audio: Hear it for every poem with a slower, stanza-at-a-time mode.
 - A comparison builder: pick two poems, get a scaffold that grows by Show level.

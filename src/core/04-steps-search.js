@@ -1,10 +1,13 @@
 /* =====================================================================
    STEP BY STEP
-   A calmer route through Paper 2 poetry for pupils working towards a 4,
-   and for pupils with SEND or EAL. Five steps. Every section is tagged
-   Must know (m), Useful (u) or Stretch (x) and follows Show in the bar,
-   so there is no separate aim setting. Plain-English versions are written
-   for this route; quotations come from the poem records above.
+   A calmer route through Paper 2 poetry for pupils working towards a 4.
+   Pupils pick one anthology poem (or one unseen pair) and take it through
+   five short steps, one job each: Meet it, Feel it, Three lines, Write,
+   Compare. Each page: read, a quick check, one sentence, three ticks; the
+   extras are folded away. Progress is per poem, in U.sbs.ck[key][step];
+   sentences in U.sbs.p[key]. The earlier shape (U.sbs.chk, U.sbs.read,
+   U.sbs.write) is left untouched, so old saved work still reads.
+   Quotations come from the poem records, or are whole lines of the text.
    ===================================================================== */
 
 /* ---------- step 1 · the fifteen in plain English (start → end feeling) ---------- */
@@ -27,14 +30,6 @@ const SB_PLAIN={
 };
 const SB_FOUR=[["Who is speaking?","The speaker is …"],["Who to, and what is happening?","The speaker is talking to … about … ."],["How does it end?","By the end, the speaker feels … ."],["Which poem goes with it?","It pairs well with … because both … ."]];
 const SB_HEADS={I:"Wanting someone, and being close to them.",D:"Being apart, losing someone, or a love ending.",P:"Who is in control in a relationship, and who is free.",F:"Parents, children and grandparents, and who we become.",M:"Remembering the past, and how people change."};
-const SB_PAIRS=[
- {a:"wwtp",b:"nt",both:"A love that ended, and still hurts years later.",diff:"Byron is still grieving in silence. Hardy has turned bitter: he decides that love lies."},
- {a:"lp",b:"s29",both:"Desire, told through nature.",diff:"Shelley tries to persuade someone else. Barrett Browning corrects her own thoughts and asks for the real man instead."},
- {a:"porph",b:"fb",both:"A man who wants to own a woman. We never hear her side.",diff:"Porphyria is killed. The farmer’s bride is trapped in her marriage."},
- {a:"wa",b:"mad",both:"A parent and child moving apart.",diff:"In ‘Walking Away’ the parent lets go. In ‘Mother, any distance’ the child tests how far he can go."},
- {a:"er",b:"cmg",both:"Love for an older family member.",diff:"Causley pictures his parents as perfect, like a dream. Waterhouse gets to know his grandfather by touch."},
- {a:"nt",b:"ws",both:"A couple in trouble, out in nature.",diff:"Hardy’s love dies and stays dead. Sheers’ couple come back together."}
-];
 const SB_WHY=[
  ["wwtp","Sorrow at the goodbye","Trapped in grief","At line 25 we learn the love was secret, so he can never grieve in public. The grief has nowhere to go."],
  ["fol","The boy follows his father","The father follows him","‘But today’: the father has grown old, and the roles have swapped."],
@@ -62,16 +57,16 @@ const SB_Q={
  ss:{i:2,mean:"His love is worth more than anything in the shop.",w:"priceless",d:"so valuable that no price is enough",gap:"priceless"},
  cmg:{i:2,mean:"The climb ends at his heart: what the grandchild finds is his love and kindness.",w:"heart",d:"also means kindness and love",gap:"heart"}
 };
-const SB_HOW5=[["Say it","Read it aloud three times. Use Hear it."],["Mean it","Say it in plain English."],["See it","Picture it. What do you see?"],["Place it","Which poem? The start, the middle or the end?"],["Use it","Write one sentence about it."]];
-const SB_WW=[
- {p:"wwtp",q:"Pale grew thy cheek and cold, / Colder thy kiss;",w:"Colder",why:"‘Colder’ is stronger than ‘cold’: the kiss, which should show love, is the coldest thing of all. She seems almost lifeless."},
- {p:"wwtp",q:"Thy vows are all broken,",w:"all",why:"‘all’ leaves no exceptions: he blames her for breaking every promise, so his sorrow turns into accusation."},
- {p:"wwtp",q:"A knell in mine ear;",w:"knell",why:"A ‘knell’ is a funeral bell, so hearing her name feels like a death he is not allowed to mourn."},
- {p:"mad",q:"Anchor. Kite.",w:"Kite",why:"A kite flies high but is still tied to the ground: he wants freedom, but the bond with his mother still holds."},
- {p:"fol",q:"But today",w:"today",why:"‘today’ moves the poem from memory to now: the old admiration meets a new problem."}
-];
 
-/* ---------- step 3 · read it three times ---------- */
+const SB_FEEL=[
+ ["happy",[["joyful","full of happiness"],["content","calm and satisfied"],["elated","extremely happy and excited"]]],
+ ["sad",[["mournful","full of grief"],["regretful","wishing something had not happened"],["wistful","sadly longing for something in the past"]]],
+ ["angry",[["bitter","still hurt and angry, for a long time"],["resentful","angry about being treated unfairly"],["accusing","blaming someone"]]],
+ ["worried",[["uneasy","feeling that something is wrong"],["anxious","very worried"],["uncertain","not sure"]]],
+ ["loving",[["tender","gentle and caring"],["devoted","loving with complete loyalty"],["admiring","looking up to someone"]]],
+ ["lonely",[["isolated","cut off from other people"],["abandoned","left alone by someone"],["yearning","wanting someone or something very much"]]]
+];
+/* ---------- plain English, stanza by stanza, for the poems that have it ---------- */
 const SB_READ={
  wwtp:{n:"‘When We Two Parted’",by:"Lord Byron",
   stz:["When they said goodbye, they were silent and crying. Her face and her kiss were cold. He felt that the goodbye warned him about the sadness he feels now.",
@@ -114,56 +109,11 @@ const SB_READ={
    {r:"Ending",l:16,q:"Is come, my love is come to me.",ask:"Why does the poem end like this?",st:["The ending repeats ___, which shows ___."],m:"The ending repeats the last words of stanza 1, which shows that she is certain: her love has really come."}],
   open:"Line 15, ‘the birthday of my life’, shows that the title is a metaphor: love makes her feel as if her life has just begun."}
 };
-const SB_FEEL=[
- ["happy",[["joyful","full of happiness"],["content","calm and satisfied"],["elated","extremely happy and excited"]]],
- ["sad",[["mournful","full of grief"],["regretful","wishing something had not happened"],["wistful","sadly longing for something in the past"]]],
- ["angry",[["bitter","still hurt and angry, for a long time"],["resentful","angry about being treated unfairly"],["accusing","blaming someone"]]],
- ["worried",[["uneasy","feeling that something is wrong"],["anxious","very worried"],["uncertain","not sure"]]],
- ["loving",[["tender","gentle and caring"],["devoted","loving with complete loyalty"],["admiring","looking up to someone"]]],
- ["lonely",[["isolated","cut off from other people"],["abandoned","left alone by someone"],["yearning","wanting someone or something very much"]]]
-];
 
-/* ---------- step 4 · write ---------- */
-const SB_JOBS=[
- {k:"p",n:"Point",ao:"AO1",d:"Answer the question in one sentence.",st:["The poet presents ___ as ___.","At the start of the poem, ___."]},
- {k:"e",n:"Evidence",ao:"AO1",d:"Give a short quotation, or describe the moment.",st:["This is clear when the speaker says ‘___’.","For example, in the last stanza, ___."]},
- {k:"x",n:"Explain",ao:"AO2",d:"Say what one word or image suggests, and why.",st:["The word ‘___’ suggests ___ because ___.","The image of ___ makes the speaker seem ___."]},
- {k:"l",n:"Link",ao:"AO1",d:"Link to another part of the poem. In Section B, link to the other poem.",st:["Later in the poem, ___.","This links to the ending, where ___."]}
-];
-const SB_DEVJOB={k:"d",n:"Develop",ao:"AO2",d:"Towards a 5: say why it matters.",st:["This matters because ___.","This is important at the end because ___."]};
-const SB_PARA=[
- {id:"wwtp",n:"When We Two Parted",q:"How does Byron present the speaker’s feelings about the end of the relationship?",
-  s:["Byron presents the speaker as still grieving, years after the relationship ended.","He says, ‘In silence I grieve’.","The word ‘silence’ suggests that he cannot tell anyone how he feels, because the relationship was a secret.","This links to the last line, ‘With silence and tears’, which shows that his grief has not moved on."],
-  dev:"This matters because a secret love cannot be mourned in public, so his grief has nowhere to go."},
- {id:"voice",n:"The Voice",q:"In ‘The Voice’, how does the poet present the speaker’s feelings about the woman he has lost?",
-  s:["Hardy presents the speaker as longing to hear the woman again.","He repeats, ‘how you call to me, call to me’.","The repetition sounds like an echo, which suggests that her voice is fading but he still wants to hear it.","Later, he wonders if it is ‘only the breeze’, so his hope starts to turn into doubt."],
-  dev:"This matters because the poem never tells us whether the voice is real, so we share his uncertainty."},
- {id:"birthday",n:"A Birthday",q:"In ‘A Birthday’, how does the poet present the speaker’s happiness?",
-  s:["Rossetti presents the speaker’s happiness as too big to describe.","She says her heart is ‘gladder than all these’.","The word ‘gladder’ suggests that none of her lovely comparisons is enough, because her joy is greater than all of them.","This links to the second stanza, where she gives orders for a grand celebration, so her joy becomes public."],
-  dev:"This matters because the title becomes a metaphor: love makes her feel as if her life has just begun."}
-];
-const SB_ROUNDS=[["See it","Read the model aloud. Notice the job each sentence does.",[0,0,0,0]],["Finish it","Three jobs are done. You write the last one.",[0,0,0,1]],["Build it","You have the point and the evidence. Explain it, then link it.",[0,0,1,1]],["Own it","Only the question is left. Write all four jobs yourself.",[1,1,1,1]]];
-const SB_BEC=[
- {good:"Byron calls her name ‘A knell’, which suggests that hearing it feels like a funeral, because their love has died.",bad:"Byron uses the word ‘knell’, which is a metaphor.",why:"It says what ‘knell’ suggests, and why. Naming the metaphor is not enough."},
- {good:"The ending repeats line 2, which shows that years have passed but the speaker’s grief has not changed.",bad:"The poem has a cyclical structure because the ending repeats the start.",why:"Both notice the repetition, but only one says what it shows."},
- {good:"The simile ‘like a singing bird’ suggests that her joy is natural and full of life.",bad:"Rossetti uses lots of similes to show that she is happy.",why:"It picks one simile and explains it."}
-];
-const SB_LADDERS=[
- {n:"Grief",r:[["Everyday","He is sad because they broke up."],["More precise","He is still mourning the relationship, years later."],["Analytical","Byron presents the speaker’s grief as trapped, because a secret love cannot be mourned in public."]]},
- {n:"Joy",r:[["Everyday","She is really happy."],["More precise","She is overjoyed that her love has come to her."],["Analytical","Rossetti presents love as a rebirth: it is ‘the birthday of my life’."]]}
-];
 const SB_VERBS=[["presents","shows someone or something in a certain way","Byron presents the speaker as heartbroken."],["suggests","hints at a meaning","The word ‘knell’ suggests death."],["shows","makes something clear","The last line shows that nothing has changed."],["implies","suggests without saying it directly","‘Colder thy kiss’ implies that her love has gone."],["emphasises","makes something stand out","The repetition emphasises how much he misses her."],["contrasts","shows a difference","Sheers contrasts the storm with the calm swans."]];
-const SB_DEVICES=["repetition","simile","cyclical structure","metaphor"];
-
-/* ---------- step 5 · the exam ---------- */
-const SB_DECODE={
- B:{n:"Section B",src:"AQA, June 2024",parts:[["Compare","Compare","Write about how the two poems are similar and different."],["how poets present","Writer’s choices","Explain what the poets do: words, images, shape. (AO2)"],["powerful feelings about love","Focus","This is the focus. Use these words in every paragraph."],["in ‘Neutral Tones’","The printed poem","This poem is printed on the paper. Start with it."],["and in one other poem from ‘Love and relationships’.","Your choice","Choose a poem that fits the focus and that you know well. You write about it from memory."]]},
- C1:{n:"27.1",src:"practice question",parts:[["In ‘The Voice’,","One poem","You have not seen it before. Read it calmly, more than once."],["how does the poet present","Writer’s choices","Explain the poet’s choices: words, images, changes."],["the speaker’s feelings","Focus","How does the speaker feel? Does the feeling change?"],["about the woman he has lost?","About what","Keep every paragraph about this. No context: Section C has no marks for it."]]},
- C2:{n:"27.2",src:"practice question",parts:[["In both ‘The Voice’ and ‘A Birthday’","Both poems","Write about both poems in every paragraph."],["the speakers describe strong feelings about love.","Given to you","The question gives you the idea. Don’t explain it again."],["What are the similarities and/or differences","Compare","Similar, different, or both: all of these are fine."],["between the methods the poets use","Methods only","Talk about the poets’ choices: words, images, shape. (AO2 only)"],["to present these feelings?","Effect","Say what each method shows about the feelings."]]}
-};
 const SB_SHAPE=[
  {n:"Section B",m:EXAM.B.mins,b:[["Plan",4,"Underline the focus. Choose poem B. Pick two or three lines from each poem."],["Poem A",12,"Two paragraphs, four jobs each."],["Poem B",12,"Two paragraphs. Start with ‘Similarly,’ or ‘In contrast,’."],["Both",11,"One paragraph: one way they are similar, one way they differ."],["Check",3,"Focus words? Both poems? ‘Because’?"]]},
- {n:"27.1",m:EXAM.C1.mins,b:[["Plan",7,"Read it three times (Step 3)."],["Opening",9,"Your first sentence answers the question. Then the opening lines."],["The change",9,"Where the feeling changes, and why."],["Ending",8,"How it ends, and what that shows."],["Check",2,"Question? Evidence? Explained?"]]},
+ {n:"27.1",m:EXAM.C1.mins,b:[["Plan",7,"Read it three times: what happens, how it feels, three lines."],["Opening",9,"Your first sentence answers the question. Then the opening lines."],["The change",9,"Where the feeling changes, and why."],["Ending",8,"How it ends, and what that shows."],["Check",2,"Question? Evidence? Explained?"]]},
  {n:"27.2",m:EXAM.C2.mins,b:[["Read B",3,"Read the 27.2 question first. What is poem B’s attitude?"],["Compare",7,"One or two comparisons. Both poems in each, one method each."]]}
 ];
 const SB_STUCK=[
@@ -174,7 +124,6 @@ const SB_STUCK=[
  ["I can’t choose a poem for Section B.","Choose the one where you know two or three lines that fit the focus, not just your favourite."],
  ["I’m running out of time on 27.2.","One comparison is enough to start: both poems, one method each, one comparison word."]
 ];
-const SB_HABITS=["Answer the exact question in your first sentence.","Use short quotations: two or three words are enough.","Explain with ‘which suggests…’ or ‘because…’.","Write about the start and the end of the poem.","In Section B, write about both poems, and use a comparison word.","In Section C, leave context out.","Say ‘the speaker’, not ‘the poet’, when you mean the voice in the poem."];
 const SB_CMP={
  nt:"Both Byron and Hardy present a break-up that still hurts years later, but Byron’s speaker is still grieving in ‘silence’, whereas Hardy’s has decided that ‘love deceives’.",
  ws:"Both poems begin in silence, but while Byron’s speaker stays trapped in it, the couple in ‘Winter Swans’ end with their hands joined like ‘a pair of wings’.",
@@ -182,78 +131,91 @@ const SB_CMP={
 };
 const SB_CONN=["Both","Similarly,","whereas","In contrast,","However,"];
 
-/* ---------- the five steps ---------- */
+/* ---------- the five steps: the same five jobs for any poem ---------- */
+/* h: the job on an anthology poem; hu: the job on an unseen pair. short / shortU: "In short", three lines each. */
 const SB_PAGES=[
- {id:"poems",n:1,t:"Poems",h:"Know the fifteen poems",ao:["AO1"],goal:"You can say what each poem is about in one sentence, and how it ends.",
-  short:["There are fifteen poems.","For each one, know who speaks, what happens and how it ends.","That is enough to start."],
-  chk:["I can say what each poem is about in one sentence.","I can say how the speaker feels at the start and at the end.","I can name a good partner for three poems."],chk5:"I can explain why a poem changes, not just how.",
-  keep:["‘I think of thee!’","Sonnet 29, line 1","Barrett Browning’s first line, and now yours: fifteen poems you can think of without the book."]},
- {id:"quotes",n:2,t:"Quotes",h:"Learn a few lines well",ao:["AO1","AO2"],goal:"You know one short line from every poem, and what it means.",
-  short:["Learn a few lines well, not lots of lines badly.","Two or three words are enough.","If you forget a line, describe the moment instead."],
-  chk:["I can say one line from each poem from memory.","I can explain each line in plain English.","If I forget a line, I can describe the moment instead."],chk5:"I can explain one word in a line, not just the whole line.",
-  keep:["‘Anchor. Kite.’","Mother, any distance, line 8","Armitage needs two words for a whole relationship. Your fifteen lines will work as hard."]},
- {id:"read",n:3,t:"Read",h:"Read a poem calmly",ao:["AO1","AO2"],goal:"You can read a poem you have never seen, and say what is happening.",
-  short:["In Section C, you read poems you have never seen.","Read each one three times.","First what happens, then how it feels, then three lines."],
-  chk:["I can say who is speaking and what is happening.","I can say how the speaker feels at the start and at the end.","I can pick three lines: the opening, the change and the ending."],chk5:"I can find the line that changes how I read the opening.",
-  keep:["‘righting in rough weather’","Winter Swans, line 12","Sheers’ swans right themselves in rough weather. You kept your balance on a poem you had never seen."]},
- {id:"write",n:4,t:"Write",h:"Write a paragraph",ao:["AO1","AO2"],goal:"You can write a clear paragraph that does four jobs.",
-  short:["A good paragraph does four jobs.","Make a point. Give evidence. Explain it.","Then link it to another part of the poem."],
-  chk:["I can write a paragraph that does all four jobs.","I can explain a quotation with ‘which suggests’ or ‘because’.","I can link to another part of the poem."],chk5:"I can add a sentence that says why it matters.",
-  keep:["‘An expert.’","Follower, line 5","Heaney’s father keeps the furrow straight. Four jobs, in order, in every paragraph."]},
- {id:"exam",n:5,t:"Exam",h:"Answer the questions",ao:["AO1","AO2","AO3"],goal:"You know what each question wants, and what to do minute by minute.",
-  short:["Paper 2 has three poetry questions.","Section B compares two anthology poems.","Section C has two unseen questions: 27.1 and 27.2."],
-  chk:["I can find the focus words in a question.","I know the order and the timings for Sections B and C.","I know what to do if I get stuck."],chk5:"I can write about both poems in the same paragraph.",
-  keep:["‘to fall or fly’","Mother, any distance, line 15","Armitage leaves his ending open. Yours needn’t be: you know what each question wants."]}
+ {id:"meet",n:1,t:"Meet it",h:"Say what happens",hu:"Read it once",ao:["AO1"],goal:"You can say what the poem is about in one sentence.",
+  short:["Read the plain-English version first.","Then read the poem once, without stopping.","Say what happens in one sentence."],
+  shortU:["You have never seen this poem. That is fine.","Read it once, all the way through, without stopping.","Then say what happens in one sentence."],
+  chk:["I have read the whole poem once, without stopping.","I can say who is speaking.","I can say what happens in one sentence."],chk5:"I can say what the poem might really be about."},
+ {id:"feel",n:2,t:"Feel it",h:"Track the feeling",hu:"Track the feeling",ao:["AO1","AO2"],goal:"You can say how the speaker feels at the start and at the end, and where it changes.",
+  short:["Poems move. A feeling at the start becomes something else.","Find the start feeling and the end feeling.","Then find the line where it turns."],
+  shortU:["Read it again. This time, listen for the feeling.","Find the start feeling and the end feeling.","Then find the line where it turns."],
+  chk:["I can say how the speaker feels at the start.","I can say how the speaker feels at the end.","I can point to the line where the feeling changes."],chk5:"I can explain why the feeling changes, not just that it does."},
+ {id:"lines",n:3,t:"Three lines",h:"Keep three lines",hu:"Pick three lines",ao:["AO1","AO2"],goal:"You know three short lines, and what one word in them suggests.",
+  short:["You don’t need lots of quotations.","Three short lines, known well, are enough.","Then explain one word."],
+  shortU:["In the exam, the poem is in front of you.","Pick three short lines: near the start, the change and the end.","Then explain one word."],
+  chk:["I can say one line from memory.","I can say what it means in plain English.","I can explain one word with ‘suggests’."],chk5:"I can explain why that word, and not another."},
+ {id:"write",n:4,t:"Write",h:"Write one paragraph",hu:"Write for 27.1",ao:["AO1","AO2"],goal:"You can write one paragraph that does four jobs.",
+  short:["A good paragraph does four jobs.","Point, evidence, explain, link.","Your sentences from Steps 2 and 3 are already half of it."],
+  shortU:["27.1 asks about one unseen poem, for 24 marks.","Each paragraph does four jobs: point, evidence, explain, link.","Your sentences from Steps 2 and 3 are already half of it."],
+  chk:["I can write a point that answers the question.","I can explain a quotation with ‘which suggests’ or ‘because’.","I can link to another part of the poem."],chk5:"I can add a sentence that says why it matters."},
+ {id:"pair",n:5,t:"Compare",h:"Compare two poems",hu:"Compare for 27.2",ao:["AO1","AO2","AO3"],goal:"You can write one sentence about both poems, with a comparison word.",
+  short:["Section B: this poem, and one more from memory.","Choose a partner that fits the question.","Write about both, with ‘whereas’ or ‘similarly’."],
+  shortU:["27.2 compares the two unseen poems, for 8 marks.","Talk about methods: what each poet does.","One or two good comparisons are enough."],
+  chk:["I can name a partner poem and say why it fits.","I can write one sentence about both poems.","I can use a comparison word: ‘whereas’, ‘similarly’ or ‘however’."],chk5:"I can compare the poets’ methods, not just the stories."}
 ];
 const SB_IDS=SB_PAGES.map(P=>P.id);
+const SB_OLD={poems:"meet",quotes:"lines",read:"feel",exam:"pair"};
 const SB_AOT={AO1:"AO1: answer the question and use evidence",AO2:"AO2: explain the poet’s choices",AO3:"AO3: context that changes the reading (Section B only)"};
+const SB_JOBS=[
+ {k:"p",n:"Point",d:"Answer the question in one sentence.",st:["The poet presents ___ as ___."]},
+ {k:"e",n:"Evidence",d:"A short quotation, or describe the moment.",st:["This is clear when the speaker says ‘___’."]},
+ {k:"x",n:"Explain",d:"What one word suggests, and why.",st:["The word ‘___’ suggests ___ because ___."]},
+ {k:"l",n:"Link",d:"Link to another part of the poem.",st:["Later in the poem, ___, which shows ___."]}
+];
+const SB_DEVJOB={k:"d",n:"Develop",d:"Towards a 5: say why it matters.",st:["This matters because ___."]};
 
 /* ---------- teacher notes ---------- */
 const SB_TN={
- poems:"Use ‘Which poem is it?’ as a starter: three options keep the reading load low. Read the plain-English sentences aloud first, then let pupils use Hear it on their own. For quick retrieval, give a title and ask for who speaks, what happens and how it ends.",
- quotes:"Fifteen short lines, one per poem, is enough for a 4. Drill recognition first (Which poem?), then recall (Fill the gap). Quiz answers feed the Recall queue. Accept ‘describe the moment’ answers in class so pupils have practised it before the exam.",
- read:"Model Pass 1 aloud under the visualiser: think aloud rather than explain. One stanza at a time with plain English is the default; turn plain English off for a second reading to check understanding. The Pass 3 frames can be done orally first.",
- write:"Start each pupil at the round they can manage, from See it (read and notice) to Own it (all four jobs). Oral rehearsal before writing helps EAL pupils and pupils with weaker working memory. The because test works well on mini-whiteboards.",
- exam:"Practise reading the question on its own, without writing the essay. Set 27.2 as a ten-minute task to protect 27.1 time. For pupils with extra time, work out their timings with them (see Teacher notes)."
+ meet:"Read the plain-English sentence aloud, then the poem, then let pupils try the check on their own. Accept a spoken sentence first; the written one can follow. For quick retrieval, give a title and ask for who speaks and what happens.",
+ feel:"The feeling line is a picture of the poem’s tone, one point per stanza. Ask pupils to read the turn line aloud in two voices, before and after. ‘At the start…, but by the end…’ is the sentence most pupils need for a 4.",
+ lines:"Three lines per poem is enough for a 4. Drill recognition first (the gap check), then recall (cover and say). Accept ‘describe the moment’ in class so pupils have practised it before the exam.",
+ write:"The boxes keep what pupils wrote in Steps 2 and 3, so the paragraph builds itself. Let pupils say each sentence before they write it. ‘Join it up’ shows the paragraph whole: good for a visualiser.",
+ pair:"Practise choosing the partner before writing anything: which poem fits the focus, and which lines? One sentence with ‘whereas’ is a good exit ticket. On the unseen route, set 27.2 as a ten-minute task to protect 27.1 time."
 };
 const SB_DIAG=[
- ["Retells the poem line by line","Ask for the poem in one sentence: who, what, how it ends","Step 3: Pass 1","read.three"],
- ["Can’t get started on an unseen poem","Title + speaker + one feeling, said aloud","Step 3: Stuck? Start here","read.stuck"],
- ["Lists techniques without explaining them","Ask ‘which suggests…?’ after every technique","Step 4: the because test","write.because"],
- ["Knows the poems, not the lines","Allow ‘describe the moment’: does the answer improve?","Step 2: one line for each poem","quotes.lines"],
- ["Uses ‘sad’ and ‘happy’ for everything","Ask for one sharper word per paragraph","Step 3: feeling words","read.feel"],
- ["Writes about one poem only in Section B","Ask for one sentence with ‘whereas’","Step 5: compare in one sentence","exam.compare"],
- ["Brings context into Section C","Remove the context sentence: is anything lost?","Step 5: read the question","exam.decode"],
- ["Spends too long on 27.2","Time a ten-minute 27.2 on its own","Step 5: the shape of your answer","exam.shape"],
- ["Ignores the ending","Ask how the poem ends, and how that differs from the start","Step 1: the fifteen, start → end","poems.fifteen"],
- ["Strong aloud, weak on paper","Scribe the spoken answer, then compare","Step 4: build a paragraph, round 1","write.build"],
- ["Explains the whole line, not one word","Ask which single word does the work","Step 2: the word that does the work","quotes.word"]
+ ["Retells the poem line by line","Ask for the poem in one sentence: who, what, how it ends","Step 1: Meet it","meet"],
+ ["Uses ‘sad’ and ‘happy’ for everything","Ask for one sharper word per paragraph","Step 2: sharper feeling words","feel"],
+ ["Ignores the ending","Ask how the poem ends, and how that differs from the start","Step 2: Feel it","feel"],
+ ["Knows the poems, not the lines","Allow ‘describe the moment’: does the answer improve?","Step 3: Three lines","lines"],
+ ["Explains the whole line, not one word","Ask which single word does the work","Step 3: the word that does the work","lines"],
+ ["Lists techniques without explaining them","Ask ‘which suggests…?’ after every technique","Step 4: the because check","write"],
+ ["Strong aloud, weak on paper","Scribe the spoken answer into the four boxes, then join it up","Step 4: Write","write"],
+ ["Writes about one poem only in Section B","Ask for one sentence with ‘whereas’","Step 5: Compare","pair"],
+ ["Brings context into Section C","Remove the context sentence: is anything lost?","Unseen route, Step 4","write"]
 ];
 const SB_EAL=[
- "Pink words carry meanings. Tap a dotted word in a poem; ‘Add to my words’ saves it to My commonplace book, with a box for the meaning in the pupil’s home language.",
- "Plain English sits under every stanza in ‘Read it three times’. Turn it off for a second reading to check understanding.",
+ "Every step opens with a plain-English version. Read it aloud first, then the poem.",
+ "Dotted words in the poem carry meanings. ‘Add to my words’ saves a word to My commonplace book, with a box for the meaning in the pupil’s home language.",
  "Hear it reads any box aloud in a British English voice. The speed is in Reading tools.",
  "Sentence starters (purple) give the grammar of analysis: ‘The word … suggests … because …’. Let pupils say the sentence before they write it.",
- "Pre-teach the old words before reading Byron: thee, thy, thou, wert, o’er.",
- "Let pupils plan or talk in their home language, then write in English. Ideas come first; precise vocabulary follows.",
- "Feeling words move from everyday to precise. Ask for one swap per paragraph."
+ "Pre-teach the old words before reading Byron, Shelley or Browning: thee, thy, thou, thine, o’er.",
+ "Let pupils plan or talk in their home language, then write in English. Ideas come first; precise vocabulary follows."
 ];
 const SB_SEND=[
- "One stanza at a time cuts the reading load. On a wide screen, the poem and the task sit side by side.",
- "Every choice has three or four options, and a wrong answer can be tried again with a hint.",
+ "One job per page. The page has the same four parts every time: read, check, your sentence, ticks.",
+ "Extras are folded away, so the page stays short. Open them one at a time, or not at all.",
+ "Every check has three options, and a wrong answer can be tried again with a hint.",
  "Reading tools: Clear reading (a plainer font, larger text), text size, colour overlays, a reading ruler and calmer motion. Settings stay on this device.",
- "Every step has the same shape: In short, sections, Check yourself. Predictable pages help autistic pupils and pupils with weaker working memory.",
- "Three ticks per step make progress small and visible.",
+ "Three ticks per step make progress small and visible, poem by poem.",
  "The four jobs can be done aloud, scribed, or typed before they are handwritten."
 ];
-const SB_SESS=[["1","Step 1","The fifteen in plain English; ‘Which poem is it?’ twice."],["2","Step 2","One line each for the first eight poems; the quiz on ‘Which poem?’."],["3","Steps 2 and 3","The other seven lines; ‘Read it three times’ on ‘When We Two Parted’."],["4","Steps 3 and 4","‘Read it three times’ on ‘The Voice’; build a paragraph, rounds 1 and 2."],["5","Step 4","Rounds 3 and 4; the because test on mini-whiteboards."],["6","Step 5","Read the question; the shape of your answer; a ten-minute 27.2."]];
+const SB_SESS=[["1","Steps 1 and 2","One poem: plain English, read it once, then the feeling line."],["2","Step 3","Three lines from the same poem: the gap check, then cover and say."],["3","Step 4","Build the paragraph from the Step 2 and 3 sentences; join it up."],["4","Step 5","Choose a partner; one sentence with ‘whereas’."],["5","Unseen, Steps 1 to 3","A new pair: read once, track the feeling, pick three lines."],["6","Unseen, Steps 4 and 5","A 27.1 paragraph, then a ten-minute 27.2."]];
 
-/* ---------- helpers ---------- */
-V.sb={open:{},mc:{},ord:{},g1:null,qz:null,rp:"wwtp",pass:1,stz:0,one:true,plain:true,hit:[],focus:"wwtp",round:1,dec:"B",decOpen:{},ww:{}};
+/* ---------- state and helpers ---------- */
+V.sb={open:{},mc:{},ord:{},det:{},join:{},ww:{},plain:true,pw:{}};
 V.sbFrom=null;
 const SB_TL={m:"Must know",u:"Useful",x:"Stretch"},SB_D={m:1,u:2,x:3};
-function sbChk(){return U.sbs.chk||(U.sbs.chk={})}
-function sbDone(id){return (sbChk()[id]||[]).slice(0,3).filter(Boolean).length}
+const sbIsU=k=>/^s\d\d$/.test(k||"");
+const sbSets=()=>UNSEEN_SETS.filter(s=>UN(s.a)&&visible(UN(s.a)));
+function sbKey(){const k=U.sbs.poem;return (k&&(POEM(k)||(sbIsU(k)&&UNSEEN_SETS.some(s=>s.id===k))))?k:"wwtp"}
+function sbSet(k){return UNSEEN_SETS.find(s=>s.id===k)}
+function sbName(k){if(sbIsU(k)){const s=sbSet(k),A=UN(s.a);return "‘"+A.title+"’"+(s.b&&UN(s.b)?" + ‘"+UN(s.b).title+"’":"")}return "‘"+POEM(k).title+"’"}
+function sbChk(k){const all=U.sbs.ck||(U.sbs.ck={});k=k||sbKey();return all[k]||(all[k]={})}
+function sbDone(id,k){const c=(((U.sbs.ck||{})[k||sbKey()])||{})[id]||[];return c.slice(0,3).filter(Boolean).length}
+function sbKept(k){return SB_IDS.filter(id=>sbDone(id,k)===3).length}
+function sbNextStep(k){const P=SB_PAGES.find(P=>sbDone(P.id,k)<3);return P?P.id:"meet"}
 const sbTier=t=>`<span class="sbt" data-t="${t}"><i aria-hidden="true"></i>${SB_TL[t]}</span>`;
 const hearBtn=(t,l)=>`<button type="button" class="sbhear" data-act="say" data-t="${esc(t)}" aria-label="${esc(l||"Hear it read aloud")}">${IC.hear}<span>Hear it</span></button>`;
 const sbStems=st=>`<p class="sbstem"><span class="mono">Start with</span>${st.map(esc).join(' <span class="sbor">or</span> ')}</p>`;
@@ -263,235 +225,213 @@ function sbMC(key,ask,opts,ans,why,hint){
   const pick=V.sb.mc[key],done=pick!==undefined,ok=pick===ans,fid2="fb-"+key.replace(/[^\w-]/g,"-");
   return `<div class="sbmc"><p class="sbask">${esc(ask)}</p><div class="sbopts" role="group" aria-label="${esc(ask)}">${V.sb.ord[key].map(j=>`<button type="button" class="opt${done&&ok&&j===ans?" right":""}${done&&!ok&&j===pick?" wrong":""}" data-act="sbPick" data-k="${esc(key)}" data-j="${j}"${done&&ok?" disabled":""}>${esc(opts[j])}</button>`).join("")}</div>${done?`<p class="sbfb ${ok?"ok":"bad"}" id="${fid2}" tabindex="-1"><b>${ok?"Yes.":"Not quite."}</b> ${esc(ok?why:(hint||"Look again, then try another answer."))}</p>`:""}</div>`;
 }
-function sbSec(t,id,h,sub,body){return `<section class="sbsec" data-t="${t}"${t!=="m"?` data-d="${SB_D[t]}"`:""} id="pn-${id}" aria-labelledby="h-${id}"><header class="sbsh">${sbTier(t)}<h2 id="h-${id}">${h}</h2>${sub?`<p class="sbsub">${sub}</p>`:""}</header>${body}</section>`}
-function sbPlainSec(id,h,sub,body){return `<section class="sbsec plain" id="pn-${id}" aria-labelledby="h-${id}"><header class="sbsh"><h2 id="h-${id}">${h}</h2>${sub?`<p class="sbsub">${sub}</p>`:""}</header>${body}</section>`}
 function refocus(sel){requestAnimationFrame(()=>{const el=$(sel);if(el&&!el.disabled)el.focus({preventScroll:true})})}
 function rr(sel){rerender();if(sel)refocus(sel)}
 function stzOf(p,line){const t=textOf(p);let n=0;for(let i=0;i<t.stanzas.length;i++){n+=t.stanzas[i].length;if(line<=n)return i}return 0}
+const sbLine=(p,l)=>allLines(p)[(+l||1)-1]||"";
+const sbSur=p=>{const n=String(p.poet||"").replace(/^(Lord|Sir)\s+/,"").split(" ");return n[n.length-1]};
+/* two other poems, chosen without randomness so the options stay put between visits */
+const sbOthers=(id,f)=>{const i=POEMS.findIndex(p=>p.id===id),out=[];for(let s=5;out.length<2&&s<20;s+=3){const q=POEMS[(i+s)%15];if(q.id!==id&&!out.includes(q)&&(!f||f(q)))out.push(q)}return out};
+const sbUOthers=(id,f)=>{const L=UNSEEN.filter(u=>u.id!==id&&visible(u)&&(!f||f(u)));const i=UNSEEN.findIndex(u=>u.id===id);return [L[(i+3)%L.length],L[(i+7)%L.length]].filter((x,j,a)=>x&&a.indexOf(x)===j)};
+/* a folded extra: tier t (m/u/x), remembers whether it is open */
+function sbFold(t,id,h,body,open){const o=V.sb.det[id]!==undefined?V.sb.det[id]:!!open;return `<details class="sbfold" data-t="${t}"${t!=="m"?` data-d="${SB_D[t]}"`:""} data-sbd="${id}"${o?" open":""}><summary><i class="sbdot" data-t="${t}" aria-hidden="true"></i><span>${h}</span>${t!=="m"?`<span class="sbft">${SB_TL[t]}</span>`:""}</summary><div class="sbfb2">${body}</div></details>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details[data-sbd]"))V.sb.det[d.dataset.sbd]=d.open},true);
+/* the poem, with line numbers, dotted words and (for anthology poems) plain English under each line */
+function sbPoem(p,opt){opt=opt||{};const t=textOf(p);if(!t)return"";const para=(p.text&&p.text.gloss)||[];const pl=V.sb.plain&&para.length;let n=0;
+  const st=t.stanzas.map(lines=>`<div class="stz">${lines.map(l=>{n++;return `<div class="ln${(opt.hit||[]).includes(n)?" hit":""}"><span class="no${n%5===0?" five":""}" aria-hidden="true">${n}</span><span class="tx">${wordsHTML(l,t.glossary||{},true)}${pl&&para[n-1]?`<span class="sbpl">${esc(para[n-1])}</span>`:""}</span></div>`}).join("")}</div>`).join("");
+  return `<div class="pcard sbpc"><div class="sbpt"><p class="h3">‘${esc(p.title)}’</p><p class="muted">${esc(p.poet)}</p></div><div class="row sbptools">${para.length?`<button type="button" class="tog" data-act="sbPlain" aria-pressed="${V.sb.plain}">Plain English under each line</button>`:""}<button type="button" class="tog" data-act="sbHearPoem" data-id="${p.id}">${IC.hear} Hear the poem</button></div><div class="defbar" id="def-${p.id}" aria-live="polite"><span class="note">Tap a dotted word for its meaning.</span></div><div class="poem" id="poem-${p.id}">${st}</div></div>`}
 
-/* ---------- title-page art: five highlighter steps on a ruled page ---------- */
-function sbArt(){
+/* ---------- the feeling line: one point per stanza, from the poem's tone record ---------- */
+function sbToneSVG(p){const T=p.tone||[];if(T.length<2)return"";const L=allLines(p).length,W=320,H=120,x=at=>14+(W-28)*((at-1)/Math.max(1,L-1)),y=v=>60-v*22;
+  const pts=T.map(t=>[x(t.at),y(t.v)]);const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  const tl=p.turn&&p.turn.l?x(p.turn.l):null;
+  return `<figure class="sbtone"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="How the feeling moves: ${esc(T.map(t=>t.w).join(", then "))}"><line class="base" x1="8" x2="${W-8}" y1="60" y2="60"/>${tl!=null?`<line class="turn" x1="${tl.toFixed(1)}" x2="${tl.toFixed(1)}" y1="6" y2="${H-6}"/><text class="tt" x="${(tl+4).toFixed(1)}" y="14">the turn</text>`:""}<path class="ln" d="${d}" pathLength="1"/>${pts.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" style="--i:${i}"/>`).join("")}</svg>
+   <figcaption><span class="mono">Warmer above the line, darker below</span><ol>${T.map(t=>`<li><span class="mono">l. ${t.at}</span>${esc(t.w)}</li>`).join("")}</ol></figcaption></figure>`}
+
+/* ---------- STEP PAGES: each returns {read, check, build, more[]} ---------- */
+const SBA={},SBU={};
+SBA.meet=p=>{const X=SB_PLAIN[p.id],W=p.whole||{},o=sbOthers(p.id);
+  return {read:`<p class="sbsay">${esc(X.say)}</p><div class="row">${hearBtn(X.say)}</div><p class="sbwho"><span class="mono">Who is speaking</span>${esc(firstSentence(W.voice||""))}</p>${sbFold("m","meet-poem-"+p.id,"Now read the poem once, without stopping",sbPoem(p))}`,
+   check:sbMC("meet."+p.id,"Which sentence fits ‘"+p.title+"’?",[X.say,...o.map(q=>SB_PLAIN[q.id].say)],0,"That is ‘"+p.title+"’. By the end, the speaker is "+X.b+".","That sentence belongs to another poem. Read the plain English again: who is in it?"),
+   build:{st:["This poem is about ___.","The speaker is ___."],ph:"This poem is about …",model:W.happens||X.say},
+   more:[sbFold("u","meet-four","Four questions for any poem",`<ol class="sbfour">${SB_FOUR.map((f,i)=>`<li><span class="n">${i+1}</span><b>${f[0]}</b><span class="frame">${esc(f[1])}</span></li>`).join("")}</ol>`),
+    sbFold("u","meet-ideas","Its big ideas",`<ul class="sbheads">${p.heads.map(k=>{const h=HEAD(k);return `<li><span class="hd on" data-k="${k}">${k}</span><div><h3>${esc(h.name)} <i>${esc(h.sub)}</i></h3><p>${esc(SB_HEADS[k])}</p></div></li>`}).join("")}</ul>`),
+    W.idea?sbFold("x","meet-idea","What it might really be about",`<p>${esc(W.idea)}</p>${sbStems(["The poem might really be about ___."])}`):""]}};
+SBA.feel=p=>{const X=SB_PLAIN[p.id],W=p.whole||{},o=sbOthers(p.id,q=>SB_PLAIN[q.id].b!==X.b),tl=p.turn||{},L=allLines(p),tline=sbLine(p,tl.l);
+  const lineOpts=[tl.l,1,L.length].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  const why=SB_WHY.find(w=>w[0]===p.id);
+  return {read:`<p class="sbarrow"><span class="mono">Start</span><b>${esc(X.a)}</b><i aria-hidden="true">→</i><span class="mono">End</span><b>${esc(X.b)}</b></p>${sbToneSVG(p)}
+     ${tline?`<div class="sbturn"><p class="lab">The turn · line ${tl.l}</p><blockquote>‘${esc(tline.replace(/[,;:]$/,""))}’</blockquote><p>${esc(tl.why||"")}</p>${hearBtn(tline+". "+(tl.why||""))}</div>`:""}`,
+   check:sbMC("feel."+p.id,"By the end, the speaker feels…",[X.b,...o.map(q=>SB_PLAIN[q.id].b)],0,(W.tone?"The feeling moves: "+W.tone:"Yes: "+X.b+"."),"Read the last stanza again. Does it sound like the start?"),
+   build:{st:["At the start, the speaker feels ___, but by the end ___."],ph:"At the start, the speaker feels …",model:"At the start, the speaker feels "+X.a+", but by the end "+X.b+". "+(tl.why||"")},
+   more:[lineOpts.length>2?sbFold("u","feel-where","Where does it change?",sbMC("turn."+p.id,"Which line is the turn?",lineOpts.map(l=>"Line "+l+": ‘"+sbLine(p,l)+"’"),0,tl.why||"That is where the feeling turns.","Look for a word like ‘but’, ‘yet’ or ‘now’, or a change of time.")):"",
+    sbFold("u","feel-words","Sharper feeling words",`<div class="sbfeel">${SB_FEEL.map(([w,list])=>`<div class="sbfr"><span class="ev">${w}</span><ul>${list.map(([x,d])=>`<li><b>${x}</b><span class="def">${esc(d)}</span><button type="button" class="sbadd" data-act="addWord" data-w="${x}" data-m="${esc(d)}" aria-label="Add ${x} to my words">+ My words</button></li>`).join("")}</ul></div>`).join("")}</div>`),
+    sbFold("x","feel-why","Why does it change?",`${sbStems(["At the start ___, but by the end ___, because ___."])}${ta(`sbs.p.${p.id}.why`,"At the start … but by the end … because …",2,"Why it changes")}${sbModel("sbm-why-"+p.id,why?why[3]:(tl.why||W.tone||""),"Show one reading")}`)]}};
+SBA.lines=p=>{const Q=SB_Q[p.id],key=p.anchors[Q.i],rest=p.anchors.filter((_,i)=>i!==Q.i);const three=[key,...rest.slice(0,2)];
+  const exOf=q=>(p.explode||[]).find(e=>e.q===q||e.q.includes(q)||q.includes(e.q));
+  const mean=(a,i)=>i===0?Q.mean:((exOf(a[0])||{}).m||(p.text.gloss||[])[(+a[1]||1)-1]||"");
+  const ex=exOf(key[0]);const gapped=esc(key[0]).replace(esc(Q.gap),'<span class="sbgap" aria-label="missing word">______</span>');
+  const gaps=[Q.gap,...sbOthers(p.id,q=>SB_Q[q.id].gap.toLowerCase()!==Q.gap.toLowerCase()).map(q=>SB_Q[q.id].gap)];
+  return {read:`<ol class="sb3l">${three.map((a,i)=>`<li${i===0?' class="key"':""}><blockquote>‘${esc(a[0])}’</blockquote><p class="src">line ${esc(a[1])}${i===0?' · <span class="sbkey">learn this one first</span>':""}</p><p>${cover(esc(mean(a,i)),"Say what it means, then tap")}</p><div class="row">${hearBtn(a[0]+". "+mean(a,i))}${keepBtn(p.id,a[0],a[1])}</div></li>`).join("")}</ol>
+     <p class="sbkw"><b>${esc(Q.w)}</b> <span class="def">${esc(Q.d)}</span> <button type="button" class="sbadd" data-act="addWord" data-w="${esc(Q.w)}" data-m="${esc(Q.d)}">+ My words</button></p>`,
+   check:`<p class="sbask">Cover the cards. Which word fills the gap?</p><p class="qq sbgq">‘${gapped}’</p>`+sbMC("gap."+p.id,"Which word is missing?",gaps,0,Q.mean,"Say the line aloud with each word. Which one sounds right?"),
+   build:{st:["The word ‘___’ suggests ___ because ___."],ph:"The word ‘…’ suggests …",model:ex?(ex.i||ex.m):Q.mean,lab:"Show one reading"},
+   more:[sbFold("m","lines-forget","If you forget a line",`<div class="sbswap"><p class="no"><span class="mono">Instead of</span>${esc(sbSur(p))} says ‘__________’.</p><p class="yes"><span class="mono">Write</span>At the start of the poem, … / At the end of the poem, …</p></div><p class="note">Describing the moment still counts as evidence. Then explain it.</p>`),
+    rest.length>2?sbFold("u","lines-more","More lines, when these feel easy",`<ul class="sbml2">${rest.slice(2).map(a=>`<li><span class="sbml">‘${esc(a[0])}’</span> <span class="mono muted">l. ${esc(a[1])}</span> ${keepBtn(p.id,a[0],a[1])}</li>`).join("")}</ul>`):"",
+    ex&&ex.w&&key[0].includes(ex.w)?sbFold("x","lines-word","The word that does the work",sbWW(p.id,key[0],ex.w,ex.i||ex.m)):""]}};
+SBA.write=p=>{const M=(p.model&&p.model.paras&&p.model.paras[0])||null,ex=(p.explode||[])[0];
+  return {q:`How does ${sbSur(p)} present the speaker’s feelings in ‘${p.title}’?`,qn:"Practice question in the AQA style. In Section B, this is your paragraph on the printed poem.",
+   check:ex?sbMC("bec."+p.id,"Which sentence explains the line?",[`${sbSur(p)} uses ${(ex.methods||[])[0]||"language"} in ‘${ex.q}’.`,ex.i||ex.m],1,"It says what the words do, not just what they are called.","That one names the method but doesn’t say what it shows. Try the other."):"",
+   more:[M&&M.s?sbFold("u","write-model","A grade 4 model (a Section B paragraph)",`<ol class="sbms">${M.s.map(s=>`<li><span>${esc(s[0])}</span><span class="mono">${esc(s[1])}</span></li>`).join("")}</ol>`):"",
+    sbFold("u","write-verbs","Verbs that explain",`<ul class="sbverbs">${SB_VERBS.map(v=>`<li><b>${v[0]}</b><span class="def">${esc(v[1])}</span></li>`).join("")}</ul>`)]}};
+SBA.pair=p=>{const ps=(p.pairs||[]).filter(x=>POEM(x.w));const w=V.sb.pw[p.id]&&ps.some(x=>x.w===V.sb.pw[p.id])?V.sb.pw[p.id]:(ps[0]||{}).w;const X=ps.find(x=>x.w===w)||{},B=POEM(w);
+  const not=sbOthers(p.id,q=>!ps.some(x=>x.w===q.id));
+  return {read:`<div class="sbpairs2" role="group" aria-label="Choose a partner">${ps.map(x=>`<button type="button" class="sbpp" data-act="sbPw" data-p="${p.id}" data-v="${x.w}" aria-pressed="${x.w===w}">${emb(x.w,"sbpe")}<span>‘${esc(POEM(x.w).title)}’</span></button>`).join("")}</div>
+     ${B?`<dl class="sbbd"><div><dt>Both</dt><dd>${esc(X.sim||X.idea||"")}</dd></div><div><dt>Difference</dt><dd>${esc(X.diff||"")}</dd></div></dl>`:""}`,
+   check:ps[0]?sbMC("pw."+p.id,`Which poem pairs well with ‘${p.title}’ for ${ps[0].idea||"this idea"}?`,[POEM(ps[0].w).title,...not.map(q=>q.title)],0,ps[0].sim||"",`Think about what ‘${p.title}’ is about. Which other poem shares it?`):"",
+   build:{st:[X.frame?X.frame.replace(/…/g,"___"):"Both poems show ___, but ___ whereas ___."],ph:X.frame||"Both poems …",path:`sbs.p.${p.id}.cmp.${w}`,model:X.diff||"",conn:true},
+   more:[p.model&&p.model.q?sbFold("m","pair-q","The Section B question",`<div class="qbox"><span class="mono">Practice question</span>${esc(p.model.q)}</div><p class="note">The printed poem first, then your partner from memory. AO3 context counts here, when it helps your point.</p>`):"",
+    sbFold("u","pair-shape","The shape of your answer",sbShape(0)),
+    sbFold("u","pair-stuck","If you get stuck",`<ul class="sbstuck">${SB_STUCK.map(s=>`<li><p class="no">${esc(s[0])}</p><p class="yes">${esc(s[1])}</p></li>`).join("")}</ul>`)]}};
+
+/* unseen: A is the 27.1 poem, B the second poem for 27.2 */
+SBU.meet=(S0,A)=>{const f=A.first||[],s2=(f[1]||{}).ans||"",R=SB_READ[A.id],o=sbUOthers(A.id,u=>u.first&&u.first[1]);
+  return {read:`<p class="sbdo">Read it once, all the way through. Don’t stop at words you don’t know.</p>${sbPoem(A)}${R?sbFold("u","meet-plain-"+A.id,"Plain English, stanza by stanza",`<ol class="sbstz">${R.stz.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`):""}`,
+   check:sbMC("umeet."+A.id,"What seems to happen?",[s2,...o.map(u=>u.first[1].ans)],0,"That is the situation. You can now write about the rest.","That one is about another poem. Look at the title and the first lines again."),
+   build:{st:["This poem is about ___.","The speaker is ___."],ph:"This poem is about …",model:s2},
+   more:[sbFold("m","u-stuck","Stuck? Start here",`<ol class="sbtiles c3">${[["Title","What does it make you expect?"],["Speaker","Who is talking, and to whom?"],["One feeling","One word for how they feel."]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol><p class="note">Then write about the parts you do understand. That is what good readers do.</p>`),
+    f[0]?sbFold("u","u-first","Look at the title and the shape",`<p>${esc(f[0].ans)}</p>`):""]}};
+SBU.feel=(S0,A)=>{const f=A.first||[],s3=(f[2]||{}).ans||"",s4=(f[3]||{}).ans||"",o=sbUOthers(A.id,u=>u.first&&u.first[3]);
+  return {read:`<p class="sbdo">Read it again. This time, notice how the speaker feels, and where the feeling changes. Look for ‘but’, ‘yet’, ‘now’ or ‘today’.</p>${sbFold("m","feel-poem-"+A.id,"The poem again",sbPoem(A),true)}`,
+   check:s4?sbMC("ufeel."+A.id,"What might the poem really be about?",[s4,...o.map(u=>u.first[3].ans)],0,"That is one reading. Others are possible, if the poem supports them.","That reading fits another poem. What changes in this one?"):"",
+   build:{st:["At the start, the speaker feels ___, but by the end ___."],ph:"At the start, the speaker feels …",model:s3},
+   more:[sbFold("u","feel-words","Sharper feeling words",`<div class="sbfeel">${SB_FEEL.map(([w,list])=>`<div class="sbfr"><span class="ev">${w}</span><ul>${list.map(([x,d])=>`<li><b>${x}</b><span class="def">${esc(d)}</span></li>`).join("")}</ul></div>`).join("")}</div>`)]}};
+SBU.lines=(S0,A)=>{const E=(A.explode||[]).slice(0,3);if(!E.length)return {read:"",check:"",build:null,more:[]};
+  return {read:`<ol class="sb3l">${E.map((e,i)=>`<li${i===0?' class="key"':""}><blockquote>‘${esc(e.q)}’</blockquote><p>${cover(esc(e.m||""),"Say what it means, then tap")}</p><div class="row">${hearBtn(e.q+". "+(e.m||""))}</div></li>`).join("")}</ol>`,
+   check:E.length>1?sbMC("ulines."+A.id,"Which line means this? “"+E[E.length-1].m+"”",E.map(e=>"‘"+e.q+"’").reverse(),0,E[E.length-1].a||"Yes.","Read the meaning again, then find the line with the same picture."):"",
+   build:{st:["The word ‘___’ suggests ___ because ___."],ph:"The word ‘…’ suggests …",model:E[0].i||E[0].m,lab:"Show one reading"},
+   more:[sbFold("u","u-ldone","Where to look",`<p>Pick one line near the start, one at the change and one at the end. Short is fine: two or three words are enough.</p>`)]}};
+SBU.write=(S0,A)=>{const m4=(A.model1||[]).find(x=>x.g==="4");
+  return {q:A.q1||"",qn:"27.1 · 24 marks · about 30 minutes. No marks for context in Section C.",check:"",
+   more:[(A.plan||[]).length?sbFold("u","u-plan","A plan for this poem",`<ol class="sbhab">${A.plan.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`):"",
+    m4?sbFold("u","u-m4","A grade 4 model",`<p>${esc(m4.t)}</p>`):"",
+    (A.pits||[]).length?sbFold("x","u-pits","Traps in this poem",`<ul class="sbtl">${A.pits.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`):"",
+    sbFold("u","u-shape","The shape of your answer",sbShape(1))]}};
+SBU.pair=(S0,A,B)=>{if(!B)return {read:`<p class="note">This poem does not have a partner yet, so there is no 27.2 here. Try another pair from the start page.</p>`,check:"",build:null,more:[]};
+  const G=(S0.grid||[]).filter(r=>r&&r[0]);const g=G[0];
+  return {read:`<div class="qbox"><span class="mono">27.2 · 8 marks · about 15 minutes</span>${esc(S0.q2||"")}</div>${sbFold("m","pair-b-"+B.id,"Read the second poem: ‘"+B.title+"’",sbPoem(B))}`,
+   check:g&&G.length>2?sbMC("upair."+S0.id,`In ‘${A.title}’: ${g[1]}. In ‘${B.title}’: ${g[2]}. Which method is this?`,G.slice(0,3).map(r=>r[0]),0,"Both poems use it, in different ways. That is a comparison.","Read both halves again. What are both poets doing?"):"",
+   build:{st:["Both poets use ___, but ___ whereas ___."],ph:"Both poets use …",path:`sbs.p.${S0.id}.cmp`,model:S0.model2||"",conn:true,lab:"Show the model answer"},
+   more:[G.length?sbFold("u","u-grid","Methods side by side",`<div class="scrollx"><table class="t"><thead><tr><th>Method</th><th>‘${esc(A.title)}’</th><th>‘${esc(B.title)}’</th></tr></thead><tbody>${G.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`):"",
+    sbFold("u","u-shape2","The shape of your answer",sbShape(2))]}};
+
+function sbShape(i){const s=SB_SHAPE[i];return `<div class="sbshape"><div><h3>${s.n} <span class="mono muted">${s.m} minutes</span></h3><div class="timebar">${s.b.map(([l,m])=>`<span style="flex:${m}" title="${l}: ${m} minutes">${l} ${m}</span>`).join("")}</div><ol>${s.b.map(([l,m,d])=>`<li><b>${l}</b> · ${esc(d)}</li>`).join("")}</ol></div></div><p class="note">Minutes are department figures, not AQA rules.</p>`}
+function sbWW(pid,line,w,why){const pk=V.sb.ww[pid];const words=line.split(/(\s+)/);
+  return `<p class="sbask">Tap the word that does the most work.</p><p class="sbwl">${words.map(tok=>{const clean=tok.replace(/[^A-Za-z’'-]/g,"");if(!clean)return esc(tok);const right=clean===w;return `<button type="button" class="sbw${right&&pk===w?" right":pk===clean&&!right?" wrong":""}" data-act="sbWW" data-p="${pid}" data-w="${esc(clean)}"${pk===w?" disabled":""}>${esc(tok)}</button>`}).join("")}</p>
+   ${pk?`<p class="sbfb ${pk===w?"ok":"bad"}" id="fb-ww-${pid}" tabindex="-1">${pk===w?`<b>One good choice: ‘${esc(w)}’.</b> ${esc(why)}`:`<b>‘${esc(pk)}’ matters too,</b> but one word does more work. Try another.`}</p>`:""}${sbStems(["The word ‘___’ suggests ___ because ___."])}`}
+
+/* ---------- the four-job builder, which joins into a paragraph ---------- */
+function sbJobs(k,p,unseen){const base=`sbs.p.${k}.w`,prev=x=>getPath(`sbs.p.${k}.${x}`)||"";
+  const seed={p:prev("feel"),e:unseen?"":(p&&SB_Q[p.id]?`This is clear when the speaker says ‘${p.anchors[SB_Q[p.id].i][0]}’.`:""),x:prev("lines")};
+  const seedLab={p:"Use my Step 2 sentence",e:"Use my Step 3 line",x:"Use my Step 3 sentence"};
+  const jobs=SB_JOBS.concat([SB_DEVJOB]);
+  const rows=jobs.map((J,i)=>`<li class="sbjob2" data-j="${J.k}"${J.k==="d"?' data-d="3"':""}><div class="sbjl"><span class="sbjn">${J.k==="d"?"+":i+1}</span><b>${J.n}</b><span class="sbjd">${esc(J.d)}</span></div><div class="sbjb">${sbStems(J.st)}${ta(`${base}.${J.k}`,J.st[0].replace(/___/g,"…"),2,J.n)}${seed[J.k]?`<button type="button" class="btn sm" data-act="sbSeed" data-f="${fid(base+"."+J.k)}" data-v="${esc(seed[J.k])}">${seedLab[J.k]}</button>`:""}</div></li>`).join("");
+  const W=getPath(base)||{},txt=jobs.map(J=>(W[J.k]||"").trim()).filter(Boolean).join(" ");
+  const open=V.sb.join[k];
+  return `<ol class="sbjobs2">${rows}</ol><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbJoin" data-k="${k}" aria-expanded="${!!open}">${open?"Hide the paragraph":"Join it up"}</button></div>
+   ${open?`<div class="sbpara" id="sb-para" tabindex="-1">${txt?`<p class="mono">Your paragraph</p><p class="sbparat">${esc(txt)}</p><div class="row">${hearBtn(txt,"Hear your paragraph")}<button type="button" class="btn sm" data-act="sbCopy" data-k="${k}">Copy</button></div>`:`<p class="note">Write in the boxes first. Then join them up.</p>`}</div>`:""}`}
+
+/* ---------- page frame ---------- */
+function sbStrip(k,cur){const u=sbIsU(k),S0=u?sbSet(k):null,id=u?S0.a:k;
+  const pick=`<div class="sbpick">${POEMS.map(q=>`<button type="button" data-go="steps.${cur}.${q.id}" aria-pressed="${q.id===k}" title="${esc(q.title)}">${emb(q.id,"sbpe")}<span>${esc(q.title)}</span>${sbKept(q.id)?`<i class="sbpk" aria-label="${sbKept(q.id)} of 5 steps kept">${sbKept(q.id)}</i>`:""}</button>`).join("")}</div><p class="lab" style="margin-top:12px">Unseen pairs</p><div class="sbpick u">${sbSets().map((s,i)=>`<button type="button" data-go="steps.${cur}.${s.id}" aria-pressed="${s.id===k}"><span class="sbun">${i+1}</span><span>${esc(UN(s.a).title)}${s.b&&UN(s.b)?" + "+esc(UN(s.b).title):""}</span></button>`).join("")}</div>`;
+  return `<nav class="sbbar" aria-label="Your poem and your steps"><div class="sbwhich">${u?`<span class="sbun big" aria-hidden="true">U</span>`:emb(id,"sbpe big")}<div><span class="sbon">${u?"Unseen pair":"Working on"}</span><b>${esc(sbName(k))}</b></div></div>
+   <ol class="sbdots">${SB_PAGES.map(P=>{const d=sbDone(P.id,k);return `<li><button type="button" data-go="steps.${P.id}" aria-current="${P.id===cur?"step":"false"}" class="${d===3?"done":d?"part":""}" title="Step ${P.n}: ${esc(P.t)}${d===3?" (kept)":""}"><span class="n">${d===3?"✓":P.n}</span><span class="t">${P.t}</span></button></li>`}).join("")}</ol>
+   ${sbFold("m","pick","Change poem",pick)}</nav>`}
+function sbHead(P,u){const sh=u?P.shortU:P.short;return `<header class="sbhead"><div class="sbnum" aria-hidden="true">${P.n}</div><div><p class="sbkick"><span>Step ${P.n} of 5</span>${P.ao.filter(a=>!(u&&a==="AO3")).map(a=>`<button type="button" class="sbao" data-go="ao" title="${esc(SB_AOT[a])}">${a}</button>`).join("")}</p><h1 id="sbh1" tabindex="-1">${u?P.hu:P.h}</h1></div></header>
+  <div class="sbshort"><p class="sbsl">${sh.map(s=>`<span>${esc(s)}</span>`).join("")}</p>${hearBtn(sh.join(" "))}</div>`}
+function sbFoot(P,k,u){const C=sbChk(k),c=C[P.id]||[],all=P.chk.every((_,i)=>c[i]),i=SB_PAGES.indexOf(P),next=SB_PAGES[i+1];
+  const tick=(j,s)=>`<button type="button" class="sbtick" data-act="sbChk" data-k="${P.id}:${j}" aria-pressed="${!!c[j]}"><i aria-hidden="true"></i><span>${esc(s)}</span></button>`;
+  const src=u?UN(sbSet(k).a):POEM(k);const a=src&&src.anchors&&src.anchors[i%src.anchors.length];const kq=a?[a[0],"line "+a[1]]:(src&&src.explode&&src.explode[i%src.explode.length]?[src.explode[i%src.explode.length].q,""]:null);
+  const nextKey=!next&&!u?(POEMS[(POEMS.findIndex(q=>q.id===k)+1)%15].id):null;
+  return `<section class="sbcheck" id="pn-check" aria-labelledby="h-check"><h2 id="h-check">Can you do this?</h2><ul>${P.chk.map((s,j)=>`<li>${tick(j,s)}</li>`).join("")}</ul>
+   <div class="sbchk5" data-d="3">${sbTier("x")}${tick(3,P.chk5)}</div>
+   ${all?`<div class="sbkept"><p><span class="kept-mark sbk">Kept.</span> Step ${P.n} on ${esc(sbName(k))} is in your book.</p>${kq?`<p class="sbkq">‘${esc(kq[0])}’<span class="mono">${esc(kq[1])}</span></p>`:""}</div>`:`<p class="note" style="margin-top:12px">Tick each one when you can do it without help.</p>`}</section>
+  <nav class="sbnext" aria-label="Next step">${next?`<button type="button" class="btn pri big" data-go="steps.${next.id}">Next: Step ${next.n}, ${esc(next.t)} →</button>`:nextKey?`<button type="button" class="btn pri big" data-go="steps.meet.${nextKey}">Next poem: ‘${esc(POEM(nextKey).title)}’ →</button>`:`<button type="button" class="btn pri big" data-go="steps">Choose another pair →</button>`}${i>0?`<button type="button" class="btn" data-go="steps.${SB_PAGES[i-1].id}">Back to Step ${i}</button>`:`<button type="button" class="btn" data-go="steps">All poems</button>`}</nav>
+  <details class="sbtn"><summary><span class="mono">For teachers</span>Teaching this step</summary><p>${esc(SB_TN[P.id])}</p><button type="button" class="btn sm" data-go="steps.teachers">All teacher notes →</button></details>`}
+function sbPage(id){const P=SB_PAGES.find(x=>x.id===id),k=sbKey(),u=sbIsU(k);
+  let X,p=null;if(u){const S0=sbSet(k),A=UN(S0.a),B=S0.b?UN(S0.b):null;X=SBU[id](S0,A,B&&visible(B)?B:null)}else{p=POEM(k);X=SBA[id](p)}
+  const B=X.build;const path=B?(B.path||`sbs.p.${k}.${id}`):"";
+  const build=id==="write"?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Build your paragraph</h2>${X.q?`<div class="qbox"><span class="mono">${esc(X.qn||"")}</span>${esc(X.q)}</div>`:""}${sbJobs(k,p,u)}</section>`
+   :B?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Your sentence</h2>${sbStems(B.st)}${B.conn?`<div class="row" style="gap:5px">${SB_CONN.map(c=>`<button type="button" class="chip" data-act="sbIns" data-f="${fid(path)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}${ta(path,B.ph,3,"Your sentence")}<div class="row">${B.model?sbModel("sbm-"+id+"-"+k,B.model,B.lab||"Show an example"):""}</div><p class="note sbsaved">Saved as you type. Step 4 uses it.</p></section>`:"";
+  const more=(X.more||[]).filter(Boolean);
+  const hidden=more.filter(h=>/data-d="(\d)"/.test(h)&&+h.match(/data-d="(\d)"/)[1]>S.show).length;
+  return sbStrip(k,id)+sbHead(P,u)+
+   `<div class="sbjob-grid">${X.read?`<section class="sbcard sbread" aria-labelledby="h-read"><h2 id="h-read"><span class="sbcn" aria-hidden="true">☞</span>${id==="write"?"The question":"Read"}</h2>${X.read}</section>`:""}
+    <div class="sbside">${X.check?`<section class="sbcard sbquick" aria-labelledby="h-quick"><h2 id="h-quick"><span class="sbcn" aria-hidden="true">?</span>Quick check</h2>${X.check}</section>`:""}${id!=="write"?build:""}</div></div>
+   ${id==="write"?build:""}
+   ${more.length?`<section class="sbmore2" aria-labelledby="h-more"><h2 id="h-more">More on this step</h2>${more.join("")}${hidden?`<p class="note">${hidden} more ${hidden===1?"appears":"appear"} when Show is set higher. <button type="button" class="btn sm" data-act="setShow" data-v="3">Show + Stretch</button></p>`:""}</section>`:""}`+
+   sbFoot(P,k,u)}
+
+/* ---------- start ---------- */
+function sbStart(){const k=sbKey(),nx=sbNextStep(k);
+  const card=(id,title,sub,art,key)=>{const n=sbKept(key);return `<li><button type="button" class="sbpc2${key===k?" cur":""}${n===5?" all":""}" data-go="steps.${sbNextStep(key)}.${key}">${art}<span class="sbpct"><b>${title}</b><span>${sub}</span></span><span class="sbmini" aria-label="${n} of 5 steps kept">${SB_IDS.map(s=>`<i class="${sbDone(s,key)===3?"on":sbDone(s,key)?"half":""}"></i>`).join("")}</span></button></li>`};
+  return `<header class="sbhero"><div><h1 class="sbtitle" id="sbh1" tabindex="-1">Step <i>by</i> step</h1>
+     <p class="sbsl sbthree"><span>Pick a poem.</span><span>Take it through five short steps, one job each.</span><span>Tick three boxes to keep a step, then move on.</span></p>${hearBtn("Pick a poem. Take it through five short steps, one job each. Tick three boxes to keep a step, then move on.")}
+     <div class="row" style="margin-top:16px"><button type="button" class="btn pri big" data-go="steps.${nx}.${k}">${sbKept(k)||sbDone(nx,k)?"Carry on with":"Start with"} ${esc(sbName(k))} →</button></div></div>
+    <div class="sbart">${sbArt(k)}</div></header>
+   <ol class="sbfive">${SB_PAGES.map(P=>`<li><span class="n">${P.n}</span><b>${P.t}</b><span>${P.h}</span></li>`).join("")}</ol>
+   <section class="sbsec plain" id="pn-anth"><header class="sbsh"><h2>The fifteen poems</h2><p class="sbsub">Section B. The dots show which steps you have kept.</p></header>
+    <ol class="sbgrid15">${POEMS.map(p=>card(p.id,"‘"+esc(p.title)+"’",esc(p.poet),emb(p.id,"sbpe"),p.id)).join("")}</ol></section>
+   <section class="sbsec plain" id="pn-uns"><header class="sbsh"><h2>Unseen pairs</h2><p class="sbsub">Section C: read a poem you have never seen (27.1), then compare it with a second (27.2).</p></header>
+    <ol class="sbgrid15 u">${sbSets().map((s,i)=>card(s.id,esc(UN(s.a).title)+(s.b&&UN(s.b)?" + "+esc(UN(s.b).title):""),esc(UN(s.a).difficulty||""),`<span class="sbun" aria-hidden="true">${i+1}</span>`,s.id)).join("")}</ol></section>
+   ${sbFold("u","start-help","Make it easier to read",`<div class="row"><button type="button" class="tog" data-act="sbSet" data-k="clear" aria-pressed="${S.clear}">Clear reading</button><button type="button" class="tog" data-act="sbSet" data-k="size" data-v="${S.size==="l"?"m":"l"}" aria-pressed="${S.size==="l"||S.size==="xl"}">Bigger text</button><button type="button" class="tog" data-act="sbSet" data-k="ruler" aria-pressed="${S.ruler}">Reading ruler</button><button type="button" class="tog" data-act="sbSet" data-k="calm" aria-pressed="${S.calm}">Calmer motion</button></div><p class="lab" id="sb-ov">Colour overlay</p><span class="ov-sw" role="group" aria-labelledby="sb-ov">${Object.keys(OVC).map(c=>`<button type="button" data-act="sbSet" data-k="ov" data-v="${c}" aria-pressed="${S.ov===c}" aria-label="${c} overlay" title="${c}" style="--sw:${OVC[c]}"></button>`).join("")}</span>`)}
+   ${sbFold("u","start-ao","What the examiner wants",`<ul class="sbaol">${Object.keys(SB_AOT).map(a=>`<li><span class="sbao">${a}</span><span>${esc(SB_AOT[a].replace(/^AO\d: /,""))}</span></li>`).join("")}</ul><p class="note">Section C has no marks for context: AO3 is for Section B only.</p>`)}
+   <section class="sbbox sbtcta"><div><h2>Teacher notes</h2><p>A note for each step, a quick diagnosis table, adaptations, access arrangements and a six-session plan.</p></div><button type="button" class="btn" data-go="steps.teachers">Teacher notes →</button></section>`}
+/* title art: five highlighter steps on a ruled page, for the current poem */
+function sbArt(k){
   const L=[];for(let y=30;y<=210;y+=20)L.push(`<line class="r" x1="0" x2="300" y1="${y}" y2="${y}"/>`);
   const pt=i=>[56+i*44,190-i*40];
-  const steps=SB_PAGES.map((P,i)=>{const [x,y]=pt(i);const done=sbDone(P.id)===3;return `<g style="--i:${i}"><rect class="sw${done?" on":""}" x="${x}" y="${y-14}" width="70" height="16"/><text class="nm" x="${x+3}" y="${y-1}">${P.n}</text><text class="lb" x="${x+20}" y="${y-3}">${P.t}</text><circle class="knot" cx="${x-7}" cy="${y-5}" r="3.2"/></g>`}).join("");
+  const steps=SB_PAGES.map((P,i)=>{const [x,y]=pt(i);const done=sbDone(P.id,k)===3;return `<g style="--i:${i}"><rect class="sw${done?" on":""}" x="${x}" y="${y-14}" width="70" height="16"/><text class="nm" x="${x+3}" y="${y-1}">${P.n}</text><text class="lb" x="${x+20}" y="${y-3}">${P.t.split(" ")[0]}</text><circle class="knot" cx="${x-7}" cy="${y-5}" r="3.2"/></g>`}).join("");
   const rope="M24 226 L"+SB_PAGES.map((_,i)=>{const [x,y]=pt(i);return (x-7)+" "+(y-5)}).join(" L")+" L292 6";
   return `<svg viewBox="0 0 300 230" aria-hidden="true" focusable="false">${L.join("")}<line class="mg" x1="30" x2="30" y1="0" y2="230"/><line class="mg" x1="33.5" x2="33.5" y1="0" y2="230"/><path class="rope" d="${rope}"/>${steps}</svg>`;
 }
-
-/* ---------- start ---------- */
-function sbStart(){
-  const next=SB_PAGES.find(P=>sbDone(P.id)<3),last=U.sbs.last;
-  const rows=SB_PAGES.map(P=>{const d=sbDone(P.id);return `<li class="sbstone${d===3?" done":d?" part":""}"><button type="button" data-go="steps.${P.id}"><span class="sbsn">${P.n}</span><span class="sbst"><b><span>${P.h}</span></b><span class="sbsg">${esc(P.goal)}</span></span><span class="sbss">${d===3?"Kept ✓":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("");
-  const short=["This is a calmer way through the poetry paper.","There are five steps. Do them in order.","Each step has a few things to learn, and one thing to do."];
-  return `<header class="sbhero"><div><p class="kick">Commonplace · for pupils working towards a 4</p><h1 class="sbtitle" id="sbh1" tabindex="-1">Step <i>by</i> step</h1>
-     <figure class="sbmotto"><blockquote>‘I decide to do it free, without a rope or net.’</blockquote><figcaption>Andrew Waterhouse, ‘Climbing My Grandfather’, line 1</figcaption></figure>
-     <p class="sbwink">Waterhouse climbs without a rope. Here you get one: five steps, one hold at a time.</p></div>
-    <div class="sbart">${sbArt()}</div></header>
-   <div class="sbshort"><p class="lab">In short</p><p class="sbsl">${short.map(s=>`<span>${s}</span>`).join("")}</p>${hearBtn(short.join(" "))}</div>
-   <section class="sbsec plain" id="pn-path"><header class="sbsh"><h2>Your five steps</h2><p class="sbsub">Tick the boxes at the end of each step. A finished step is kept, like a line in your book.</p></header>
-    <ol class="sbpath">${rows}</ol>
-    <div class="row" style="margin-top:16px">${next?`<button type="button" class="btn pri big" data-go="steps.${next.id}">${sbDone(next.id)||next.n>1?"Carry on: ":"Start with "}Step ${next.n}: ${next.t} →</button>`:`<button type="button" class="btn pri big" data-go="steps.exam">All five kept. Practise the exam →</button>`}${last&&SB_IDS.includes(last)&&(!next||last!==next.id)?`<button type="button" class="btn" data-go="steps.${last}">Back to where you were</button>`:""}</div></section>
-   <div class="sbgrid">
-    <section class="sbbox"><p class="kick">How the layers work</p><h2>What to learn first</h2>
-     <ul class="sblegend"><li>${sbTier("m")}<span>The core. Everyone learns this first.</span></li><li>${sbTier("u")}<span>Learn this next, when the core feels easy.</span></li><li>${sbTier("x")}<span>Extra, for pupils working towards a 5.</span></li><li><span class="sblc frame">Purple</span><span>Sentence starters, to help you write.</span></li><li><span class="sblc def">Pink</span><span>What a word means. Tap a dotted word to see it.</span></li><li><span class="sblc kept-mark">Yellow</span><span>Lines you keep, and steps you finish.</span></li></ul>
-     <p class="lab" style="margin-top:4px">Show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span></section>
-    <section class="sbbox"><p class="kick">Reading help</p><h2>Make it easier to read</h2>
-     <div class="row"><button type="button" class="tog" data-act="sbSet" data-k="clear" aria-pressed="${S.clear}">Clear reading</button><button type="button" class="tog" data-act="sbSet" data-k="size" data-v="${S.size==="l"?"m":"l"}" aria-pressed="${S.size==="l"||S.size==="xl"}">Bigger text</button><button type="button" class="tog" data-act="sbSet" data-k="ruler" aria-pressed="${S.ruler}">Reading ruler</button><button type="button" class="tog" data-act="sbSet" data-k="calm" aria-pressed="${S.calm}">Calmer motion</button></div>
-     <p class="lab" id="sb-ov">Colour overlay</p><span class="ov-sw" role="group" aria-labelledby="sb-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="sbSet" data-k="ov" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
-     <p class="note">Every box has <b>Hear it</b>, which reads it aloud. More in Reading tools at the top.</p></section>
-    <section class="sbbox"><p class="kick">What the examiner wants</p><h2>Three things</h2>
-     <ul class="sbaol">${Object.keys(SB_AOT).map(k=>`<li><span class="sbao">${k}</span><span>${esc(SB_AOT[k].replace(/^AO\d: /,""))}</span></li>`).join("")}</ul>
-     <p class="note">Section C has no marks for context: AO3 is for Section B only.</p><div><button type="button" class="btn sm" data-go="ao">The AO guide</button></div></section>
-   </div>
-   <section class="sbbox sbtcta"><div><p class="kick">For teachers</p><h2>Teacher notes</h2><p>A note for each step, a diagnostic table, EAL and SEND strategies, access arrangements and a six-session plan.</p></div><button type="button" class="btn" data-go="steps.teachers">Teacher notes →</button></section>`;
-}
-
-/* ---------- page frame ---------- */
-function sbHead(P){return `<header class="sbhead"><div class="sbnum" aria-hidden="true">${P.n}</div><div><p class="sbkick"><span class="mono">Step ${P.n} of 5</span>${P.ao.map(a=>`<button type="button" class="sbao" data-go="ao" title="${esc(SB_AOT[a])}">${a}</button>`).join("")}</p><h1 id="sbh1" tabindex="-1">${P.h}</h1><p class="sbgoal"><span class="mono">By the end</span>${esc(P.goal)}</p></div></header>
-  <div class="sbshort"><p class="lab">In short</p><p class="sbsl">${P.short.map(s=>`<span>${esc(s)}</span>`).join("")}</p>${hearBtn(P.short.join(" "))}</div>`}
-function sbToc(secs){return `<nav class="sbtoc" aria-label="On this page"><span class="lab">On this page</span>${secs.map(s=>`<button type="button" class="chip" data-act="jump" data-k="${s[1]}"${s[0]!=="m"?` data-d="${SB_D[s[0]]}"`:""}><i class="sbdot" data-t="${s[0]}" aria-hidden="true"></i>${s[2]}</button>`).join("")}</nav>`}
-function sbHiddenNote(secs){const h=secs.filter(s=>SB_D[s[0]]>S.show);if(!h.length)return"";const u=h.filter(s=>s[0]==="u").length,x=h.length-u;
-  return `<div class="sbhidden"><p><span class="mono">More on this page</span>${[u?u+" Useful":"",x?x+" Stretch":""].filter(Boolean).join(" and ")} section${h.length===1?" is":"s are"} hidden. Show ${h.length===1?"it":"them"} when the core feels easy.</p><div class="row">${S.show<2?`<button type="button" class="btn sm" data-act="setShow" data-v="2">Show + Useful</button>`:""}<button type="button" class="btn sm" data-act="setShow" data-v="3">Show + Stretch</button></div></div>`}
-function sbFoot(P){const c=sbChk()[P.id]||[],all=P.chk.every((_,i)=>c[i]),i=SB_PAGES.indexOf(P),prev=SB_PAGES[i-1],next=SB_PAGES[i+1];
-  const tick=(k,s)=>`<button type="button" class="sbtick" data-act="sbChk" data-k="${P.id}:${k}" aria-pressed="${!!c[k]}"><i aria-hidden="true"></i><span>${esc(s)}</span></button>`;
-  return `<section class="sbcheck" id="pn-check" aria-labelledby="h-check"><p class="lab">Check yourself</p><h2 id="h-check">Can you do this?</h2><ul>${P.chk.map((s,k)=>`<li>${tick(k,s)}</li>`).join("")}</ul>
-   <div class="sbchk5" data-d="3">${sbTier("x")}${tick(3,P.chk5)}</div>
-   ${all?`<div class="sbkept"><p><span class="kept-mark sbk">Kept.</span> Step ${P.n} is in your book.</p><p class="sbkq">${esc(P.keep[0])}<span class="mono">${esc(P.keep[1])}</span></p><p class="sbwink">${esc(P.keep[2])}</p></div>`:`<p class="note" style="margin-top:12px">Tick each one when you can do it without help.</p>`}</section>
-  <details class="sbtn"><summary><span class="mono">For teachers</span>Teaching this step</summary><p>${esc(SB_TN[P.id])}</p><button type="button" class="btn sm" data-go="steps.teachers">All teacher notes →</button></details>
-  <nav class="sbnav" aria-label="Previous and next step">${prev?`<button type="button" data-go="steps.${prev.id}"><span class="mono">Back</span>Step ${prev.n}: ${prev.t}</button>`:`<button type="button" data-go="steps"><span class="mono">Back</span>The start</button>`}${next?`<button type="button" class="nx" data-go="steps.${next.id}"><span class="mono">Next</span>Step ${next.n}: ${next.t}</button>`:`<button type="button" class="nx" data-go="steps"><span class="mono">Finished?</span>Back to the start</button>`}</nav>`}
-
-const SBR={};
-/* ---------- step 1 · poems ---------- */
-function sbG1New(){const pool=shuffle(POEMS).slice(0,6);V.sb.g1={k:0,pick:null,score:0,res:[],qs:pool.map(p=>({id:p.id,opts:shuffle([p.id,...shuffle(POEMS.filter(x=>x.id!==p.id)).slice(0,2).map(x=>x.id)])}))}}
-function sbDots(G){return `<div class="dots" aria-hidden="true">${G.qs.map((_,i)=>`<i class="${i<G.res.length?(G.res[i]?"ok":"no"):(i===G.k?"cur":"")}"></i>`).join("")}</div>`}
-function sbG1(){if(!V.sb.g1)sbG1New();const G=V.sb.g1,n=G.qs.length;
-  if(G.k>=n)return `<div class="qz sbqz">${sbDots(G)}<p class="ask">${G.score} of ${n}</p><p class="muted">${G.score===n?"Every one. Try again tomorrow: new poems each time.":"Play again: you get new poems each time."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbG1" data-v="new">Play again</button></div></div>`;
-  const Q=G.qs[G.k],p=POEM(Q.id),say=SB_PLAIN[Q.id].say;
-  return `<div class="qz sbqz">${sbDots(G)}<p class="mono" style="margin-top:12px">Question ${G.k+1} of ${n}</p><p class="qq sbqq">${esc(say)}</p><div class="row">${hearBtn(say)}</div><p class="ask">Which poem is it?</p>
-   <div class="sbopts">${Q.opts.map(id=>`<button type="button" class="opt${G.pick&&id===Q.id?" right":""}${G.pick&&id===G.pick&&id!==Q.id?" wrong":""}" data-act="sbG1" data-v="${id}"${G.pick?" disabled":""}>‘${esc(POEM(id).title)}’</button>`).join("")}</div>
-   ${G.pick?`<p class="sbfb ${G.pick===Q.id?"ok":"bad"}" id="fb-g1" tabindex="-1"><b>${G.pick===Q.id?"Yes.":"Not this time."}</b> It is ‘${esc(p.title)}’ by ${esc(p.poet)}. The speaker ends up ${esc(SB_PLAIN[Q.id].b)}.</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbG1" data-v="next">${G.k===n-1?"Finish":"Next"}</button></div>`:""}</div>`}
-SBR.poems=()=>[
- ["m","four","Four questions for every poem","Ask these about any poem, every time. The purple words help you start.",
-  `<ol class="sbfour">${SB_FOUR.map((f,i)=>`<li><span class="n">${i+1}</span><b>${f[0]}</b><span class="frame">${esc(f[1])}</span></li>`).join("")}</ol>`],
- ["m","fifteen","The fifteen, in plain English","One sentence each, and how the speaker feels at the start and at the end.",
-  `<div class="sbfif">${POEMS.map(p=>{const X=SB_PLAIN[p.id];return `<article class="sbfc"><div class="row" style="justify-content:space-between;gap:6px"><span class="pn mono">P${p.n}</span><span class="row" style="gap:3px">${hds(p.heads)}</span></div><div class="c-t"><h3><button type="button" data-go="poem.${p.id}">‘${esc(p.title)}’</button></h3>${emb(p.id,"c-emb")}</div><p class="by">${esc(p.poet)}</p><p>${esc(X.say)}</p><p class="sbarrow"><span class="mono">Start</span><b>${esc(X.a)}</b><i aria-hidden="true">→</i><span class="mono">End</span><b>${esc(X.b)}</b></p><div>${hearBtn(p.title+". "+X.say+" At the start, "+X.a+". At the end, "+X.b+".")}</div></article>`}).join("")}</div>`],
- ["m","which","Which poem is it?","A game. Read the sentence, then choose the poem. Six questions.",`<div id="sb-g1">${sbG1()}</div>`],
- ["u","themes","Five big ideas","Exam questions are usually about one of these. The letters match the tags on each poem.",
-  `<ul class="sbheads">${HEADS.map(h=>`<li><span class="hd on" data-k="${h.k}">${h.k}</span><div><h3>${h.name} <i>${h.sub}</i></h3><p>${esc(SB_HEADS[h.k])}</p><p class="row" style="gap:5px;margin-top:6px">${POEMS.filter(p=>p.mx[h.k]===2).map(p=>`<button type="button" class="chip" data-go="poem.${p.id}">P${p.n} ${esc(p.title)}</button>`).join("")}</p></div></li>`).join("")}</ul>`],
- ["u","pairs","Six pairs to know","In Section B, you compare two poems. These pairs work well together.",
-  `<ul class="sbpairs">${SB_PAIRS.map(x=>{const A=POEM(x.a),B=POEM(x.b);return `<li><p class="sbpt2"><button type="button" data-go="poem.${A.id}">‘${esc(A.title)}’</button> <span aria-hidden="true">+</span><span class="sr">and</span> <button type="button" data-go="poem.${B.id}">‘${esc(B.title)}’</button></p><p><span class="mono">Both</span>${esc(x.both)}</p><p><span class="mono">Difference</span>${esc(x.diff)}</p></li>`}).join("")}</ul>${sbStems(["Both poems show ___, but ___ whereas ___."])}<div class="row"><button type="button" class="btn sm" data-go="pairs">Find a partner for any poem</button></div>`],
- ["x","change","Why does it change?","Answers near a 5 explain why the ending is different from the start, not just that it is.",
-  `<ol class="sbwhy">${SB_WHY.map((w,i)=>`<li><p class="sbwt">‘${esc(POEM(w[0]).title)}’</p><div class="sbwr"><span>${esc(w[1])}</span><span class="sbrel" aria-hidden="true">→</span><span>${esc(w[2])}</span></div>${sbModel("sbm-why-"+i,w[3],"Why?")}</li>`).join("")}</ol>${sbStems(["At the start ___, but by the end ___, because ___."])}`]
-];
-
-/* ---------- step 2 · quotes ---------- */
-function sbQzNew(mode){const pool=shuffle(POEMS).slice(0,6);V.sb.qz={mode,k:0,pick:null,score:0,res:[],qs:pool.map(p=>{const Q=SB_Q[p.id],a=p.anchors[Q.i][0];
-  if(mode==="gap")return {id:p.id,show:a,ans:Q.gap,opts:shuffle([Q.gap,...shuffle(POEMS.filter(x=>x.id!==p.id).map(x=>SB_Q[x.id].gap)).slice(0,2)])};
-  return {id:p.id,show:a,ans:p.id,opts:shuffle([p.id,...shuffle(POEMS.filter(x=>x.id!==p.id)).slice(0,2).map(x=>x.id)])}})}}
-function sbQz(){if(!V.sb.qz)sbQzNew("which");const Z=V.sb.qz,n=Z.qs.length;
-  const modes=`<div class="seg" role="group" aria-label="Kind of question">${[["which","Which poem?"],["gap","Fill the gap"]].map(([m,l])=>`<button type="button" data-act="sbQz" data-v="mode:${m}" aria-pressed="${Z.mode===m}">${l}</button>`).join("")}</div>`;
-  if(Z.k>=n)return modes+`<div class="qz sbqz">${sbDots(Z)}<p class="ask">${Z.score} of ${n}</p><p class="muted">${Z.score===n?"Every one.":"The ones you missed come back in your Recall queue."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbQz" data-v="mode:${Z.mode}">Six more</button>${Z.mode==="which"?`<button type="button" class="btn" data-act="sbQz" data-v="mode:gap">Try Fill the gap</button>`:""}</div></div>`;
-  const Q=Z.qs[Z.k],p=POEM(Q.id),pk=Z.pick;
-  const shown=Z.mode==="gap"?esc(Q.show).replace(esc(Q.ans),'<span class="sbgap" aria-label="missing word">______</span>'):esc(Q.show);
-  const lab=v=>Z.mode==="gap"?esc(v):"‘"+esc(POEM(v).title)+"’";
-  return modes+`<div class="qz sbqz">${sbDots(Z)}<p class="mono" style="margin-top:12px">Question ${Z.k+1} of ${n}${Z.mode==="gap"?" · ‘"+esc(p.title)+"’":""}</p><p class="qq">‘${shown}’</p><p class="ask">${Z.mode==="gap"?"Which word is missing?":"Which poem is it from?"}</p>
-   <div class="sbopts">${Q.opts.map(v=>`<button type="button" class="opt${pk&&v===Q.ans?" right":""}${pk&&v===pk&&v!==Q.ans?" wrong":""}" data-act="sbQz" data-v="${esc(v)}"${pk?" disabled":""}>${lab(v)}</button>`).join("")}</div>
-   ${pk?`<p class="sbfb ${pk===Q.ans?"ok":"bad"}" id="fb-qz" tabindex="-1"><b>${pk===Q.ans?"Yes.":"Not this time."}</b> ‘${esc(p.anchors[SB_Q[Q.id].i][0])}’ is from ‘${esc(p.title)}’. ${esc(SB_Q[Q.id].mean)}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbQz" data-v="next">${Z.k===n-1?"Finish":"Next"}</button></div>`:""}</div>`}
-function sbWW(i){const W=SB_WW[i],pk=V.sb.ww[i];const words=W.q.split(/(\s+)/);
-  return `<li class="sbww"><p class="sbwt">‘${esc(POEM(W.p).title)}’</p><p class="sbwl">${words.map(tok=>{const clean=tok.replace(/[^A-Za-z’']/g,"");if(!clean)return esc(tok);const on=pk===clean;const right=clean===W.w;return `<button type="button" class="sbw${right&&pk===W.w?" right":on&&!right?" wrong":""}" data-act="sbWW" data-i="${i}" data-w="${esc(clean)}"${pk===W.w?" disabled":""}>${esc(tok)}</button>`}).join("")}</p>
-   ${pk?`<p class="sbfb ${pk===W.w?"ok":"bad"}" id="fb-ww-${i}" tabindex="-1">${pk===W.w?`<b>Yes: ‘${esc(W.w)}’.</b> ${esc(W.why)}`:`<b>‘${esc(pk)}’ matters too,</b> but one word does more work. Try another.`}</p>`:""}</li>`}
-SBR.quotes=()=>[
- ["m","how","How to learn a line","Five small steps. Do them in order, one line at a time.",
-  `<ol class="sbtiles">${SB_HOW5.map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${esc(h[1])}</span></li>`).join("")}</ol>`],
- ["m","lines","One line for each poem","Learn these first. Short is fine: two or three words are enough.",
-  `<div class="sbqc">${POEMS.map(p=>{const Q=SB_Q[p.id],a=p.anchors[Q.i];return `<article class="sbq"><blockquote>‘${esc(a[0])}’</blockquote><p class="src">P${p.n} · ${esc(p.title)} · line ${esc(a[1])}</p><p>${esc(Q.mean)}</p><p class="sbkw"><b>${esc(Q.w)}</b> <span class="def">${esc(Q.d)}</span></p><div class="row">${hearBtn(a[0]+". "+Q.mean)}${keepBtn(p.id,a[0],a[1])}<button type="button" class="sbadd" data-act="addWord" data-w="${esc(Q.w)}" data-m="${esc(Q.d)}">+ My words</button></div></article>`}).join("")}</div>`],
- ["m","forget","If you forget a line","Don’t freeze. Describe the moment instead. It still counts as evidence.",
-  `<div class="sbswap"><p class="no"><span class="mono">Instead of</span>Heaney says ‘__________’.</p><p class="yes"><span class="mono">Write</span>At the end of the poem, the father is the one who stumbles behind his son.</p></div><p class="note" style="margin-top:10px">Then explain what the moment shows, just as you would with a quotation.</p>${sbStems(["At the start of the poem, ___.","At the end of the poem, ___."])}`],
- ["m","test","Test yourself","Six quick questions. The ones you miss join your Recall queue.",`<div id="sb-qz">${sbQz()}</div>`],
- ["u","more","Two more for each poem","Learn these when the first fifteen feel easy.",
-  `<div class="scrollx"><table class="t sbmore"><thead><tr><th>Poem</th><th>Line</th><th>Line</th></tr></thead><tbody>${POEMS.map(p=>{const others=p.anchors.filter((_,i)=>i!==SB_Q[p.id].i);return `<tr><td><button type="button" data-go="poem.${p.id}">‘${esc(p.title)}’</button></td>${others.map(a=>`<td><span class="sbml">‘${esc(a[0])}’</span> <span class="mono muted">l. ${esc(a[1])}</span></td>`).join("")}</tr>`}).join("")}</tbody></table></div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-go="recall">More games in Recall</button><button type="button" class="btn sm" data-go="quotes">The quotation bank</button></div>`],
- ["x","word","The word that does the work","Towards a 5: explain one word, not the whole line. Tap the word that does the most work.",
-  `<ol class="sbwws">${SB_WW.map((_,i)=>sbWW(i)).join("")}</ol>${sbStems(["The word ‘___’ suggests ___ because ___."])}`]
-];
-
-/* ---------- step 3 · read ---------- */
-function sbReader(){
-  const pid=V.sb.rp,p=ANY(pid),t=textOf(p),R=SB_READ[pid],ns=t.stanzas.length,k=Math.min(V.sb.stz,ns-1),one=V.sb.one;let n=0;
-  const pick=`<div class="frow"><span class="lab">Poem</span><span class="seg" role="group" aria-label="Choose a poem">${Object.keys(SB_READ).map(id=>`<button type="button" data-act="sbRp" data-v="${id}" aria-pressed="${id===pid}">${SB_READ[id].n}</button>`).join("")}</span></div>`;
-  const stz=t.stanzas.map((lines,si)=>{const rows=lines.map(l=>{n++;return `<div class="ln${V.sb.hit.includes(n)?" hit":""}"><span class="no${n%5===0?" five":""}" aria-hidden="true">${n}</span><span class="tx">${wordsHTML(l,t.glossary||{},true)}</span></div>`}).join("");
-    return `<div class="stz"${one&&si!==k?" hidden":""}><p class="sbsz">Stanza ${si+1} of ${ns}</p>${rows}${V.sb.plain?`<p class="sbplain"><span class="mono">In plain English</span>${esc(R.stz[si])}</p>`:""}</div>`}).join("");
-  const nav=one&&ns>1?`<div class="focusnav"><button type="button" class="btn sm" data-act="sbStz" data-d="-1"${k===0?" disabled":""}>Previous stanza</button><span class="mono">${k+1} of ${ns}</span><button type="button" class="btn sm" data-act="sbStz" data-d="1"${k>=ns-1?" disabled":""}>Next stanza</button></div>`:"";
-  const card=`<div class="pcard sbpc${one?" one":""}"><div class="sbpt"><p class="h3">${esc(R.n)}</p><p class="muted">${esc(R.by)}</p></div>
-    <div class="ptools" role="group" aria-label="Reading help"><button type="button" class="tog" data-act="sbOne" aria-pressed="${one}">One stanza at a time</button><button type="button" class="tog" data-act="sbPlain" aria-pressed="${V.sb.plain}">Plain English</button><button type="button" class="tog" data-act="sbHearStz">${IC.hear} Hear ${one?"this stanza":"the poem"}</button></div>
-    <div class="defbar" id="def-${pid}" aria-live="polite"><span class="note">Tap a dotted word for its meaning.</span></div><div class="poem" id="poem-${pid}">${stz}</div>${nav}</div>`;
-  const P=V.sb.pass;
-  const tabs=`<div class="seg sbpass" role="group" aria-label="Which reading">${[[1,"1 · What happens?"],[2,"2 · Feelings"],[3,"3 · Three lines"]].map(([v,l])=>`<button type="button" data-act="sbPass" data-v="${v}" aria-pressed="${P===v}">${l}</button>`).join("")}</div>`;
-  let body="";
-  if(P===1)body=`<p class="sbdo"><b>Read the whole poem once.</b> Don’t stop at words you don’t know. Then answer one question.</p>${sbMC("rd."+pid+".what","What happens in this poem?",R.what.o,R.what.a,R.what.why,R.what.hint)}${sbStems(["This poem is about ___. The speaker is ___."])}${ta("sbs.read."+pid+".what","This poem is about …",2,"What happens, in your own words")}<div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbPass" data-v="2">Next: read it again →</button></div>`;
-  else if(P===2)body=`<p class="sbdo"><b>Read it again.</b> This time, notice how the speaker feels, and where the feeling changes.</p>${sbMC("rd."+pid+".fa","At the start, the speaker feels…",R.fa.o,R.fa.a,R.fa.why,R.fa.hint)}${sbMC("rd."+pid+".fb","By the end, the speaker feels…",R.fb.o,R.fb.a,R.fb.why,R.fb.hint)}${sbMC("rd."+pid+".turn","Where does the feeling change?",R.turn.o,R.turn.a,R.turn.why,R.turn.hint)}${sbStems(["At the start, the speaker feels ___, but by the end ___."])}${ta("sbs.read."+pid+".feel","At the start, the speaker feels …",2,"How the feeling changes")}<div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="sbPass" data-v="3">Next: pick three lines →</button></div>`;
-  else body=`<p class="sbdo"><b>Read it a third time.</b> Pick three lines: the opening, the change and the ending. Explain one word in each.</p>`+R.three.map((x,i)=>`<div class="sbline"><p class="sbrole">${x.r} · line ${x.l}</p><blockquote>‘${esc(x.q)}’</blockquote><div class="row"><button type="button" class="btn sm" data-act="sbLine" data-l="${x.l}">Show on the poem</button>${hearBtn(x.q)}</div><p class="sbask">${esc(x.ask)}</p>${sbStems(x.st)}${ta(`sbs.read.${pid}.t${i}`,x.st[0].replace(/___\.$/,"…").replace(/___/g,"…"),2,x.r)}${sbModel(`sbm-rd-${pid}-${i}`,x.m)}</div>`).join("")+`<div class="row" style="margin-top:14px"><button type="button" class="btn pri" data-go="steps.write">Next: turn it into a paragraph (Step 4) →</button></div>`;
-  return `${pick}<div class="pg sbpg"><div class="pcol">${card}</div><div class="sbpanel">${tabs}${body}</div></div>`;
-}
-SBR.read=()=>[
- ["m","stuck","Stuck? Start here","Before anything else, get the basics right. You don’t need to understand every word.",
-  `<ol class="sbtiles c3">${[["Title","What does it make you expect?"],["Speaker","Who is talking, and to whom?"],["One feeling","One word for how they feel."]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol>${sbStems(["This poem is about ___. The speaker feels ___ because ___."])}<p class="note">Then write about the parts you do understand. That is what good readers do.</p>`],
- ["m","three","Read it three times","One poem, three readings, one question each time. Try all three poems.",`<div id="sb-reader">${sbReader()}</div>`],
- ["u","feel","Feeling words","Sharper than ‘happy’ or ‘sad’. Add the ones you like to your word list.",
-  `<div class="sbfeel">${SB_FEEL.map(([w,list])=>`<div class="sbfr"><span class="ev">${w}</span><ul>${list.map(([x,d])=>`<li><b>${x}</b><span class="def">${esc(d)}</span><button type="button" class="sbadd" data-act="addWord" data-w="${x}" data-m="${esc(d)}" aria-label="Add ${x} to my words">+ My words</button></li>`).join("")}</ul></div>`).join("")}</div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-go="book">My word list</button><button type="button" class="btn sm" data-go="hedging">The hedging bank</button></div>`],
- ["u","whw","What? How? Why?","Three questions that work on any poem. They help you read; they are not an essay plan.",
-  `<ol class="sbtiles c3">${[["What?","What is happening, or being explored?"],["How?","What does the poet do: words, images, shape?"],["Why?","What bigger idea is the poet exploring?"]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol><p class="note" style="margin-top:10px">The full Method takes these further, in six steps.</p><div class="row"><button type="button" class="btn sm" data-go="method">The Method</button><button type="button" class="btn sm" data-go="cold">Read a poem cold</button></div>`],
- ["x","opening","The line that changes the opening","Towards a 5: find a later line that makes you read the start differently.",
-  `<ul class="sbopen">${Object.keys(SB_READ).map(id=>`<li><p class="sbwt">${SB_READ[id].n}</p>${sbModel("sbm-open-"+id,SB_READ[id].open,"Show an answer")}</li>`).join("")}</ul>${sbStems(["At first ___ seems to mean ___, but line ___ shows ___."])}`]
-];
-
-/* ---------- step 4 · write ---------- */
-function sbBuild(){const F=SB_PARA.find(x=>x.id===V.sb.focus)||SB_PARA[0],r=V.sb.round,R=SB_ROUNDS[r-1],mask=R[2];
-  const fseg=`<div class="frow"><span class="lab">Poem</span><span class="seg" role="group" aria-label="Choose a poem">${SB_PARA.map(x=>`<button type="button" data-act="sbFocus" data-v="${x.id}" aria-pressed="${x.id===F.id}">‘${x.n}’</button>`).join("")}</span></div>`;
-  const rseg=`<div class="frow"><span class="lab">Round</span><span class="seg" role="group" aria-label="Choose a round">${SB_ROUNDS.map((x,i)=>`<button type="button" data-act="sbRound" data-v="${i+1}" aria-pressed="${r===i+1}">${i+1} · ${x[0]}</button>`).join("")}</span></div>`;
-  const row=(J,i,mine,text)=>`<div class="sbjob${mine?" mine":""}" data-j="${J.k}"${J.k==="d"?' data-d="3"':""}><div class="sbjl"><span class="sbjn">${J.k==="d"?"+":i+1}</span><b>${J.n}</b><span class="mono">${J.ao} · ${esc(J.d)}</span></div><div class="sbjb">${mine?`${sbStems(J.st)}${ta(`sbs.write.${F.id}.${J.k}`,J.st[0].replace(/___\.$/,"…").replace(/___/g,"…"),2,J.n)}${sbModel(`sbm-w-${F.id}-${J.k}`,text)}`:`<p class="sbjs">${esc(text)}</p>`}</div></div>`;
-  return `<div class="filters">${fseg}${rseg}</div><p class="sbdo" style="margin-top:14px"><b>Round ${r}: ${R[0]}.</b> ${esc(R[1])}</p><div class="qbox" style="margin-top:8px"><span class="mono">Practice question</span>${esc(F.q)}</div>
-   <div class="sbjobs">${SB_JOBS.map((J,i)=>row(J,i,mask[i],F.s[i])).join("")}${row(SB_DEVJOB,4,r>1,F.dev)}</div>
-   <div class="row" style="margin-top:14px">${r===1?hearBtn(F.s.join(" "),"Hear the model paragraph"):""}${r<4?`<button type="button" class="btn pri" data-act="sbRound" data-v="${r+1}">Next round: ${SB_ROUNDS[r][0]} →</button>`:`<button type="button" class="btn" data-go="steps.exam">Next: the exam (Step 5) →</button>`}</div>`}
-SBR.write=()=>[
- ["m","jobs","Four jobs","A good paragraph does four jobs, in this order. The purple words help you start each one.",
-  `<ol class="sbjobl">${SB_JOBS.map((J,i)=>`<li data-j="${J.k}"><span class="sbjn">${i+1}</span><div><b>${J.n}</b> <span class="mono">${J.ao}</span><p>${esc(J.d)}</p>${sbStems(J.st)}</div></li>`).join("")}</ol>`],
- ["m","build","Build a paragraph","Four rounds. Start where you feel safe, then move on.",`<div id="sb-build">${sbBuild()}</div>`],
- ["m","because","The because test","A quotation on its own is not enough. Which sentence explains?",
-  SB_BEC.map((b,i)=>sbMC("bec."+i,"Which sentence explains?",[b.bad,b.good],1,b.why,"That one names the method but doesn’t say what it shows. Try the other.")).join("")],
- ["u","words","Sharper words","Swap an everyday sentence for a more precise one. Climb one rung at a time.",
-  `<div class="grid2">${SB_LADDERS.map(L=>`<div><h3 class="h3" style="font-size:1.3rem">${L.n}</h3><ol class="sbladder">${L.r.map((x,i)=>`<li style="--i:${i}"><span class="mono">${x[0]}</span><span>${esc(x[1])}</span></li>`).join("")}</ol></div>`).join("")}</div>
-   <h3 class="h3" style="font-size:1.3rem;margin-top:22px">Verbs that explain</h3><ul class="sbverbs">${SB_VERBS.map(v=>`<li><b>${v[0]}</b><span class="def">${esc(v[1])}</span><span class="frame">${esc(v[2])}</span></li>`).join("")}</ul>`],
- ["u","devices","Name it, then say what it does","Naming a method earns little. Saying what it does earns marks.",
-  SB_DEVICES.map(t=>{const T=TOOLKIT.find(x=>x.t===t);return T?sbMC("dev."+t,"‘"+T.t+"’: which sentence says what it does?",[T.weak,T.strong],1,T.does,"That one only names it. Which one says what it does?"):""}).join("")+`<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-go="toolkit">The methods toolkit</button></div>`],
- ["x","develop","Develop: why it matters","Towards a 5: add a fifth sentence. In Build a paragraph, rounds 2 to 4 now have a Develop box.",
-  `${sbStems(SB_DEVJOB.st)}<ul class="sbopen">${SB_PARA.map(F=>`<li><p class="sbwt">‘${F.n}’</p><p class="muted">${esc(F.s[2])}</p>${sbModel("sbm-dev-"+F.id,F.dev,"Show the fifth sentence")}</li>`).join("")}</ul>`]
-];
-
-/* ---------- step 5 · exam ---------- */
-function sbDecoder(){const k=V.sb.dec,D=SB_DECODE[k],open=V.sb.decOpen[k]||(V.sb.decOpen[k]=[]);const all=D.parts.every((_,i)=>open[i]);
-  const seg=`<div class="frow"><span class="lab">Question</span><span class="seg" role="group" aria-label="Choose a question">${Object.keys(SB_DECODE).map(x=>`<button type="button" data-act="sbDec" data-v="${x}" aria-pressed="${x===k}">${SB_DECODE[x].n}</button>`).join("")}</span></div>`;
-  const q=D.parts.map((p,i)=>`<button type="button" class="sbdq${open[i]?" on":""}" data-act="sbDecP" data-i="${i}" aria-pressed="${!!open[i]}">${open[i]?`<span class="mono">${esc(p[1])}</span>`:""}${esc(p[0])}</button>`).join(" ");
-  const list=D.parts.map((p,i)=>open[i]?`<li><b>${esc(p[1])}</b><span>${esc(p[2])}</span></li>`:"").join("");
-  return seg+`<div class="qbox sbdecq"><span class="mono">${D.n} · ${D.src}</span>${q}</div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="sbDecAll">${all?"Hide all":"Show all"}</button>${hearBtn(D.parts.map(p=>p[0]).join(" "),"Hear the question")}</div>${list?`<ul class="sbdecl">${list}</ul>`:`<p class="note" style="margin-top:10px">Tap the first part of the question.</p>`}`}
-SBR.exam=()=>[
- ["m","glance","Paper 2 poetry at a glance","Three questions. Know what each one wants.",
-  `<div class="sbglance">${[["Section B",EXAM.B.marks,EXAM.B.mins,"Compare the printed poem with one other anthology poem, from memory.","Context counts here (AO3), but only when it helps your point."],["27.1",EXAM.C1.marks,"≈"+EXAM.C1.mins,"Write about one unseen poem.","No marks for context. Meaning first, then methods."],["27.2",EXAM.C2.marks,"≈"+EXAM.C2.mins,"Compare the methods in the two unseen poems.","Keep it short: one or two comparisons, both poems in each."]].map(g=>`<div><p class="kick">${g[0]}</p><p class="sbbig"><b>${g[1]}</b> marks · <b>${g[2]}</b> min</p><p>${g[3]}</p><p class="note">${g[4]}</p></div>`).join("")}</div><p class="note" style="margin-top:8px">Minutes are department figures, not AQA rules. ${esc(EXAM.numbering)}</p>`],
- ["m","decode","Read the question","Tap each part of the question to see what it is asking.",`<div id="sb-dec">${sbDecoder()}</div>`],
- ["m","shape","The shape of your answer","What to write, and for how long. Linked blocks are fine for a 4: there is no compulsory formula.",
-  `<div class="sbshape">${SB_SHAPE.map(s=>`<div><h3>${s.n} <span class="mono muted">${s.m} minutes</span></h3><div class="timebar">${s.b.map(([l,m])=>`<span style="flex:${m}" title="${l}: ${m} minutes">${l} ${m}</span>`).join("")}</div><ol>${s.b.map(([l,m,d])=>`<li><b>${l}</b> · ${esc(d)}</li>`).join("")}</ol></div>`).join("")}</div>`],
- ["m","stuck","If you get stuck","Don’t stop writing. Try one of these.",
-  `<ul class="sbstuck">${SB_STUCK.map(s=>`<li><p class="no">${esc(s[0])}</p><p class="yes">${esc(s[1])}</p></li>`).join("")}</ul>`],
- ["u","compare","Compare in one sentence","Section B and 27.2 both reward comparison. Practise one sentence at a time.",
-  `<div class="sbcmp">${POEM("wwtp").page.pairs.filter(x=>POEM(x.id)).map(x=>{const B=POEM(x.id),f=fid("sbs.cmp."+x.id);return `<div class="sbbox"><p class="kick">‘When We Two Parted’ + ‘${esc(B.title)}’</p><p><span class="mono">Both</span> ${esc(x.sim)}</p>${sbStems([x.frame.replace(/…/g,"___")])}<div class="row" style="gap:5px">${SB_CONN.map(c=>`<button type="button" class="chip" data-act="sbIns" data-f="${f}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>${ta("sbs.cmp."+x.id,x.frame,3,"Your comparison sentence")}${sbModel("sbm-cmp-"+x.id,SB_CMP[x.id])}</div>`}).join("")}</div>`],
- ["u","habits","Habits that get a 4","Do these every time. They are what examiners look for first.",
-  `<ol class="sbhab">${SB_HABITS.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`],
- ["x","integrated","From linked blocks to integrated","Towards a 5: both poems in the same paragraph. The same idea, two ways:",
-  `${threadsSVG()}<div class="side"><div><span class="mono">Linked blocks</span><p>Byron’s grief stays in silence (A). Similarly, Hardy’s memory stays fixed (B). Both last, but one is still sad and one is bitter.</p></div><div><span class="mono">Integrated</span><p>Both speakers are held by a memory, but Byron’s ‘silence’ keeps the grief raw, whereas Hardy’s fixed pond turns it into a rule.</p></div></div>${sbStems(["Both poets present ___, but ___ whereas ___."])}<div class="row"><button type="button" class="btn sm" data-go="write">Plan a full answer in Write</button><button type="button" class="btn sm" data-go="u272">Try a 27.2</button></div>`]
-];
+function sbPlainSec(id,h,sub,body){return `<section class="sbsec plain" id="pn-${id}" aria-labelledby="h-${id}"><header class="sbsh"><h2 id="h-${id}">${h}</h2>${sub?`<p class="sbsub">${sub}</p>`:""}</header>${body}</section>`}
 
 /* ---------- teacher notes ---------- */
 function sbTeachers(){
   const xt=m=>{const v=m*1.25;const w=Math.floor(v),f=v-w;return w+(f>=.7?"¾":f>=.45?"½":f>=.2?"¼":"")};
-  return `<header class="head"><p class="kick">Step by step · for teachers</p><h2 class="h2" id="sbh1" tabindex="-1">Teaching with Step by step</h2><p class="lede">A calmer route through Paper 2 poetry for pupils working towards a 4, and for pupils with SEND or EAL at any target. It is not a separate, easier site: every step links into the full pages.</p></header>
-  ${sbPlainSec("t-who","Who it is for, and how it works","",`<ul class="sbtl"><li><b>Working towards a 4.</b> The Must know layer is the whole route: five steps, each with three ticks.</li><li><b>SEND or EAL, any target.</b> The same content with more support: plain English, one stanza at a time, Hear it, word meanings and sentence starters.</li><li><b>Working towards a 5.</b> Switch Show to + Stretch. Each step adds a Stretch section and a fourth tick, and the paragraph builder gains a Develop box.</li><li><b>Show replaces aims.</b> Must know, + Useful and + Stretch set the help everywhere on the site, here included.</li></ul>`)}
+  return `<header class="head"><h2 class="h2" id="sbh1" tabindex="-1">Teaching with Step by step</h2><p class="lede">A calmer route through Paper 2 poetry for pupils working towards a 4, and for pupils with SEND or EAL at any target. Pupils choose one poem, or one unseen pair, and take it through the same five steps. Every step links into the full pages.</p></header>
+  ${sbPlainSec("t-who","Who it is for, and how it works","",`<ul class="sbtl"><li><b>Working towards a 4.</b> Must know is the whole route: five steps per poem, each with three ticks. Start with the poems you are teaching now.</li><li><b>SEND or EAL, any target.</b> The same steps with more support: plain English first, Hear it, word meanings, sentence starters, and extras folded away so the page stays short.</li><li><b>Working towards a 5.</b> Switch Show to + Stretch. Each step adds a Stretch extra and a fourth tick, and the paragraph gains a Develop box.</li><li><b>Sentences carry forward.</b> What a pupil writes in Steps 2 and 3 can be dropped into the Step 4 paragraph, which they can join up, hear and copy.</li></ul>`)}
   ${sbPlainSec("t-steps","Each step","",`<div class="scrollx"><table class="t"><thead><tr><th>Step</th><th>Pupils</th><th>Teaching note</th><th></th></tr></thead><tbody>${SB_PAGES.map(P=>`<tr><td class="mono">${P.n} · ${P.t}</td><td>${esc(P.goal)}</td><td>${esc(SB_TN[P.id])}</td><td><button type="button" class="btn sm" data-go="steps.${P.id}">Open</button></td></tr>`).join("")}</tbody></table></div>`)}
   ${sbPlainSec("t-diag","Diagnose","A symptom, a quick check in class, and where to send the pupil.",`<div class="scrollx"><table class="t"><thead><tr><th>You notice</th><th>Quick check</th><th>Go to</th></tr></thead><tbody>${SB_DIAG.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td><button type="button" class="chip" data-go="steps.${d[3]}">${esc(d[2])}</button></td></tr>`).join("")}</tbody></table></div>`)}
   <div class="grid2" style="align-items:start">
    ${sbPlainSec("t-eal","EAL","",`<ul class="sbtl">${SB_EAL.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)}
    ${sbPlainSec("t-send","SEND","",`<ul class="sbtl">${SB_SEND.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)}
   </div>
-  ${sbPlainSec("t-access","Access arrangements and timings","",`<ul class="sbtl"><li>Check each pupil’s approved arrangements with your SENCo, and practise in the same conditions: a reader or computer reader, a scribe or word processor, rest breaks, extra time.</li><li>With 25% extra time, Section B’s ${EXAM.B.mins} minutes become about ${xt(EXAM.B.mins)}, and Section C’s ${EXAM.C.mins} become about ${xt(EXAM.C.mins)}. Work each pupil’s timings out with them and add them to the pocket card.</li><li>Hear it is a practice tool. Whether a reader may be used in the exam is set by the current JCQ regulations.</li></ul>`)}
+  ${sbPlainSec("t-access","Access arrangements and timings","",`<ul class="sbtl"><li>Check each pupil’s approved arrangements with your SENCo, and practise in the same conditions: a reader or computer reader, a scribe or word processor, rest breaks, extra time.</li><li>With 25% extra time, Section B’s ${EXAM.B.mins} minutes become about ${xt(EXAM.B.mins)}, and Section C’s ${EXAM.C.mins} become about ${xt(EXAM.C.mins)}. Work each pupil’s timings out with them.</li><li>Hear it is a practice tool. Whether a reader may be used in the exam is set by the current JCQ regulations.</li></ul>`)}
   ${sbPlainSec("t-sess","Six short sessions","About 25 minutes each, or the second half of a lesson.",`<ol class="sbsess">${SB_SESS.map(s=>`<li><span class="n">${s[0]}</span><b>${s[1]}</b><span>${esc(s[2])}</span></li>`).join("")}</ol>`)}
   <nav class="sbnav" aria-label="Back"><button type="button" data-go="steps"><span class="mono">Back</span>The start</button><button type="button" class="nx" data-go="classroom"><span class="mono">For the board</span>Classroom</button></nav>`;
 }
 
 /* ---------- view ---------- */
-function sbPage(id){const P=SB_PAGES.find(x=>x.id===id),secs=SBR[id]();
-  return sbHead(P)+sbToc(secs)+secs.map(s=>sbSec(...s)).join("")+sbHiddenNote(secs)+sbFoot(P)}
-VIEWS.steps=(a)=>{const id=SB_IDS.includes(a)||a==="teachers"?a:"";if(SB_IDS.includes(id)&&U.sbs.last!==id){U.sbs.last=id;saveSoon()}
-  return `<div class="sbv">${id===""?sbStart():id==="teachers"?sbTeachers():sbPage(id)}</div>`};
+VIEWS.steps=(a,b)=>{let id=SB_OLD[a]||a;
+  if(b&&(POEM(b)||(sbIsU(b)&&sbSet(b)))&&U.sbs.poem!==b){U.sbs.poem=b;saveSoon()}
+  if(!SB_IDS.includes(id)&&id!=="teachers")id="";
+  if(SB_IDS.includes(id)&&U.sbs.last!==id){U.sbs.last=id;saveSoon()}
+  return `<div class="sbv${id&&id!=="teachers"?" sbstep":""}">${id===""?sbStart():id==="teachers"?sbTeachers():sbPage(id)}</div>`};
 
 /* ---------- events ---------- */
 ACT.say=b=>speak(b.dataset.t);
 ACT.sbShow=b=>{const id=b.dataset.id;V.sb.open[id]=!V.sb.open[id];const el=document.getElementById(id);if(el)el.hidden=!V.sb.open[id];b.setAttribute("aria-expanded",String(!!V.sb.open[id]));b.textContent=V.sb.open[id]?"Hide":b.dataset.lab};
 ACT.sbPick=b=>{const k=b.dataset.k;V.sb.mc[k]=+b.dataset.j;rr("#fb-"+k.replace(/[^\w-]/g,"-"))};
-ACT.sbChk=b=>{const [id,k]=b.dataset.k.split(":");const c=sbChk(),a=c[id]||(c[id]=[]);const was=sbDone(id);a[+k]=!a[+k];save();if(was<3&&sbDone(id)===3)toast("Step kept in your book");rr(`[data-act="sbChk"][data-k="${id}:${k}"]`)};
-ACT.sbG1=b=>{const v=b.dataset.v,G=V.sb.g1;if(v==="new"){sbG1New();rr('#sb-g1 [data-act="sbG1"]');return}if(v==="next"){G.k++;G.pick=null;rr(G.k>=G.qs.length?'#sb-g1 [data-v="new"]':'#sb-g1 .opt');return}if(G.pick)return;G.pick=v;const ok=v===G.qs[G.k].id;G.res[G.k]=ok;if(ok)G.score++;rr("#fb-g1")};
-ACT.sbQz=b=>{const v=b.dataset.v,Z=V.sb.qz;if(v.startsWith("mode:")){sbQzNew(v.slice(5));rr('#sb-qz .opt');return}if(v==="next"){Z.k++;Z.pick=null;rr('#sb-qz .opt, #sb-qz .btn.pri');return}if(Z.pick)return;const Q=Z.qs[Z.k];Z.pick=v;const ok=v===Q.ans;Z.res[Z.k]=ok;if(ok)Z.score++;
-  if(Q.id!=="wwtp"){const iid="wp."+Q.id+"."+SB_Q[Q.id].i;if(ITEMS[iid])mark(iid,ok)}rr("#fb-qz")};
-ACT.sbWW=b=>{const i=+b.dataset.i;V.sb.ww[i]=b.dataset.w;rr("#fb-ww-"+i)};
-ACT.sbRp=b=>{V.sb.rp=b.dataset.v;V.sb.stz=0;V.sb.hit=[];rr(`[data-act="sbRp"][data-v="${b.dataset.v}"]`)};
-ACT.sbPass=b=>{V.sb.pass=+b.dataset.v;rerender();const t=$(`[data-act="sbPass"][data-v="${b.dataset.v}"]`);if(t){t.focus({preventScroll:true});const pn=$("#sb-reader .sbpanel");if(pn&&pn.getBoundingClientRect().top<0)pn.scrollIntoView({behavior:S.calm?"auto":"smooth"})}};
-ACT.sbStz=b=>{const p=ANY(V.sb.rp),n=textOf(p).stanzas.length;V.sb.stz=Math.max(0,Math.min(n-1,V.sb.stz+(+b.dataset.d)));V.sb.hit=[];rr(`[data-act="sbStz"][data-d="${b.dataset.d}"]`)};
-ACT.sbOne=()=>{V.sb.one=!V.sb.one;rr('[data-act="sbOne"]')};
+ACT.sbChk=b=>{const [id,j]=b.dataset.k.split(":");const C=sbChk(),a=C[id]||(C[id]=[false,false,false,false]);for(let i=0;i<4;i++)a[i]=!!a[i];const was=sbDone(id);a[+j]=!a[+j];save();if(was<3&&sbDone(id)===3)toast(sbKept(sbKey())===5?"All five steps kept for "+sbName(sbKey()):"Step kept in your book");rr(`[data-act="sbChk"][data-k="${id}:${j}"]`)};
+ACT.sbWW=b=>{const p=b.dataset.p;V.sb.ww[p]=b.dataset.w;rr("#fb-ww-"+p)};
 ACT.sbPlain=()=>{V.sb.plain=!V.sb.plain;rr('[data-act="sbPlain"]')};
-ACT.sbHearStz=()=>{const p=ANY(V.sb.rp),t=textOf(p);const st=V.sb.one?[t.stanzas[Math.min(V.sb.stz,t.stanzas.length-1)]]:t.stanzas;speak(st.map(s=>s.join("\n")).join("\n\n"))};
-ACT.sbLine=b=>{const l=+b.dataset.l,p=ANY(V.sb.rp);V.sb.stz=stzOf(p,l);V.sb.hit=[l];rerender();const pc=$("#sb-reader .pcard");if(pc){const r=pc.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)pc.scrollIntoView({behavior:S.calm?"auto":"smooth",block:"start"})}};
-ACT.sbFocus=b=>{V.sb.focus=b.dataset.v;rr(`[data-act="sbFocus"][data-v="${b.dataset.v}"]`)};
-ACT.sbRound=b=>{V.sb.round=+b.dataset.v;rerender();const t=$(`#sb-build [data-act="sbRound"][data-v="${b.dataset.v}"]`);if(t)t.focus({preventScroll:true});const bx=$("#pn-build");if(bx&&bx.getBoundingClientRect().top<0)bx.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
-ACT.sbDec=b=>{V.sb.dec=b.dataset.v;rr(`[data-act="sbDec"][data-v="${b.dataset.v}"]`)};
-ACT.sbDecP=b=>{const k=V.sb.dec,o=V.sb.decOpen[k]||(V.sb.decOpen[k]=[]);const i=+b.dataset.i;o[i]=!o[i];rr(`[data-act="sbDecP"][data-i="${i}"]`)};
-ACT.sbDecAll=()=>{const k=V.sb.dec,D=SB_DECODE[k],o=V.sb.decOpen[k]||(V.sb.decOpen[k]=[]);const all=D.parts.every((_,i)=>o[i]);D.parts.forEach((_,i)=>o[i]=!all);rr('[data-act="sbDecAll"]')};
+ACT.sbHearPoem=b=>{const t=textOf(ANY(b.dataset.id));if(t)speak(t.stanzas.map(s=>s.join("\n")).join("\n\n"))};
+ACT.sbPw=b=>{V.sb.pw[b.dataset.p]=b.dataset.v;rr(`[data-act="sbPw"][data-v="${b.dataset.v}"]`)};
+ACT.sbSeed=b=>{const t=document.getElementById(b.dataset.f);if(!t)return;const v=b.dataset.v;if(t.value.includes(v))return;t.value=(t.value.trim()?t.value.trim()+" ":"")+v;setPath(t.dataset.store,t.value);t.focus()};
+ACT.sbJoin=b=>{const k=b.dataset.k;V.sb.join[k]=!V.sb.join[k];rr(V.sb.join[k]?"#sb-para":'[data-act="sbJoin"]')};
+ACT.sbCopy=b=>{const W=getPath(`sbs.p.${b.dataset.k}.w`)||{};copyText(["p","e","x","l","d"].map(j=>(W[j]||"").trim()).filter(Boolean).join(" "))};
 ACT.sbIns=b=>{const t=document.getElementById(b.dataset.f);if(!t)return;t.value=(t.value?t.value.replace(/\s*$/," "):"")+b.dataset.v+" ";setPath(t.dataset.store,t.value);t.focus()};
 ACT.sbSet=b=>{const k=b.dataset.k;if(k==="size")S.size=b.dataset.v;else if(k==="ov")S.ov=b.dataset.v;else S[k]=!S[k];applySettings();setStick();rr(`[data-act="sbSet"][data-k="${k}"]${k==="ov"?`[data-v="${b.dataset.v}"]`:""}`)};
 ACT.sbBack=()=>{if(V.sbFrom)go(V.sbFrom)};

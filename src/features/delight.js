@@ -1,7 +1,8 @@
 /* =====================================================================
    DELIGHT: the Play shelf (blackout poems, the red thread, ransom notes),
-   the manicule hunt and its certificate, the cut-out title, and a few small
-   surprises. Everything kept goes under U.notes (blackout, play) and U.eggs (h.1–h.7).
+   the manicule hunt and its certificate, the ribbon bookmark, the Cold call board, and a few
+   small surprises. Everything kept goes under U.notes (blackout, play, ribbon, p16, cc) and U.eggs
+   (h.1–h.7 for the hands; x.flower, x.seal, x.p16, x.copy, x.night for the other secrets).
    ===================================================================== */
 
 /* ---------- small helpers ---------- */
@@ -41,6 +42,8 @@ VIEWS.play=(a,b)=>{
       <p class="d-hand">Seven small hands point from the margins of this book.</p>
       <p class="d-hand d-sm">One waits where the book was begun. One sits beside a poet’s dates. Others hide in the quiet sentences under big headings. Look small.</p>
       <p class="mono" style="margin-top:8px">${f?`${f} of 7`:"☞ ? of 7"}</p>
+      <p class="d-hand d-sm d-more">And five things more: something pressed, something sealed, something numbered, something missing, and a word said to the dark.</p>
+      <p class="mono">${dXFound()?`${dXFound()} of 5`:"? of 5"}</p>
       ${f===7?`<button type="button" class="btn sm pri" data-go="play.cert">Your certificate</button>`:""}
     </div>
   </div>`;
@@ -162,16 +165,8 @@ function dCertView(){
 }
 ACT.dPrint=()=>{try{window.print()}catch(e){toast("Use your browser’s print button")}};
 
-/* ---------- cut-out title on the title page ---------- */
-let dTitleOnce=false;
-function dTitle(){const h=$("#v-home .tp h1");if(!h||h.dataset.dcut)return;const parts=[["Common",false],["place",true]];let k=0;
-  h.dataset.dcut="1";
-  h.innerHTML='<span class="sr">Commonplace</span>'+parts.map(([t,it])=>`<span class="d-cutw${it?" it":""}" aria-hidden="true">${[...t].map(c=>{k++;const r=((dRnd(k,7)-.5)*5).toFixed(2),r0=((dRnd(k,8)-.5)*30).toFixed(1);const slip=k===1||k===5||k===9;
-    return `<span class="d-cut${slip?" slip":""}" style="--r:${r}deg;--r0:${r0}deg;--i:${k}">${c}</span>`}).join("")}</span>`).join("");
-  if(dTitleOnce)h.classList.add("d-still");dTitleOnce=true}
-
 /* ---------- after every render ---------- */
-function dPost(){try{if(ROUTE.v==="home")dTitle();dHands()}catch(e){console.error(e)}}
+function dPost(){try{dHands();dRibbon();dInk();dFlower();dSixteen();dCopyNo()}catch(e){console.error(e)}}
 AFTER.play=(a)=>{if(a==="thread")dDrawThreads()};
 {const m=document.getElementById("main");if(m&&"MutationObserver" in window)new MutationObserver(dPost).observe(m,{childList:true})}
 
@@ -183,4 +178,96 @@ function dSticker(word){const s=document.createElement("div");s.className="d-sti
 /* 2. type the word "commonplace" anywhere (not in a box) and the book turns to night for a moment */
 {let buf="",nightT=0;document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||"")||e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return;
   buf=(buf+e.key.toLowerCase()).slice(-11);if(buf!=="commonplace")return;buf="";
-  R.setAttribute("data-d-night","");toast("Goodnight, reader. The words keep watch.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
+  R.setAttribute("data-d-night","");dEgg("x.night");toast("Goodnight, reader. The words keep watch.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
+
+/* ---------- the other secrets: x.flower, x.seal, x.p16, x.copy, x.night ---------- */
+const D_X=["x.flower","x.seal","x.p16","x.copy","x.night"];
+const dXFound=()=>D_X.filter(k=>(U.eggs||[]).includes(k)).length;
+function dEgg(k){if(!Array.isArray(U.eggs))U.eggs=[];if(U.eggs.includes(k))return false;U.eggs.push(k);save();
+  const n=dXFound();setTimeout(()=>toast(n===5?"5 of 5 other secrets found. The book has no more to hide (almost)":n+" of 5 other secrets found"),2300);return true}
+const dQuiet=()=>!!S.calm||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* 1. the ribbon: a red silk bookmark hanging from the top of the page. U.notes.ribbon={h,t,at} */
+function dRib(){const r=U.notes.ribbon;return r&&typeof r==="object"&&typeof r.h==="string"&&r.h?r:null}
+function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?h.textContent.replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
+function dRibbon(){const main=$("#main");if(!main)return;let w=$("#d-rib-w");
+  if(!w){w=document.createElement("div");w.id="d-rib-w";w.className="d-rib-w";w.innerHTML='<button type="button" class="d-ribbon" data-act="dRibbon"><span class="sr"></span></button><span class="d-rib-tag" aria-hidden="true"></span>';main.before(w)}
+  const b=$(".d-ribbon",w),r=dRib(),home=ROUTE.v==="home",here=!!r&&r.h===ROUTE.key&&!home;
+  b.setAttribute("aria-pressed",String(here));
+  const lab=home?(r?"Go back to your ribbon: "+r.t:"The ribbon: open a page, then lay it there to keep your place"):here?"Your ribbon is here. Click to lift it":"Lay the ribbon here to keep your place";
+  b.setAttribute("aria-label",lab);b.title=home&&r?"Your ribbon is at "+r.t:here?"Your ribbon is here":"Keep my place";
+  w.classList.toggle("home",home);w.hidden=R.dataset.board!==undefined&&ROUTE.v==="classroom"}
+function dTag(msg){const t=$(".d-rib-tag");if(!t)return;t.textContent=msg;t.classList.add("on");clearTimeout(dTag.t);dTag.t=setTimeout(()=>t.classList.remove("on"),1800)}
+ACT.dRibbon=b=>{const r=dRib();
+  if(ROUTE.v==="home"){if(r)go(r.h);else toast("Open a page first, then lay the ribbon there");return}
+  if(r&&r.h===ROUTE.key){delete U.notes.ribbon;save();dRibbon();toast("Ribbon lifted");return}
+  U.notes.ribbon={h:ROUTE.key,t:dPlace(),at:new Date().toISOString()};save();dRibbon();toast("Place kept");dTag(U.notes.ribbon.t);
+  if(!dQuiet()){b.classList.remove("sway");void b.offsetWidth;b.classList.add("sway")}};
+
+/* 2. the poem's emblem draws itself in crayon when a poem page opens (not on a redraw of the same page) */
+function dInk(){if(ROUTE.v!=="poem")return;const v=$("#v-poem");if(!v||v.classList.contains("still"))return;const sv=$(".ph-emb .emb",v);if(!sv||sv.classList.contains("d-ink"))return;
+  if(dQuiet())return;let k=0;$$("path,circle",sv).forEach(el=>{if(el.getAttribute("stroke-dasharray")||el.classList.contains("f"))return;el.setAttribute("pathLength","1");el.style.setProperty("--k",k++)});
+  sv.style.setProperty("--n",k);sv.classList.add("d-ink")}
+
+/* 3. a pressed pansy in the margin once five poems are studied ("pansies, that's for thoughts") */
+const D_PANSY='<svg viewBox="0 0 64 64" aria-hidden="true"><g class="d-pz"><path class="p1" d="M32 30C22 14 8 18 12 30C14 36 24 36 32 32"/><path class="p1" d="M32 30C42 14 56 18 52 30C50 36 40 36 32 32"/><path class="p2" d="M32 33C20 36 16 50 26 52C32 53 33 42 32 33Z"/><path class="p2" d="M32 33C44 36 48 50 38 52C32 53 31 42 32 33Z"/><path class="p3" d="M32 33C28 44 30 54 32 56C34 54 36 44 32 33Z"/><circle class="eye" cx="32" cy="32" r="2.6"/><path class="stem" d="M32 56C33 60 30 62 26 63"/></g></svg>';
+function dFlower(){const v=ROUTE.v;if(v!=="poems"&&v!=="book")return;const root=$("#v-"+v);if(!root||$(".d-flower",root))return;
+  if(POEMS.filter(p=>U.studied[p.id]).length<5)return;const got=(U.eggs||[]).includes("x.flower");
+  const b=document.createElement("button");b.type="button";b.className="d-flower"+(got?" got":"");b.dataset.act="dFlower";b.setAttribute("aria-label","A pressed flower in the margin");b.setAttribute("aria-expanded","false");b.innerHTML=D_PANSY;root.prepend(b)}
+ACT.dFlower=b=>{const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(open));let n=b.nextElementSibling;
+  if(open){if(!n||!n.classList.contains("d-flower-n")){n=document.createElement("p");n.className="d-flower-n d-hand";n.innerHTML=`“And there is pansies, that’s for thoughts.” <span>Ophelia, in <i>Hamlet</i>. Pressed here for the ${POEMS.filter(p=>U.studied[p.id]).length} poems you have studied: thoughts kept flat between the pages.</span>`;b.after(n)}n.hidden=false;b.classList.add("got");dEgg("x.flower")}
+  else if(n&&n.classList.contains("d-flower-n"))n.hidden=true};
+
+/* 4. the sixteenth poem: an empty slot after the fifteen, for the one the pupil writes */
+function dSixteen(){if(ROUTE.v!=="poems")return;const root=$("#v-poems");if(!root||$(".d-p16",root))return;const txt=(U.notes.p16||"");
+  const d=document.createElement("div");d.className="d-p16";
+  d.innerHTML=`<button type="button" class="d-p16-b" data-act="dP16" aria-expanded="${!!txt}"><span class="d-p16-n">16</span><span class="d-p16-t">${txt?"Your poem":"&nbsp;"}</span></button>
+   <div class="d-p16-x"${txt?"":" hidden"}><p class="d-hand">Every commonplace book ends with the owner’s own lines.</p><p class="note">Write four lines about someone you love (or have lost, or argue with). Use one method from the fifteen on purpose: a turn, an image that changes, a line that breaks early. Then say which poem taught you it.</p>
+   ${ta("notes.p16","Four lines of your own …",5,"Your sixteenth poem")}</div>`;root.append(d)}
+ACT.dP16=b=>{const x=b.nextElementSibling;const open=x.hidden;x.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){dEgg("x.p16");const t=$("textarea",x);t&&t.focus()}};
+
+/* 5. the wax seal on the knot in the footer, which opens a short history of commonplace books */
+const D_HIST=`<p class="d-hand">A short history of the commonplace</p>
+ <p><b>The name.</b> A “common place” is a translation of the Latin <i>locus communis</i>: a shared heading under which arguments and examples could be gathered.</p>
+ <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils did exactly this.</p>
+ <p><b>The index.</b> John Locke published his own method for indexing a commonplace book, so that a line could be found again years later.</p>
+ <p><b>The point.</b> You are not storing quotations; you are sorting them under ideas so you can use them. That is Section B in one sentence.</p>`;
+function dSeal(){const k=$("#col-knot");if(!k||$("#d-seal"))return;const b=document.createElement("button");b.type="button";b.id="d-seal";b.className="d-wax";b.dataset.act="dSeal";
+  b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","d-hist");b.setAttribute("aria-label","A wax seal on the knot. Break it?");b.innerHTML='<span aria-hidden="true">✳</span>';
+  k.after(b);const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;b.after(h)}
+ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.add("broken");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
+
+/* 6. the copy number in the colophon: a roman numeral for the lines kept */
+const dRoman=n=>{if(!n)return "nil";let s="";[[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]].forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});return s};
+function dCopyNo(){const c=$("#colophon .col-set");if(!c)return;let b=$("#d-copy");
+  if(!b){b=document.createElement("button");b.type="button";b.id="d-copy";b.className="d-copy";b.dataset.act="dCopy";c.append(" ",b)}
+  const n=U.saved.length;b.textContent="Copy no. "+dRoman(n)+".";b.setAttribute("aria-label","Copy number "+dRoman(n))}
+ACT.dCopy=()=>{const n=U.saved.length;dEgg("x.copy");toast(n?`Copy no. ${dRoman(n)}: one for each of the ${n} line${n===1?"":"s"} you have kept. A commonplace book is numbered by what its owner keeps.`:"Copy no. nil: keep a line with ☞ and the number will change.")};
+dSeal();
+
+/* ---------- for teachers: a Cold call board in Classroom ---------- */
+const D_CCQ=["Which poem is this from, and who is speaking?","Which single word would you explode first? Why that one?","Is this before or after the poem’s turn? How do you know?","Which other poem would you pair it with, and why?","What is the speaker feeling here? Give one word, then a better one.","Which big idea does it belong to: intimacy, distance, power, family or memory?","What would be lost if this line were cut from the poem?"];
+if(typeof BOARDS!=="undefined"&&!BOARDS.some(b=>b[0]==="call"))BOARDS.push(["call","Cold call"]);
+function dCC(){if(!V.cc)V.cc={pool:"all",cur:null,shown:false,qi:0,bag:[],name:""};return V.cc}
+function dCCDraw(){const C=dCC();const ps=C.pool==="all"?POEMS:C.pool==="studied"?POEMS.filter(p=>U.studied[p.id]):[POEM(C.pool)].filter(Boolean);const pool=(ps.length?ps:POEMS).flatMap(p=>p.anchors.map(a=>[p.id,a[0],a[1]]));
+  let x;do{x=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&C.cur&&x[1]===C.cur[1]);C.cur=x;C.shown=false;C.qi=Math.floor(Math.random()*D_CCQ.length)}
+function dCCNames(){return String((U.notes.cc&&U.notes.cc.names)||"").split(/\n|,/).map(s=>s.trim()).filter(Boolean)}
+function dCCBoard(){const C=dCC();if(!C.cur)dCCDraw();const [pid,q,l]=C.cur,p=POEM(pid),names=dCCNames();
+  return `<div class="d-cc">
+   <div class="row cls-top"><label class="sr" for="d-cc-pool">Draw from</label><select class="inp" id="d-cc-pool" data-ch="dCCPool"><option value="all"${C.pool==="all"?" selected":""}>All fifteen poems</option><option value="studied"${C.pool==="studied"?" selected":""}>Poems marked studied</option>${POEMS.map(x=>`<option value="${x.id}"${C.pool===x.id?" selected":""}>${esc(x.title)}</option>`).join("")}</select>
+     <button type="button" class="btn pri" data-act="dCCNext">Draw another</button><button type="button" class="btn" data-act="dCCQ">Another question</button></div>
+   <p class="bq d-cc-q">${esc(q).replace(/ \/ /g,"<br>")}</p>
+   <p class="d-cc-ask d-hand">${esc(D_CCQ[C.qi])}</p>
+   <div class="row d-cc-src">${C.shown?`<span class="cap">${emb(pid)} ‘${esc(p.title)}’ · ${esc(p.poet)} · line ${esc(l)}</span>`:`<button type="button" class="btn" data-act="dCCShow">Reveal the poem</button>`}</div>
+   <div class="d-cc-names cls-top">
+     <div class="row"><button type="button" class="btn" data-act="dCCName">Pick a name</button><span class="d-cc-who d-hand" aria-live="polite">${esc(C.name)}</span>${names.length?`<span class="note">${names.length-C.bag.length} left before anyone is picked twice</span>`:""}</div>
+     <details${names.length?"":" open"}><summary>Class names</summary><label class="note" for="f-notes-cc-names">One name per line (first names are plenty). Kept in this browser only.</label>${ta("notes.cc.names","Amira\nBen\nCiara …",4,"Class names")}</details>
+   </div></div>`}
+{const prev=AFTER.classroom;AFTER.classroom=(a,b)=>{if(prev)prev(a,b);if(V.cls==="call"){const bd=$("#board");if(bd)bd.innerHTML=dCCBoard()}}}
+const dCCRe=()=>{const bd=$("#board");if(bd)bd.innerHTML=dCCBoard()};
+ACT.dCCNext=()=>{dCCDraw();dCCRe()};
+ACT.dCCQ=()=>{const C=dCC();C.qi=(C.qi+1)%D_CCQ.length;dCCRe()};
+ACT.dCCShow=()=>{dCC().shown=true;dCCRe()};
+CH.dCCPool=t=>{const C=dCC();C.pool=t.value;C.cur=null;dCCRe();const s=$("#d-cc-pool");s&&s.focus()};
+ACT.dCCName=()=>{const C=dCC(),names=dCCNames();if(!names.length){toast("Add some names first, one per line");const t=$("#f-notes-cc-names");if(t){t.closest("details").open=true;t.focus()}return}let left=names.filter(n=>!C.bag.includes(n));if(!left.length){C.bag=[];left=names}
+  C.name=left[Math.floor(Math.random()*left.length)];C.bag.push(C.name);dCCRe();const b=$('[data-act="dCCName"]');b&&b.focus()};

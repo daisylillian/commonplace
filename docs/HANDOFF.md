@@ -10,7 +10,9 @@ The page is one HTML fragment, `dist/commonplace.html`, joined from `src/` in th
 | `styles/02-savedwork.css` | My work dialog and storage warning |
 | `styles/03-guide.css` | Tone line, AO tabs, facts and wax-seal secrets, content notes |
 | `styles/04-exam-teach.css` | Exam room, organisers (with A4 print), Teachers, Resources (`x-` classes) |
-| `styles/05-delight.css` | Play shelf, games, cut-out title, manicule hunt, night page (`d-` classes) |
+| `styles/05-delight.css` | Play shelf, games, manicule hunt, ribbon, Test soon, night page, secrets (`d-` classes) |
+| `styles/06-steps.css` | Step by step (overrides the `.sb…` rules in the main sheet) |
+| `styles/07-shell.css` | The masthead, tabs and Menu, Settings panel, ex libris ways in, quieter italic labels, folding panels, Next step, Present |
 | `core/00-open.js` | Opens the IIFE; `lsGet`/`lsSet`; `POEMS`, `UNSEEN`, `UNSEEN_SETS`, `HEADS` |
 | `content/poems/NN-id.js` | One anthology poem each (shape: `docs/CONTENT-SCHEMA.md`) |
 | `content/unseen/NN-sNN.js` | One unseen pair each (set `s00` is the prototype's sample) |
@@ -23,13 +25,14 @@ The page is one HTML fragment, `dist/commonplace.html`, joined from `src/` in th
 | `views/03-views.js` | The prototype's views, generalised: home, poems, poem page (`fullPanels`), cold read, Method, games, write, unseen, classroom, book, credits, help |
 | `views/04-poetry.js` | `toneSVG`, `aoPanels`, `factsHTML` and secrets |
 | `views/05-exam-teach.js` | `exam`, `pastq`, `models`, `routes`, `feedback`, `ko`, `teachers`, `resources` |
-| `features/delight.js` | `play` (blackout, red thread, ransom notes, certificate), the manicule hunt, the cut-out title, gold stars, the night page |
+| `features/delight.js` | `play` (blackout, red thread, ransom notes, certificate), the manicule hunt, the ribbon bookmark (`U.notes.ribbon`), the drawn emblem, gold stars, the night page, the footer seal, the pressed flower, Cold call in Classroom |
+| `features/testsoon.js` | `soon`: I have a test soon (Do Now, cover and recall, one model, next step) |
 | `features/firstread.js` | First reading (unstudied poems open cold) and content notes (`CN`) |
-| `core/04-steps-search.js` | Step by step (the calmer route) and search |
+| `core/04-steps-search.js` | Step by step (pick a poem or an unseen pair; five steps: Meet it, Feel it, Three lines, Write, Compare; teacher notes) and search |
 | `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
 
 ## Routes
-Anthology: `poems`, `poem.<id>`, `pairs`, `themes`, `quotes`, `recall` (Games), `play[.blackout.<id>|.thread|.ransom|.cert]`, `ko[.<id>]`, `write`, `ao`. Unseen: `unseen`, `cold`, `u271`, `u272`, `toolkit`, `hedging`, `pitfalls`, `mock`. Exam room: `exam`, `pastq`, `models`, `routes`, `feedback`. Also `method`, `steps[.<page>]`, `book`, `classroom`, `credits`, `help`, `teachers`, `resources`.
+Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). Anthology: `poems`, `poem.<id>`, `pairs`, `themes`, `quotes`, `recall` (Games), `play[.blackout.<id>|.thread|.ransom|.cert]`, `ko[.<id>]`, `write`, `ao`. Unseen: `unseen`, `cold`, `u271`, `u272`, `toolkit`, `hedging`, `pitfalls`, `mock`. Exam room: `exam`, `pastq`, `models`, `routes`, `feedback`. Also `soon[.<poem>|.any|.uns]`, `method`, `steps[.<step>[.<poem or set>]]`, `book`, `classroom`, `credits`, `help`, `teachers`, `resources`.
 
 ## Storage
 `cp-set` (settings `S`) and `cp-u-<field>` for each pupil-work field in `U_FIELDS` (saved, words, notes, ex, rc, studied, meth, plan, u271, u272, mock, bookNotes, self, sbs, eggs). New features store under `U.notes` (blackout poems, exam plans, game scores) or `U.self` (ticks), so saved work already covers them. `U.eggs` holds secrets found (`s.<poem>`) and manicules (`h.1`–`h.7`). Reserved: `cp-ver`, `cp-sw-undo`, `cp-sw-return`. The prototype's `commonplace.v1` is migrated once.
@@ -40,7 +43,10 @@ Anthology: `poems`, `poem.<id>`, `pairs`, `themes`, `quotes`, `recall` (Games), 
 - `tools/check-savedwork.mjs`: export, import, merge, undo, refusals, storage warning.
 - `tools/shots.mjs`: before/after images of the emblems, title page, doors and Play shelf.
 
-## Known gaps (first pass)
-- *Famous* and *Childhood Tracks* are not in the notes, so unseen sets s06 and s07 hold one poem each.
+## Patterns
+- Long pages fold: `foldPanels` (in `views/04-poetry.js`) turns any view with four or more `section.panel` headings into `<details>`; `FOLD_OPEN` sets which start open.
+- `U.eggs` ids: `s.<poem>` sealed secrets, `h.1`–`h.7` manicules, `x.flower`, `x.seal`, `x.p16`, `x.copy`, `x.night`.
+
+## Known gaps
 - Some unseen publication dates and the 2026 past questions are marked unverified.
 - Hereafter's `Reference/` teaching files were not found; exam copy was checked against the Section B and C teaching notes instead.

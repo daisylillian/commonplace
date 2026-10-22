@@ -62,7 +62,7 @@ else {
   const dir = mkdtempSync(join(tmpdir(), "commonplace-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.blackout.porph", "play.cert", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "credits", "help", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources"];
+  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "credits", "help", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources"];
   const routes = fixed.concat(POEMS.map(p => "poem." + p.id), POEMS.map(p => "ko." + p.id));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   for (const w of [1280, 390]) {

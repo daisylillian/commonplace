@@ -54,6 +54,11 @@ const JOURNEYS = {
     ok((await store(page, "cp-u-saved") || "").includes(q.split(" / ")[0]), "the kept line is saved under cp-u-saved");
     await page.evaluate(() => { location.hash = "book"; }); await page.waitForTimeout(200);
     ok((await page.textContent("#main")).includes(q.split(" / ")[0]), "the book shows the kept line");
+    await page.evaluate(() => { location.hash = "poem.wwtp"; }); await page.waitForTimeout(200);
+    await page.click('.mom [data-act="keep"][aria-pressed="true"]');
+    ok(await until(page, () => !document.querySelector("#toast").hidden && !!document.querySelector('#toast [data-act="undoKeep"]')), "removing a line offers Undo");
+    await page.click('#toast [data-act="undoKeep"]'); await page.waitForTimeout(400);
+    ok((await store(page, "cp-u-saved") || "").includes(q.split(" / ")[0]), "Undo puts the line back");
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
@@ -88,6 +93,7 @@ const JOURNEYS = {
     ok(!!(await page.$("#main .cnote")), "Porphyria’s Lover has a content note");
     await page.click('[data-act="cnFold"]');
     ok(!(await page.$("#main .cnote")), "the note folds away");
+    await page.evaluate(() => { const d = document.getElementById("pn-facts")?.closest("details"); if (d) d.open = true; });
     const seal = await page.$('[data-act="secret"]');
     ok(!!seal, "the poem has a sealed secret");
     if (seal) { await seal.click(); await page.waitForTimeout(400);

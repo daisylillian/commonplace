@@ -88,6 +88,8 @@ function speak(text){
 }
 let toastT=0;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},2200)}
+/* undo for the one removal pupils regret: a kept line (memory only, the last one) */
+function toastUndo(msg){const t=$("#toast");t.innerHTML=esc(msg)+' <button type="button" class="t-undo" data-act="undoKeep">Undo</button>';t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;V.undoKeep=null},6000)}
 function copyText(txt){try{navigator.clipboard.writeText(txt).then(()=>toast("Copied"),()=>toast("Select the text and copy it"))}catch(e){toast("Select the text and copy it")}}
 
 /* ---------- timers (one at a time) ---------- */
@@ -139,7 +141,7 @@ const OVC={off:"transparent",cream:"#FFF1BF",peach:"#FFD2AE",rose:"#FFC3D0",mint
 function applySettings(){
   R.dataset.show=S.show;R.dataset.year=S.year;R.dataset.timed=timedOn()?"on":"off";R.dataset.size=S.size;
   if(S.clear)R.dataset.read="clear";else delete R.dataset.read;
-  if(S.calm)R.dataset.calm="";else delete R.dataset.calm;
+  if(S.calm)R.dataset.calm="";else delete R.dataset.calm;if(S.present)R.dataset.present="";else delete R.dataset.present;
   if(S.recall)R.dataset.recall="";else delete R.dataset.recall;
   if(S.theme==="auto"){if(HOST_THEME)R.setAttribute("data-theme",HOST_THEME);else R.removeAttribute("data-theme")}else R.setAttribute("data-theme",S.theme);
   const o=$("#overlay"),on=S.ov!=="off"&&OVC[S.ov];o.hidden=!on;if(on){o.style.setProperty("--ov",OVC[S.ov]);o.style.setProperty("--ov-a",String(S.ovA/100))}
@@ -153,27 +155,44 @@ const SHOWTIP=["","The core layer: plain English, guided help and sentence frame
 const showBtns=()=>[[1,"Must know"],[2,"+ Useful"],[3,"+ Stretch"]].map(([v,l])=>`<button type="button" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}" title="${SHOWTIP[v]}">${l}</button>`).join("");
 const segBtns=(act,cur,opts)=>opts.map(([v,l])=>`<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join("");
 
+const SHOWHINT={1:"The core first.",2:"More notes, more models.",3:"Argue about it."};
+const SRCH_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 function drawTools(){
   const t=$("#tools");const inSteps=!!(ROUTE&&ROUTE.v==="steps");
   t.innerHTML=`
-  <span class="grp"><span class="lab" id="lab-show">Show</span><span class="seg" role="group" aria-labelledby="lab-show">${showBtns()}</span></span>
+  <span class="grp"><span class="lab" id="lab-show">Show</span><span class="seg" role="group" aria-labelledby="lab-show">${showBtns()}</span><span class="showhint">${SHOWHINT[S.show]}</span></span>
   <button type="button" class="tog s7" id="t-steps" data-act="stepsBtn" aria-pressed="${inSteps}" title="${inSteps?"Leave Step by step for the full site":"A calmer route through Paper 2 poetry, for pupils working towards a 4"}">${IC.stairs}Step by step</button>
-  <span class="grp"><span class="lab" id="lab-yr">Class</span><span class="seg" role="group" aria-labelledby="lab-yr">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></span>
-  <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
   <span class="sp"></span>
+  <span class="grp"><span class="lab" id="lab-yr">Class</span><span class="seg" role="group" aria-labelledby="lab-yr">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></span>
+  <button type="button" class="tog" id="t-present" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board">Present</button>
   <button type="button" class="tog" id="t-recall" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
-  <button type="button" class="tog" data-act="openSearch" title="Search everything (press /)">Search</button>
-  <span class="disp"><button type="button" class="tog" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Reading tools</button>${V.disp?dispPanel():""}</span>
-  <button type="button" class="tog" data-go="classroom">Classroom</button>
-  <button type="button" class="tog" data-sw-open>My work</button>
+  <button type="button" class="tog srch" data-act="openSearch" title="Search every poem, quotation and term" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <span class="disp"><button type="button" class="tog" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Settings</button>${V.disp?dispPanel():""}</span>
   <button type="button" class="tog" data-go="help">How to use</button>`;
-  const mt=$("#mobtools");if(mt)mt.innerHTML=`<button type="button" class="tog s7" data-act="stepsBtn" aria-pressed="${inSteps}">${IC.stairs}Step by step</button><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" data-rc>Recall</button><button type="button" class="tog" data-sw-open>My work</button>`;
+  const mt=$("#mobtools");if(mt)mt.innerHTML=`<button type="button" class="tog s7" data-act="stepsBtn" aria-pressed="${inSteps}">${IC.stairs}Step by step</button><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" data-rc>Recall</button><button type="button" class="tog srch" data-act="openSearch" aria-label="Search">${SRCH_IC}</button>`;
 }
+/* the tabs: one row, grouped like Hereafter's (the poems · the unseen · writing and the exam · your book and the classroom) */
+const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads: Intimacy, Distance, Power, Family, Memory"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
+ [["unseen","Unseen","Section C: the practice poems in pairs"],["cold","Read cold","Meet a poem with nothing but the words"]],
+ [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
+ [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
+const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
+const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
+function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
+function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 function stepsGo(){if(ROUTE.v==="steps")go(V.full||"home");else go("steps"+(U.sbs.last&&SB_IDS.includes(U.sbs.last)?"."+U.sbs.last:""))}
 function syncBar(r){const on=r.v==="steps";$$('[data-act="stepsBtn"]').forEach(b=>{b.setAttribute("aria-pressed",String(on));b.title=on?"Leave Step by step for the full site":"A calmer route through Paper 2 poetry, for pupils working towards a 4"});if(!on)V.full=r.key}
 const RECALL_BAN=`<p class="recall-ban"><b>Recall is on.</b> Key words are hidden and answers are covered: say it first, then tap to check. <button type="button" data-act="setRecall">Turn it off</button></p>`;
 function dispPanel(){
   return `<div class="disp-panel" id="disp-panel">
+   <div class="dp-top"><span class="dp-t">Settings</span><button type="button" class="btn sm" data-act="toggleDisp">Done</button></div>
+   <div class="dp-g"><span class="dp-h">Quick set-ups</span><div class="row">${[["first","First time through","Year 10, Must know, First reading on"],["revise","Revising","Year 11, + Useful, timed tasks on"],["plain","Plain and steady","Clear reading, calmer motion"]].map(([k,l,t])=>`<button type="button" class="btn sm" data-act="preset" data-k="${k}" title="${t}">${l}</button>`).join("")}</div><p class="note">Each one changes only what it says. You can change anything afterwards.</p></div>
+   <div class="dp-g"><span class="dp-h">How much help</span><div class="row">
+     <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
+     <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
+     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button></div>
+     <p class="note">First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
+   <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
@@ -182,10 +201,9 @@ function dispPanel(){
      <button type="button" class="tog" data-act="tglS" data-k="clear" aria-pressed="${S.clear}" title="Plainer font, larger text">Clear reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="ruler" aria-pressed="${S.ruler}" title="A band that follows your pointer">Reading ruler</button>
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
-     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button>
-     <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
    </div>
-   <div class="disp-row"><span class="lab">Hear it: speed</span><span class="seg" role="group" aria-label="Reading speed">${segBtns("setRate",S.rate,[[0.8,"Slower"],[0.95,"Normal"],[1.1,"Faster"]])}</span></div>
+   <div class="disp-row"><span class="lab">Hear it: speed</span><span class="seg" role="group" aria-label="Reading speed">${segBtns("setRate",S.rate,[[0.8,"Slower"],[0.95,"Normal"],[1.1,"Faster"]])}</span></div></div>
+   <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
   </div>`;
 }
 
@@ -193,9 +211,8 @@ function dispPanel(){
 const VIEWS={},AFTER={};
 const SECTION={exam:"exam",pastq:"exam",models:"exam",routes:"exam",feedback:"exam",ko:"anth",teachers:"",resources:"",play:"anth",home:"",poems:"anth",poem:"anth",pairs:"anth",themes:"anth",quotes:"anth",recall:"anth",write:"anth",ao:"anth",unseen:"uns",cold:"uns",u271:"uns",u272:"uns",toolkit:"uns",hedging:"uns",pitfalls:"uns",mock:"uns",method:"meth",steps:"step",book:"book",classroom:"cls",credits:"",help:""};
 const SUB={
- anth:[["poems","Poems"],["poem","Poem"],["pairs","Pairs"],["themes","Themes"],["quotes","Quotes"],["recall","Games"],["play","Play"],["ko","Organisers"],["write","Write"],["ao","AO guide"]],
  exam:[["exam","Exam room"],["pastq","Past questions"],["models","Model answers"],["routes","Grade routes"],["feedback","Examiners say"]],
- uns:[["unseen","Bank"],["cold","Read cold"],["u271","27.1"],["u272","27.2"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"]]
+ uns:[["unseen","The bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"]]
 };
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
 let LASTKEY="",ROUTE={v:"home",a:"",b:""};
@@ -211,17 +228,18 @@ function render(keep){
   subnav(r);syncBar(r);
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;
   {const pl=$("#sbpill");if(pl)pl.hidden=!(r.v!=="steps"&&V.sbFrom)}
-  $$(".sec").forEach(b=>b.setAttribute("aria-current",String(b.dataset.sec===SECTION[r.v])));
+  syncTabs(r);closeMenu();
+  try{foldPanels(r)}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   setStick();
   if(keep||same)window.scrollTo(0,y);
-  else if(r.b&&document.getElementById("pn-"+r.b)){document.getElementById("pn-"+r.b).scrollIntoView()}
+  else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
 }
 const rerender=()=>render(true);
 function subnav(r){
   const sec=SECTION[r.v],n=$("#subnav");
-  if(sec==="step"){n.hidden=false;n.innerHTML=`<span class="sr">Step by step: pages</span>`+[["","Start"]].concat(SB_PAGES.map(P=>[P.id,P.n+" · "+P.t+(sbDone(P.id)===3?" ✓":"")]),[["teachers","Teacher notes"]]).map(([k,l])=>`<button type="button" data-go="steps${k?"."+k:""}" aria-current="${(r.a||"")===k}">${l}</button>`).join("");return}
+  if(sec==="step"){n.hidden=false;n.innerHTML=`<span class="sr">Step by step: pages</span>`+[["","Start: choose a poem"],["teachers","Teacher notes"]].map(([k,l])=>`<button type="button" data-go="steps${k?"."+k:""}" aria-current="${(r.a||"")===k}">${l}</button>`).join("");return}
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const crumb=r.v==="poem"?pname(r.a||S.lastPoem):"";
@@ -239,11 +257,13 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");
   if(a&&ACT[a.dataset.act]){ACT[a.dataset.act](a,e);return}
   if(V.disp&&!e.target.closest(".disp")){V.disp=false;drawTools()}
+  if(!e.target.closest("#menu,#menu-btn"))closeMenu();
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();ACT.openSearch()}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="link"][data-go]')){e.preventDefault();go(e.target.dataset.go)}
   if(e.key==="Escape"&&V.disp){V.disp=false;drawTools()}
+  if(e.key==="Escape")closeMenu();
   if(e.key==="Escape"&&R.dataset.board!==undefined){delete R.dataset.board}
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.store){setPath(t.dataset.store,t.value)}if(t.dataset.in&&IN[t.dataset.in])IN[t.dataset.in](t,e)});
@@ -252,6 +272,12 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CH[t.da
 ACT.setShow=b=>{S.show=+b.dataset.v;S.chosen=true;V.exLvl=null;V.pt={};applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed=null;S.chosen=true;applySettings();rerender()};
 ACT.setTimed=()=>{S.timed=!timedOn();applySettings();rerender()};
+ACT.menu=b=>{const m=$("#menu"),open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("button");f&&f.focus()}};
+ACT.preset=b=>{const k=b.dataset.k;
+  if(k==="first")Object.assign(S,{year:"10",show:1,first:true,timed:null});
+  else if(k==="revise")Object.assign(S,{year:"11",show:2,first:false,timed:true});
+  else Object.assign(S,{clear:true,calm:true});
+  S.chosen=true;V.disp=false;applySettings();rerender();toast({first:"Set up for a first time through",revise:"Set up for revising",plain:"Plain and steady: clear reading, calmer motion"}[k])};
 ACT.toggleDisp=()=>{V.disp=!V.disp;drawTools();if(V.disp){const f=$("#disp-panel button");f&&f.focus()}};
 ACT.setSize=b=>{S.size=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
@@ -277,7 +303,8 @@ ACT.markStudied=b=>{const id=b.dataset.p;U.studied[id]=!U.studied[id];save();rer
 /* keep lines and quotations */
 const keptId=(p,q)=>p+"|"+q;
 const isKept=(p,q)=>U.saved.some(s=>s.id===keptId(p,q));
-function toggleKeep(p,q,l){const id=keptId(p,q);const i=U.saved.findIndex(s=>s.id===id);if(i>=0){U.saved.splice(i,1);toast("Removed from your book")}else{U.saved.push({id,p,q,l:l||"",t:Date.now()});toast("Kept in your commonplace book")}save()}
+function toggleKeep(p,q,l){const id=keptId(p,q);const i=U.saved.findIndex(s=>s.id===id);if(i>=0){V.undoKeep={item:U.saved[i],i};U.saved.splice(i,1);toastUndo("Removed from your book")}else{U.saved.push({id,p,q,l:l||"",t:Date.now()});toast("Kept in your commonplace book")}save()}
+ACT.undoKeep=()=>{const u=V.undoKeep;if(!u)return;V.undoKeep=null;if(!U.saved.some(s=>s.id===u.item.id))U.saved.splice(Math.min(u.i,U.saved.length),0,u.item);save();toast("Put back");rerender()};
 ACT.keep=b=>{toggleKeep(b.dataset.p,b.dataset.q,b.dataset.l);const on=isKept(b.dataset.p,b.dataset.q);
   if(b.classList.contains("keep")){b.setAttribute("aria-pressed",String(on));b.innerHTML=on?IC.kept:IC.keep;const ln=b.closest(".ln");ln&&ln.classList.toggle("kept",on)}
   else{b.setAttribute("aria-pressed",String(on));b.textContent=on?"Kept":"Keep";const qc=b.closest(".qc");qc&&qc.classList.toggle("kept",on)}};

@@ -7,7 +7,7 @@ The prototype is https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV: one hand-wri
 |---|---|---|
 | *When We Two Parted* | Full poem page: text, glosses, situation, turn, ten key moments, context, readings, pairs, checks, levelled models | Full page, rebuilt from the content schema |
 | The other 14 anthology poems | Knowledge cards only (idea, voice, shape, three anchors, context, pairs, stretch); no text | Full pages, with text, tone line, AO tabs, explosions, readings, facts, secrets, checks and models |
-| Unseen poems | 4 poems (*The Voice*, *A Birthday*, 2 pending permission) | 22 poems in 12 sets (*Famous* and *Childhood Tracks* were not in the notes, so two sets hold one poem) |
+| Unseen poems | 4 poems (*The Voice*, *A Birthday*, 2 pending permission) | 24 poems in 12 complete pairs |
 | Unseen sets | 1 sample set, 1 pending | 12 sets with 27.2 questions, method grids and models |
 | Views | Poems, Pairs, Themes, Quotes, Games, Write, AO guide, Unseen bank, Read cold, 27.1, 27.2, Toolkit, Hedging, Pitfalls, Mock, Method, Step by step, Book, Classroom, Credits, How to use | All kept, generalised from *When We Two Parted* to every poem |
 

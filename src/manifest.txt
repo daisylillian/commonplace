@@ -8,6 +8,8 @@ src/styles/02-savedwork.css
 src/styles/03-guide.css
 src/styles/04-exam-teach.css
 src/styles/05-delight.css
+src/styles/06-steps.css
+src/styles/07-shell.css
 > </style>
 src/markup/01-body.html
 > <script>
@@ -54,6 +56,7 @@ src/views/04-poetry.js
 src/views/05-exam-teach.js
 src/features/delight.js
 src/features/firstread.js
+src/features/testsoon.js
 src/core/04-steps-search.js
 src/features/savedwork.js
 src/init.js

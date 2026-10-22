@@ -1,7 +1,7 @@
 UNSEEN.push({
   id:"photos", title:"Going Through the Old Photos", poet:"Michael Rosen", life:"", pub:"",
   rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
-  set:"s07", role:"A",
+  set:"s07", role:"B",
   level:"Moderate",
   heads:["F","M","D"],
   form:"Four stanzas of free verse, mostly conversational speech with dialogue in single quotation marks",
@@ -33,4 +33,49 @@ UNSEEN.push({
     {q:"What I’ve never figured out / was whether / her silence was because / she was more upset about it / than my dad – / or less.", m:"He still cannot tell whether his mother’s silence means more grief or less.", i:"The short, stepped lines slow the reading, as if he is thinking aloud.", f:"Puzzled, tender, unresolved.", a:"Rosen ends on a question, so the reader is left with the same uncertainty as the speaker.", k:"The dash and the last two words, ‘or less’, hold a surprising idea: that silence could mean not grieving as much."}
   ]
 });
-UNSEEN_SETS.push({id:"s07", a:"photos", idea:"discoveries about the past and family secrets"});
+UNSEEN.push({
+  id:"tracks", title:"Childhood Tracks", poet:"James Berry", life:"", pub:"",
+  rights:"daisy", source:"Daisy's upload, 22 Oct 2026 (Missing Poems.md)",
+  set:"s07", role:"A",
+  level:"Accessible",
+  heads:["F","M"],
+  form:"Four stanzas of free verse that are all lists, each line beginning with a sense word (Eating, Smelling, Hearing, Seeing) and having no main verb or ‘I’",
+  stanzas:[
+    ["Eating crisp fried fish with plain bread.","Eating sheared ice made into ‘snowball’","with syrup in a glass.","Eating young jelly-coconut, mixed","with village-made wet sugar.","Drinking cool water from a calabash gourd","on worked land in the hills."],
+    ["Smelling a patch of fermenting pineapples","in stillness of hot sunlight.","Smelling mixed whiffs of fish, mango, coffee,","mint, hanging in a market.","Smelling sweaty padding lifted off a donkey’s back."],
+    ["Hearing a nightingale in song","in moonlight and sea-sound.","Hearing dawn-crowing of cocks, in answer","to others around the village.","Hearing the laughter","of barefeet children carrying water.","Hearing a distant braying of a donkey","in a silent hot afternoon.","Hearing palmtrees’ leaves rattle","on and on at Christmas time."],
+    ["Seeing a woman walking in loose floral frock.","Seeing a village workman with bag and machete","under a tree, resting, sweat-washed.","Seeing a tangled land-piece of banana trees","with goats in shades cud-chewing.","Seeing a coil of plaited tobacco","like rope, sold, going in bits.","Seeing children playing in schoolyard","between palm and almond trees.","Seeing children toy-making in a yard","while slants of evening sunlight slowly disappear.","Seeing an evening’s dusky hour lit up","by dotted lamplight.","Seeing fishing nets repaired between canoes."]
+  ],
+  gloss:{"calabash gourd":["a hard-skinned fruit dried and hollowed out to make a bottle or bowl","must"],"jelly-coconut":["a young coconut with soft, jelly-like flesh","must"],"machete":["a large, heavy knife used for cutting plants","must"],"cud-chewing":["chewing food that has been brought back up from the stomach, as goats and cows do","may"],"sheared ice":["ice shaved into tiny pieces","may"]},
+  first:[
+    {s:1, ask:"Orient: read the question and title. What are you looking for?", ans:"The question is about memories of childhood. The title uses ‘Tracks’, which could mean footprints or paths left behind, so I am looking for how the poem shows a past place and what it keeps."},
+    {s:2, ask:"Establish: who speaks, and about what?", ans:"There is no ‘I’ and no ‘you’. The poem is a list of things eaten, smelled, heard and seen. The setting seems to be a village with hills, sea, markets and animals, but the poem does not say where, or who is remembering."},
+    {s:3, ask:"Track: where does the poem move or change?", ans:"It moves through the senses in order: taste, smell, hearing, sight. The sight stanza is by far the longest and it moves from daytime to evening, ending with lamplight and nets being mended. The pattern stays the same, so the ‘change’ is quiet: from the body to the wider scene."},
+    {s:4, ask:"Select: which details would you underline?", ans:"“Eating crisp fried fish with plain bread.”, “Smelling a patch of fermenting pineapples”, “Hearing the laughter / of barefeet children carrying water.”, “Seeing an evening’s dusky hour lit up / by dotted lamplight.”, and the last line, “Seeing fishing nets repaired between canoes.”"},
+    {s:5, ask:"Explain: what do those choices do?", ans:"The repeated sense words make the poem feel like a memory being replayed one image at a time. The lack of ‘I’ may suggest that these are memories of a whole community, not just one person. The simple details (bread, water, lamplight) seem to treasure everyday life."},
+    {s:6, ask:"Check: does your overview fit the whole poem? What complicates it?", ans:"Overview: childhood is remembered as a rich world of senses, and it feels warm and vivid. A complication: the poem never says that the memories are happy, or that they are over. The title’s ‘Tracks’ and the fading ‘slants of evening sunlight’ may hint at loss."}
+  ],
+  q1:"In ‘Childhood Tracks’, how does the poet present memories of childhood? [24 marks]",
+  plan:["Overview: childhood is presented as a vivid, sensory world remembered in detail, with a gentle hint that it is fading.","Structure: four stanzas, one for each sense, with the repeated ‘-ing’ openings and no ‘I’.","Language: concrete, unglamorous details (“plain bread”, “wet sugar”, “sweaty padding”) and the sounds of the village.","Ending: the longest stanza of sights moving into evening, “slowly disappear”, “dotted lamplight”, and the quiet final line."],
+  model1:[
+    {g:"4", t:"The poet shows that childhood memories are made of many small things. He starts each line with a sense word, like “Eating” and “Smelling”, which shows he remembers by using his senses. The details, like “crisp fried fish with plain bread”, make the memory seem real and enjoyable. At the end he says “slants of evening sunlight slowly disappear”, which could suggest that the memories are fading."},
+    {g:"7", t:"Berry presents childhood as a world remembered through the senses, and the shape of the poem reinforces that. Each stanza is built on one repeated participle, “Eating”, “Smelling”, “Hearing”, “Seeing”, and the absence of a speaker, ‘I’, may suggest that the memories belong to a whole village as much as to one child. The details are specific rather than sentimental: “crisp fried fish with plain bread” is humble food, and “Smelling sweaty padding lifted off a donkey’s back” includes an earthy, unglamorous smell, which gives the memory authenticity. The sound stanza includes the “laughter / of barefeet children carrying water”, linking play with work, and the hush of “a silent hot afternoon”. The longest stanza, of sights, builds a panorama of village life that slowly darkens, from “schoolyard” to “evening sunlight slowly disappear”, so that the final images of “dotted lamplight” and “fishing nets repaired” have a quiet, settled tone that may imply a past that is cherished but now only a memory."}
+  ],
+  pits:["Do not say the poem is simply happy. Nothing is stated about feelings, so write about what the details suggest and hedge it.","Do not just say ‘it is a list’. Explain what the repetition of the sense words does to the reader’s sense of memory.","Avoid inventing facts about the speaker (where he lives now, how old he is). The text gives only a village scene in the past."],
+  explode:[
+    {q:"Eating crisp fried fish with plain bread.", m:"A simple meal remembered with care.", i:"‘crisp’ is a sensory word and ‘plain’ is humble; the line is a fragment with no main verb.", f:"Contented, unfussy.", a:"Berry opens with taste and the ordinary; the pattern of the whole poem starts here.", k:"The ‘-ing’ opening repeats in every stanza, so the meal sets the model for later lines."},
+    {q:"Hearing the laughter / of barefeet children carrying water.", m:"Children laugh while doing a daily job.", i:"‘barefeet’ is a joined-up word that makes the image seem like one picture; the line break puts ‘laughter’ at the end of a line.", f:"Light, warm.", a:"One reading is that work and play are not separate in this childhood, so the memory feels full of life.", k:"Contrast with the ‘silent hot afternoon’ later in the stanza."},
+    {q:"Seeing an evening’s dusky hour lit up / by dotted lamplight.", m:"Evening arrives and small lamps glow.", i:"‘dusky’ and ‘dotted’ make a soft, scattered picture of light in the dark.", f:"Peaceful, a little wistful.", a:"Berry slows the poem toward its end; the gentle light may hint that the day, and the childhood, is closing.", k:"Links to ‘slowly disappear’ just before it, and the quiet final line about nets."}
+  ]
+});
+UNSEEN_SETS.push({id:"s07", a:"tracks", b:"photos", idea:"discoveries about the past and family secrets",
+  q2:"In both ‘Going Through the Old Photos’ and ‘Childhood Tracks’, the poets explore the importance of the past. What are the similarities and/or differences between the methods the poets use to present these memories? [8 marks]",
+  grid:[
+    ["structure","four list-stanzas, one for each sense, all starting with an ‘-ing’ word","four stanzas that follow a story: the photo, the news, the reaction, the silence"],
+    ["voice","no ‘I’ and no dialogue: an impersonal catalogue","a conversational ‘I’ with speech in quotation marks: “I go”"],
+    ["language","sensory, concrete details: “crisp fried fish”, “dotted lamplight”","plain, blunt phrases: “He died.”, “like as if”"],
+    ["tone","warm, vivid, a little wistful","casual, then shocked, then puzzled"],
+    ["the past","a place and way of life that is remembered whole","a hidden loss that is only half understood: “or less.”"]
+  ],
+  model2:"Both poets show that the past stays with us, but their methods differ. Berry gives a catalogue of memories with no speaker, each line beginning with a sense word, such as “Eating”, “Smelling” and “Hearing”, so that childhood seems vivid and shared, and details like “dotted lamplight” give it a gentle, glowing mood. Rosen, by contrast, tells a story in a conversational voice: the casual “and I go” and the short line “He died.” create a shock, as the past breaks into an ordinary family moment. Berry’s past is remembered with pleasure, while Rosen’s past is something hidden and uncomfortable, which is shown by the speaker feeling “ashamed” and by the family’s silence. Both poems end quietly, Berry’s with “fishing nets repaired between canoes” and Rosen’s with “or less”, leaving the past present but unfinished."});
+

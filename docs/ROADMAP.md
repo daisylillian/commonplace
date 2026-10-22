@@ -18,10 +18,18 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 
 ## Phase 1: next small sets
 1. Daisy reviews the first pass; fix what she flags.
-2. Add *Famous* (Naomi Shihab Nye) and *Childhood Tracks* (James Berry) to complete unseen sets s06 and s07, once the texts are in the notes.
+2. ✓ *Famous* and *Childhood Tracks* added (Daisy's upload, 22 Oct), completing unseen pairs 6 and 7.
 3. Verify the unseen publication dates and the 2026 past questions (marked unverified).
 4. Writing improvement: a sentence-upgrade tool (weak → strong, with the AO it earns).
 5. Copy the four teaching references from Hereafter's `Reference/` into the project files, then re-check pupil-facing exam copy against them.
+
+## Phase 1b: from Hereafter (Daisy, 22 Oct)
+- ✓ Next step on each poem page · ✓ Now use it after games · ✓ Present · ✓ Undo for kept lines · ✓ I have a test soon · ✓ ribbon bookmark
+- Weigh the evidence and the interpretation clinic on Quotes
+- Draft, revise, compare under Write
+- A timeline of the fifteen poems, 1816 to 2007
+- Your trail
+- Rival readings under every key quotation
 
 ## Phase 2
 - Audio: Hear it for every poem with a slower, stanza-at-a-time mode.

@@ -1510,6 +1510,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .cnote{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--rose);background:var(--slip);font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .cnote .mono{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
 .cnote .btn{margin-left:auto}
+[data-framed] [data-act="xPrint"],[data-framed] [data-act="dPrint"]{display:none!important}
 /* ===== Exam room, KO, teachers, resources (classes prefixed x-) ===== */
 .x-n{margin-top:14px}
 .emb.x-emb{width:46px;height:35px;flex:none}
@@ -1877,6 +1878,8 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 (function(){
 "use strict";
 document.documentElement.lang="en-GB";
+/* inside a claude.ai artifact the frame cannot print, so Print buttons hide there; on the school site they show */
+try{if(window.self!==window.top)document.documentElement.setAttribute("data-framed","")}catch(e){document.documentElement.setAttribute("data-framed","")}
 /* Commonplace: one IIFE split into pieces (src/manifest.txt). Content files push into these arrays; no import/export. */
 /* storage helpers: every write goes through lsSet, so a failed write is counted (swFail, savedwork-version.js) */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}

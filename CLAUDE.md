@@ -5,6 +5,7 @@ Read this first in any new session. It is loaded automatically when this reposit
 ## What this is
 Commonplace is Daisy's interactive guide to AQA GCSE English Literature Paper 2 poetry: the fifteen *Love and Relationships* poems (Section B) and unseen poetry (Section C). Its key idea: one Method for meeting any poem, so every anthology poem is read cold once, as an unseen. The whole site is **one self-contained HTML page**, `dist/commonplace.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
+- Test link: https://claude.ai/artifact/DXFtvPerF6NFUpRr3tCqE7 (live link: none yet; waits for Daisy's yes)
 - First prototype (hand-written, one file): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
 - Engine copied from Hereafter (github.com/daisylillian/hereafter), Daisy's *Macbeth* guide. The two now diverge.
 - Read next: `docs/HANDOFF.md` (the code map), `docs/ROADMAP.md` (what next), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ART.md` (the look).

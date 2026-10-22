@@ -57,3 +57,4 @@
 .cnote{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--rose);background:var(--slip);font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .cnote .mono{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
 .cnote .btn{margin-left:auto}
+[data-framed] [data-act="xPrint"],[data-framed] [data-act="dPrint"]{display:none!important}

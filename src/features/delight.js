@@ -204,6 +204,8 @@ const D_FLY=[
  ["x.iamb","Da-DUM","Type the foot that walks the line, / and the book’s own name will keep in time."],
  ["x.enjamb","Over the edge","Select a phrase that spills across a break / in any poem, and see the shape you make."],
  ["x.love","Counting love","Type the first word of the cluster’s name, / and count how often the poems say the same."],
+ ["x.leaf","Something falling","Something drifts down the title page: / catch it as it falls, at any age."],
+ ["x.grey","Neutral tones","Type the name of the poet of the pond, / and watch the colour drain from all beyond."],
  ["x.rove","No more a roving","Open the book past the midnight chime, / and a lord will tell you it is time."]
 ];
 const D_X=D_FLY.map(e=>e[0]);

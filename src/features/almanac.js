@@ -209,7 +209,7 @@ let AL_THREAD=null;
   const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;th.style.setProperty("--p",h>400?Math.min(1,scrollY/h).toFixed(3):0)};addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);AL_THREAD=upd}
 
 /* ---------- after every page is drawn ---------- */
-function alPost(){try{alRecord();alUnder();alBlot();if(AL_THREAD)AL_THREAD()}catch(e){console.error(e)}}
+function alPost(){try{alRecord();alUnder();alBlot();alDrift();if(AL_THREAD)AL_THREAD()}catch(e){console.error(e)}}
 {const m=document.getElementById("main");if(m&&"MutationObserver" in window)new MutationObserver(alPost).observe(m,{childList:true})}
 
 /* ---------- cleverer secrets: the volta, da-DUM, over the edge, counting love, no more a roving ---------- */
@@ -310,3 +310,63 @@ ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("fl
 function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
   <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="pcp-c" d="M22 10H138V62H22Z"/><path class="pcp-s" d="M112 16H130V36H112Z"/><path class="pcp-l" d="M32 30C50 28 70 31 92 29M32 40C52 38 66 41 84 39M32 50C46 49 60 51 74 49"/><circle class="pcp-m" cx="104" cy="44" r="9"/></svg></span>
   <h3 class="h3">Revision postcards</h3><p>A quotation on the front, a note to your future self on the back. Turn, test, print.</p></button>`}
+
+/* ---------- the season on the title page: a few things drift down (leaves, snow, blossom or seeds); catch one ---------- */
+function alSeason(){const m=new Date().getMonth();return m>=8&&m<=10?"leaf":m===11||m<=1?"snow":m<=4?"blossom":"seed"}
+const AL_DRIFT={leaf:'<svg viewBox="0 0 24 24"><path d="M12 2C18 6 20 14 12 22C4 14 6 6 12 2Z"/><path class="v" d="M12 4V21"/></svg>',snow:'<svg viewBox="0 0 24 24"><path class="v" d="M12 2V22M3 7L21 17M21 7L3 17"/></svg>',
+ blossom:'<svg viewBox="0 0 24 24"><g><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15" cy="18" r="4"/><circle cx="9" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle class="c" cx="12" cy="12" r="2.5"/></svg>',seed:'<svg viewBox="0 0 24 24"><path class="v" d="M12 22V10M12 10L6 3M12 10L18 3M12 10L12 2M12 10L4 8M12 10L20 8"/></svg>'};
+const AL_CATCH={leaf:["nt","fallen from an ash","‘Neutral Tones’, Thomas Hardy","Hardy’s leaves have already fallen and gone grey before the poem starts: the relationship is over before we arrive."],
+ snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, like the argument the couple have just had. A poem that begins after the storm."],
+ blossom:["s29","twine and bud","‘Sonnet 29’, Elizabeth Barrett Browning","Her thoughts grow like vines round a tree. In spring everything buds; in the sonnet she wants the real tree, not the leaves."],
+ seed:["er","three suns","‘Eden Rock’, Charles Causley","A summer picnic in a strange, bright light. Causley makes heaven look like an ordinary afternoon."]};
+function alDrift(){if(ROUTE.v!=="home"||dQuiet())return;const v=$("#v-home");if(!v||v.classList.contains("still")||$(".al-drift",v))return;const k=alSeason();
+  const box=document.createElement("div");box.className="al-drift al-"+k;
+  for(let i=0;i<5;i++){const b=document.createElement("button");b.type="button";b.className="al-dr";b.dataset.act="alCatch";b.setAttribute("aria-label",{leaf:"A falling leaf",snow:"A snowflake",blossom:"A falling blossom",seed:"A drifting seed"}[k]);b.innerHTML=AL_DRIFT[k];
+    b.style.left=(8+i*19+Math.random()*8)+"%";b.style.animationDelay=(i*2.6+Math.random()*2)+"s";b.style.animationDuration=(14+Math.random()*8)+"s";b.style.width=(14+Math.random()*10)+"px";box.append(b)}
+  v.prepend(box)}
+ACT.alCatch=b=>{const k=alSeason(),[id,w,src,note]=AL_CATCH[k];const i=alFind(id,w);b.classList.add("caught");flyCard("x.leaf","Something falling",i<0?"":alQuote(id,i,i),src,note)};
+
+/* type "hardy" and the colour drains out of the page for a moment, like the pond in ‘Neutral Tones’ */
+{let buf="";document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||"")||!e.key||e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-6);
+  if(buf.endsWith("hardy")){buf="";R.classList.add("al-grey");setTimeout(()=>R.classList.remove("al-grey"),dQuiet()?1500:4500);const i=alFind("nt","were grey");
+    flyCard("x.grey","Neutral tones",i<0?"":alQuote("nt",i,i),"‘Neutral Tones’, Thomas Hardy","‘Neutral tones’ are greys: no colour, no warmth. Hardy drains the scene of colour to match a love that has gone cold. Your screen just did the same.")}})}
+
+/* ---------- Classroom: Method bingo ---------- */
+if(typeof BOARDS!=="undefined"&&!BOARDS.some(b=>b[0]==="bingo"))BOARDS.splice(BOARDS.findIndex(b=>b[0]==="timer"),0,["bingo","Method bingo","Check"]);
+function alBingo(){if(!V.bingo){const T=shuffle(TERMS.slice()).slice(0,16);V.bingo={t:T.map(x=>x.t),on:{}}}return V.bingo}
+function bingoBoard(){const B=alBingo();const D=Object.fromEntries(TERMS.map(t=>[t.t,t.d]));
+  return `<p class="kick">Method bingo</p><p class="bt">Listen, then tick the methods you can hear</p><p class="note">Read a poem aloud (an unseen works best). Pupils copy the grid, tick a method only when they can quote it, and shout when a line is full.</p>
+   <div class="bingo">${B.t.map((t,i)=>`<button type="button" class="bg-c${B.on[i]?" on":""}" data-act="bgTick" data-i="${i}" aria-pressed="${!!B.on[i]}"><b>${esc(t)}</b>${V.bgDef?`<span>${esc(D[t]||"")}</span>`:""}</button>`).join("")}</div>
+   <div class="row"><button type="button" class="btn" data-act="bgDef">${V.bgDef?"Hide the definitions":"Show the definitions"}</button><button type="button" class="btn" data-act="bgNew">New card</button><button type="button" class="btn" data-act="dPrint">Print</button></div>`}
+ACT.bgTick=b=>{const B=alBingo(),i=+b.dataset.i;B.on[i]=!B.on[i];b.classList.toggle("on",B.on[i]);b.setAttribute("aria-pressed",String(B.on[i]));
+  const on=k=>!!B.on[k],lines=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];if(B.on[i]&&lines.some(l=>l.includes(i)&&l.every(on))){toast("Bingo! Now quote each one");alPetals(10)}};
+ACT.bgDef=()=>{V.bgDef=!V.bgDef;const bd=$("#board");if(bd)bd.innerHTML=bingoBoard()};
+ACT.bgNew=()=>{V.bingo=null;const bd=$("#board");if(bd)bd.innerHTML=bingoBoard()};
+{const prev=AFTER.classroom;AFTER.classroom=(a,b)=>{if(prev)prev(a,b);if(V.cls==="bingo"){const bd=$("#board");if(bd)bd.innerHTML=bingoBoard()}}}
+
+/* ---------- the revision planner: spaced and interleaved, from today to the exam ---------- */
+function alRp(){if(!U.notes.rp||typeof U.notes.rp!=="object")U.notes.rp={};if(!U.notes.rp.done||typeof U.notes.rp.done!=="object")U.notes.rp.done={};return U.notes.rp}
+const alDay=d=>{const x=new Date(d);x.setHours(12,0,0,0);return x};
+function alPlan(){const R0=alRp(),today=alDay(new Date());let end=R0.date?alDay(R0.date+"T12:00:00"):null;if(!end||isNaN(end)||end<=today){end=new Date(today);end.setDate(end.getDate()+14)}
+  const N=Math.max(3,Math.min(56,Math.round((end-today)/864e5)));const days=Array.from({length:N},()=>[]);
+  const order=[];POEMS.forEach(p=>{if(!order.includes(p.id))order.push(p.id);const q=p.pairs&&p.pairs[0]&&p.pairs[0].w;if(q&&!order.includes(q))order.push(q)});
+  const span=Math.max(1,Math.floor(N*.6)),gap=Math.max(2,Math.floor(N*.3)),aDay={};
+  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));aDay[id]=d;const p=POEM(id);
+    days[d].push(["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
+    days[Math.min(N-1,d+gap)].push(["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
+  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));days[Math.max(0,d)].push(["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"write.drc"])});
+  for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (27.1), 30 minutes","cold"]);
+  days[N-1].push(["mock","A timed mock: plan Section B, then 27.1 and 27.2","mock"]);
+  return {today,end,N,days}}
+VIEWS.planner=()=>{const R0=alRp(),P=alPlan(),done=R0.done;const all=P.days.flat(),n=all.filter(t=>done[t[0]]).length;
+  const dl=d=>{const x=new Date(P.today);x.setDate(x.getDate()+d);return x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
+  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later to pull it back from memory, because the second, harder go is the one that sticks. Unseen practice and comparisons are mixed in, so no two days are the same.</p></header>
+   <div class="filters"><div class="frow"><label class="lab" for="rp-d">Exam date</label><input class="inp" type="date" id="rp-d" data-ch="rpDate" value="${esc(R0.date||"")}" style="max-width:200px"><span class="note">${R0.date?`${P.N} days of revision`:"No date yet, so here are two weeks. Add your exam date to fit the plan to it."}</span></div></div>
+   <div class="rp-bar" role="img" aria-label="${n} of ${all.length} tasks done"><i style="width:${all.length?(n/all.length*100).toFixed(1):0}%"></i></div><p class="mono muted">${n} of ${all.length} done</p>
+   <ol class="rp">${P.days.map((T,d)=>T.length?`<li class="${d===0?"today":""}"><p class="rp-d"><b>${d===0?"Today":d===1?"Tomorrow":"Day "+(d+1)}</b><span>${dl(d)}</span></p><ul>${T.map(([k,t,h])=>`<li class="${done[k]?"done":""}"><button type="button" class="rp-t" data-act="rpTick" data-k="${esc(k)}" aria-pressed="${!!done[k]}" aria-label="Done: ${esc(t)}"></button><span>${esc(t)}</span><button type="button" class="btn sm" data-go="${esc(h)}">Go</button></li>`).join("")}</ul></li>`:"").join("")}</ol>
+   <p class="note">Miss a day? Don’t start again: do today’s list and carry one task over. The plan is a guide, not a contract.</p>`};
+CH.rpDate=t=>{alRp().date=t.value;save();rerender()};
+ACT.rpTick=b=>{const R0=alRp(),k=b.dataset.k;if(R0.done[k])delete R0.done[k];else R0.done[k]=true;save();if(R0.done[k])dSticker("Done!");rerender()};
+SECTION.planner="exam";TABOF.planner="exam";
+{const _s=VIEWS.soon;VIEWS.soon=(a,b)=>_s(a,b).replace("</header>",`</header><p class="al-plink"><button type="button" class="btn sm" data-go="planner">More than a week to go? Make a revision plan</button></p>`)}
+{const _e=VIEWS.exam;if(_e)VIEWS.exam=(a,b)=>_e(a,b).replace("</header>",`</header><p class="al-plink"><button type="button" class="btn sm pri" data-go="planner">Make a revision plan to the exam</button></p>`)}

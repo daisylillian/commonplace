@@ -38,6 +38,11 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 ## Phase 1e: fifth pass (Daisy, 22 Oct)
 - ✓ The footer seal is gone: the footer has the title page's knot of two threads, and untying it is the secret · ✓ the school crest turns Fisher More purple when pressed · ✓ Revision postcards on Play (quotation front, note to your future self on the back, flip, print)
 
+
+## Phase 1f: sixth pass (Daisy, 22 Oct)
+- ✓ The revision planner (`planner`: every poem met, then recalled days later; unseen and comparisons interleaved; fits an exam date) · ✓ Method bingo in Classroom · ✓ the season drifts down the title page (catch it: a secret) · ✓ type ‘hardy’ (a secret)
+- Ideas for later: a Section C sprint timer that pairs unseen poems by theme; an audio ‘poem walk’; a pupil-made anthology page; printable bingo and postcard sheets of twelve.
+
 - Next: Daisy reads the rival readings and the Weigh claims for tone (121 readings, 30 claims, 30 clinic sentences, all checked against the text but not yet read by a teacher).
 
 ## Phase 2

@@ -11,3 +11,4 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 8 | 23 Oct 2026 | First live version, replacing the hand-written prototype (kept as `live-copy.html`): the fifteen poems, unseen pairs, the Method, Write, Exam room, Classroom boards with model answers, Play games, the flyleaf secrets, How to use and Settings. Same build as Version 8 on the test link. | [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |

@@ -169,6 +169,7 @@ function drawTools(){
   <button type="button" class="tog" id="t-recall" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
   <button type="button" class="tog srch" data-act="openSearch" title="Search every poem, quotation and term" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
   <span class="disp"><button type="button" class="tog" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Settings</button>${V.disp?dispPanel():""}</span>
+  <button type="button" class="tog" data-go="help" title="Every tool, explained">How to use</button>
 `;
   const mt=$("#mobtools");if(mt)mt.innerHTML=`<button type="button" class="tog s7" data-act="stepsBtn" aria-pressed="${inSteps}">${IC.stairs}Step by step</button><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" data-rc>Recall</button><button type="button" class="tog srch" data-act="openSearch" aria-label="Search">${SRCH_IC}</button>`;
 }
@@ -179,7 +180,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",umodels:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Videos and links"]];
-const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`)+(menu?"":`<span class="tsep" aria-hidden="true"></span><button type="button" class="ntab nt-help" data-tab="help" data-go="help" title="Every tool, explained">How to use</button>`);
+const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 function stepsGo(){if(ROUTE.v==="steps")go(V.full||"home");else go("steps"+(U.sbs.last&&SB_IDS.includes(U.sbs.last)?"."+U.sbs.last:""))}

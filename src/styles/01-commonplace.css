@@ -1376,20 +1376,19 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-knot:hover .knot .r{transform:translate(2px,2px)} .col-knot:hover .knot .b{transform:translate(-2px,-2px)}
 .col-knot.untied .knot .r{transform:translate(10px,16px)} .col-knot.untied .knot .b{transform:translate(-10px,-16px)}
 .col-knot:focus-visible{outline:2px solid var(--gilt-b);outline-offset:4px}
-.col-crest.lit .seal,.col-crest:active .seal{background-color:#4B2A7B;box-shadow:0 0 0 1px #B79CE0,0 0 0 4px var(--cloth),0 0 0 5px #8E6CC4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.col-crest:is(:hover,:focus-visible,:active) .seal{background-color:#4B2A7B;box-shadow:0 0 0 1px #B79CE0,0 0 0 4px var(--cloth),0 0 0 5px #8E6CC4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
 .col-crest .seal{transition:transform .2s,background-color .35s,box-shadow .35s}
 .col-knot svg{display:block;width:100%;height:auto}
 
 .col-crest{display:block;border-radius:50%}
 .seal{display:block;width:68px;height:68px;border-radius:50%;background:var(--label) var(--crest) center/auto 48px no-repeat;box-shadow:0 0 0 1px var(--gilt-b),0 0 0 4px var(--cloth),0 0 0 5px var(--gilt-b),0 4px 0 6px var(--shadow);transition:transform .2s}
-.col-crest:hover .seal,.col-crest:focus-visible .seal{transform:translateY(-2px) rotate(-3deg)}
 .col-name{margin-top:12px}
 .col-name .sc{display:block;font-family:var(--f-display);font-size:1.14rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .col-name .sc,.col-name .mono{transition:color .35s}
-.col-crest.lit~.col-name .sc,.col-crest:active~.col-name .sc{color:#4B2A7B}
-.col-crest.lit~.col-name .mono,.col-crest:active~.col-name .mono{color:#8E6CC4}
-:root[data-theme="dark"] .col-crest.lit~.col-name .sc,:root[data-theme="dark"] .col-crest:active~.col-name .sc{color:#C9B2EC}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .col-crest.lit~.col-name .sc,:root:not([data-theme="light"]) .col-crest:active~.col-name .sc{color:#C9B2EC}}
+.col-crest:is(:hover,:focus-visible,:active)~.col-name .sc{color:#4B2A7B}
+.col-crest:is(:hover,:focus-visible,:active)~.col-name .mono{color:#8E6CC4}
+:root[data-theme="dark"] .col-crest:is(:hover,:focus-visible,:active)~.col-name .sc{color:#C9B2EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .col-crest:is(:hover,:focus-visible,:active)~.col-name .sc{color:#C9B2EC}}
 .col-name .mono{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-top:5px}
 [data-board] .colophon,[data-board] .recall-ban{display:none!important}
 

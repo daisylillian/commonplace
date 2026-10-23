@@ -47,6 +47,7 @@ src/content/method.js
 src/content/exam.js
 src/content/compare.js
 src/content/clinic.js
+src/content/dyk.js
 src/content/glossary.js
 src/content/teachers.js
 src/content/90-credits.js

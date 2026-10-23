@@ -43,7 +43,7 @@ function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
-  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
+  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
   <ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
   <p class="note" style="margin-top:14px">Also hidden: seven small hands (the manicule hunt) and a sealed secret on every poem’s “Did you know?” panel.</p>`}
 
@@ -409,3 +409,8 @@ ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
 function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
   <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="gg-pg" d="M24 8H112V64H24Z"/><path class="gg-ln" d="M34 22H100M34 32H96M34 42H102M34 52H80"/><path class="gg-ring" d="M120 22c14-6 30 4 26 18-4 14-24 16-32 6-6-8-2-20 8-24"/><path class="gg-n" d="M128 30v14M136 30v14M128 38h10"/></svg></span>
   <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
+
+/* typed secrets on a phone: type the word into Search and press Enter (search still opens its top result as usual) */
+const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie"];
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target||e.target.id!=="s-in")return;const w=e.target.value.trim().toLowerCase();if(!AL_TYPED.includes(w))return;
+  setTimeout(()=>[...w].forEach(k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true}))),350)},true);

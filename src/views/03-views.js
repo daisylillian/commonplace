@@ -174,6 +174,7 @@ function fullPanels(p){
       ${P.context.must.map(c=>`<div class="it"><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></div>`).join("")}
       ${P.context.useful.map(c=>`<div class="it" data-d="2"><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></div>`).join("")}
       ${P.context.stretch.map(c=>`<div class="it" data-d="3"><h4>${esc(c.t)} ${lvlChip(3)}</h4><p>${esc(c.x)}</p></div>`).join("")}
+      ${typeof DYK!=="undefined"&&DYK[id]?`<aside class="dyk" aria-label="Did you know?"><p class="kick">Did you know?</p><p>${esc(DYK[id])}</p></aside>`:""}
       ${P.context.onoff?`<div class="box" data-d="2"><p class="kick">Context on, context off</p><p style="margin:6px 0">Write about <em>${esc(P.context.onoff.q)}</em> using methods only (AO2). Then add one sentence of context that changes the reading.</p>
         ${ta("notes."+id+".ao2","AO2 only: what do the words and their arrangement do?",2,"AO2 sentence")}${ta("notes."+id+".ao3","One sentence of context that changes the reading",2,"AO3 sentence")}
         <details class="more" style="margin-top:8px"><summary>Compare with a model</summary><p><b>AO2:</b> ${esc(P.context.onoff.ao2)}</p><div class="vs" style="margin-top:8px"><div class="no"><b>✗ Bolted on</b>${esc(P.context.onoff.bolted)}</div><div class="yes"><b>✓ Changes the reading</b>${esc(P.context.onoff.changes)}</div></div><p class="note" style="margin-top:6px">Section C is the same: it has no marks for context.</p></details></div>`:""}
@@ -791,17 +792,58 @@ const creditsView=()=>`<header class="head"><p class="kick">Sources and permissi
   <div class="scrollx" style="margin-top:18px"><table class="t"><thead><tr><th>P</th><th>Poem</th><th>Poet</th><th>Permission</th><th>Source</th></tr></thead><tbody>${POEMS.map(p=>`<tr><td class="mono">P${p.n}</td><td>${esc(p.title)}</td><td>${esc(p.poet)}</td><td>${p.rights==="pd"?"Public domain":"Used with permission"}</td><td>${esc(p.source||"")}</td></tr>`).join("")}
   ${UNSEEN.map(u=>`<tr><td class="mono">U</td><td>${esc(u.title)}</td><td>${esc(u.poet)}</td><td>${u.rights==="pd"?"Public domain":u.rights==="pending"?"Pending":"Used with permission"}</td><td>${esc(u.source||"")}</td></tr>`).join("")}</tbody></table></div>
   <section class="home-sec"><table class="t"><tbody>${CREDITS_EXTRA.map(([a,b])=>`<tr><th scope="row" style="width:38%">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}<tr><th scope="row">Type</th><td>EB Garamond, Newsreader, IBM Plex Mono, Caveat and Atkinson Hyperlegible, from Google Fonts. Emblems and diagrams drawn for this book.</td></tr></tbody></table></section>`;
-VIEWS.help=()=>`<header class="head"><p class="kick">A short guide</p><h2 class="h2">How to use</h2></header>
-  <ol class="howto" style="padding-left:1.3rem;display:grid;gap:12px;margin:18px 0 0;max-width:72ch">
-   <li><b>Say who’s reading.</b> Choose Year 10 or 11 on the title page or in the bar. Year 10 hides timed tasks unless you switch them on.</li>
-   <li><b>Show</b> sets how much is on the page and how much help you get: Must know, then Useful, then Stretch. It changes the sentence frames, how much the explosion guides you, which models you see and how essays are shaped. Nothing is a separate, easier site; layers just appear.</li>
-   <li><b>Step by step</b>, the button with the stairs, is a calmer route through the poems: five steps, plain English, Hear it, sentence starters and a tick list for each step. Press it again to return to the full site.</li>
-   <li><b>Recall</b> hides key words in quotations and covers answers (the idea of a poem, the situation, the turn) on every page. Say it first, then tap to check. <b>Games</b>, in the anthology, has the quizzes and your review queue.</li>
-   <li><b>Explode any line.</b> ${IC.burst} beside each line of a poem, and on every anchor, opens the five lenses with a model note for each. The arrows move through the poem without closing the box.</li>
-   <li><b>Read the poem.</b> Plain English, Words, Notes (short notes in the margin), Patterns (a set of words traced through the poem), Rhyme, Time and Stresses all sit above the poem. The shape on the page draws each line as a bar and joins the lines that echo each other.</li>
-   <li><b>The Method</b> is six steps for meeting any poem, read from the surface down. Learn it worked on any of the fifteen, practise it on any poem with a worked example for each step, then time it.</li>
-   <li><b>Keep lines.</b> The hand ☞ beside each line, and Keep on any quotation, puts it in My commonplace book with room for your note.</li>
-   <li><b>Reading tools</b>: text size, colour overlay, clear reading, a reading ruler, calmer motion, light or dark, and Hear it.</li>
-   <li><b>Classroom</b> puts any board (Do Now, a quotation, the explosion frame, the turn, the Method, a pair, a timer) on the screen.</li>
-  </ol><p class="note" style="margin-top:16px">Keys: <b>/</b> opens search · <b>Esc</b> closes a box or leaves board mode · <b>← →</b> move between explosions. Your work stays in this browser on this device.</p>`;
+/* How to use: three quick steps, a filter, and collapsible groups (laid out like Hereafter's guide). Each item can open its page. */
+const HELP=[
+ ["Getting started",[
+  ["Say who’s reading.","Choose Year 10 or 11 on the title page or in Settings. Year 10 hides timed tasks until you switch them on.",""],
+  ["Show","sets how much is on the page: Must know, then + Useful, then + Stretch. It changes the sentence frames, how much help the explosion gives, which models you see and how essays are shaped. Nothing is hidden for good: more appears as you go up.",""],
+  ["Step by step","(the button with the stairs) is a calmer route: one poem, five short steps, plain English, Hear it, sentence starters and three ticks per step. Press it again to return to the full site.","steps"],
+  ["Settings","has quick set-ups (First time through, Revising, Plain and steady), Recall, First reading, text size, a colour overlay, light or dark, and more.",""],
+  ["The Menu","lists every page. On a computer the same pages run along the top.",""]]],
+ ["Reading a poem",[
+  ["Explode any line.","Tap ${IC.burst} beside a line, or on any quotation, to open the five lenses (meaning, imagery, feeling, the writer’s aims, links) with a model note for each. The arrows move through the poem without closing the box.","poems"],
+  ["Keep a line.","Tap the hand ☞ beside a line, or Keep on a quotation, and it goes into My book with room for your own note.","book"],
+  ["Reading tools","sit above each poem: Plain English, Words (dotted words have meanings), Notes in the margin, Patterns (a set of words traced through the poem), Rhyme, Time and Stresses.","poems"],
+  ["First reading","opens a poem you haven’t studied as a cold read: title, poet and notes hidden, so you meet it as you would an unseen poem.","cold"],
+  ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
+ ["Revising",[
+  ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
+  ["Games","has six quizzes and a review queue: lines you miss come back after 1, 3, 7 and 14 days.","recall"],
+  ["Quotes","is the quotation bank, with Weigh the evidence (which line argues back?) and the Interpretation clinic (rewrite a sentence that says too much).","quotes"],
+  ["Organisers","give one printable page per poem, or test yourself with the quotations hidden.","ko"],
+  ["I have a test soon","is fifteen minutes: a Do Now, cover and recall, one model and one next step.","soon"],
+  ["The revision planner","spaces every poem out before the exam: meet it, then pull it back from memory a few days later.","planner"],
+  ["The timeline","puts the fifteen poets’ lives and the poems’ dates side by side, with the context that changes how a line reads.","timeline"]]],
+ ["Writing and the exam",[
+  ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
+  ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
+  ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
+  ["Unseen","has practice pairs for Section C: question 27.1, then 27.2, and a timed mock.","unseen"],
+  ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
+ ["My book and Play",[
+  ["My book","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
+  ["Play","is a shelf of games: blackout poems, the red thread, ransom notes, Emblem match, Odd one out, Matchmaker, Guess the grade, Which poem are you?, revision postcards and the flyleaf.","play"]]],
+ ["For teachers",[
+  ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
+  ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
+  ["For teachers","has practical lesson moves for this site.","teachers"]]],
+ ["Comfort and access",[
+  ["Text and colour","Settings has four text sizes, a colour overlay with a strength slider, light or dark pages, and Clear reading (a plainer font).",""],
+  ["Reading ruler","is a band that follows your pointer down the page.",""],
+  ["Calmer motion","turns the animations off. Your device’s reduced-motion setting does the same.",""],
+  ["Hear it","reads a poem or a box aloud in a British English voice. Change its speed in Settings.",""]]],
+ ["Your work",[
+  ["Saving","Everything you keep, write or tick stays in this browser, on this device and at this web address.",""],
+  ["Moving it","Settings › Save or move my work saves it all to one file. Open the site on another computer and bring the file in there.",""]]]];
+const HELP_KEYS=[["/","Search everything"],["Esc","Close a box, or leave board mode"],["← →","Move between explosions"],["?","Open this guide"]];
+VIEWS.help=()=>`<header class="head"><p class="kick">A short guide</p><h2 class="h2">How to use</h2><p class="lede">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></header>
+  <ol class="hp-quick"><li><b>Choose your year.</b> Year 10 or 11, on the title page or in Settings.</li><li><b>Pick a way in.</b> Each card on the title page opens one part; the Menu lists every page.</li><li><b>Make it comfortable.</b> Settings has quick set-ups, text size, a colour overlay and calmer motion.</li></ol>
+  <label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" class="inp" placeholder="Search this guide: explode, recall, overlay…" autocomplete="off"></label><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
+  ${HELP.map(([g,items],i)=>`<details class="hp-g"${i===0?" open":""}><summary>${esc(g)} <span class="mono">${items.length}</span></summary><ul>${items.map(([h,t,go])=>`<li><b>${h}</b> ${t}${go?` <button type="button" class="hp-go" data-go="${go}">Open</button>`:""}</li>`).join("")}</ul></details>`).join("")}
+  <details class="hp-g"><summary>Keyboard shortcuts <span class="mono">${HELP_KEYS.length}</span></summary><dl class="hp-keys">${HELP_KEYS.map(([k,v])=>`<div><dt>${k.split(" ").map(x=>`<kbd>${x}</kbd>`).join(" ")}</dt><dd>${v}</dd></div>`).join("")}</dl></details>
+  <details class="hp-g hp-sec"><summary>Secrets</summary><p>The book hides ${D_FLY.length} secrets. The flyleaf, on the Play shelf, has a rhyming clue for each one and shows which you have found.</p><button type="button" class="btn sm" data-go="play.flyleaf">Open the flyleaf</button></details>`;
+document.addEventListener("input",ev=>{if(ev.target.id!=="hp-q")return;const q=ev.target.value.trim().toLowerCase();let any=false;
+  $$("#main .hp-g:not(.hp-sec)").forEach((d,i)=>{let n=0;$$("li,.hp-keys > div",d).forEach(li=>{const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
+  const s=$("#main .hp-sec");if(s)s.hidden=!!q;const no=$("#main .hp-none");if(no)no.hidden=any});
+document.addEventListener("keydown",e=>{if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||"")){e.preventDefault();go("help")}});
 

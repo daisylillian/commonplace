@@ -50,6 +50,11 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - ✓ Guess the grade on Play (`play.grade`): eight model paragraphs from across the anthology, best score kept
 - Ideas for later: a ‘spot the upgrade’ game (which sentence lifts a 4 to a 6); a printable model-paragraph sheet for a lesson.
 
+## Phase 1h: eighth pass (Daisy, 22–23 Oct)
+- ✓ Credits page off for now (`creditsView` kept; each poem still records `source` and `rights`) · ✓ the school name turns purple with the badge · ✓ trite and AI-style phrasing rewritten across the site · ✓ seven more secrets (kite, orbit, vines, movie, the good heart, Morse, the furrow: 29 on the flyleaf); typed secrets also work from Search on a phone
+- ✓ Phone bar and Settings laid out like Hereafter's (Show, Step by step, Search, Settings; Year, Recall and Present moved into Settings; toggles two to a row) · ✓ How to use rebuilt with collapsible groups and a filter, on the navbar, `?` opens it · ✓ Did you know? facts in each poem's context (`DYK`)
+- Next: Did you know? for ‘Letters from Yorkshire’ and ‘Climbing My Grandfather’ once a fact is checked.
+
 ## Phase 2
 - Audio: Hear it for every poem with a slower, stanza-at-a-time mode.
 - A comparison builder: pick two poems, get a scaffold that grows by Show level.

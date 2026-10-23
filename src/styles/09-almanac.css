@@ -348,3 +348,6 @@ body{transition:filter 1.2s}
 .al-furrow span{display:block;height:3px;background:#8A5A2B;transform-origin:left;transform:scaleX(0);animation:alfurrow 1.8s cubic-bezier(.3,.7,.2,1) forwards,alfade 5.2s ease-in forwards}
 .al-furrow span:nth-child(2){animation-delay:.3s,0s}.al-furrow span:nth-child(3){animation-delay:.6s,0s}
 @keyframes alfurrow{to{transform:scaleX(1)}}
+.dyk{position:relative;margin-top:6px;padding:12px 14px 12px 16px;background:color-mix(in srgb,var(--gilt) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--gilt) 55%,transparent);border-radius:2px}
+.dyk .kick{color:var(--gilt);margin:0 0 2px}
+.dyk p:last-child{font-family:var(--f-display);font-size:1.05rem;line-height:1.4;margin:0}

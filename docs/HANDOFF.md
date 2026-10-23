@@ -60,3 +60,10 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 ## Known gaps
 - Some unseen publication dates and the 2026 past questions are marked unverified.
 - Hereafter's `Reference/` teaching files were not found; exam copy was checked against the Section B and C teaching notes instead.
+
+## Eighth pass (22–23 Oct)
+- Credits: `VIEWS.credits` is off; the page lives on as `creditsView` in `03-views.js` (comment says how to restore).
+- Phones (≤640px): the bar shows Show, Step by step, Search and Settings only (`07-shell.css`); `#mobtools` and the More toggle are hidden. Year, Recall and Present are in Settings (`dispPanel`), whose toggles use `.dp-tg`.
+- How to use: `HELP` and `HELP_KEYS` in `03-views.js`, a filter on `#hp-q`, `?` opens it; it is the last tab (`.nt-help`).
+- `src/content/dyk.js`: `DYK`, one fact per poet, shown in the context panel (`.dyk`). Keep facts checkable and different from each poem's `facts`.
+- New secrets in `almanac.js` (typed: kite, orbit, vines, movie; emblem taps on cmg, lfy, fol); `AL_TYPED` lets the typed ones fire from Search + Enter.

@@ -2335,6 +2335,36 @@ details.panel[open] .pn-peek{display:none}
 .disp-panel .dp-tg .tog[aria-pressed="true"]{background:var(--leaf-2);color:var(--ink);border-color:var(--ink)}
 .disp-panel .disp-row label.row{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;align-items:center;gap:10px}
 .disp-panel .disp-row label.row input{width:100%}
+
+/* How to use */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp-quick{counter-reset:hq;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.hp-quick li{counter-increment:hq;border:1.5px solid var(--ink);background:var(--leaf);padding:12px 14px 12px 50px;position:relative;line-height:1.45}
+.hp-quick li::before{content:counter(hq);position:absolute;left:14px;top:6px;font-family:var(--f-display);font-size:2rem;color:var(--rose);line-height:1}
+.hp-quick b{display:block;font-family:var(--f-display);font-size:1.08rem}
+.hp-search{display:block;margin:20px 0 10px;max-width:520px}
+.hp-search input{width:100%}
+.hp-g{border-top:1px solid var(--rule);max-width:78ch}
+.hp-g:last-of-type{border-bottom:1px solid var(--rule)}
+.hp-g summary{cursor:pointer;padding:12px 0;font-family:var(--f-display);font-size:1.25rem;display:flex;align-items:baseline;gap:10px;list-style:none}
+.hp-g summary::-webkit-details-marker{display:none}
+.hp-g summary::before{content:"+";font-family:var(--f-mono);color:var(--rose);width:1em}
+.hp-g[open] summary::before{content:"−"}
+.hp-g summary .mono{font-size:.7rem;color:var(--ink-3)}
+.hp-g ul{list-style:none;margin:0 0 14px;padding:0 0 0 1.6em;display:grid;gap:10px}
+.hp-g li{line-height:1.55}
+.hp-g li b{font-family:var(--f-display);font-weight:600;color:var(--navy)}
+.hp-g li svg{width:1.05em;height:1.05em;vertical-align:-.15em;display:inline-block;color:var(--rose)}
+.hp-go{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);padding:2px 7px;margin-left:4px;vertical-align:.1em}
+.hp-go:hover{border-color:var(--ink)}
+.hp-keys{display:grid;gap:8px;margin:0 0 14px;padding-left:1.6em}
+.hp-keys div{display:grid;grid-template-columns:7em 1fr;gap:10px;align-items:baseline}
+.hp-keys dd{margin:0}
+.hp-keys kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--ink-3);border-bottom-width:2px;padding:1px 6px;border-radius:3px}
+.hp-sec p{margin:0 0 10px;padding-left:1.6em}.hp-sec .btn{margin:0 0 14px 1.6em}
+.tabs .nt-help{font-style:italic}
+@media (max-width:1240px){.tabs{gap:2px 10px}.ntab{font-size:.97rem}.tsep{margin-inline:0}}
+@media (max-width:1170px){.tabs{gap:2px 8px}.ntab{font-size:.9rem}}
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
 .d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
 .d-art .sh-dr{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -2714,6 +2744,9 @@ body{transition:filter 1.2s}
 .al-furrow span{display:block;height:3px;background:#8A5A2B;transform-origin:left;transform:scaleX(0);animation:alfurrow 1.8s cubic-bezier(.3,.7,.2,1) forwards,alfade 5.2s ease-in forwards}
 .al-furrow span:nth-child(2){animation-delay:.3s,0s}.al-furrow span:nth-child(3){animation-delay:.6s,0s}
 @keyframes alfurrow{to{transform:scaleX(1)}}
+.dyk{position:relative;margin-top:6px;padding:12px 14px 12px 16px;background:color-mix(in srgb,var(--gilt) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--gilt) 55%,transparent);border-radius:2px}
+.dyk .kick{color:var(--gilt);margin:0 0 2px}
+.dyk p:last-child{font-family:var(--f-display);font-size:1.05rem;line-height:1.4;margin:0}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -7839,6 +7872,22 @@ const CLINIC=[
   {p:"cmg", bad:"Waterhouse obviously wanted to show that old people are scary.", fix:"The climb may show a child’s wonder and respect, as the grandfather’s smile is a place ‘to drink among teeth’.", why:"Poet’s intention stated as certain, and a sweeping claim; the fix suggests a reading."},
   {p:"cmg", bad:"The poem is about climbing, a sport the poet loved.", fix:"Treating the grandfather’s body as a mountain may suggest awe, ending on ‘the slow pulse of his good heart’, which could show love felt as a living presence.", why:"An invented fact stated as truth; the fix uses only the poem."}
 ];
+/* ---------- Did you know? One fact about each poet, shown with the poem's context (as in Hereafter). Facts, not readings: keep them checkable. ---------- */
+const DYK={
+ wwtp:"In 1810 Byron swam the Hellespont, about four miles of open water from Europe to Asia, to show that the legend of Leander, who swam it nightly to reach Hero, could be done.",
+ lp:"When Shelley’s body was cremated on the beach at Viareggio, a friend pulled his heart from the fire. Mary Shelley is said to have kept it for the rest of her life.",
+ porph:"Browning died in Venice in 1889 on the day his last book of poems, Asolando, was published. He is buried in Poets’ Corner in Westminster Abbey.",
+ s29:"By 1850 Elizabeth Barrett Browning was so admired that, when Wordsworth died, a leading magazine suggested she should be the next Poet Laureate.",
+ nt:"When Hardy died in 1928 his ashes were buried in Westminster Abbey, but his heart was buried separately at Stinsford in Dorset, in the grave of his first wife, Emma.",
+ fb:"Thomas Hardy, the poet of ‘Neutral Tones’, admired Charlotte Mew’s poems and thought her the best woman poet of her day.",
+ wa:"Cecil Day Lewis was Poet Laureate from 1968 until his death in 1972. The boy in the poem is his eldest son, Sean; his youngest son is the actor Daniel Day-Lewis.",
+ er:"Charles Causley served in the Royal Navy in the Second World War, then taught at a primary school in Launceston, the Cornish town where he was born.",
+ fol:"Heaney won the Nobel Prize in Literature in 1995. His last words, texted to his wife minutes before he died, were the Latin ‘Noli timere’: ‘Don’t be afraid.’",
+ mad:"Simon Armitage became Poet Laureate in 2019. By tradition, part of the Laureate’s fee is a ‘butt of sack’: a barrel’s worth of sherry.",
+ bywm:"In 2009 Carol Ann Duffy became the first woman to be Poet Laureate in the post’s three hundred and forty years.",
+ ws:"Owen Sheers was born in Fiji and grew up in Abergavenny, in Wales. ‘Winter Swans’ is from his collection Skirrid Hill, named after a mountain near his home.",
+ ss:"In 2015 Daljit Nagra became the first poet in residence for BBC Radio 4.",
+};
 /* Terms. Each ex is an exact quotation from the anthology poem named in p (a line break is written ' / '). */
 const TERMS = [
  /* ---- Voice ---- */
@@ -8253,7 +8302,7 @@ function drawTools(){
   <button type="button" class="tog" id="t-recall" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
   <button type="button" class="tog srch" data-act="openSearch" title="Search every poem, quotation and term" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
   <span class="disp"><button type="button" class="tog" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Settings</button>${V.disp?dispPanel():""}</span>
-  <button type="button" class="tog" data-go="help">How to use</button>`;
+`;
   const mt=$("#mobtools");if(mt)mt.innerHTML=`<button type="button" class="tog s7" data-act="stepsBtn" aria-pressed="${inSteps}">${IC.stairs}Step by step</button><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" data-rc>Recall</button><button type="button" class="tog srch" data-act="openSearch" aria-label="Search">${SRCH_IC}</button>`;
 }
 /* the tabs: one row, grouped like Hereafter's (the poems · the unseen · writing and the exam · your book and the classroom) */
@@ -8263,7 +8312,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"]];
-const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
+const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`)+(menu?"":`<span class="tsep" aria-hidden="true"></span><button type="button" class="ntab nt-help" data-tab="help" data-go="help" title="Every tool, explained">How to use</button>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 function stepsGo(){if(ROUTE.v==="steps")go(V.full||"home");else go("steps"+(U.sbs.last&&SB_IDS.includes(U.sbs.last)?"."+U.sbs.last:""))}
@@ -9147,6 +9196,7 @@ function fullPanels(p){
       ${P.context.must.map(c=>`<div class="it"><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></div>`).join("")}
       ${P.context.useful.map(c=>`<div class="it" data-d="2"><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></div>`).join("")}
       ${P.context.stretch.map(c=>`<div class="it" data-d="3"><h4>${esc(c.t)} ${lvlChip(3)}</h4><p>${esc(c.x)}</p></div>`).join("")}
+      ${typeof DYK!=="undefined"&&DYK[id]?`<aside class="dyk" aria-label="Did you know?"><p class="kick">Did you know?</p><p>${esc(DYK[id])}</p></aside>`:""}
       ${P.context.onoff?`<div class="box" data-d="2"><p class="kick">Context on, context off</p><p style="margin:6px 0">Write about <em>${esc(P.context.onoff.q)}</em> using methods only (AO2). Then add one sentence of context that changes the reading.</p>
         ${ta("notes."+id+".ao2","AO2 only: what do the words and their arrangement do?",2,"AO2 sentence")}${ta("notes."+id+".ao3","One sentence of context that changes the reading",2,"AO3 sentence")}
         <details class="more" style="margin-top:8px"><summary>Compare with a model</summary><p><b>AO2:</b> ${esc(P.context.onoff.ao2)}</p><div class="vs" style="margin-top:8px"><div class="no"><b>✗ Bolted on</b>${esc(P.context.onoff.bolted)}</div><div class="yes"><b>✓ Changes the reading</b>${esc(P.context.onoff.changes)}</div></div><p class="note" style="margin-top:6px">Section C is the same: it has no marks for context.</p></details></div>`:""}
@@ -9764,19 +9814,60 @@ const creditsView=()=>`<header class="head"><p class="kick">Sources and permissi
   <div class="scrollx" style="margin-top:18px"><table class="t"><thead><tr><th>P</th><th>Poem</th><th>Poet</th><th>Permission</th><th>Source</th></tr></thead><tbody>${POEMS.map(p=>`<tr><td class="mono">P${p.n}</td><td>${esc(p.title)}</td><td>${esc(p.poet)}</td><td>${p.rights==="pd"?"Public domain":"Used with permission"}</td><td>${esc(p.source||"")}</td></tr>`).join("")}
   ${UNSEEN.map(u=>`<tr><td class="mono">U</td><td>${esc(u.title)}</td><td>${esc(u.poet)}</td><td>${u.rights==="pd"?"Public domain":u.rights==="pending"?"Pending":"Used with permission"}</td><td>${esc(u.source||"")}</td></tr>`).join("")}</tbody></table></div>
   <section class="home-sec"><table class="t"><tbody>${CREDITS_EXTRA.map(([a,b])=>`<tr><th scope="row" style="width:38%">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}<tr><th scope="row">Type</th><td>EB Garamond, Newsreader, IBM Plex Mono, Caveat and Atkinson Hyperlegible, from Google Fonts. Emblems and diagrams drawn for this book.</td></tr></tbody></table></section>`;
-VIEWS.help=()=>`<header class="head"><p class="kick">A short guide</p><h2 class="h2">How to use</h2></header>
-  <ol class="howto" style="padding-left:1.3rem;display:grid;gap:12px;margin:18px 0 0;max-width:72ch">
-   <li><b>Say who’s reading.</b> Choose Year 10 or 11 on the title page or in the bar. Year 10 hides timed tasks unless you switch them on.</li>
-   <li><b>Show</b> sets how much is on the page and how much help you get: Must know, then Useful, then Stretch. It changes the sentence frames, how much the explosion guides you, which models you see and how essays are shaped. Nothing is a separate, easier site; layers just appear.</li>
-   <li><b>Step by step</b>, the button with the stairs, is a calmer route through the poems: five steps, plain English, Hear it, sentence starters and a tick list for each step. Press it again to return to the full site.</li>
-   <li><b>Recall</b> hides key words in quotations and covers answers (the idea of a poem, the situation, the turn) on every page. Say it first, then tap to check. <b>Games</b>, in the anthology, has the quizzes and your review queue.</li>
-   <li><b>Explode any line.</b> ${IC.burst} beside each line of a poem, and on every anchor, opens the five lenses with a model note for each. The arrows move through the poem without closing the box.</li>
-   <li><b>Read the poem.</b> Plain English, Words, Notes (short notes in the margin), Patterns (a set of words traced through the poem), Rhyme, Time and Stresses all sit above the poem. The shape on the page draws each line as a bar and joins the lines that echo each other.</li>
-   <li><b>The Method</b> is six steps for meeting any poem, read from the surface down. Learn it worked on any of the fifteen, practise it on any poem with a worked example for each step, then time it.</li>
-   <li><b>Keep lines.</b> The hand ☞ beside each line, and Keep on any quotation, puts it in My commonplace book with room for your note.</li>
-   <li><b>Reading tools</b>: text size, colour overlay, clear reading, a reading ruler, calmer motion, light or dark, and Hear it.</li>
-   <li><b>Classroom</b> puts any board (Do Now, a quotation, the explosion frame, the turn, the Method, a pair, a timer) on the screen.</li>
-  </ol><p class="note" style="margin-top:16px">Keys: <b>/</b> opens search · <b>Esc</b> closes a box or leaves board mode · <b>← →</b> move between explosions. Your work stays in this browser on this device.</p>`;
+/* How to use: three quick steps, a filter, and collapsible groups (laid out like Hereafter's guide). Each item can open its page. */
+const HELP=[
+ ["Getting started",[
+  ["Say who’s reading.","Choose Year 10 or 11 on the title page or in Settings. Year 10 hides timed tasks until you switch them on.",""],
+  ["Show","sets how much is on the page: Must know, then + Useful, then + Stretch. It changes the sentence frames, how much help the explosion gives, which models you see and how essays are shaped. Nothing is hidden for good: more appears as you go up.",""],
+  ["Step by step","(the button with the stairs) is a calmer route: one poem, five short steps, plain English, Hear it, sentence starters and three ticks per step. Press it again to return to the full site.","steps"],
+  ["Settings","has quick set-ups (First time through, Revising, Plain and steady), Recall, First reading, text size, a colour overlay, light or dark, and more.",""],
+  ["The Menu","lists every page. On a computer the same pages run along the top.",""]]],
+ ["Reading a poem",[
+  ["Explode any line.","Tap ${IC.burst} beside a line, or on any quotation, to open the five lenses (meaning, imagery, feeling, the writer’s aims, links) with a model note for each. The arrows move through the poem without closing the box.","poems"],
+  ["Keep a line.","Tap the hand ☞ beside a line, or Keep on a quotation, and it goes into My book with room for your own note.","book"],
+  ["Reading tools","sit above each poem: Plain English, Words (dotted words have meanings), Notes in the margin, Patterns (a set of words traced through the poem), Rhyme, Time and Stresses.","poems"],
+  ["First reading","opens a poem you haven’t studied as a cold read: title, poet and notes hidden, so you meet it as you would an unseen poem.","cold"],
+  ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
+ ["Revising",[
+  ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
+  ["Games","has six quizzes and a review queue: lines you miss come back after 1, 3, 7 and 14 days.","recall"],
+  ["Quotes","is the quotation bank, with Weigh the evidence (which line argues back?) and the Interpretation clinic (rewrite a sentence that says too much).","quotes"],
+  ["Organisers","give one printable page per poem, or test yourself with the quotations hidden.","ko"],
+  ["I have a test soon","is fifteen minutes: a Do Now, cover and recall, one model and one next step.","soon"],
+  ["The revision planner","spaces every poem out before the exam: meet it, then pull it back from memory a few days later.","planner"],
+  ["The timeline","puts the fifteen poets’ lives and the poems’ dates side by side, with the context that changes how a line reads.","timeline"]]],
+ ["Writing and the exam",[
+  ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
+  ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
+  ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
+  ["Unseen","has practice pairs for Section C: question 27.1, then 27.2, and a timed mock.","unseen"],
+  ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
+ ["My book and Play",[
+  ["My book","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
+  ["Play","is a shelf of games: blackout poems, the red thread, ransom notes, Emblem match, Odd one out, Matchmaker, Guess the grade, Which poem are you?, revision postcards and the flyleaf.","play"]]],
+ ["For teachers",[
+  ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
+  ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
+  ["For teachers","has practical lesson moves for this site.","teachers"]]],
+ ["Comfort and access",[
+  ["Text and colour","Settings has four text sizes, a colour overlay with a strength slider, light or dark pages, and Clear reading (a plainer font).",""],
+  ["Reading ruler","is a band that follows your pointer down the page.",""],
+  ["Calmer motion","turns the animations off. Your device’s reduced-motion setting does the same.",""],
+  ["Hear it","reads a poem or a box aloud in a British English voice. Change its speed in Settings.",""]]],
+ ["Your work",[
+  ["Saving","Everything you keep, write or tick stays in this browser, on this device and at this web address.",""],
+  ["Moving it","Settings › Save or move my work saves it all to one file. Open the site on another computer and bring the file in there.",""]]]];
+const HELP_KEYS=[["/","Search everything"],["Esc","Close a box, or leave board mode"],["← →","Move between explosions"],["?","Open this guide"]];
+VIEWS.help=()=>`<header class="head"><p class="kick">A short guide</p><h2 class="h2">How to use</h2><p class="lede">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></header>
+  <ol class="hp-quick"><li><b>Choose your year.</b> Year 10 or 11, on the title page or in Settings.</li><li><b>Pick a way in.</b> Each card on the title page opens one part; the Menu lists every page.</li><li><b>Make it comfortable.</b> Settings has quick set-ups, text size, a colour overlay and calmer motion.</li></ol>
+  <label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" class="inp" placeholder="Search this guide: explode, recall, overlay…" autocomplete="off"></label><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
+  ${HELP.map(([g,items],i)=>`<details class="hp-g"${i===0?" open":""}><summary>${esc(g)} <span class="mono">${items.length}</span></summary><ul>${items.map(([h,t,go])=>`<li><b>${h}</b> ${t}${go?` <button type="button" class="hp-go" data-go="${go}">Open</button>`:""}</li>`).join("")}</ul></details>`).join("")}
+  <details class="hp-g"><summary>Keyboard shortcuts <span class="mono">${HELP_KEYS.length}</span></summary><dl class="hp-keys">${HELP_KEYS.map(([k,v])=>`<div><dt>${k.split(" ").map(x=>`<kbd>${x}</kbd>`).join(" ")}</dt><dd>${v}</dd></div>`).join("")}</dl></details>
+  <details class="hp-g hp-sec"><summary>Secrets</summary><p>The book hides ${D_FLY.length} secrets. The flyleaf, on the Play shelf, has a rhyming clue for each one and shows which you have found.</p><button type="button" class="btn sm" data-go="play.flyleaf">Open the flyleaf</button></details>`;
+document.addEventListener("input",ev=>{if(ev.target.id!=="hp-q")return;const q=ev.target.value.trim().toLowerCase();let any=false;
+  $$("#main .hp-g:not(.hp-sec)").forEach((d,i)=>{let n=0;$$("li,.hp-keys > div",d).forEach(li=>{const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
+  const s=$("#main .hp-sec");if(s)s.hidden=!!q;const no=$("#main .hp-none");if(no)no.hidden=any});
+document.addEventListener("keydown",e=>{if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||"")){e.preventDefault();go("help")}});
 
 /* ================= POETRY PAGE ADDITIONS (second edition) =================
    The tone line, the AO-labelled sections and "Did you know?" with each poem's secret.
@@ -10654,7 +10745,7 @@ function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
     <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
-  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
+  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
   <ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
   <p class="note" style="margin-top:14px">Also hidden: seven small hands (the manicule hunt) and a sealed secret on every poem’s “Did you know?” panel.</p>`}
 
@@ -11020,6 +11111,11 @@ ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
 function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
   <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="gg-pg" d="M24 8H112V64H24Z"/><path class="gg-ln" d="M34 22H100M34 32H96M34 42H102M34 52H80"/><path class="gg-ring" d="M120 22c14-6 30 4 26 18-4 14-24 16-32 6-6-8-2-20 8-24"/><path class="gg-n" d="M128 30v14M136 30v14M128 38h10"/></svg></span>
   <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
+
+/* typed secrets on a phone: type the word into Search and press Enter (search still opens its top result as usual) */
+const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie"];
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target||e.target.id!=="s-in")return;const w=e.target.value.trim().toLowerCase();if(!AL_TYPED.includes(w))return;
+  setTimeout(()=>[...w].forEach(k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true}))),350)},true);
 /* =====================================================================
    STEP BY STEP
    A calmer route through Paper 2 poetry for pupils working towards a 4.

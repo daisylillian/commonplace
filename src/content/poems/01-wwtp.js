@@ -173,7 +173,7 @@ POEMS.push({
      a:"The secrecy that made the relationship possible now stops him grieving openly. Byron says this in two balanced lines rather than a long explanation.",
      k:"It reveals why there has been so much silence (2, 21). A relationship that could not be acknowledged cannot be mourned in public.",
      w:"secret", methods:["parallelism","pronoun shift","tense"], must:true,
-     rv:{a:"One reading: the matching lines are a lament. The same pair who once met now has only one, and the grief is quiet because it has to be.", b:"A darker reading: the balance is almost cold. Turning ‘we’ into ‘I’ so neatly may suggest a speaker who counts his own loss and quietly blames her for the change."}},
+     rv:{a:"One reading: the matching lines are a lament. The same pair who once met now has only one, and the grief is quiet because it has to be.", b:"A darker reading: the balance is almost cold. Turning ‘we’ into ‘I’ so neatly may suggest a speaker who counts his own loss and blames her for the change."}},
     {q:"Long, long shall I rue thee,", l:"23",
      m:"He will regret her for a very long time. ‘Rue’ means regret, which is not quite the same as missing someone.",
      i:"Time stretching ahead, filled with regret.",

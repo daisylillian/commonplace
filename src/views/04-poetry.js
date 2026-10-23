@@ -19,7 +19,7 @@ function toneSVG(p){
     ${tl!=null?`<line class="tl-turn" x1="${tl}" x2="${tl}" y1="14" y2="172"/><text class="tl-tt" x="${tl}" y="186" text-anchor="middle">the turn · l.${p.turn.l}</text>`:""}
     <path class="tl-path" d="${d}" pathLength="1"/>
     ${sorted.map((t,i)=>{const x=X(t.at),y=Y(t.v),up=t.v<0;return `<g class="tl-pt" style="--i:${i}"><circle cx="${x}" cy="${y}" r="5"/><text x="${Math.min(x1-4,Math.max(x0+4,x))}" y="${up?y+20:y-11}" text-anchor="middle">${esc(t.w)}</text></g>`}).join("")}
-  </svg><figcaption class="note">The tone line: one reading of how the feeling moves. Disagree with it? That is an argument worth writing.</figcaption></figure>`;
+  </svg><figcaption class="note">The tone line: one reading of how the feeling moves. If you read it differently, say why: that is an argument you can write.</figcaption></figure>`;
 }
 
 /* AO-labelled sections: Language, Structure, Form (AO2), Context (AO3), Interpretations (AO1) */

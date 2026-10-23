@@ -93,7 +93,7 @@ details.panel[open] .pn-peek{display:none}
 .tp-begun .ed{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none}
 .door .tab{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none}
 .lotd>.mono{font-family:var(--f-body);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--rose)}
-@media (max-width:1100px){#tools [data-go="help"],#tools #lab-yr{display:none}.srch kbd{display:none}}
+@media (max-width:1100px){#tools > [data-go="help"],#tools #lab-yr{display:none}.srch kbd{display:none}}
 
 /* the quotation bank, folded by poem */
 .qfolds{display:grid;gap:8px;margin-top:10px}
@@ -141,3 +141,37 @@ details.panel[open] .pn-peek{display:none}
 .ns-2{background:transparent;color:var(--ink);border-color:var(--rule)}
 .ns-go:hover{transform:translateY(-1px)}
 .ns-go:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+/* Settings, laid out like Hereafter's: toggles two to a row with a dot that fills when on */
+.disp-panel .dp-tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.disp-panel .dp-tg .tog{justify-content:flex-start;min-height:38px;white-space:normal;text-align:left}
+.disp-panel .dp-tg .tog::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+.disp-panel .dp-tg .tog[aria-pressed="true"]::before{background:var(--rose);border-color:var(--rose)}
+.disp-panel .dp-g + .dp-g{border-top:1px solid var(--rule);padding-top:12px}
+.disp-panel .dp-top{position:sticky;top:-14px;z-index:1;margin:-14px -14px 0;padding:12px 14px 8px;background:var(--leaf)}
+.disp-panel .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.disp-panel .seg button{text-align:center}
+.disp-panel .row .btn.sm{min-height:36px}
+.dp-g .row:not(.dp-tg){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dp-g .row:not(.dp-tg) .btn{justify-content:flex-start;text-align:left;white-space:normal}
+
+/* phones: one tidy bar under the binding, as in Hereafter (Show, then Step by step, Search, Settings); the rest lives in Settings */
+@media (max-width:640px){
+  .ttog,.mobtools,#mobtools{display:none!important}
+  .bar-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 12px}
+  .bar-in .menu-btn{grid-column:1/-1;width:100%;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:.72rem}
+  .bar-in .menu-btn .mb-now{display:inline;font-size:1rem}
+  .tools,.tools.open{display:flex!important;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  .tools .grp:first-child{flex:1 1 100%;display:flex;align-items:center;gap:10px}
+  .tools .grp:first-child .seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+  .tools .grp:first-child .seg button{padding-inline:4px;text-align:center}
+  .tools .showhint,.tools .sp,.tools > .grp:not(:first-child),#t-present,#t-recall,.tools > [data-go="help"]{display:none!important}
+  .tools > .tog,.tools > .disp > .tog{min-height:42px;padding-inline:12px}
+  .tools .srch kbd{display:none}
+  .disp{position:static}
+  .disp-panel{position:fixed;left:12px;right:12px;top:12px;bottom:12px;width:auto;max-height:none;z-index:300;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax rgba(10,14,30,.45)}
+}
+@media (max-width:360px){.disp-panel .dp-tg,.dp-g .row:not(.dp-tg){grid-template-columns:1fr}}
+.disp-panel .dp-tg .tog[aria-pressed="true"]{background:var(--leaf-2);color:var(--ink);border-color:var(--ink)}
+.disp-panel .disp-row label.row{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;align-items:center;gap:10px}
+.disp-panel .disp-row label.row input{width:100%}

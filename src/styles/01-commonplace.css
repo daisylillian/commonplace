@@ -1379,6 +1379,11 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-crest:hover .seal,.col-crest:focus-visible .seal{transform:translateY(-2px) rotate(-3deg)}
 .col-name{margin-top:12px}
 .col-name .sc{display:block;font-family:var(--f-display);font-size:1.14rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.col-name .sc,.col-name .mono{transition:color .35s}
+.col-crest.lit~.col-name .sc,.col-crest:active~.col-name .sc{color:#4B2A7B}
+.col-crest.lit~.col-name .mono,.col-crest:active~.col-name .mono{color:#8E6CC4}
+:root[data-theme="dark"] .col-crest.lit~.col-name .sc,:root[data-theme="dark"] .col-crest:active~.col-name .sc{color:#C9B2EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .col-crest.lit~.col-name .sc,:root:not([data-theme="light"]) .col-crest:active~.col-name .sc{color:#C9B2EC}}
 .col-name .mono{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-top:5px}
 [data-board] .colophon,[data-board] .recall-ban{display:none!important}
 

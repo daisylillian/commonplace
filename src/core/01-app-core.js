@@ -178,7 +178,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
-const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"],["credits","Credits and permissions","Where each poem comes from"]];
+const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
@@ -189,17 +189,20 @@ function dispPanel(){
   return `<div class="disp-panel" id="disp-panel">
    <div class="dp-top"><span class="dp-t">Settings</span><button type="button" class="btn sm" data-act="toggleDisp">Done</button></div>
    <div class="dp-g"><span class="dp-h">Quick set-ups</span><div class="row">${[["first","First time through","Year 10, Must know, First reading on"],["revise","Revising","Year 11, + Useful, timed tasks on"],["plain","Plain and steady","Clear reading, calmer motion"]].map(([k,l,t])=>`<button type="button" class="btn sm" data-act="preset" data-k="${k}" title="${t}">${l}</button>`).join("")}</div><p class="note">Each one changes only what it says. You can change anything afterwards.</p></div>
-   <div class="dp-g"><span class="dp-h">How much help</span><div class="row">
+   <div class="dp-g"><span class="dp-h">Who’s reading</span><span class="seg" role="group" aria-label="Year group">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></div>
+   <div class="dp-g"><span class="dp-h">How much help</span><div class="row dp-tg">
+     <button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
      <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
      <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button></div>
-     <p class="note">First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
+     <p class="note">Recall hides key words and covers answers. First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
    <div class="disp-row"><span class="lab">Page</span><span class="seg" role="group" aria-label="Light or dark">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Light"],["dark","Dark"]])}</span></div>${(U.eggs||[]).includes("x.illum")?`<div class="disp-row"><span class="lab">Found every secret</span><button type="button" class="tog" data-act="tglS" data-k="illum" aria-pressed="${!!S.illum}" title="Gold leaf on the page: your reward for the flyleaf">Illuminated</button></div>`:""}
-   <div class="row">
+   <div class="row dp-tg">
+     <button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board">Present</button>
      <button type="button" class="tog" data-act="tglS" data-k="clear" aria-pressed="${S.clear}" title="Plainer font, larger text">Clear reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="ruler" aria-pressed="${S.ruler}" title="A band that follows your pointer">Reading ruler</button>
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
@@ -226,7 +229,7 @@ function render(keep){
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
-  if(S.recall&&!["steps","classroom","help","credits"].includes(r.v))html=RECALL_BAN+html;
+  if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;

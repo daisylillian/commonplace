@@ -25,7 +25,7 @@ VIEWS.play=(a,b)=>{
   if(typeof shelfView==="function"){const h=shelfView(a,b);if(h)return h}
   if(typeof flyleafView==="function"&&a==="flyleaf")return flyleafView();
   const P=dPlay(),f=dFound(),kept=Object.keys(U.notes.blackout||{}).filter(k=>POEM(k)&&U.notes.blackout[k]).length;
-  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Play</h2><p class="lede">Small games for tired evenings. Each one still makes you look closely at the words, which is most of what revision is.</p></header>
+  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Play</h2><p class="lede">Short games. Each one makes you look closely at the words of the poems.</p></header>
   <div class="d-shelf">
     <button type="button" class="d-piece d-p1" data-go="play.blackout.${esc(S.lastPoem||"fol")}">
       <span class="d-tape" aria-hidden="true"></span>
@@ -59,7 +59,7 @@ function dBoWords(p){let n=0;return p.text.stanzas.map(st=>st.map(l=>l.split(" "
 function dBoFound(p,set){return p.text.stanzas.length?dBoWords(p).map(st=>st.map(l=>l.filter(x=>!set.has(x.i)).map(x=>x.w).join(" ")).filter(Boolean)).filter(st=>st.length):[]}
 function dBlackoutView(pid){
   const p=POEM(pid)||POEM(S.lastPoem)||POEMS[0];const set=dBoGet(p.id);
-  return `${dBack}<header class="head"><p class="kick">Play · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. What survives is a new poem hiding inside the old one. Your marker strokes keep themselves.</p></header>
+  return `${dBack}<header class="head"><p class="kick">Play · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. The words you leave make a found poem. Your marker strokes keep themselves.</p></header>
   <div class="d-pick" role="group" aria-label="Choose a poem">${POEMS.map(q=>`<button type="button" class="chip" data-go="play.blackout.${q.id}" aria-pressed="${q.id===p.id}">${esc(q.title)}</button>`).join("")}</div>
   <div class="d-bo">
     <div class="d-bo-leaf" id="d-bo" data-p="${p.id}">
@@ -70,7 +70,7 @@ function dBlackoutView(pid){
     <aside class="d-bo-side">
       <div class="row"><button type="button" class="btn pri" data-act="dBoRead">Read what’s left</button><button type="button" class="btn sm" data-act="dBoHear">${IC.hear} Hear it</button></div>
       <div class="row"><button type="button" class="btn sm" data-act="dBoAll">Black out everything</button><button type="button" class="btn sm" data-act="dBoClear">Clear the page</button></div>
-      <p class="note">A good trick: black out everything, then tap to rescue only the words you want. Read your found poem aloud. Does it say something the original only whispers?</p>
+      <p class="note">A good trick: black out everything, then tap to rescue only the words you want. Read your found poem aloud. What does it say that the original poem does not?</p>
       <div class="d-found" id="d-found" aria-live="polite"></div>
     </aside>
   </div>`;
@@ -180,7 +180,7 @@ function dSticker(word){const s=document.createElement("div");s.className="d-sti
 /* 2. type the word "commonplace" anywhere (not in a box) and the book turns to night for a moment */
 {let buf="",nightT=0;document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||"")||e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return;
   buf=(buf+e.key.toLowerCase()).slice(-11);if(buf!=="commonplace")return;buf="";
-  R.setAttribute("data-d-night","");dEgg("x.night");toast("Goodnight, reader. The words keep watch.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
+  R.setAttribute("data-d-night","");dEgg("x.night");toast("Goodnight, reader.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
 
 /* ---------- the other secrets: x.flower, x.seal, x.p16, x.copy, x.night ---------- */
 /* the flyleaf: every secret beyond the hands, each with a pencilled riddle (shown on the Play shelf, #play.flyleaf) */
@@ -206,7 +206,14 @@ const D_FLY=[
  ["x.love","Counting love","Type the first word of the cluster’s name, / and count how often the poems say the same."],
  ["x.leaf","Something falling","Something drifts down the title page: / catch it as it falls, at any age."],
  ["x.grey","Neutral tones","Type the name of the poet of the pond, / and watch the colour drain from all beyond."],
- ["x.rove","No more a roving","Open the book past the midnight chime, / and a lord will tell you it is time."]
+ ["x.rove","No more a roving","Open the book past the midnight chime, / and a lord will tell you it is time."],
+ ["x.kite","Anchor and kite","One holds, the other flies: / type the one that climbs the skies."],
+ ["x.orbit","Out of orbit","Type the path a satellite keeps, / and watch one wrenched into the deep."],
+ ["x.vines","Wild vines","Type what grows about the tree / in sonnet twenty-nine, and see."],
+ ["x.movie","Fizzy tomorrows","Type what Duffy calls those tomorrows, bright and new, / and the page will turn to an old photograph’s hue."],
+ ["x.pulse","The good heart","At the top of the grandfather’s climb, tap the drawing there, / and feel a slow pulse in the air."],
+ ["x.morse","Messages","On the page of letters between two lives, / tap the drawing: see what arrives."],
+ ["x.furrow","The furrow","On Heaney’s page, tap the drawing once, / and an expert’s line runs straight across."]
 ];
 const D_X=D_FLY.map(e=>e[0]);
 const dXFound=()=>D_X.filter(k=>(U.eggs||[]).includes(k)).length;
@@ -257,9 +264,9 @@ ACT.dP16=b=>{const x=b.nextElementSibling;const open=x.hidden;x.hidden=!open;b.s
 /* 5. the knot in the footer: untie it to open a short history of commonplace books (the two threads loosen and part) */
 const D_HIST=`<p class="d-hand">A short history of the commonplace</p>
  <p><b>The name.</b> A “common place” is a translation of the Latin <i>locus communis</i>: a shared heading under which arguments and examples could be gathered.</p>
- <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils did exactly this.</p>
+ <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils were taught to keep one.</p>
  <p><b>The index.</b> John Locke published his own method for indexing a commonplace book, so that a line could be found again years later.</p>
- <p><b>The point.</b> You are not storing quotations; you are sorting them under ideas so you can use them. That is Section B in one sentence.</p>`;
+ <p><b>For you.</b> Copy quotations under ideas, such as loss, power or memory, rather than under poems. When a Section B question names an idea, the lines you need are already together.</p>`;
 function dSeal(){const k=$("#col-knot");if(!k||$("#d-hist"))return;const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;k.after(h)}
 ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.toggle("untied",open);b.setAttribute("aria-label",open?"The threads, untied. Tie them again?":"Two threads tied in a knot. Untie them?");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
 

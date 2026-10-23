@@ -105,7 +105,7 @@ POEMS.push({
      a:"Hardy lets a private disappointment reach into the sky. The scene looks the way the speaker feels.",
      k:"It returns, strengthened, as ‘God-curst’ (15): a passing impression has hardened into a habit.",
      w:"chidden", methods:["personification","pathetic fallacy","religious language"], must:true,
-     rv:{a:"One reading: ‘chidden’ makes the sun a punished child, so the sky itself seems to share their guilt and the scene feels quietly cursed.", b:"Against that, ‘as though’ admits this is only how it looked. The speaker may be reading his own sense of blame into a plain winter sun."}},
+     rv:{a:"One reading: ‘chidden’ makes the sun a punished child, so the sky itself seems to share their guilt and the scene feels cursed.", b:"Against that, ‘as though’ admits this is only how it looked. The speaker may be reading his own sense of blame into a plain winter sun."}},
     {q:"And a few leaves lay on the starving sod;", l:"3",
      m:"‘A few’ makes the leaves remnants. ‘Starving’ gives the ground hunger.",
      i:"Fallen leaves on bare, deprived earth: nothing is growing and nothing feeds it.",

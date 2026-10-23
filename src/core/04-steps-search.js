@@ -299,7 +299,7 @@ SBU.meet=(S0,A)=>{const f=A.first||[],s2=(f[1]||{}).ans||"",R=SB_READ[A.id],o=sb
   return {read:`<p class="sbdo">Read it once, all the way through. Don’t stop at words you don’t know.</p>${sbPoem(A)}${R?sbFold("u","meet-plain-"+A.id,"Plain English, stanza by stanza",`<ol class="sbstz">${R.stz.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`):""}`,
    check:sbMC("umeet."+A.id,"What seems to happen?",[s2,...o.map(u=>u.first[1].ans)],0,"That is the situation. You can now write about the rest.","That one is about another poem. Look at the title and the first lines again."),
    build:{st:["This poem is about ___.","The speaker is ___."],ph:"This poem is about …",model:s2},
-   more:[sbFold("m","u-stuck","Stuck? Start here",`<ol class="sbtiles c3">${[["Title","What does it make you expect?"],["Speaker","Who is talking, and to whom?"],["One feeling","One word for how they feel."]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol><p class="note">Then write about the parts you do understand. That is what good readers do.</p>`),
+   more:[sbFold("m","u-stuck","Stuck? Start here",`<ol class="sbtiles c3">${[["Title","What does it make you expect?"],["Speaker","Who is talking, and to whom?"],["One feeling","One word for how they feel."]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol><p class="note">Then write about the parts you do understand.</p>`),
     f[0]?sbFold("u","u-first","Look at the title and the shape",`<p>${esc(f[0].ans)}</p>`):""]}};
 SBU.feel=(S0,A)=>{const f=A.first||[],s3=(f[2]||{}).ans||"",s4=(f[3]||{}).ans||"",o=sbUOthers(A.id,u=>u.first&&u.first[3]);
   return {read:`<p class="sbdo">Read it again. This time, notice how the speaker feels, and where the feeling changes. Look for ‘but’, ‘yet’, ‘now’ or ‘today’.</p>${sbFold("m","feel-poem-"+A.id,"The poem again",sbPoem(A),true)}`,
@@ -440,9 +440,9 @@ ACT.sbPillX=()=>{V.sbFrom=null;$("#sbpill").hidden=true};
 /* ---------- search ---------- */
 let INDEX=[];
 function buildIndex(){
-  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["book","My commonplace book"],["classroom","Classroom"],["credits","Credits"],["help","How to use"]];
+  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["book","My commonplace book"],["classroom","Classroom"],["help","How to use"]];
   pages.forEach(([v,t])=>INDEX.push({k:"Page",t,s:"",go:v}));
-  INDEX.push({k:"Page",t:"Step by step",s:"A calmer route for pupils working towards a 4, and for SEND and EAL",go:"steps"});
+  INDEX.push({k:"Page",t:"Step by step",s:"A calmer route: one job at a time, with plain English and sentence starters",go:"steps"});
   SB_PAGES.forEach(P=>INDEX.push({k:"Page",t:"Step by step · "+P.n+" "+P.h,s:P.goal,go:"steps."+P.id}));
   INDEX.push({k:"Page",t:"Step by step · teacher notes",s:"Diagnose, EAL, SEND, access arrangements, six sessions",go:"steps.teachers"});
   POEMS.forEach(p=>INDEX.push({k:"Poem",t:p.title,s:p.poet+" · "+p.idea,go:"poem."+p.id}));

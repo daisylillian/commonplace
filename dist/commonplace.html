@@ -1384,6 +1384,11 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-crest:hover .seal,.col-crest:focus-visible .seal{transform:translateY(-2px) rotate(-3deg)}
 .col-name{margin-top:12px}
 .col-name .sc{display:block;font-family:var(--f-display);font-size:1.14rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.col-name .sc,.col-name .mono{transition:color .35s}
+.col-crest.lit~.col-name .sc,.col-crest:active~.col-name .sc{color:#4B2A7B}
+.col-crest.lit~.col-name .mono,.col-crest:active~.col-name .mono{color:#8E6CC4}
+:root[data-theme="dark"] .col-crest.lit~.col-name .sc,:root[data-theme="dark"] .col-crest:active~.col-name .sc{color:#C9B2EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .col-crest.lit~.col-name .sc,:root:not([data-theme="light"]) .col-crest:active~.col-name .sc{color:#C9B2EC}}
 .col-name .mono{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-top:5px}
 [data-board] .colophon,[data-board] .recall-ban{display:none!important}
 
@@ -2248,7 +2253,7 @@ details.panel[open] .pn-peek{display:none}
 .tp-begun .ed{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none}
 .door .tab{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none}
 .lotd>.mono{font-family:var(--f-body);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--rose)}
-@media (max-width:1100px){#tools [data-go="help"],#tools #lab-yr{display:none}.srch kbd{display:none}}
+@media (max-width:1100px){#tools > [data-go="help"],#tools #lab-yr{display:none}.srch kbd{display:none}}
 
 /* the quotation bank, folded by poem */
 .qfolds{display:grid;gap:8px;margin-top:10px}
@@ -2296,6 +2301,40 @@ details.panel[open] .pn-peek{display:none}
 .ns-2{background:transparent;color:var(--ink);border-color:var(--rule)}
 .ns-go:hover{transform:translateY(-1px)}
 .ns-go:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+/* Settings, laid out like Hereafter's: toggles two to a row with a dot that fills when on */
+.disp-panel .dp-tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.disp-panel .dp-tg .tog{justify-content:flex-start;min-height:38px;white-space:normal;text-align:left}
+.disp-panel .dp-tg .tog::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+.disp-panel .dp-tg .tog[aria-pressed="true"]::before{background:var(--rose);border-color:var(--rose)}
+.disp-panel .dp-g + .dp-g{border-top:1px solid var(--rule);padding-top:12px}
+.disp-panel .dp-top{position:sticky;top:-14px;z-index:1;margin:-14px -14px 0;padding:12px 14px 8px;background:var(--leaf)}
+.disp-panel .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.disp-panel .seg button{text-align:center}
+.disp-panel .row .btn.sm{min-height:36px}
+.dp-g .row:not(.dp-tg){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dp-g .row:not(.dp-tg) .btn{justify-content:flex-start;text-align:left;white-space:normal}
+
+/* phones: one tidy bar under the binding, as in Hereafter (Show, then Step by step, Search, Settings); the rest lives in Settings */
+@media (max-width:640px){
+  .ttog,.mobtools,#mobtools{display:none!important}
+  .bar-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 12px}
+  .bar-in .menu-btn{grid-column:1/-1;width:100%;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:.72rem}
+  .bar-in .menu-btn .mb-now{display:inline;font-size:1rem}
+  .tools,.tools.open{display:flex!important;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  .tools .grp:first-child{flex:1 1 100%;display:flex;align-items:center;gap:10px}
+  .tools .grp:first-child .seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+  .tools .grp:first-child .seg button{padding-inline:4px;text-align:center}
+  .tools .showhint,.tools .sp,.tools > .grp:not(:first-child),#t-present,#t-recall,.tools > [data-go="help"]{display:none!important}
+  .tools > .tog,.tools > .disp > .tog{min-height:42px;padding-inline:12px}
+  .tools .srch kbd{display:none}
+  .disp{position:static}
+  .disp-panel{position:fixed;left:12px;right:12px;top:12px;bottom:12px;width:auto;max-height:none;z-index:300;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax rgba(10,14,30,.45)}
+}
+@media (max-width:360px){.disp-panel .dp-tg,.dp-g .row:not(.dp-tg){grid-template-columns:1fr}}
+.disp-panel .dp-tg .tog[aria-pressed="true"]{background:var(--leaf-2);color:var(--ink);border-color:var(--ink)}
+.disp-panel .disp-row label.row{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;align-items:center;gap:10px}
+.disp-panel .disp-row label.row input{width:100%}
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
 .d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
 .d-art .sh-dr{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -2652,6 +2691,29 @@ body{transition:filter 1.2s}
 .gg-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gg-opts .al-opt{text-align:center}
 .gg-pg{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}.gg-ln{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-linecap:round}.gg-ring,.gg-n{fill:none;stroke:var(--rose);stroke-width:2;stroke-linecap:round}
+
+/* eighth-pass secrets */
+.al-kite{left:6vw;bottom:-160px;width:70px;animation:alkite 6.6s cubic-bezier(.4,.1,.4,1) forwards}
+.al-kite svg{width:100%;overflow:visible}.al-kite .k{fill:var(--rose);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}.al-kite .k2{stroke:var(--ink);stroke-width:1;fill:none;opacity:.6}.al-kite .s{fill:none;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:3 3}
+@keyframes alkite{0%{transform:translate(0,0) rotate(-8deg)}35%{transform:translate(30vw,-60vh) rotate(10deg)}60%{transform:translate(45vw,-55vh) rotate(-6deg)}100%{transform:translate(90vw,-120vh) rotate(14deg)}}
+.al-orbit{top:50%;left:50%;width:0;height:0}
+.al-orbit span{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--cornflower);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink-3);animation:alorbit 5s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes alorbit{0%{transform:rotate(0) translateX(90px)}70%{transform:rotate(720deg) translateX(90px)}100%{transform:rotate(780deg) translateX(130vw)}}
+.al-vine{top:0;height:100vh;width:46px}
+.al-vine svg{width:100%;height:100%}.al-vine .v{fill:none;stroke:#3F6B3A;stroke-width:2.4;stroke-dasharray:600;stroke-dashoffset:600;animation:aldraw 2.6s ease-out forwards,alfade 6.5s ease-in forwards}.al-vine .lf{fill:#5E8F4E;opacity:0;animation:alleaf 6.5s ease forwards}
+@keyframes aldraw{to{stroke-dashoffset:0}}@keyframes alleaf{30%,80%{opacity:.9}100%{opacity:0}}@keyframes alfade{80%{opacity:1}100%{opacity:0}}
+#main.al-sepia{filter:sepia(.85) contrast(1.05) brightness(.97);transition:filter .8s}
+#main{transition:filter .8s}
+:root[data-calm] #main{transition:none}
+.al-pulse{top:50%;left:50%;width:90px;margin:-45px 0 0 -45px;animation:alpulse 4.6s ease forwards}
+.al-pulse svg{width:100%;fill:var(--rose);stroke:var(--ink);stroke-width:1.2}
+@keyframes alpulse{0%{transform:scale(.6);opacity:0}10%{opacity:.95}18%{transform:scale(1.1)}28%{transform:scale(.9)}46%{transform:scale(1.1)}56%{transform:scale(.9)}74%{transform:scale(1.1)}84%{transform:scale(.9);opacity:.9}100%{transform:scale(.8);opacity:0}}
+.al-morse{top:110px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:clamp(1.4rem,4vw,2.4rem);letter-spacing:.12em;color:var(--cornflower);white-space:nowrap;animation:altype 2.8s steps(24) forwards,alfade 5.6s ease-in forwards}
+@keyframes altype{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.al-furrow{top:58vh;left:0;width:100vw;display:grid;gap:10px}
+.al-furrow span{display:block;height:3px;background:#8A5A2B;transform-origin:left;transform:scaleX(0);animation:alfurrow 1.8s cubic-bezier(.3,.7,.2,1) forwards,alfade 5.2s ease-in forwards}
+.al-furrow span:nth-child(2){animation-delay:.3s,0s}.al-furrow span:nth-child(3){animation-delay:.6s,0s}
+@keyframes alfurrow{to{transform:scaleX(1)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -2876,7 +2938,7 @@ POEMS.push({
      a:"The secrecy that made the relationship possible now stops him grieving openly. Byron says this in two balanced lines rather than a long explanation.",
      k:"It reveals why there has been so much silence (2, 21). A relationship that could not be acknowledged cannot be mourned in public.",
      w:"secret", methods:["parallelism","pronoun shift","tense"], must:true,
-     rv:{a:"One reading: the matching lines are a lament. The same pair who once met now has only one, and the grief is quiet because it has to be.", b:"A darker reading: the balance is almost cold. Turning ‘we’ into ‘I’ so neatly may suggest a speaker who counts his own loss and quietly blames her for the change."}},
+     rv:{a:"One reading: the matching lines are a lament. The same pair who once met now has only one, and the grief is quiet because it has to be.", b:"A darker reading: the balance is almost cold. Turning ‘we’ into ‘I’ so neatly may suggest a speaker who counts his own loss and blames her for the change."}},
     {q:"Long, long shall I rue thee,", l:"23",
      m:"He will regret her for a very long time. ‘Rue’ means regret, which is not quite the same as missing someone.",
      i:"Time stretching ahead, filled with regret.",
@@ -3003,7 +3065,7 @@ POEMS.push({
   ao:[
     {ao:"AO2", h:"Language", pts:[
       {h:"Mingling verbs", q:"The fountains mingle with the river", l:"1", t:"‘Mingle’ means to blend, so the lines make union look gentle and natural. But water has no choice about where it flows, so the comparison may not work for people who can choose.", d:1},
-      {h:"Absolute claims", q:"Nothing in the world is single;", l:"5", t:"‘Nothing’ sounds like a law with no exceptions. ‘Single’ also quietly shifts from ‘separate’ to ‘unattached’, so a general fact slides into a personal hint. One reading is that this is clever persuasion; another is that it is a speaker trying to win an argument.", d:2},
+      {h:"Absolute claims", q:"Nothing in the world is single;", l:"5", t:"‘Nothing’ sounds like a law with no exceptions. ‘Single’ also shifts from ‘separate’ to ‘unattached’, so a general fact slides into a personal hint. One reading is that this is clever persuasion; another is that it is a speaker trying to win an argument.", d:2},
       {h:"Touch verbs", q:"See the mountains kiss high Heaven / And the waves clasp one another;", l:"9–10", t:"‘See’ is an order to look at his proof. Personifying nature with ‘kiss’ and ‘clasp’ makes physical affection seem to be everywhere. ‘One another’ shows both sides taking part, which the speaker’s own situation lacks.", d:2},
       {h:"Moral pressure", q:"No sister-flower would be forgiven / If it disdain’d its brother:", l:"11–12", t:"‘Forgiven’ and ‘disdain’d’ turn saying no into scorn and wrongdoing. This may be playful exaggeration or it may be pressure, and the poem lets us decide. A brother and sister are not lovers, so the comparison is shaky.", d:3}
     ]},
@@ -3720,7 +3782,7 @@ POEMS.push({
      a:"Hardy lets a private disappointment reach into the sky. The scene looks the way the speaker feels.",
      k:"It returns, strengthened, as ‘God-curst’ (15): a passing impression has hardened into a habit.",
      w:"chidden", methods:["personification","pathetic fallacy","religious language"], must:true,
-     rv:{a:"One reading: ‘chidden’ makes the sun a punished child, so the sky itself seems to share their guilt and the scene feels quietly cursed.", b:"Against that, ‘as though’ admits this is only how it looked. The speaker may be reading his own sense of blame into a plain winter sun."}},
+     rv:{a:"One reading: ‘chidden’ makes the sun a punished child, so the sky itself seems to share their guilt and the scene feels cursed.", b:"Against that, ‘as though’ admits this is only how it looked. The speaker may be reading his own sense of blame into a plain winter sun."}},
     {q:"And a few leaves lay on the starving sod;", l:"3",
      m:"‘A few’ makes the leaves remnants. ‘Starving’ gives the ground hunger.",
      i:"Fallen leaves on bare, deprived earth: nothing is growing and nothing feeds it.",
@@ -4441,7 +4503,7 @@ POEMS.push({
      a:"Day-Lewis lets the father change how he sees the separation, from loss to natural growth.",
      k:"‘Parent’ makes the family link plain; the seed is still part of the plant’s line.",
      w:"loosened", methods:["simile","natural imagery","contrast with earlier image"], must:true,
-     rv:{a:"One reading: the seed is a hopeful picture. The ‘winged seed’ is meant to leave, and ‘loosened’ is gentle and natural.", b:"Another reading: a seed leaves a parent plant for good, so it quietly stresses that the loss is permanent, even if it is natural."}},
+     rv:{a:"One reading: the seed is a hopeful picture. The ‘winged seed’ is meant to leave, and ‘loosened’ is gentle and natural.", b:"Another reading: a seed leaves a parent plant for good, so it stresses that the loss is permanent, even if it is natural."}},
     {q:"the small, the scorching / Ordeals which fire one’s irresolute clay", l:"14–15",
      m:"Small events can be painful tests, and those tests shape a person as fire shapes clay.",
      i:"A kiln: heat that turns soft clay into something hard.",
@@ -4897,7 +4959,7 @@ POEMS.push({
      a:"Heaney treats labour like art, with the same attention.",
      k:"The boy falls on this ‘polished sod’ in line 14.",
      w:"without", methods:["plain narrative","sibilance","negative phrasing"], must:false,
-     rv:{a:"One reading: the unbroken sod is pride in perfect craft. The father’s skill shows in the way the earth turns smoothly.", b:"Another reading: the perfect furrow is also a standard. The son may never reach it, so the line quietly measures what he cannot do."}},
+     rv:{a:"One reading: the unbroken sod is pride in perfect craft. The father’s skill shows in the way the earth turns smoothly.", b:"Another reading: the perfect furrow is also a standard. The son may never reach it, so the line measures what he cannot do."}},
     {q:"His eye / Narrowed and angled at the ground, / Mapping the furrow exactly.", l:"10–12",
      m:"The father focuses his eye on the ground and plans the exact line of the furrow.",
      i:"A man’s gaze working like a surveyor’s tool.",
@@ -5584,7 +5646,7 @@ POEMS.push({
      f:"Attention shifts outwards, away from private worries.",
      a:"The couple are offered a picture of partnership without anyone having to speak.",
      k:"It prepares ‘pair of wings’.",
-     rv:{a:"One reading: ‘unison’ gives the swans a perfect harmony that the couple lack. Their togetherness may quietly shame the silence between the two people.", b:"Another reading: the word is a gentle invitation. The swans’ show seems to arrest the couple, and give them something shared to look at."}},
+     rv:{a:"One reading: ‘unison’ gives the swans a perfect harmony that the couple lack. Their togetherness may shame the silence between the two people.", b:"Another reading: the word is a gentle invitation. The swans’ show seems to arrest the couple, and give them something shared to look at."}},
     {q:"like boats righting in rough weather.", l:"12", w:"righting", methods:["simile","nautical image"], must:false,
      m:"The swans come back up like boats that have tipped and steadied.",
      i:"The image of rough weather links back to the rain at the start.",
@@ -5605,7 +5667,7 @@ POEMS.push({
      f:"Quiet surprise and relief.",
      a:"The commas around ‘somehow’ make the line hesitate, so the closeness feels unplanned.",
      k:"It answers ‘silent and apart’ in line 6.",
-     rv:{a:"One reading: the hands act on their own. ‘somehow’ shows feeling at work beneath words, and love reasserts itself quietly.", b:"Another reading: ‘somehow’ is vague. The speaker may be unsure what the gesture means, so the reconciliation might be a hope rather than a fact."}},
+     rv:{a:"One reading: the hands act on their own. ‘somehow’ shows feeling at work beneath words, and love returns without a word.", b:"Another reading: ‘somehow’ is vague. The speaker may be unsure what the gesture means, so the reconciliation might be a hope rather than a fact."}},
     {q:"and folded, one over the other, / like a pair of wings settling after flight.", l:"19–20", w:"settling", methods:["simile","couplet","rhythm"], must:true,
      m:"The hands come to rest like wings after flying.",
      i:"Two hands become one bird’s wings: two things that work as a pair.",
@@ -5676,7 +5738,7 @@ POEMS.push({
     "The speaker is telling us about a walk with a partner beside a lake, when some swans stop them and something shifts between them.",
     "‘until’ (7) turns from silence to the swans; ‘They mate for life’ (13) is the only speech; ‘swum the distance between us’ (18) is the key image of reconnection.",
     "The poem seems to suggest that a gesture can heal a distance that words could not.",
-    "Water recurs (rain, lake, ‘swum’); pairs recur (‘unison’, ‘pair of wings’); silence moves from ‘apart’ to touch. The patterns agree: the couple move from separate to joined, quietly.",
+    "Water recurs (rain, lake, ‘swum’); pairs recur (‘unison’, ‘pair of wings’); silence moves from ‘apart’ to touch. The patterns agree: the couple move from separate to joined without speaking.",
     "Opening ‘silent and apart’ (6) · turn ‘until the swans came’ (7) · ending ‘a pair of wings settling after flight’ (20). Only now, the method names: personification; simile; extended metaphor; enjambment; couplet."
   ],
   onoff:{q:"I noticed our hands, that had, somehow, / swum the distance between us",
@@ -6240,7 +6302,7 @@ UNSEEN.push({
   ],
   model1:[
     {g:"4", t:"The speaker misses the woman very much and wants her back. At the start he says ‘how you call to me, call to me’. The repetition of ‘call to me’ makes it sound as if he can hear her voice again and again, which shows how much he longs for her. He also wants to see her ‘as I knew you then’, which shows he remembers her as she was when they were happy."},
-    {g:"7", t:"Hardy presents grief as a longing so strong that the speaker half-convinces himself the dead woman is calling, before the poem’s form slowly takes that hope away. The repeated ‘call to me, call to me’ has a lilting, falling rhythm, as if the voice is coaxing him back to the time ‘when our day was fair’; the past tense quietly admits that the fair day is over. In the third stanza certainty frays into a question, ‘Or is it only the breeze’, and the strange coinage ‘wan wistlessness’ seems to dissolve the woman into the air even as he names her. The final stanza enacts that loss: its lines shrink, the rhythm stumbles (‘Thus I; faltering forward’) and the falling ‘Leaves’ echo his own decline. Yet the last line, ‘And the woman calling’, will not let her go, so the poem ends suspended between delusion and devotion."}
+    {g:"7", t:"Hardy presents grief as a longing so strong that the speaker half-convinces himself the dead woman is calling, before the poem’s form slowly takes that hope away. The repeated ‘call to me, call to me’ has a lilting, falling rhythm, as if the voice is coaxing him back to the time ‘when our day was fair’; the past tense admits that the fair day is over. In the third stanza certainty frays into a question, ‘Or is it only the breeze’, and the strange coinage ‘wan wistlessness’ seems to dissolve the woman into the air even as he names her. The final stanza enacts that loss: its lines shrink, the rhythm stumbles (‘Thus I; faltering forward’) and the falling ‘Leaves’ echo his own decline. Yet the last line, ‘And the woman calling’, will not let her go, so the poem ends suspended between delusion and devotion."}
   ],
   pits:[
     "Do not say the woman is really calling to him. Stanza 3 raises the doubt, so write ‘he hears, or believes he hears’.",
@@ -7184,7 +7246,7 @@ UNSEEN_SETS.push({id:"s09", a:"oneart", b:"eatingtogether", idea:"loss, grief an
     ["Understatement","“I miss them, but it wasn’t a disaster”","the death is never named; “lay down / to sleep”"],
     ["Imagery","an escalating list of losses, from keys to a continent","a single simile, “a snow-covered road”"],
     ["Ending","the strained “(Write it!)”","the ambiguous “lonely for no one”"]],
-  model2:"Both poets present loss through understatement, but they use very different forms. Bishop writes a villanelle, whose repeated refrain “The art of losing isn’t hard to master” sounds like the speaker persuading herself, and the rising list of losses from “door keys” to “a continent” leads towards the personal “Even losing you”. Lee, by contrast, writes one short stanza in a single sentence and never names death; the euphemism “he lay down / to sleep” and the simile “like a snow-covered road” are quiet and still. Both poets use a small domestic detail to show feeling: Bishop’s “my mother’s watch” and Lee’s mother copying the father’s gesture, “the way my father did”. The endings differ: Bishop’s bracketed command “(Write it!)” shows the control breaking, while Lee’s “lonely for no one” leaves a peaceful or empty ambiguity. So Bishop makes the reader feel the effort of holding grief back, whereas Lee lets grief sit quietly inside ritual."});
+  model2:"Both poets present loss through understatement, but they use very different forms. Bishop writes a villanelle, whose repeated refrain “The art of losing isn’t hard to master” sounds like the speaker persuading herself, and the rising list of losses from “door keys” to “a continent” leads towards the personal “Even losing you”. Lee, by contrast, writes one short stanza in a single sentence and never names death; the euphemism “he lay down / to sleep” and the simile “like a snow-covered road” are quiet and still. Both poets use a small domestic detail to show feeling: Bishop’s “my mother’s watch” and Lee’s mother copying the father’s gesture, “the way my father did”. The endings differ: Bishop’s bracketed command “(Write it!)” shows the control breaking, while Lee’s “lonely for no one” leaves a peaceful or empty ambiguity. So Bishop makes the reader feel the effort of holding grief back, whereas Lee lets grief sit inside a ritual."});
 UNSEEN.push({
   id:"motherskitchen", title:"My mother’s kitchen", poet:"Choman Hardi", life:"", pub:"",
   rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
@@ -8200,7 +8262,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
-const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"],["credits","Credits and permissions","Where each poem comes from"]];
+const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
@@ -8211,17 +8273,20 @@ function dispPanel(){
   return `<div class="disp-panel" id="disp-panel">
    <div class="dp-top"><span class="dp-t">Settings</span><button type="button" class="btn sm" data-act="toggleDisp">Done</button></div>
    <div class="dp-g"><span class="dp-h">Quick set-ups</span><div class="row">${[["first","First time through","Year 10, Must know, First reading on"],["revise","Revising","Year 11, + Useful, timed tasks on"],["plain","Plain and steady","Clear reading, calmer motion"]].map(([k,l,t])=>`<button type="button" class="btn sm" data-act="preset" data-k="${k}" title="${t}">${l}</button>`).join("")}</div><p class="note">Each one changes only what it says. You can change anything afterwards.</p></div>
-   <div class="dp-g"><span class="dp-h">How much help</span><div class="row">
+   <div class="dp-g"><span class="dp-h">Who’s reading</span><span class="seg" role="group" aria-label="Year group">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></div>
+   <div class="dp-g"><span class="dp-h">How much help</span><div class="row dp-tg">
+     <button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
      <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
      <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button></div>
-     <p class="note">First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
+     <p class="note">Recall hides key words and covers answers. First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
    <div class="disp-row"><span class="lab">Page</span><span class="seg" role="group" aria-label="Light or dark">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Light"],["dark","Dark"]])}</span></div>${(U.eggs||[]).includes("x.illum")?`<div class="disp-row"><span class="lab">Found every secret</span><button type="button" class="tog" data-act="tglS" data-k="illum" aria-pressed="${!!S.illum}" title="Gold leaf on the page: your reward for the flyleaf">Illuminated</button></div>`:""}
-   <div class="row">
+   <div class="row dp-tg">
+     <button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board">Present</button>
      <button type="button" class="tog" data-act="tglS" data-k="clear" aria-pressed="${S.clear}" title="Plainer font, larger text">Clear reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="ruler" aria-pressed="${S.ruler}" title="A band that follows your pointer">Reading ruler</button>
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
@@ -8248,7 +8313,7 @@ function render(keep){
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
-  if(S.recall&&!["steps","classroom","help","credits"].includes(r.v))html=RECALL_BAN+html;
+  if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;
@@ -8450,15 +8515,15 @@ const U_LENS={
   moments:[
    {ln:[1],ann:"echo: is she really calling?",lens:{m:"She seems to be calling to him; the repetition makes the call insistent.",i:"A voice from somewhere he cannot see, repeating itself.",f:"Longing, almost hypnotic: the lilting rhythm pulls him in.",a:"Hardy uses a falling, dactylic rhythm (‘call to me, call to me’) that sounds like an echo, hinting the voice may be only memory.",l:"The poem ends on ‘the woman calling’ (16): the call never stops, even as everything else falters."}},
    {ln:[5],ann:"a question, then a plea",lens:{m:"He asks whether it is really her, then begs to see her.",i:"A man turning towards a sound, straining to see.",f:"Hopeful and desperate at once.",a:"The question shows doubt; the imperative ‘Let me’ shows need. Hearing is not enough: he wants proof.",l:"This doubt grows into ‘Or is it only the breeze’ (9)."}},
-   {ln:[8],ann:"vivid detail; ‘air’ foreshadows",lens:{m:"He remembers her down to the exact sky-blue dress she wore.",i:"A blue dress, vivid against a grey scene.",f:"Joyful, almost triumphant: the exclamation lifts the line.",a:"‘original’ suggests the first, true version of her; ‘air-blue’ quietly links her to the air she will dissolve into (11).",l:"The brightest moment in the poem, just before the doubt of line 9."}},
+   {ln:[8],ann:"vivid detail; ‘air’ foreshadows",lens:{m:"He remembers her down to the exact sky-blue dress she wore.",i:"A blue dress, vivid against a grey scene.",f:"Joyful, almost triumphant: the exclamation lifts the line.",a:"‘original’ suggests the first, true version of her; ‘air-blue’ links her to the air she will dissolve into (11).",l:"The brightest moment in the poem, just before the doubt of line 9."}},
    {ln:[9],ann:"THE TURN: hope → doubt",lens:{m:"Perhaps the voice is only the wind.",i:"A tired breeze moving over the fields.",f:"Deflated: ‘only’ shrinks his hope.",a:"The turn: certainty becomes doubt. ‘listlessness’ gives the breeze the speaker’s own lack of energy.",l:"It undoes ‘Can it be you that I hear?’ (5)."}},
    {ln:[11],ann:"an invented word: she dissolves",lens:{m:"She has faded for ever into pale nothingness.",i:"A figure thinning into mist.",f:"Desolate and final.",a:"Hardy’s invented word ‘wistlessness’ (not knowing, not noticing) dissolves her mind as well as her body; the alliteration of ‘wan wistlessness’ breathes out.",l:"‘ever’ answers the hopeful present of stanza 1: she is not coming back."}},
    {ln:[13],ann:"the form falters with him",lens:{m:"This is how he is: stumbling on.",i:"An old man stumbling forward along a path.",f:"Broken and exhausted.",a:"The stanza shortens and the rhythm breaks: the form falters with him. ‘Thus I;’ has no verb, as if he cannot finish the sentence.",l:"The lilting rhythm of line 1 has broken down by here."}},
    {ln:[16],ann:"no ending: she keeps calling",lens:{m:"Yet he still hears the woman calling.",i:"A voice that goes on after everything else stops.",f:"Haunting and unresolved.",a:"There is no main verb: the participle ‘calling’ keeps the call going for ever, so the poem refuses to close.",l:"It returns to line 1’s ‘call to me’: the poem ends where it began, but fainter."}}
   ],
   more:[
-   {q:"Saying that now you are not as you were / When you had changed from the one who was all to me,",l:"2–3",ln:[2,3],ann:"she had changed: love had faded",note:"The twisting clauses quietly admit that the love had faded before her death.",lens:{m:"Her voice seems to say she is no longer the woman she later became, the one who had changed from being everything to him.",i:"Two versions of one woman: the beloved of the beginning, and the changed wife.",f:"Tangled and regretful; the syntax twists like his memory.",a:"The complicated clauses admit, quietly, that the love had faded before she died, so the poem’s longing is also guilt.",l:"It sets up ‘as at first’ (4) and ‘as I knew you then’ (7): he wants the early version back."}},
-   {q:"But as at first, when our day was fair.",l:"4",ln:[4],ann:"‘was fair’: the past tense hurts",note:"A whole courtship compressed into one fair day, already in the past tense.",lens:{m:"She is as she was at the beginning, when their time together was happy.",i:"A bright, fair day early in a relationship.",f:"Nostalgic and tender, but ‘was’ puts it in the past.",a:"‘our day was fair’ compresses a whole courtship into one sunny day; the past tense quietly closes it off.",l:"It contrasts with the wintry ‘Leaves around me falling’ (14): a fair day against a bleak present."}},
+   {q:"Saying that now you are not as you were / When you had changed from the one who was all to me,",l:"2–3",ln:[2,3],ann:"she had changed: love had faded",note:"The twisting clauses admit that the love had faded before her death.",lens:{m:"Her voice seems to say she is no longer the woman she later became, the one who had changed from being everything to him.",i:"Two versions of one woman: the beloved of the beginning, and the changed wife.",f:"Tangled and regretful; the syntax twists like his memory.",a:"The complicated clauses admit that the love had faded before she died, so the poem’s longing is also guilt.",l:"It sets up ‘as at first’ (4) and ‘as I knew you then’ (7): he wants the early version back."}},
+   {q:"But as at first, when our day was fair.",l:"4",ln:[4],ann:"‘was fair’: the past tense hurts",note:"A whole courtship compressed into one fair day, already in the past tense.",lens:{m:"She is as she was at the beginning, when their time together was happy.",i:"A bright, fair day early in a relationship.",f:"Nostalgic and tender, but ‘was’ puts it in the past.",a:"‘our day was fair’ compresses a whole courtship into one sunny day; the past tense closes it off.",l:"It contrasts with the wintry ‘Leaves around me falling’ (14): a fair day against a bleak present."}},
    {q:"Standing as when I drew near to the town / Where you would wait for me: yes, as I knew you then,",l:"6–7",ln:[6,7],ann:"‘yes’: he convinces himself",note:"The ‘yes’ is the speaker persuading himself.",lens:{m:"He pictures her waiting for him near the town, as she used to.",i:"A woman at the edge of a town, watching the road for him.",f:"Warm and eager; ‘yes’ sounds as if he has found her.",a:"‘would wait for me’ shows a habit of devotion, and the ‘yes’ is the speaker convincing himself.",l:"‘as I knew you then’ echoes ‘as at first’ (4): memory keeps choosing the early years."}},
    {q:"Travelling across the wet mead to me here,",l:"10",ln:[10],ann:"the call becomes weather",note:"The voice that called ‘to me’ is now only wind coming ‘to me’.",lens:{m:"The breeze moves across the wet meadow towards him.",i:"Wind passing over damp grass to where he stands.",f:"Bleak and lonely: ‘to me here’ isolates him.",a:"The voice that ‘call[ed] to me’ is now only wind coming ‘to me’: the same direction, emptied of a person.",l:"‘wet mead’ belongs with the wintry landscape of the final stanza."}},
    {q:"Heard no more again far or near?",l:"12",ln:[12],ann:"the stanza ends on a question",note:"He cannot quite accept the answer he fears.",lens:{m:"He asks whether her voice will never be heard again, anywhere.",i:"Silence stretching out in every direction.",f:"Desolate and questioning.",a:"The stanza ends on a question: he cannot quite accept the answer he fears.",l:"The last line contradicts it: ‘And the woman calling’ (16)."}},
@@ -8513,7 +8578,7 @@ const ANCH_X={
  ],
  lfy:[
   {k:"romance",ann:"refuses the easy label",m:"The speaker insists this is not romance, only how things are.",i:"A plain statement on a page.",f:"Matter-of-fact, perhaps a little defensive.",a:"Dooley refuses the easy label, so the poem stays open: we never learn exactly who ‘he’ is.",l:"It leaves the closeness of ‘our souls’ to speak for itself."},
-  {k:"real",ann:"rhetorical question: two lives",m:"She asks whether his outdoor life is more real than her life of screens and news.",i:"Hands in soil against fingers on a keyboard.",f:"Questioning, a little envious.",a:"The rhetorical question contrasts two lives and quietly doubts her own: the distance is in their lifestyles as well as the miles.",l:"He answers, in effect, with letters that send her ‘word of that other world’."},
+  {k:"real",ann:"rhetorical question: two lives",m:"She asks whether his outdoor life is more real than her life of screens and news.",i:"Hands in soil against fingers on a keyboard.",f:"Questioning, a little envious.",a:"The rhetorical question contrasts two lives and doubts her own: the distance is in their lifestyles as well as the miles.",l:"He answers, in effect, with letters that send her ‘word of that other world’."},
   {k:"souls",ann:"‘he’ and ‘me’ become ‘our’",m:"At night their souls send messages to each other across the distance.",i:"Two houses far apart, linked by invisible signals.",f:"Tender and connected.",a:"The pronouns move from ‘he’ and ‘me’ to ‘our’: the distance is overcome. ‘tap out messages’ recalls Morse code, or a keyboard.",l:"Compare the mother and son joined by a tape in ‘Mother, any distance’."}
  ],
  fb:[
@@ -8527,7 +8592,7 @@ const ANCH_X={
   {k:"letting",ann:"paradox: love proved by release",m:"Love is shown by letting a child go.",i:"Hands opening.",f:"Tender and bittersweet.",a:"The final paradox, that love is proved by release, resolves the pain of ‘Wrenched’.",l:"Contrast the possessive speakers who cannot let go: ‘mine, mine’ in ‘Porphyria’s Lover’."}
  ],
  er:[
-  {k:"three",ann:"a place is set for him",m:"He sees the picnic exactly as he remembers it, down to the three plates.",i:"Three plates on a cloth by a stream.",f:"Calm, familiar, precise.",a:"Ordinary objects make the vision feel real; ‘three’ quietly includes him: a place has been set.",l:"Compare the photograph-like detail of ‘Before You Were Mine’."},
+  {k:"three",ann:"a place is set for him",m:"He sees the picnic exactly as he remembers it, down to the three plates.",i:"Three plates on a cloth by a stream.",f:"Calm, familiar, precise.",a:"Ordinary objects make the vision feel real; ‘three’ includes him: a place has been set.",l:"Compare the photograph-like detail of ‘Before You Were Mine’."},
   {k:"bank",ann:"the stream as a boundary",m:"His parents wait on the far side of the stream.",i:"A stream, and two people beckoning from the far bank.",f:"Inviting and uncanny.",a:"The stream works as a boundary, perhaps between life and death: crossing it may mean dying and joining them.",l:"The ending leaves the crossing unresolved."},
   {k:"this",ann:"an isolated last line",m:"He had not expected it to be like this.",i:"A pause at the water’s edge.",f:"Wondering and uncertain.",a:"The isolated final line breaks the regular stanzas; ‘this’ is never explained, so the poem keeps its mystery.",l:"Compare the open ending of ‘Mother, any distance’: ‘to fall or fly’."}
  ],
@@ -9084,7 +9149,7 @@ function fullPanels(p){
       ${P.context.stretch.map(c=>`<div class="it" data-d="3"><h4>${esc(c.t)} ${lvlChip(3)}</h4><p>${esc(c.x)}</p></div>`).join("")}
       ${P.context.onoff?`<div class="box" data-d="2"><p class="kick">Context on, context off</p><p style="margin:6px 0">Write about <em>${esc(P.context.onoff.q)}</em> using methods only (AO2). Then add one sentence of context that changes the reading.</p>
         ${ta("notes."+id+".ao2","AO2 only: what do the words and their arrangement do?",2,"AO2 sentence")}${ta("notes."+id+".ao3","One sentence of context that changes the reading",2,"AO3 sentence")}
-        <details class="more" style="margin-top:8px"><summary>Compare with a model</summary><p><b>AO2:</b> ${esc(P.context.onoff.ao2)}</p><div class="vs" style="margin-top:8px"><div class="no"><b>✗ Bolted on</b>${esc(P.context.onoff.bolted)}</div><div class="yes"><b>✓ Changes the reading</b>${esc(P.context.onoff.changes)}</div></div><p class="note" style="margin-top:6px">This is the unseen lesson too: in Section C, context earns nothing.</p></details></div>`:""}
+        <details class="more" style="margin-top:8px"><summary>Compare with a model</summary><p><b>AO2:</b> ${esc(P.context.onoff.ao2)}</p><div class="vs" style="margin-top:8px"><div class="no"><b>✗ Bolted on</b>${esc(P.context.onoff.bolted)}</div><div class="yes"><b>✓ Changes the reading</b>${esc(P.context.onoff.changes)}</div></div><p class="note" style="margin-top:6px">Section C is the same: it has no marks for context.</p></details></div>`:""}
     </div></section>
   ${P.readings?`<section class="panel" data-d="3">${panelHead("readings","Readings in debate",3)}
     <p class="situ" style="font-size:1.1rem;margin-bottom:10px">${esc(P.readings.question)}</p>
@@ -9393,7 +9458,7 @@ VIEWS.write=()=>{
   const structure={
    1:`<p><b>Linked blocks.</b> Write about ${esc(A.title)}, then ${esc(B.title)}, then a short paragraph drawing them together. Put a comparison connective at each join.</p><div class="timebar" style="margin-top:8px"><span>Poem A · 2–3 points</span><span>Similarly / In contrast</span><span>Poem B · 2–3 points</span><span class="on">Both: similarity + difference</span></div>`,
    2:`<p><b>From linked blocks to integrated.</b> The same argument, two ways:</p><div class="side" style="margin-top:8px"><div><span class="mono">Linked blocks</span><p>Byron’s grief stays in silence (A). Similarly, Hardy’s memory stays fixed (B). Both last, but one is still sad and one is bitter.</p></div><div><span class="mono">Integrated</span><p>Both speakers are held by a memory, but Byron’s ‘silence’ keeps the grief raw, whereas Hardy’s fixed pond turns it into a rule.</p></div></div>`,
-   3:`<p><b>Integrated, thesis-led.</b> Every paragraph is one comparative idea with both poems inside it. Compare outcomes, not just themes; track how each ending revises its opening.</p><p style="margin-top:6px"><b>Then make it conceptual.</b> Let the comparison generate the argument. Push past ‘both… but’ to what the difference reveals about love itself.</p>`
+   3:`<p><b>Integrated, thesis-led.</b> Every paragraph is one comparative idea with both poems inside it. Compare outcomes, not just themes; track how each ending revises its opening.</p><p style="margin-top:6px"><b>Then make it conceptual.</b> Let the comparison generate the argument. Go beyond ‘both… but’: say what the difference shows.</p>`
   }[sv];
   const models=A.page.write.models;
   const mv=i=>`<div class="move"><h4>Move ${i}</h4>${ta(`plan.m${i}.idea`,"Comparative idea",2,"Move "+i+" idea")}<div class="grid2" style="gap:8px">${ta(`plan.m${i}.a`,A.title+": reference + method",2,"Poem A evidence")}${ta(`plan.m${i}.b`,B.title+": reference + method",2,"Poem B evidence")}</div>${ta(`plan.m${i}.d`,"The difference, and why it matters",2,"Difference")}</div>`;
@@ -9448,12 +9513,12 @@ VIEWS.unseen=()=>{
     <div class="c-t"><h3>${esc(u.title)}</h3>${emb(u.id,"c-emb")}</div><p class="muted">${esc(u.poet)} · ${esc(u.life)}${u.pub?" · "+esc(u.pub):""}</p><p>${esc(u.situation)}</p>
     ${u.kin.length?`<p class="kin">Anthology kin: ${u.kin.map(k=>`<button type="button" data-go="poem.${k}" title="${esc(u.kinWhy[k]||"")}">P${POEM(k).n} ${esc(POEM(k).title)}</button>`).join(" · ")}<br><span class="note">${esc(u.kinWhy[u.kin[0]]||"")}</span></p>`:""}
     <div class="row">${visible(u)?`<button type="button" class="btn pri sm" data-act="coldPick" data-u="${u.id}">Read cold</button>${u.q271?`<button type="button" class="btn sm" data-act="u271Pick" data-u="${u.id}">27.1</button>`:""}<button type="button" class="btn sm" data-act="setPick" data-s="${u.set}">27.2 set</button>`:`<span class="note">Text appears once permission is confirmed.</span>`}</div></article>`;
-  return `<header class="head"><p class="kick">Section C · Unseen poetry</p><h2 class="h2">Unseen</h2><p class="lede">Work out what the poem means first, then show how its choices make that meaning. Hunting for techniques gets you neither.</p></header>
+  return `<header class="head"><p class="kick">Section C · Unseen poetry</p><h2 class="h2">Unseen</h2><p class="lede">Work out what the poem means first, then show how its choices make that meaning. Listing techniques does neither.</p></header>
    <div class="facts5"><div><b>35 + 10</b><span>minutes · dept figure</span></div><div><b>2</b><span>unseen poems</span></div><div><b>2</b><span>questions: do both</span></div><div><b>24 + 8</b><span>marks</span></div><div><b>0</b><span>marks for context</span></div></div>
    <div class="filters"><div class="frow"><span class="lab">Theme</span>${[["","All"]].concat(HEADS.map(h=>[h.k,h.name])).map(([k,l])=>`<button type="button" class="chip" data-act="uh" data-v="${k}" aria-pressed="${(f.h||"")===k}">${l}</button>`).join("")}</div>
     <div class="frow"><span class="lab">Difficulty</span>${["","Accessible","Moderate","Challenging"].map(d=>`<button type="button" class="chip" data-act="ud" data-v="${d}" aria-pressed="${(f.d||"")===d}">${d||"Any"}</button>`).join("")}</div></div>
    ${UNSEEN_SETS.map(set=>{const us=list.filter(u=>u.set===set.id);if(!us.length)return "";const n=set.id.replace(/^s0?/,"");const filt=f.h||f.d;return `<details class="qfold ufold"${filt||set.id===V.u272set?" open":""}><summary><span class="qf-emb">${emb(us[0].id)}</span><span class="qf-t"><b>Pair ${esc(n||"0")}: ${us.map(u=>"‘"+esc(u.title)+"’").join(" and ")}</b><span>${esc(set.idea||"")}${set.id==="s00"?" · the sample pair":""}${set.pending?" · one poem for now":""}</span></span></summary><div class="ucards">${us.map(uc).join("")}</div></details>`}).join("")||`<div class="empty"><b>No match</b>Clear the filters.</div>`}
-   <p class="note" style="margin-top:18px">Texts are reproduced with permission for use in this guide. Each poem’s source is listed in Credits.</p>`;
+   <p class="note" style="margin-top:18px">Texts are reproduced with permission for use in this guide.</p>`;
 };
 ACT.uh=b=>{V.uf.h=b.dataset.v;rerender()};ACT.ud=b=>{V.uf.d=b.dataset.v;rerender()};
 ACT.coldPick=b=>{V.coldPick=b.dataset.u;go("cold")};
@@ -9556,7 +9621,7 @@ VIEWS.toolkit=()=>{
 };
 let tkT=0;IN.tks=t=>{V.tk=t.value;clearTimeout(tkT);tkT=setTimeout(()=>{rerender();const i=$("#tk-s");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)};
 ACT.tkg=b=>{V.tkg=b.dataset.v;rerender()};
-VIEWS.hedging=()=>`<header class="head"><p class="kick">Tentative language for meeting a poem cold</p><h2 class="h2">Hedging bank</h2><p class="lede">You don’t need the one hidden meaning. You need a reading you can support. Tap a phrase to copy it.</p></header>
+VIEWS.hedging=()=>`<header class="head"><p class="kick">Tentative language for meeting a poem cold</p><h2 class="h2">Hedging bank</h2><p class="lede">There is no single hidden meaning to find. Any reading you can support from the words will do. Tap a phrase to copy it.</p></header>
   <div class="hedge">${HEDGES.map(h=>`<div><h3>${esc(h.h)}</h3>${h.items.map(x=>`<button type="button" data-act="copy" data-t="${esc(x)}">${esc(x)}</button>`).join("")}</div>`).join("")}</div>
   <section class="home-sec"><p class="kick">Tone words · sharper than ‘happy’ or ‘sad’</p><p class="lede">tender · reflective · uneasy · defiant · resigned · playful · wistful · melancholy · regretful · bitter · elegiac · exultant</p></section>`;
 VIEWS.pitfalls=()=>`<header class="head"><p class="kick">From examiners’ reports and the department organisers</p><h2 class="h2">Pitfalls</h2><p class="lede">The mistakes that cost marks, each with its fix.</p></header>
@@ -9694,7 +9759,8 @@ ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.
 ACT.fullscreen=()=>{const el=$("#board");try{const p=el.requestFullscreen?el.requestFullscreen():null;if(p&&p.catch)p.catch(()=>toast("Full screen isn’t available here: try Board mode"))}catch(e){toast("Full screen isn’t available here: try Board mode")}};
 
 /* ---------- credits and help ---------- */
-VIEWS.credits=()=>`<header class="head"><p class="kick">Sources and permissions</p><h2 class="h2">Credits</h2><p class="lede">Where every poem on these pages comes from. Anthology texts follow the AQA anthology; unseen texts follow the source named for each.</p></header>
+/* The Credits page is off for now (Daisy, 22 Oct). Each poem still records its source and rights. To restore: VIEWS.credits=creditsView, and put it back in ABOUT_LINKS and the search pages. */
+const creditsView=()=>`<header class="head"><p class="kick">Sources and permissions</p><h2 class="h2">Credits</h2><p class="lede">Where every poem on these pages comes from. Anthology texts follow the AQA anthology; unseen texts follow the source named for each.</p></header>
   <div class="scrollx" style="margin-top:18px"><table class="t"><thead><tr><th>P</th><th>Poem</th><th>Poet</th><th>Permission</th><th>Source</th></tr></thead><tbody>${POEMS.map(p=>`<tr><td class="mono">P${p.n}</td><td>${esc(p.title)}</td><td>${esc(p.poet)}</td><td>${p.rights==="pd"?"Public domain":"Used with permission"}</td><td>${esc(p.source||"")}</td></tr>`).join("")}
   ${UNSEEN.map(u=>`<tr><td class="mono">U</td><td>${esc(u.title)}</td><td>${esc(u.poet)}</td><td>${u.rights==="pd"?"Public domain":u.rights==="pending"?"Pending":"Used with permission"}</td><td>${esc(u.source||"")}</td></tr>`).join("")}</tbody></table></div>
   <section class="home-sec"><table class="t"><tbody>${CREDITS_EXTRA.map(([a,b])=>`<tr><th scope="row" style="width:38%">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}<tr><th scope="row">Type</th><td>EB Garamond, Newsreader, IBM Plex Mono, Caveat and Atkinson Hyperlegible, from Google Fonts. Emblems and diagrams drawn for this book.</td></tr></tbody></table></section>`;
@@ -9733,7 +9799,7 @@ function toneSVG(p){
     ${tl!=null?`<line class="tl-turn" x1="${tl}" x2="${tl}" y1="14" y2="172"/><text class="tl-tt" x="${tl}" y="186" text-anchor="middle">the turn · l.${p.turn.l}</text>`:""}
     <path class="tl-path" d="${d}" pathLength="1"/>
     ${sorted.map((t,i)=>{const x=X(t.at),y=Y(t.v),up=t.v<0;return `<g class="tl-pt" style="--i:${i}"><circle cx="${x}" cy="${y}" r="5"/><text x="${Math.min(x1-4,Math.max(x0+4,x))}" y="${up?y+20:y-11}" text-anchor="middle">${esc(t.w)}</text></g>`}).join("")}
-  </svg><figcaption class="note">The tone line: one reading of how the feeling moves. Disagree with it? That is an argument worth writing.</figcaption></figure>`;
+  </svg><figcaption class="note">The tone line: one reading of how the feeling moves. If you read it differently, say why: that is an argument you can write.</figcaption></figure>`;
 }
 
 /* AO-labelled sections: Language, Structure, Form (AO2), Context (AO3), Interpretations (AO1) */
@@ -9818,7 +9884,7 @@ VIEWS.exam=()=>{
   const plan=V.xPlan==="C"?C:B, tot=plan.split.reduce((n,x)=>n+x[1],0);
   const names=V.xPlan==="C"?["x-b1","x-b2","x-b3","x-b4","x-b5"]:["x-b1","x-b2","x-b3"];
   const q3=(t,rows)=>`<div class="x-qc"><h3>${t}</h3><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`;
-  return xHead("Paper 2 · Poetry","Exam room","Two sections, three questions, one anthology of fifteen poems and one blank page. Here is the whole shape at a glance.")+
+  return xHead("Paper 2 · Poetry","Exam room","Two sections and three questions: the anthology in Section B, unseen poems in Section C. Here is the whole shape.")+
   `<section class="home-sec"><p class="kick">The three questions</p>
    <div class="x-three">
     <div class="x-qcard x-t1"><span class="x-tape" aria-hidden="true"></span><p class="mono">Section B · anthology</p><p class="x-big">${B.marks}<small> marks</small></p>
@@ -9953,7 +10019,7 @@ CH.xTick=t=>{U.self[t.dataset.k]=t.checked?1:0;save();rerender()};
 VIEWS.feedback=()=>{
   const row=(f,i)=>`<article class="x-fb" data-d="${f.d}"><div class="x-fbx"><p class="mono">What goes wrong ${f.d>1?lvlChip(f.d):""}</p><p>${esc(f.x)}</p></div><div class="x-fbf"><p class="mono">The fix</p><p>${esc(f.fix)}</p></div><label class="x-me"><input type="checkbox" data-ch="xTick" data-k="fb.${i}"${U.self["fb."+i]?" checked":""}><span>I have done this</span></label></article>`;
   const mine=FEEDBACK.filter((_,i)=>U.self["fb."+i]).length;
-  return xHead("What the markers keep writing","Examiners say","Sixteen slips from the same pile of scripts. Find the ones that sound like you, and fix those first.")+
+  return xHead("What the markers keep writing","Examiners say","Sixteen common slips. Find the ones you make, and fix those first.")+
   `<p class="note x-n">The Show switch at the top sets how many appear. Ticked so far: ${mine}.</p>
    <div class="x-fbs">${FEEDBACK.map(row).join("")}</div>
    <section class="home-sec" data-d="2"><p class="kick">Stretch: moves that mark you out</p>
@@ -10039,7 +10105,7 @@ VIEWS.play=(a,b)=>{
   if(typeof shelfView==="function"){const h=shelfView(a,b);if(h)return h}
   if(typeof flyleafView==="function"&&a==="flyleaf")return flyleafView();
   const P=dPlay(),f=dFound(),kept=Object.keys(U.notes.blackout||{}).filter(k=>POEM(k)&&U.notes.blackout[k]).length;
-  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Play</h2><p class="lede">Small games for tired evenings. Each one still makes you look closely at the words, which is most of what revision is.</p></header>
+  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Play</h2><p class="lede">Short games. Each one makes you look closely at the words of the poems.</p></header>
   <div class="d-shelf">
     <button type="button" class="d-piece d-p1" data-go="play.blackout.${esc(S.lastPoem||"fol")}">
       <span class="d-tape" aria-hidden="true"></span>
@@ -10073,7 +10139,7 @@ function dBoWords(p){let n=0;return p.text.stanzas.map(st=>st.map(l=>l.split(" "
 function dBoFound(p,set){return p.text.stanzas.length?dBoWords(p).map(st=>st.map(l=>l.filter(x=>!set.has(x.i)).map(x=>x.w).join(" ")).filter(Boolean)).filter(st=>st.length):[]}
 function dBlackoutView(pid){
   const p=POEM(pid)||POEM(S.lastPoem)||POEMS[0];const set=dBoGet(p.id);
-  return `${dBack}<header class="head"><p class="kick">Play · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. What survives is a new poem hiding inside the old one. Your marker strokes keep themselves.</p></header>
+  return `${dBack}<header class="head"><p class="kick">Play · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. The words you leave make a found poem. Your marker strokes keep themselves.</p></header>
   <div class="d-pick" role="group" aria-label="Choose a poem">${POEMS.map(q=>`<button type="button" class="chip" data-go="play.blackout.${q.id}" aria-pressed="${q.id===p.id}">${esc(q.title)}</button>`).join("")}</div>
   <div class="d-bo">
     <div class="d-bo-leaf" id="d-bo" data-p="${p.id}">
@@ -10084,7 +10150,7 @@ function dBlackoutView(pid){
     <aside class="d-bo-side">
       <div class="row"><button type="button" class="btn pri" data-act="dBoRead">Read what’s left</button><button type="button" class="btn sm" data-act="dBoHear">${IC.hear} Hear it</button></div>
       <div class="row"><button type="button" class="btn sm" data-act="dBoAll">Black out everything</button><button type="button" class="btn sm" data-act="dBoClear">Clear the page</button></div>
-      <p class="note">A good trick: black out everything, then tap to rescue only the words you want. Read your found poem aloud. Does it say something the original only whispers?</p>
+      <p class="note">A good trick: black out everything, then tap to rescue only the words you want. Read your found poem aloud. What does it say that the original poem does not?</p>
       <div class="d-found" id="d-found" aria-live="polite"></div>
     </aside>
   </div>`;
@@ -10194,7 +10260,7 @@ function dSticker(word){const s=document.createElement("div");s.className="d-sti
 /* 2. type the word "commonplace" anywhere (not in a box) and the book turns to night for a moment */
 {let buf="",nightT=0;document.addEventListener("keydown",e=>{const t=e.target;if(t&&/input|textarea|select/i.test(t.tagName||"")||e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return;
   buf=(buf+e.key.toLowerCase()).slice(-11);if(buf!=="commonplace")return;buf="";
-  R.setAttribute("data-d-night","");dEgg("x.night");toast("Goodnight, reader. The words keep watch.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
+  R.setAttribute("data-d-night","");dEgg("x.night");toast("Goodnight, reader.");clearTimeout(nightT);nightT=setTimeout(()=>R.removeAttribute("data-d-night"),7000)})}
 
 /* ---------- the other secrets: x.flower, x.seal, x.p16, x.copy, x.night ---------- */
 /* the flyleaf: every secret beyond the hands, each with a pencilled riddle (shown on the Play shelf, #play.flyleaf) */
@@ -10220,7 +10286,14 @@ const D_FLY=[
  ["x.love","Counting love","Type the first word of the cluster’s name, / and count how often the poems say the same."],
  ["x.leaf","Something falling","Something drifts down the title page: / catch it as it falls, at any age."],
  ["x.grey","Neutral tones","Type the name of the poet of the pond, / and watch the colour drain from all beyond."],
- ["x.rove","No more a roving","Open the book past the midnight chime, / and a lord will tell you it is time."]
+ ["x.rove","No more a roving","Open the book past the midnight chime, / and a lord will tell you it is time."],
+ ["x.kite","Anchor and kite","One holds, the other flies: / type the one that climbs the skies."],
+ ["x.orbit","Out of orbit","Type the path a satellite keeps, / and watch one wrenched into the deep."],
+ ["x.vines","Wild vines","Type what grows about the tree / in sonnet twenty-nine, and see."],
+ ["x.movie","Fizzy tomorrows","Type what Duffy calls those tomorrows, bright and new, / and the page will turn to an old photograph’s hue."],
+ ["x.pulse","The good heart","At the top of the grandfather’s climb, tap the drawing there, / and feel a slow pulse in the air."],
+ ["x.morse","Messages","On the page of letters between two lives, / tap the drawing: see what arrives."],
+ ["x.furrow","The furrow","On Heaney’s page, tap the drawing once, / and an expert’s line runs straight across."]
 ];
 const D_X=D_FLY.map(e=>e[0]);
 const dXFound=()=>D_X.filter(k=>(U.eggs||[]).includes(k)).length;
@@ -10271,9 +10344,9 @@ ACT.dP16=b=>{const x=b.nextElementSibling;const open=x.hidden;x.hidden=!open;b.s
 /* 5. the knot in the footer: untie it to open a short history of commonplace books (the two threads loosen and part) */
 const D_HIST=`<p class="d-hand">A short history of the commonplace</p>
  <p><b>The name.</b> A “common place” is a translation of the Latin <i>locus communis</i>: a shared heading under which arguments and examples could be gathered.</p>
- <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils did exactly this.</p>
+ <p><b>The habit.</b> In 1512 Erasmus told students to keep a notebook divided under headings, and to copy into it whatever they read that was worth keeping. Tudor grammar-school pupils were taught to keep one.</p>
  <p><b>The index.</b> John Locke published his own method for indexing a commonplace book, so that a line could be found again years later.</p>
- <p><b>The point.</b> You are not storing quotations; you are sorting them under ideas so you can use them. That is Section B in one sentence.</p>`;
+ <p><b>For you.</b> Copy quotations under ideas, such as loss, power or memory, rather than under poems. When a Section B question names an idea, the lines you need are already together.</p>`;
 function dSeal(){const k=$("#col-knot");if(!k||$("#d-hist"))return;const h=document.createElement("div");h.id="d-hist";h.className="d-hist";h.hidden=true;h.innerHTML=D_HIST;k.after(h)}
 ACT.dSeal=b=>{const h=$("#d-hist"),open=h.hidden;h.hidden=!open;b.setAttribute("aria-expanded",String(open));b.classList.toggle("untied",open);b.setAttribute("aria-label",open?"The threads, untied. Tie them again?":"Two threads tied in a knot. Untie them?");if(open){dEgg("x.seal");h.scrollIntoView({block:"nearest",behavior:dQuiet()?"auto":"smooth"})}};
 
@@ -10593,13 +10666,24 @@ function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x))
   if(buf.endsWith("swans")){buf="";alSpawn("al-swan",'<svg viewBox="0 0 80 50"><path d="M8 40C20 46 52 46 64 36C70 30 66 22 60 24C54 26 58 34 50 36C40 38 34 30 22 32C14 33 8 36 8 40Z"/><path d="M60 24C58 14 62 6 68 6C72 6 74 10 72 12L66 10"/></svg>',2,9000,k=>({bottom:(4+k*5)+"vh",animationDelay:(k*.6)+"s"}));
     const i=alFind("ws","mate for life");flyCard("x.swans","A pair for life",i<0?"":alQuote("ws",i,i),"‘Winter Swans’, Owen Sheers","Swans are known for staying with one partner. The couple don’t answer in words; their hands answer for them by the end.")}
   if(buf.endsWith("priceless")){buf="";alSpawn("al-moon",'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/><circle class="al-moon-c" cx="22" cy="24" r="4"/><circle class="al-moon-c" cx="36" cy="36" r="3"/></svg>',1,7000,()=>({}));
-    const L=alLines("ss");flyCard("x.moon","The priceless moon",alQuote("ss",L.length-4,L.length-1),"‘Singh Song!’, Daljit Nagra","A shopkeeper who prices everything is asked to price the moon, and for once he won’t. The joke ends as a love song.")}
+    const L=alLines("ss");flyCard("x.moon","The priceless moon",alQuote("ss",L.length-4,L.length-1),"‘Singh Song!’, Daljit Nagra","A shopkeeper who prices everything is asked to price the moon, and for once he won’t.")}
+  if(buf.endsWith("kite")){buf="";alSpawn("al-kite",'<svg viewBox="0 0 60 140"><path class="k" d="M30 4L52 30L30 64L8 30Z"/><path class="k2" d="M30 4V64M8 30H52"/><path class="s" d="M30 64C24 84 38 100 28 120C24 128 30 134 26 140"/></svg>',1,7000,()=>({}));
+    const i=alFind("mad","Anchor. Kite.");flyCard("x.kite","Anchor and kite",i<0?"":alQuote("mad",i,i),"‘Mother, any distance’, Simon Armitage","Two one-word sentences give the two roles: the mother holds, the son flies. The poem’s last words, ‘to fall or fly’, leave the kite in the air.")}
+  if(buf.endsWith("orbit")){buf="";alSpawn("al-orbit",'<span></span>',1,5200,()=>({}));
+    const i=alFind("wa","orbit");flyCard("x.orbit","Out of orbit",i<1?"":alQuote("wa",i-1,i),"‘Walking Away’, Cecil Day Lewis","The father remembers his son’s walk to school as if it were a launch into space. ‘Wrenched’ shows how violent the parting felt to him, though the boy was only going to join his friends.")}
+  if(buf.endsWith("vines")){buf="";alSpawn("al-vine",'<svg viewBox="0 0 40 400" preserveAspectRatio="none"><path class="v" d="M20 400C4 360 36 330 18 290C2 250 34 220 18 180C4 140 34 110 20 70C10 40 26 20 20 0"/><path class="lf" d="M18 290c-12-4-16-14-14-20 8 2 14 10 14 20ZM18 180c12-4 16-14 14-20-8 2-14 10-14 20ZM20 70c-12-4-16-14-14-20 8 2 14 10 14 20Z"/></svg>',2,6500,k=>(k?{right:"0",transform:"scaleX(-1)"}:{left:"0"}));
+    const i=alFind("s29","wild vines");flyCard("x.vines","Wild vines",i<0?"":alQuote("s29",i,i+1),"‘Sonnet 29’, Elizabeth Barrett Browning","Her thoughts grow so thickly round him that they hide the real man. By the end of the sonnet she would rather have him there than think about him.")}
+  if(buf.endsWith("movie")){buf="";const m=$("#main");if(m){m.classList.add("al-sepia");setTimeout(()=>m.classList.remove("al-sepia"),5200)}
+    const i=alFind("bywm","movie tomorrows");flyCard("x.movie","Fizzy tomorrows",i<0?"":alQuote("bywm",i,i),"‘Before You Were Mine’, Carol Ann Duffy","Duffy pictures her mother as a girl, dreaming of a future like the films. ‘Fizzy’ may suggest excitement that will not last, like the bubbles in a drink.")}
 })}
 
 /* ---------- secrets you tap: the knell, the tape, the little star, the ink blot ---------- */
 {let rings=[];document.addEventListener("click",e=>{const em=e.target.closest&&e.target.closest("#v-poem .ph-emb");if(!em)return;const id=ROUTE.a||S.lastPoem;const now=Date.now();
   if(id==="wwtp"){rings=rings.filter(t=>now-t<2600);rings.push(now);em.classList.remove("al-ring");void em.offsetWidth;em.classList.add("al-ring");
     if(rings.length>=3){rings=[];const i=alFind("wwtp","knell");flyCard("x.knell","The knell",i<1?"":alQuote("wwtp",i-1,i),"‘When We Two Parted’, Lord Byron","A knell is the bell rung for a death. Nobody has died: the bell rings for a love that can’t be mourned in public.")}}
+  if(id==="cmg"){alSpawn("al-pulse",'<svg viewBox="0 0 40 36"><path d="M20 34C8 24 2 17 2 10 2 5 6 2 11 2c4 0 7 3 9 6 2-3 5-6 9-6 5 0 9 3 9 8 0 7-6 14-18 24Z"/></svg>',1,4800,()=>({}));const i=alFind("cmg","good heart");flyCard("x.pulse","The good heart",i<0?"":alQuote("cmg",i,i),"‘Climbing My Grandfather’, Andrew Waterhouse","The climb ends on his heart, not on the view from the top. ‘Good’ may describe his kindness as well as his health.")}
+  if(id==="lfy"){alSpawn("al-morse",'<span>·−··&ensp;−−−&ensp;···−&ensp;·</span>',1,5600,()=>({}));const i=alFind("lfy","tap out messages");flyCard("x.morse","Messages",i<0?"":alQuote("lfy",i,i),"‘Letters from Yorkshire’, Maura Dooley","‘Tap out’ sounds like Morse code, or a keyboard: two people far apart who stay in touch. The dots and dashes on your screen spell LOVE.")}
+  if(id==="fol"){alSpawn("al-furrow",'<span></span><span></span><span></span>',1,5200,()=>({}));const i=alFind("fol","Mapping the furrow");flyCard("x.furrow","The furrow",i<0?"":alQuote("fol",i,i),"‘Follower’, Seamus Heaney","The father’s furrow runs dead straight, ‘exactly’. The child who stumbles behind him cannot yet draw a line like that.")}
   if(id==="mad"){alSpawn("al-tape",'<span></span>',1,4200,()=>({}));const i=alFind("mad","unreeling");flyCard("x.tape","The tape measure",i<0?"":alQuote("mad",i,i+1),"‘Mother, any distance’, Simon Armitage","The tape measures a house and a relationship at once: the further it unreels, the further the son goes from his mother’s hand.")}
 })}
 {let st=[];document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest(".mk-glyph")))return;const now=Date.now();st=st.filter(t=>now-t<4000);st.push(now);
@@ -10614,13 +10698,13 @@ function alTrail(){const t=U.notes.trail;return Array.isArray(t)?t.filter(x=>typ
 function alRecord(){const r=ROUTE;if(!r||r.v==="home")return;const key=r.key;const T=alTrail();if(T[0]&&T[0].split("\t")[0]===key)return;
   const title=(typeof dPlace==="function"?dPlace():r.v).replace(/\t/g," ");U.notes.trail=[key+"\t"+title+"\t"+new Date().toISOString()].concat(T.filter(x=>x.split("\t")[0]!==key)).slice(0,30);
   if(r.v==="poem"&&POEM(r.a)){if(!U.notes.seen||typeof U.notes.seen!=="object")U.notes.seen={};U.notes.seen[r.a]=true;
-    if(POEMS.every(p=>U.notes.seen[p.id])&&!(U.eggs||[]).includes("x.fifteen"))setTimeout(()=>{alPetals(14);flyCard("x.fifteen","All fifteen","","","You have opened every poem in the cluster. In 1512 Erasmus told students to read everything once before choosing what to keep. Now the keeping starts: ☞ the lines that matter.")},600)}
+    if(POEMS.every(p=>U.notes.seen[p.id])&&!(U.eggs||[]).includes("x.fifteen"))setTimeout(()=>{alPetals(14);flyCard("x.fifteen","All fifteen","","","You have opened every poem in the cluster. In 1512 Erasmus told students to read everything once before choosing what to keep. Next, keep the lines you would quote with ☞.")},600)}
   save()}
 function alAgo(iso){const d=(Date.now()-new Date(iso))/6e4;if(!(d>=0))return "";if(d<2)return "just now";if(d<60)return Math.round(d)+" min ago";if(d<1440)return Math.round(d/60)+" h ago";const n=Math.round(d/1440);return n===1?"yesterday":n+" days ago"}
 function trailHTML(){const T=alTrail().slice(0,14);
   return `<section class="home-sec al-trail"><div class="row"><p class="kick" style="flex:1">Your trail</p>${T.length?`<button type="button" class="btn sm" data-act="alTrailClear">Clear the trail</button>`:""}</div>
-   ${T.length?`<p class="note">The last pages you opened, newest first, like footprints across the book.</p><ol class="trail">${T.map((x,i)=>{const [h,t,at]=x.split("\t");const v=h.split(".")[0];const P=v==="poem"?POEM(h.split(".")[1]):null;
-     return `<li style="--i:${i}"><button type="button" data-go="${esc(h)}">${P?`<span class="tr-emb">${emb(P.id)}</span>`:`<span class="tr-dot" aria-hidden="true"></span>`}<span class="tr-t">${esc(t||h)}</span><span class="tr-at">${esc(alAgo(at))}</span></button></li>`}).join("")}</ol>`:`<p class="note">Nothing yet. Every page you open leaves a footprint here.</p>`}
+   ${T.length?`<p class="note">The last pages you opened, newest first.</p><ol class="trail">${T.map((x,i)=>{const [h,t,at]=x.split("\t");const v=h.split(".")[0];const P=v==="poem"?POEM(h.split(".")[1]):null;
+     return `<li style="--i:${i}"><button type="button" data-go="${esc(h)}">${P?`<span class="tr-emb">${emb(P.id)}</span>`:`<span class="tr-dot" aria-hidden="true"></span>`}<span class="tr-t">${esc(t||h)}</span><span class="tr-at">${esc(alAgo(at))}</span></button></li>`}).join("")}</ol>`:`<p class="note">Nothing yet. The pages you open will be listed here.</p>`}
    <p class="note">${POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length} of 15 poems opened so far.</p></section>`}
 ACT.alTrailClear=()=>{U.notes.trail=[];save();rerender()};
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>_b(a,b)+trailHTML()}
@@ -10672,14 +10756,14 @@ const alQStrip=a=>`<nav class="al-modes" aria-label="Quotes">${AL_QMODES.map(([k
 const alPoemSel=(id,ch,val,all)=>`<label class="lab" for="${id}">Poem</label><select class="inp" id="${id}" data-ch="${ch}">${all?`<option value="all">All fifteen, shuffled</option>`:""}${POEMS.map(p=>`<option value="${p.id}"${val===p.id?" selected":""}>${esc(p.title)}</option>`).join("")}</select>`;
 function alWg(){if(!V.wg||!V.wg.list){const pool=WEIGH.map((w,i)=>i).filter(i=>!V.wgP||V.wgP==="all"||WEIGH[i].p===V.wgP);V.wg={list:shuffle(pool),i:0,score:0,streak:0,pick:null}}return V.wg}
 function weighView(){const G=alWg(),i=G.list[G.i],w=WEIGH[i];
-  const head=`<header class="head"><p class="kick">Argue with a claim</p><h2 class="h2">Weigh the evidence</h2><p class="lede">A reader makes a claim that is too simple. Three lines from the poem: two fit the claim, one argues against it. Find the one that pushes back. That line is where a top answer starts.</p></header>${alQStrip("weigh")}
+  const head=`<header class="head"><p class="kick">Argue with a claim</p><h2 class="h2">Weigh the evidence</h2><p class="lede">A reader makes a claim that is too simple. Three lines from the poem: two fit the claim, one argues against it. Find the one that argues against it, and use it to test the claim.</p></header>${alQStrip("weigh")}
    <div class="filters"><div class="frow">${alPoemSel("wg-p","wgP",V.wgP||"all",true)}<span class="mono muted">${G.score} right · streak ${G.streak}</span></div></div>`;
   if(!w)return head+`<div class="box al-done"><p class="bt">${G.score} of ${G.list.length}</p><p>Every claim weighed. ${G.score===G.list.length?"Not one slip.":"Try again, or choose one poem to drill."}</p><button type="button" class="btn pri" data-act="wgNew">Weigh again</button></div>`;
   const P=POEM(w.p);
   return head+`<div class="al-claim"><span class="qc-emb">${emb(w.p)}</span><p class="al-c-k">Claim ${G.i+1} of ${G.list.length} · ‘${esc(P.title)}’</p><p class="al-c-q">“${esc(w.claim)}”</p>
     <p class="note">Which line argues against it?</p><div class="al-opts">${w.o.map((o,j)=>`<button type="button" class="al-opt${G.pick!=null?(j===w.a?" right":j===G.pick?" wrong":""):""}" data-act="wgPick" data-j="${j}"${G.pick!=null?" disabled":""}>‘${esc(o).replace(/ \/ /g," / ")}’</button>`).join("")}</div>
     ${G.pick!=null?`<p class="al-why"><b>${G.pick===w.a?"Yes.":"Not that one."}</b> ${esc(w.why)}</p><div class="row"><button type="button" class="btn pri" data-act="wgNext">Next claim</button></div>`:""}</div>`}
-ACT.wgPick=b=>{const G=alWg(),w=WEIGH[G.list[G.i]];if(G.pick!=null)return;G.pick=+b.dataset.j;if(G.pick===w.a){G.score++;G.streak++;if(G.streak>=5)setTimeout(()=>flyCard("x.close","The close reader","","","Five claims in a row, each one answered with the line that argues back. Examiners call this ‘critical’ reading: you don’t just agree with a reading, you test it."),400)}else G.streak=0;rerender()};
+ACT.wgPick=b=>{const G=alWg(),w=WEIGH[G.list[G.i]];if(G.pick!=null)return;G.pick=+b.dataset.j;if(G.pick===w.a){G.score++;G.streak++;if(G.streak>=5)setTimeout(()=>flyCard("x.close","The close reader","","","Five claims in a row, each one answered with the line that argues back. Testing a reading against the text like this is part of what makes an answer ‘critical’, a word the top level of the mark scheme uses."),400)}else G.streak=0;rerender()};
 ACT.wgNext=()=>{const G=alWg();G.i++;G.pick=null;rerender()};
 ACT.wgNew=()=>{V.wg=null;rerender()};
 CH.wgP=t=>{V.wgP=t.value;V.wg=null;rerender();const s=$("#wg-p");s&&s.focus()};
@@ -10711,7 +10795,7 @@ const AL_TASKS=[
  ["Sharper verbs","Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints."],
  ["The comparison","Add a sentence that links to the other poem with a connective (similarly, whereas, in contrast) and one short quotation from it."],
  ["Context that matters","Add one piece of context that changes how a line reads, not one that sits beside it. Ask: so what does that make the line mean?"],
- ["Cut it down","Cut ten words that do nothing. Retelling the story is usually where they hide."]];
+ ["Cut it down","Cut ten words that do nothing. Look first at sentences that retell the story."]];
 function drcView(){const p=POEM(V.drcP)||POEM(S.lastPoem)||POEMS[0],id=p.id,Wr=p.page.write,B=POEM(Wr.partner);const t=AL_TASKS[(V.drcT||0)%AL_TASKS.length];
   const g=k=>(U.notes.drc&&U.notes.drc[id]&&U.notes.drc[id][k])||"";
   return `<header class="head"><p class="kick">One paragraph, three goes</p><h2 class="h2">Draft, revise, compare</h2><p class="lede">Write one paragraph. Improve it with one revision task. Only then look at the models, and name one thing they do that yours doesn’t yet.</p></header>${alWStrip("drc")}
@@ -10720,7 +10804,7 @@ function drcView(){const p=POEM(V.drcP)||POEM(S.lastPoem)||POEMS[0],id=p.id,Wr=p
     <section class="drc-s"><p class="drc-n"><span>1</span> Draft</p><p class="al-c-q">${esc(Wr.q)}</p><p class="note">One paragraph, six to eight sentences: a point, a quotation, a word to zoom in on, what it suggests${B?`, and a link to ‘${esc(B.title)}’`:""}. Ten minutes.</p>${ta(`notes.drc.${id}.d`,"Your paragraph …",8,"Your draft paragraph")}<p class="mono muted drc-wc" data-k="d"></p></section>
     <section class="drc-s"><p class="drc-n"><span>2</span> Revise</p><div class="drc-task"><b>${esc(t[0])}</b><p>${esc(t[1])}</p><button type="button" class="btn sm" data-act="drcT">Another task</button></div>
      <div class="row"><button type="button" class="btn sm" data-act="drcCopy"${g("r")?" disabled":""}>Start from my draft</button></div>${ta(`notes.drc.${id}.r`,"Your revised paragraph …",8,"Your revised paragraph")}<p class="mono muted drc-wc" data-k="r"></p></section>
-    <section class="drc-s"><p class="drc-n"><span>3</span> Compare</p>${V.drcM?`<div class="models">${Wr.models.map(m=>modelHTML(m,true)).join("")}</div>`:`<p class="note">Open the models only once you have revised. Read them for moves, not for words to copy.</p>`}
+    <section class="drc-s"><p class="drc-n"><span>3</span> Compare</p>${V.drcM?`<div class="models">${Wr.models.map(m=>modelHTML(m,true)).join("")}</div>`:`<p class="note">Open the models only once you have revised. Look at how each one is built, and keep your own wording.</p>`}
      <div class="row"><button type="button" class="btn${V.drcM?"":" pri"}" data-act="drcM">${V.drcM?"Hide the models":"Compare with the models"}</button></div>
      ${ta(`notes.drc.${id}.c`,"Which model is yours closest to? Name one move it makes that yours doesn’t yet.",3,"Your comparison")}</section>
    </div>`}
@@ -10795,7 +10879,7 @@ const AL_WHO_A={
  cmg:"Patient, curious and up for a challenge. You would climb a mountain, especially if the mountain were someone you love."};
 function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
   if(W.i<AL_WHO_Q.length){const [q,os]=AL_WHO_Q[W.i];
-    return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2><p class="lede">Six questions. No wrong answers, only wrong poems.</p></header>
+    return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2><p class="lede">Six questions, and your answers choose a poem.</p></header>
      <div class="al-claim who"><p class="al-c-k">Question ${W.i+1} of ${AL_WHO_Q.length}</p><p class="al-c-q">${esc(q)}</p><div class="al-opts">${os.map(([t],j)=>`<button type="button" class="al-opt" data-act="whoPick" data-j="${j}">${esc(t)}</button>`).join("")}</div>
      <div class="who-dots" aria-hidden="true">${AL_WHO_Q.map((_,k)=>`<i class="${k<W.i?"on":""}"></i>`).join("")}</div></div>`}
   if(!W.r){const best=Math.max(...POEMS.map(p=>W.sc[p.id]||0));const top=POEMS.filter(p=>(W.sc[p.id]||0)===best);W.r=top[Math.floor(Math.random()*top.length)].id}
@@ -10808,7 +10892,7 @@ ACT.whoAgain=()=>{V.who=null;rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="who"?whoView():_p(a,b)}
 function whoPiece(){return `<button type="button" class="d-piece d-p6 who-piece" data-go="play.who"><span class="d-tape" aria-hidden="true"></span>
   <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="who-m" d="M58 14H102V58H58Z"/><path class="who-q" d="M72 28c0-8 16-8 16 0 0 6-8 6-8 13M80 48v1"/><path class="who-h" d="M30 40c-6-8 4-14 8-6 4-8 14-2 8 6l-8 9Z"/><path class="who-h2" d="M118 26c-5-6 3-11 6-5 3-6 11-1 6 5l-6 7Z"/></svg></span>
-  <h3 class="h3">Which poem are you?</h3><p>Six silly questions, one of the poems. Then go and read it properly.</p></button>`}
+  <h3 class="h3">Which poem are you?</h3><p>Six light-hearted questions, then a poem to go and read.</p></button>`}
 
 /* ---------- the seals of the book: small things done, shown as wax seals in My book ---------- */
 function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).length),seen=POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length,st=POEMS.filter(p=>U.studied[p.id]).length,
@@ -10817,7 +10901,7 @@ function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).le
   return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
    ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["?","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Play game",pl]]}
 function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
-  return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">Small things done well, pressed into wax.</p>
+  return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">One seal for each of these, once you have done it.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
 
@@ -10847,16 +10931,16 @@ ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("fl
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="card"?cardView():_p(a,b)}
 function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
   <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="pcp-c" d="M22 10H138V62H22Z"/><path class="pcp-s" d="M112 16H130V36H112Z"/><path class="pcp-l" d="M32 30C50 28 70 31 92 29M32 40C52 38 66 41 84 39M32 50C46 49 60 51 74 49"/><circle class="pcp-m" cx="104" cy="44" r="9"/></svg></span>
-  <h3 class="h3">Revision postcards</h3><p>A quotation on the front, a note to your future self on the back. Turn, test, print.</p></button>`}
+  <h3 class="h3">Revision postcards</h3><p>A quotation on the front and your own note on the back. Turn it over to test yourself, and print the ones you want.</p></button>`}
 
 /* ---------- the season on the title page: a few things drift down (leaves, snow, blossom or seeds); catch one ---------- */
 function alSeason(){const m=new Date().getMonth();return m>=8&&m<=10?"leaf":m===11||m<=1?"snow":m<=4?"blossom":"seed"}
 const AL_DRIFT={leaf:'<svg viewBox="0 0 24 24"><path d="M12 2C18 6 20 14 12 22C4 14 6 6 12 2Z"/><path class="v" d="M12 4V21"/></svg>',snow:'<svg viewBox="0 0 24 24"><path class="v" d="M12 2V22M3 7L21 17M21 7L3 17"/></svg>',
  blossom:'<svg viewBox="0 0 24 24"><g><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15" cy="18" r="4"/><circle cx="9" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle class="c" cx="12" cy="12" r="2.5"/></svg>',seed:'<svg viewBox="0 0 24 24"><path class="v" d="M12 22V10M12 10L6 3M12 10L18 3M12 10L12 2M12 10L4 8M12 10L20 8"/></svg>'};
 const AL_CATCH={leaf:["nt","fallen from an ash","‘Neutral Tones’, Thomas Hardy","Hardy’s leaves have already fallen and gone grey before the poem starts: the relationship is over before we arrive."],
- snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, like the argument the couple have just had. A poem that begins after the storm."],
+ snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, like the argument the couple have just had."],
  blossom:["s29","twine and bud","‘Sonnet 29’, Elizabeth Barrett Browning","Her thoughts grow like vines round a tree. In spring everything buds; in the sonnet she wants the real tree, not the leaves."],
- seed:["er","three suns","‘Eden Rock’, Charles Causley","A summer picnic in a strange, bright light. Causley makes heaven look like an ordinary afternoon."]};
+ seed:["er","three suns","‘Eden Rock’, Charles Causley","A summer picnic in a strange, bright light."]};
 function alDrift(){if(ROUTE.v!=="home"||dQuiet())return;const v=$("#v-home");if(!v||v.classList.contains("still")||$(".al-drift",v))return;const k=alSeason();
   const box=document.createElement("div");box.className="al-drift al-"+k;
   for(let i=0;i<5;i++){const b=document.createElement("button");b.type="button";b.className="al-dr";b.dataset.act="alCatch";b.setAttribute("aria-label",{leaf:"A falling leaf",snow:"A snowflake",blossom:"A falling blossom",seed:"A drifting seed"}[k]);b.innerHTML=AL_DRIFT[k];
@@ -10902,7 +10986,7 @@ VIEWS.planner=()=>{const R0=alRp(),P=alPlan(),done=R0.done;const all=P.days.flat
    <div class="filters"><div class="frow"><label class="lab" for="rp-d">Exam date</label><input class="inp" type="date" id="rp-d" data-ch="rpDate" value="${esc(R0.date||"")}" style="max-width:200px"><span class="note">${R0.date?`${P.N} days of revision`:"No date yet, so here are two weeks. Add your exam date to fit the plan to it."}</span></div></div>
    <div class="rp-bar" role="img" aria-label="${n} of ${all.length} tasks done"><i style="width:${all.length?(n/all.length*100).toFixed(1):0}%"></i></div><p class="mono muted">${n} of ${all.length} done</p>
    <ol class="rp">${P.days.map((T,d)=>T.length?`<li class="${d===0?"today":""}"><p class="rp-d"><b>${d===0?"Today":d===1?"Tomorrow":"Day "+(d+1)}</b><span>${dl(d)}</span></p><ul>${T.map(([k,t,h])=>`<li class="${done[k]?"done":""}"><button type="button" class="rp-t" data-act="rpTick" data-k="${esc(k)}" aria-pressed="${!!done[k]}" aria-label="Done: ${esc(t)}"></button><span>${esc(t)}</span><button type="button" class="btn sm" data-go="${esc(h)}">Go</button></li>`).join("")}</ul></li>`:"").join("")}</ol>
-   <p class="note">Miss a day? Don’t start again: do today’s list and carry one task over. The plan is a guide, not a contract.</p>`};
+   <p class="note">Miss a day? Don’t start again: do today’s list and carry one task over.</p>`};
 CH.rpDate=t=>{alRp().date=t.value;save();rerender()};
 ACT.rpTick=b=>{const R0=alRp(),k=b.dataset.k;if(R0.done[k])delete R0.done[k];else R0.done[k]=true;save();if(R0.done[k])dSticker("Done!");rerender()};
 SECTION.planner="exam";TABOF.planner="exam";
@@ -10918,7 +11002,7 @@ function ggDeal(){const ps=shuffle(POEMS.filter(p=>(p.page.write.models||[]).len
 function ggView(){const G=V.gg||(V.gg=ggDeal());const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
   const head=`<header class="head"><p class="kick">Be the examiner</p><h2 class="h2">Guess the grade</h2><p class="lede">${AL_GG_N} model paragraphs from across the anthology, each written at grade 4, 6 or 8. Read one, decide, then see what gave it away.</p></header>`;
   if(G.i>=G.r.length){const P=dPlay(),best=+P.grade||0;if(G.sc>best){P.grade=G.sc;save()}
-    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" An examiner’s eye.":G.sc>=5?" A sharp marker.":" Try again: look for what each sentence does."}</p><div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
+    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" Full marks.":G.sc>=5?" A sharp marker.":" Try again: look for what each sentence does."}</p><div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
   const R=G.r[G.i],p=POEM(R.p),M=p.page.write.models,x=M[R.j],g=String(x.level).replace(/\D/g,""),gs=M.map(m=>String(m.level).replace(/\D/g,""));
   const done=G.pick!=null,ann=done&&G.ann;
   return back+head+`<div class="al-claim gg"><span class="qc-emb" aria-hidden="true">${emb(p.id)}</span><p class="al-c-k">Paragraph ${G.i+1} of ${G.r.length} · ‘${esc(p.title)}’ · score ${G.sc}</p>
@@ -10935,7 +11019,7 @@ ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="grade"?ggView():_p(a,b)}
 function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
   <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="gg-pg" d="M24 8H112V64H24Z"/><path class="gg-ln" d="M34 22H100M34 32H96M34 42H102M34 52H80"/><path class="gg-ring" d="M120 22c14-6 30 4 26 18-4 14-24 16-32 6-6-8-2-20 8-24"/><path class="gg-n" d="M128 30v14M136 30v14M128 38h10"/></svg></span>
-  <h3 class="h3">Guess the grade</h3><p>Be the examiner: a model paragraph, three grades, one red pen.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
+  <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
 /* =====================================================================
    STEP BY STEP
    A calmer route through Paper 2 poetry for pupils working towards a 4.
@@ -11237,7 +11321,7 @@ SBU.meet=(S0,A)=>{const f=A.first||[],s2=(f[1]||{}).ans||"",R=SB_READ[A.id],o=sb
   return {read:`<p class="sbdo">Read it once, all the way through. Don’t stop at words you don’t know.</p>${sbPoem(A)}${R?sbFold("u","meet-plain-"+A.id,"Plain English, stanza by stanza",`<ol class="sbstz">${R.stz.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`):""}`,
    check:sbMC("umeet."+A.id,"What seems to happen?",[s2,...o.map(u=>u.first[1].ans)],0,"That is the situation. You can now write about the rest.","That one is about another poem. Look at the title and the first lines again."),
    build:{st:["This poem is about ___.","The speaker is ___."],ph:"This poem is about …",model:s2},
-   more:[sbFold("m","u-stuck","Stuck? Start here",`<ol class="sbtiles c3">${[["Title","What does it make you expect?"],["Speaker","Who is talking, and to whom?"],["One feeling","One word for how they feel."]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol><p class="note">Then write about the parts you do understand. That is what good readers do.</p>`),
+   more:[sbFold("m","u-stuck","Stuck? Start here",`<ol class="sbtiles c3">${[["Title","What does it make you expect?"],["Speaker","Who is talking, and to whom?"],["One feeling","One word for how they feel."]].map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol><p class="note">Then write about the parts you do understand.</p>`),
     f[0]?sbFold("u","u-first","Look at the title and the shape",`<p>${esc(f[0].ans)}</p>`):""]}};
 SBU.feel=(S0,A)=>{const f=A.first||[],s3=(f[2]||{}).ans||"",s4=(f[3]||{}).ans||"",o=sbUOthers(A.id,u=>u.first&&u.first[3]);
   return {read:`<p class="sbdo">Read it again. This time, notice how the speaker feels, and where the feeling changes. Look for ‘but’, ‘yet’, ‘now’ or ‘today’.</p>${sbFold("m","feel-poem-"+A.id,"The poem again",sbPoem(A),true)}`,
@@ -11378,9 +11462,9 @@ ACT.sbPillX=()=>{V.sbFrom=null;$("#sbpill").hidden=true};
 /* ---------- search ---------- */
 let INDEX=[];
 function buildIndex(){
-  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["book","My commonplace book"],["classroom","Classroom"],["credits","Credits"],["help","How to use"]];
+  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["book","My commonplace book"],["classroom","Classroom"],["help","How to use"]];
   pages.forEach(([v,t])=>INDEX.push({k:"Page",t,s:"",go:v}));
-  INDEX.push({k:"Page",t:"Step by step",s:"A calmer route for pupils working towards a 4, and for SEND and EAL",go:"steps"});
+  INDEX.push({k:"Page",t:"Step by step",s:"A calmer route: one job at a time, with plain English and sentence starters",go:"steps"});
   SB_PAGES.forEach(P=>INDEX.push({k:"Page",t:"Step by step · "+P.n+" "+P.h,s:P.goal,go:"steps."+P.id}));
   INDEX.push({k:"Page",t:"Step by step · teacher notes",s:"Diagnose, EAL, SEND, access arrangements, six sessions",go:"steps.teachers"});
   POEMS.forEach(p=>INDEX.push({k:"Poem",t:p.title,s:p.poet+" · "+p.idea,go:"poem."+p.id}));

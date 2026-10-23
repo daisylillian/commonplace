@@ -69,7 +69,7 @@ POEMS.push({
   ao:[
     {ao:"AO2", h:"Language", pts:[
       {h:"Mingling verbs", q:"The fountains mingle with the river", l:"1", t:"‘Mingle’ means to blend, so the lines make union look gentle and natural. But water has no choice about where it flows, so the comparison may not work for people who can choose.", d:1},
-      {h:"Absolute claims", q:"Nothing in the world is single;", l:"5", t:"‘Nothing’ sounds like a law with no exceptions. ‘Single’ also quietly shifts from ‘separate’ to ‘unattached’, so a general fact slides into a personal hint. One reading is that this is clever persuasion; another is that it is a speaker trying to win an argument.", d:2},
+      {h:"Absolute claims", q:"Nothing in the world is single;", l:"5", t:"‘Nothing’ sounds like a law with no exceptions. ‘Single’ also shifts from ‘separate’ to ‘unattached’, so a general fact slides into a personal hint. One reading is that this is clever persuasion; another is that it is a speaker trying to win an argument.", d:2},
       {h:"Touch verbs", q:"See the mountains kiss high Heaven / And the waves clasp one another;", l:"9–10", t:"‘See’ is an order to look at his proof. Personifying nature with ‘kiss’ and ‘clasp’ makes physical affection seem to be everywhere. ‘One another’ shows both sides taking part, which the speaker’s own situation lacks.", d:2},
       {h:"Moral pressure", q:"No sister-flower would be forgiven / If it disdain’d its brother:", l:"11–12", t:"‘Forgiven’ and ‘disdain’d’ turn saying no into scorn and wrongdoing. This may be playful exaggeration or it may be pressure, and the poem lets us decide. A brother and sister are not lovers, so the comparison is shaky.", d:3}
     ]},

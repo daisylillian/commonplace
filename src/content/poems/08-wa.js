@@ -134,7 +134,7 @@ POEMS.push({
      a:"Day-Lewis lets the father change how he sees the separation, from loss to natural growth.",
      k:"‘Parent’ makes the family link plain; the seed is still part of the plant’s line.",
      w:"loosened", methods:["simile","natural imagery","contrast with earlier image"], must:true,
-     rv:{a:"One reading: the seed is a hopeful picture. The ‘winged seed’ is meant to leave, and ‘loosened’ is gentle and natural.", b:"Another reading: a seed leaves a parent plant for good, so it quietly stresses that the loss is permanent, even if it is natural."}},
+     rv:{a:"One reading: the seed is a hopeful picture. The ‘winged seed’ is meant to leave, and ‘loosened’ is gentle and natural.", b:"Another reading: a seed leaves a parent plant for good, so it stresses that the loss is permanent, even if it is natural."}},
     {q:"the small, the scorching / Ordeals which fire one’s irresolute clay", l:"14–15",
      m:"Small events can be painful tests, and those tests shape a person as fire shapes clay.",
      i:"A kiln: heat that turns soft clay into something hard.",

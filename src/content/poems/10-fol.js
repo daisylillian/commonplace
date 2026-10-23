@@ -134,7 +134,7 @@ POEMS.push({
      a:"Heaney treats labour like art, with the same attention.",
      k:"The boy falls on this ‘polished sod’ in line 14.",
      w:"without", methods:["plain narrative","sibilance","negative phrasing"], must:false,
-     rv:{a:"One reading: the unbroken sod is pride in perfect craft. The father’s skill shows in the way the earth turns smoothly.", b:"Another reading: the perfect furrow is also a standard. The son may never reach it, so the line quietly measures what he cannot do."}},
+     rv:{a:"One reading: the unbroken sod is pride in perfect craft. The father’s skill shows in the way the earth turns smoothly.", b:"Another reading: the perfect furrow is also a standard. The son may never reach it, so the line measures what he cannot do."}},
     {q:"His eye / Narrowed and angled at the ground, / Mapping the furrow exactly.", l:"10–12",
      m:"The father focuses his eye on the ground and plans the exact line of the furrow.",
      i:"A man’s gaze working like a surveyor’s tool.",

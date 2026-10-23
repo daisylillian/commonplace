@@ -22,7 +22,7 @@ VIEWS.exam=()=>{
   const plan=V.xPlan==="C"?C:B, tot=plan.split.reduce((n,x)=>n+x[1],0);
   const names=V.xPlan==="C"?["x-b1","x-b2","x-b3","x-b4","x-b5"]:["x-b1","x-b2","x-b3"];
   const q3=(t,rows)=>`<div class="x-qc"><h3>${t}</h3><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`;
-  return xHead("Paper 2 · Poetry","Exam room","Two sections, three questions, one anthology of fifteen poems and one blank page. Here is the whole shape at a glance.")+
+  return xHead("Paper 2 · Poetry","Exam room","Two sections and three questions: the anthology in Section B, unseen poems in Section C. Here is the whole shape.")+
   `<section class="home-sec"><p class="kick">The three questions</p>
    <div class="x-three">
     <div class="x-qcard x-t1"><span class="x-tape" aria-hidden="true"></span><p class="mono">Section B · anthology</p><p class="x-big">${B.marks}<small> marks</small></p>
@@ -157,7 +157,7 @@ CH.xTick=t=>{U.self[t.dataset.k]=t.checked?1:0;save();rerender()};
 VIEWS.feedback=()=>{
   const row=(f,i)=>`<article class="x-fb" data-d="${f.d}"><div class="x-fbx"><p class="mono">What goes wrong ${f.d>1?lvlChip(f.d):""}</p><p>${esc(f.x)}</p></div><div class="x-fbf"><p class="mono">The fix</p><p>${esc(f.fix)}</p></div><label class="x-me"><input type="checkbox" data-ch="xTick" data-k="fb.${i}"${U.self["fb."+i]?" checked":""}><span>I have done this</span></label></article>`;
   const mine=FEEDBACK.filter((_,i)=>U.self["fb."+i]).length;
-  return xHead("What the markers keep writing","Examiners say","Sixteen slips from the same pile of scripts. Find the ones that sound like you, and fix those first.")+
+  return xHead("What the markers keep writing","Examiners say","Sixteen common slips. Find the ones you make, and fix those first.")+
   `<p class="note x-n">The Show switch at the top sets how many appear. Ticked so far: ${mine}.</p>
    <div class="x-fbs">${FEEDBACK.map(row).join("")}</div>
    <section class="home-sec" data-d="2"><p class="kick">Stretch: moves that mark you out</p>

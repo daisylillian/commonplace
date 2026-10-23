@@ -7,9 +7,9 @@ Usage: python3 tools/from-artifact.py <saved-artifact.html> <out.html>
 """
 import sys
 src = open(sys.argv[1], encoding="utf-8").read()
-start = src.find("<title>Hereafter")
+start = src.find("<title>Commonplace")
 if start < 0:
-    sys.exit("No <title>Hereafter…</title> found: is this the right file?")
+    sys.exit("No <title>Commonplace</title> found: is this the right file?")
 end = src.rfind("</body></html>")
 body = src[start:end if end > start else len(src)]
 if len(sys.argv) < 3: sys.exit("Usage: python3 tools/from-artifact.py <saved-artifact.html> <out.html>")

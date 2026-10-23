@@ -1381,20 +1381,19 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .col-knot:hover .knot .r{transform:translate(2px,2px)} .col-knot:hover .knot .b{transform:translate(-2px,-2px)}
 .col-knot.untied .knot .r{transform:translate(10px,16px)} .col-knot.untied .knot .b{transform:translate(-10px,-16px)}
 .col-knot:focus-visible{outline:2px solid var(--gilt-b);outline-offset:4px}
-.col-crest.lit .seal,.col-crest:active .seal{background-color:#4B2A7B;box-shadow:0 0 0 1px #B79CE0,0 0 0 4px var(--cloth),0 0 0 5px #8E6CC4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.col-crest:is(:hover,:focus-visible,:active) .seal{background-color:#4B2A7B;box-shadow:0 0 0 1px #B79CE0,0 0 0 4px var(--cloth),0 0 0 5px #8E6CC4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
 .col-crest .seal{transition:transform .2s,background-color .35s,box-shadow .35s}
 .col-knot svg{display:block;width:100%;height:auto}
 
 .col-crest{display:block;border-radius:50%}
 .seal{display:block;width:68px;height:68px;border-radius:50%;background:var(--label) var(--crest) center/auto 48px no-repeat;box-shadow:0 0 0 1px var(--gilt-b),0 0 0 4px var(--cloth),0 0 0 5px var(--gilt-b),0 4px 0 6px var(--shadow);transition:transform .2s}
-.col-crest:hover .seal,.col-crest:focus-visible .seal{transform:translateY(-2px) rotate(-3deg)}
 .col-name{margin-top:12px}
 .col-name .sc{display:block;font-family:var(--f-display);font-size:1.14rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .col-name .sc,.col-name .mono{transition:color .35s}
-.col-crest.lit~.col-name .sc,.col-crest:active~.col-name .sc{color:#4B2A7B}
-.col-crest.lit~.col-name .mono,.col-crest:active~.col-name .mono{color:#8E6CC4}
-:root[data-theme="dark"] .col-crest.lit~.col-name .sc,:root[data-theme="dark"] .col-crest:active~.col-name .sc{color:#C9B2EC}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .col-crest.lit~.col-name .sc,:root:not([data-theme="light"]) .col-crest:active~.col-name .sc{color:#C9B2EC}}
+.col-crest:is(:hover,:focus-visible,:active)~.col-name .sc{color:#4B2A7B}
+.col-crest:is(:hover,:focus-visible,:active)~.col-name .mono{color:#8E6CC4}
+:root[data-theme="dark"] .col-crest:is(:hover,:focus-visible,:active)~.col-name .sc{color:#C9B2EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .col-crest:is(:hover,:focus-visible,:active)~.col-name .sc{color:#C9B2EC}}
 .col-name .mono{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-top:5px}
 [data-board] .colophon,[data-board] .recall-ban{display:none!important}
 
@@ -2446,9 +2445,33 @@ details.panel[open] .pn-peek{display:none}
 .hp-keys dd{margin:0}
 .hp-keys kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--ink-3);border-bottom-width:2px;padding:1px 6px;border-radius:3px}
 .hp-sec p{margin:0 0 10px;padding-left:1.6em}.hp-sec .btn{margin:0 0 14px 1.6em}
-.tabs .nt-help{font-style:italic}
 @media (max-width:1240px){.tabs{gap:2px 10px}.ntab{font-size:.97rem}.tsep{margin-inline:0}}
 @media (max-width:1170px){.tabs{gap:2px 8px}.ntab{font-size:.9rem}}
+
+/* ---------- the masthead in Hereafter's proportions ----------
+   The crest is the bare shield at Hereafter's height, with a thin rule before the hand and the name;
+   the tabs keep to one row; the tools are Hereafter's size, How to use among them. */
+.bar-in{gap:10px 28px;padding-block:12px 10px}
+.crest{width:auto;height:42px;aspect-ratio:180/192;padding:0;border-radius:2px;background-color:transparent;background-origin:border-box;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));margin-right:-14px}
+.crest+.mark{padding-left:16px;border-left:1px solid rgba(228,194,115,.5)}
+.mk-glyph{width:38px;height:32px}
+.mark .wm{font-size:1.6rem}
+.mark small{font-size:.88rem}
+@media (min-width:1101px){.tools .tog,.tools .seg button{font-size:.7rem;letter-spacing:.07em}.tools .tog{padding:6px 9px}.tools .seg button{padding:7px 10px}}
+.tools .srch kbd{display:none}
+#t-present::before,#t-recall::before{content:"";width:9px;height:9px;flex:none;border:1.5px solid currentColor;border-radius:50%}
+#t-present[aria-pressed="true"]::before,#t-recall[aria-pressed="true"]::before{background:var(--rose);border-color:var(--rose)}
+@media (max-width:1300px){.tools .showhint{display:none}}
+@media (min-width:1101px) and (max-width:1180px){.tools .tog,.tools .seg button{letter-spacing:.04em}.tools .seg button{padding-inline:8px}.tools .tog{padding-inline:8px}#tools #lab-yr{display:none}}
+@media (max-width:1140px){#tools > [data-go="help"]{display:none}}
+@media (max-width:1100px){.mark .wm{font-size:1.45rem}}
+@media (max-width:640px){.crest{height:34px;width:auto;padding:0;margin-right:-2px}.crest+.mark{padding-left:12px}.mk-glyph{width:32px;height:27px}.mark .wm{font-size:1.3rem}}
+
+/* the content note: dark ink on its cream slip, in both themes */
+.cnote{color:var(--slip-ink);padding-right:clamp(40px,4vw,56px)}
+.cnote .mono{color:#9E2F2A}
+.cnote .btn{color:var(--slip-ink);border-color:rgba(30,26,22,.45);background:transparent}
+.cnote .btn:hover{background:rgba(30,26,22,.08)}
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
 .d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
 .d-art .sh-dr{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -8605,6 +8628,7 @@ function drawTools(){
   <button type="button" class="tog" id="t-recall" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
   <button type="button" class="tog srch" data-act="openSearch" title="Search every poem, quotation and term" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
   <span class="disp"><button type="button" class="tog" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Settings</button>${V.disp?dispPanel():""}</span>
+  <button type="button" class="tog" data-go="help" title="Every tool, explained">How to use</button>
 `;
   const mt=$("#mobtools");if(mt)mt.innerHTML=`<button type="button" class="tog s7" data-act="stepsBtn" aria-pressed="${inSteps}">${IC.stairs}Step by step</button><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" data-rc>Recall</button><button type="button" class="tog srch" data-act="openSearch" aria-label="Search">${SRCH_IC}</button>`;
 }
@@ -8615,7 +8639,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",umodels:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Videos and links"]];
-const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`)+(menu?"":`<span class="tsep" aria-hidden="true"></span><button type="button" class="ntab nt-help" data-tab="help" data-go="help" title="Every tool, explained">How to use</button>`);
+const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 function stepsGo(){if(ROUTE.v==="steps")go(V.full||"home");else go("steps"+(U.sbs.last&&SB_IDS.includes(U.sbs.last)?"."+U.sbs.last:""))}
@@ -11380,9 +11404,6 @@ function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">One seal for each of these, once you have done it.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
-
-/* ---------- the school crest turns Fisher More purple when pressed ---------- */
-document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".col-crest");if(c)c.classList.add("lit")});
 
 /* ---------- revision postcards (Play): a quotation on the front, your note on the back ---------- */
 function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));

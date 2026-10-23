@@ -294,9 +294,6 @@ function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
 
-/* ---------- the school crest turns Fisher More purple when pressed ---------- */
-document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".col-crest");if(c)c.classList.add("lit")});
-
 /* ---------- revision postcards (Play): a quotation on the front, your note on the back ---------- */
 function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
   const P=POEM(V.pcP)||POEM(S.lastPoem)||POEMS[0];const anch=P.anchors.map(a=>({p:P.id,q:a[0],l:String(a[1])}));

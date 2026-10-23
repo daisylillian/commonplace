@@ -54,7 +54,7 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - Third-pass storage, all under `U.notes`: `trail` (list of "key\ttitle\tiso" strings, newest first, max 30), `seen` (poem ids opened), `drc.<poem>.d|r|c`, `clinic.c<n>`.
 - Classroom boards are `BOARDS` ([key, label, group]); the poem picker (`V.clsP`) drives every board in `CLS_POEM`. `doNow(p)` builds a Do Now for any poem. Model answers on the board: the explosion board reveals the model notes per lens (`CLS_LENS`, `V.clsLens`); `model` shows the poem's model paragraphs (`V.clsMk`, `V.clsMg`, `V.clsMl`); `essay` shows `MODELS_B` through `xAnnotate` and shares `V.xAo` with Exam room's Model answers; the unseen board shows `u.models` (27.1) and the paired set's `model` (27.2). `play.grade` (Guess the grade, `ggView` in `almanac.js`) keeps its best score in `U.notes.play.grade`.
 - The footer has no links: `ABOUT_LINKS` (help, teachers, resources) appear in the Menu and in Settings. The copy number (x.copy) sits in My book's kicker.
-- The footer knot (`#col-knot`, a button holding `KNOT`) unties to open the history (x.seal). The crest gains `.lit` (purple) when pressed.
+- The footer knot (`#col-knot`, a button holding `KNOT`) unties to open the history (x.seal). The crest and school name turn Fisher More purple only while hovered or focused (CSS only, no class), as in Hereafter.
 - `planner` (revision planner) stores `U.notes.rp.date` and `U.notes.rp.done.<task>`; it is linked from Exam room and Test soon. Classroom has `bingo` (Method bingo, from `TERMS`). The title page drifts a seasonal item (`alDrift`), hidden under calm motion.
 - Play also has `play.card` (revision postcards; notes under `U.notes.cards.c_<poem>_<line>`) and `play.who` (Which poem are you?, `AL_WHO_Q`/`AL_WHO_A`; ‘Porphyria’s Lover’ is deliberately never a result). My book shows the seals (`alSeals`), computed from saved work, nothing new stored.
 - Wrapped views: `VIEWS.quotes` and `VIEWS.write` are wrapped in `almanac.js` to add their modes strip; `VIEWS.book` gains Your trail.
@@ -70,6 +70,11 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - Blackout's Clear the page clears at once with an Undo toast (`toastUndo(msg,act)`): the artifact frame blocks `confirm()`, so never use browser dialogs.
 - `QUOTES_ONLY=1 node tools/check.mjs` runs the quotation check alone (fast, no browser).
 - Phones (≤640px): the bar shows Show, Step by step, Search and Settings only (`07-shell.css`); `#mobtools` and the More toggle are hidden. Year, Recall and Present are in Settings (`dispPanel`), whose toggles use `.dp-tg`.
-- How to use: `HELP` and `HELP_KEYS` in `03-views.js`, a filter on `#hp-q`, `?` opens it; it is the last tab (`.nt-help`).
+- How to use: `HELP` and `HELP_KEYS` in `03-views.js`, a filter on `#hp-q`, `?` opens it; it is the last button in the tools row (`#tools > [data-go="help"]`, hidden at 1140px and below, where the Menu and Settings carry it).
 - `src/content/dyk.js`: `DYK`, one fact per poet, shown in the context panel (`.dyk`). Keep facts checkable and different from each poem's `facts`.
 - New secrets in `almanac.js` (typed: kite, orbit, vines, movie; emblem taps on cmg, lfy, fol); `AL_TYPED` lets the typed ones fire from Search + Enter.
+
+## Tenth pass (23 Oct): the masthead in Hereafter's proportions
+- Header: the bare shield crest at 42px (34px on phones) with a gilt rule before the hand and name, as in Hereafter; title 1.6rem; the tabs keep to one row. Rules at the end of `07-shell.css`.
+- Tools above 1100px use Hereafter's size (.7rem); the Show hint hides at 1300px and below, the Class label at 1180px, How to use at 1140px, so the row never wraps. Present and Recall carry Hereafter's ring, filled when on.
+- Content notes keep dark ink on their cream slip in both themes (`.cnote`), with room for the ribbon bookmark.

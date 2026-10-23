@@ -61,6 +61,9 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - ✓ Unseen model answers (`umodels`): 27.1 and 27.2 at grades 3, 5, 7 and 9, AO-tagged · ✓ a pupils' Resources page, empty, ready for videos and links (teacher printables moved to For teachers)
 - Next: Daisy adds the first videos and links to `src/content/resources.js`; a teacher read of the new `arg`, `into` and `st` writing.
 
+## Phase 1j: tenth pass (Daisy, 23 Oct) · live as Version 10
+- ✓ How to use is a toolbar button, as in Hereafter · ✓ content notes readable in dark mode · ✓ the crest and school name turn purple only on hover, then return · ✓ masthead proportions matched to Hereafter (bare shield crest and rule, one row of tabs, tools at Hereafter's size) · ✓ Present and Recall show Hereafter's ring
+
 ## Phase 2
 - Audio: Hear it for every poem with a slower, stanza-at-a-time mode.
 - A comparison builder: pick two poems, get a scaffold that grows by Show level.

@@ -569,6 +569,7 @@ VIEWS.u271=()=>{
   return `<header class="head"><p class="kick">Section C · ${EXAM.C1.marks} marks · ${EXAM.C1.aos} · ≈${EXAM.C1.mins} minutes</p><h2 class="h2">27.1</h2><p class="lede">One poem. A coherent argument about the whole poem, with 3–4 significant methods explained through what they mean here.</p></header>
    <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="u271-p" data-ch="u271P">${opts.map(x=>`<option value="${x.id}"${x.id===u.id?" selected":""}>${esc(x.title)}</option>`).join("")}</select></div></div>
    <div class="qbox"><span class="mono">27.1 · practice</span>${esc(u.q271)}</div>
+   <p class="note" style="margin-top:8px">Want to see a whole answer? <button type="button" class="hp-go" data-go="umodels">Unseen model answers: one pair at grades 3, 5, 7 and 9</button></p>
    <div class="pg" style="margin-top:18px"><div class="pcol">${poemCard(u,{cold:true,study:true})}</div>
    <div class="panels">
     <section class="panel"><div class="ph3"><h3>Your Method notes</h3></div>${[1,2,3,4,5,6].some(n=>m["s"+n])?`<dl class="facts">${METHOD.map(s=>m["s"+s.n]?`<dt>${s.n} · ${esc(s.t)}</dt><dd>${esc(m["s"+s.n])}</dd>`:"").join("")}</dl>`:`<p class="note">No notes yet. Run the Method first; your notes carry over here.</p>`}<p style="margin-top:8px"><button type="button" class="btn sm" data-act="coldPick" data-u="${u.id}">Run the Method on this poem</button></p></section>
@@ -786,12 +787,7 @@ ACT.clsT=b=>{V.clsT=+b.dataset.v;T={id:"cls",left:V.clsT*60,running:false};reren
 ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}};
 ACT.fullscreen=()=>{const el=$("#board");try{const p=el.requestFullscreen?el.requestFullscreen():null;if(p&&p.catch)p.catch(()=>toast("Full screen isn’t available here: try Board mode"))}catch(e){toast("Full screen isn’t available here: try Board mode")}};
 
-/* ---------- credits and help ---------- */
-/* The Credits page is off for now (Daisy, 22 Oct). Each poem still records its source and rights. To restore: VIEWS.credits=creditsView, and put it back in ABOUT_LINKS and the search pages. */
-const creditsView=()=>`<header class="head"><p class="kick">Sources and permissions</p><h2 class="h2">Credits</h2><p class="lede">Where every poem on these pages comes from. Anthology texts follow the AQA anthology; unseen texts follow the source named for each.</p></header>
-  <div class="scrollx" style="margin-top:18px"><table class="t"><thead><tr><th>P</th><th>Poem</th><th>Poet</th><th>Permission</th><th>Source</th></tr></thead><tbody>${POEMS.map(p=>`<tr><td class="mono">P${p.n}</td><td>${esc(p.title)}</td><td>${esc(p.poet)}</td><td>${p.rights==="pd"?"Public domain":"Used with permission"}</td><td>${esc(p.source||"")}</td></tr>`).join("")}
-  ${UNSEEN.map(u=>`<tr><td class="mono">U</td><td>${esc(u.title)}</td><td>${esc(u.poet)}</td><td>${u.rights==="pd"?"Public domain":u.rights==="pending"?"Pending":"Used with permission"}</td><td>${esc(u.source||"")}</td></tr>`).join("")}</tbody></table></div>
-  <section class="home-sec"><table class="t"><tbody>${CREDITS_EXTRA.map(([a,b])=>`<tr><th scope="row" style="width:38%">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}<tr><th scope="row">Type</th><td>EB Garamond, Newsreader, IBM Plex Mono, Caveat and Atkinson Hyperlegible, from Google Fonts. Emblems and diagrams drawn for this book.</td></tr></tbody></table></section>`;
+/* ---------- help ---------- */
 /* How to use: three quick steps, a filter, and collapsible groups (laid out like Hereafter's guide). Each item can open its page. */
 const HELP=[
  ["Getting started",[
@@ -805,6 +801,7 @@ const HELP=[
   ["Keep a line.","Tap the hand ☞ beside a line, or Keep on a quotation, and it goes into My book with room for your own note.","book"],
   ["Reading tools","sit above each poem: Plain English, Words (dotted words have meanings), Notes in the margin, Patterns (a set of words traced through the poem), Rhyme, Time and Stresses.","poems"],
   ["First reading","opens a poem you haven’t studied as a cold read: title, poet and notes hidden, so you meet it as you would an unseen poem.","cold"],
+  ["Beyond the lenses","sits under every explosion: what the line helps prove, the lines before and after it connects to, the method named, and an Into writing model. At Stretch it adds two readings and a question to argue.","poems"],
   ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
@@ -813,12 +810,14 @@ const HELP=[
   ["Organisers","give one printable page per poem, or test yourself with the quotations hidden.","ko"],
   ["I have a test soon","is fifteen minutes: a Do Now, cover and recall, one model and one next step.","soon"],
   ["The revision planner","spaces every poem out before the exam: meet it, then pull it back from memory a few days later.","planner"],
+  ["Resources","is a shelf of videos, websites, podcasts and practice, chosen by your teacher.","resources"],
   ["The timeline","puts the fifteen poets’ lives and the poems’ dates side by side, with the context that changes how a line reads.","timeline"]]],
  ["Writing and the exam",[
   ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
   ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
   ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
   ["Unseen","has practice pairs for Section C: question 27.1, then 27.2, and a timed mock.","unseen"],
+  ["Unseen models","answer one unseen pair at grades 3, 5, 7 and 9, for both 27.1 and 27.2, with the marks tagged.","umodels"],
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
  ["My book and Play",[
   ["My book","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],

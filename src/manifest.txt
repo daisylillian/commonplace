@@ -45,12 +45,14 @@ src/content/unseen/10-s10.js
 src/content/unseen/11-s11.js
 src/content/method.js
 src/content/exam.js
+src/content/models-c.js
 src/content/compare.js
 src/content/clinic.js
 src/content/dyk.js
 src/content/glossary.js
 src/content/teachers.js
-src/content/90-credits.js
+src/content/resources.js
+src/content/90-portrait.js
 src/features/savedwork-version.js
 src/core/05-adapter.js
 src/core/01-app-core.js

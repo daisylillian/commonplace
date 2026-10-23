@@ -440,7 +440,7 @@ ACT.sbPillX=()=>{V.sbFrom=null;$("#sbpill").hidden=true};
 /* ---------- search ---------- */
 let INDEX=[];
 function buildIndex(){
-  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["book","My commonplace book"],["classroom","Classroom"],["help","How to use"]];
+  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["umodels","Unseen model answers"],["book","My commonplace book"],["resources","Resources: videos and links"],["classroom","Classroom"],["help","How to use"]];
   pages.forEach(([v,t])=>INDEX.push({k:"Page",t,s:"",go:v}));
   INDEX.push({k:"Page",t:"Step by step",s:"A calmer route: one job at a time, with plain English and sentence starters",go:"steps"});
   SB_PAGES.forEach(P=>INDEX.push({k:"Page",t:"Step by step · "+P.n+" "+P.h,s:P.goal,go:"steps."+P.id}));

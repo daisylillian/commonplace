@@ -19,7 +19,7 @@ POEMS.forEach(p=>{
   p.stretch=D.q||"";p.brief=W.happens||"";
   /* the page layer */
   const moments=(p.explode||[]).map((e,i)=>({id:"m"+(i+1),q:e.q,l:String(e.l||""),ln:lineSpan(e.l),must:e.must!==false&&(e.must||i<4),heads:p.heads,methods:e.methods||[],
-    lens:{m:e.m,i:e.i,f:e.f,a:e.a,l:e.k},rv:e.rv&&e.rv.a?e.rv:null,ann:e.ann||((e.methods||[])[0]?(e.methods||[]).slice(0,2).join(" · "):""),k:e.w||""}));
+    lens:{m:e.m,i:e.i,f:e.f,a:e.a,l:e.k},rv:e.rv&&e.rv.a?e.rv:null,arg:e.arg||"",into:e.into||"",st:e.st||"",ann:e.ann||((e.methods||[])[0]?(e.methods||[]).slice(0,2).join(" · "):""),k:e.w||""}));
   const lev=d=>(ctx?ctx.pts:[]).filter(x=>(x.d||1)===d).map(x=>({t:x.h||"Context",x:x.t}));
   p.page={
     situation:{line:[W.happens,W.voice].filter(Boolean).join(" "),frame:W.frame||"The speaker is talking to … about … ."},
@@ -43,7 +43,7 @@ UNSEEN.forEach(u=>{
   if(!u.situation&&u.first){const s2=u.first.find(x=>x.s===2);u.situation=s2?s2.ans:""}
   if(!u.turn||!u.turn.label){const s3=(u.first||[]).find(x=>x.s===3);const t=u.turn||{};u.turn={line:t.line||t.l||0,label:t.label||t.w||(s3?firstSentence(s3.ans):""),stanzas:t.stanzas||[]}}
   u.q271=u.q271||u.q1||"";
-  if(!u.moments)u.moments=(u.explode||[]).map((e,i)=>({id:"m"+(i+1),q:e.q,l:String(e.l||""),ln:lineSpan(e.l),note:e.note||e.m||"",lens:{m:e.m,i:e.i,f:e.f,a:e.a,l:e.k}}));
+  if(!u.moments)u.moments=(u.explode||[]).map((e,i)=>({id:"m"+(i+1),q:e.q,l:String(e.l||""),ln:lineSpan(e.l),note:e.note||e.m||"",lens:{m:e.m,i:e.i,f:e.f,a:e.a,l:e.k},methods:e.methods||[],rv:e.rv&&e.rv.a?e.rv:null,arg:e.arg||"",into:e.into||"",st:e.st||"",k:e.w||""}));
   if(!u.models&&u.model1)u.models=u.model1.map(x=>({level:"Grade "+x.g,word:x.word||"",text:x.t}));
   if(!u.kin)u.kin=[];if(!u.kinWhy)u.kinWhy={};u.form=u.form||"";u.heads=u.heads||[];
 });

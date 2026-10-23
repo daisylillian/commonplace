@@ -72,6 +72,10 @@ POEMS.push({
   onoff:{q:"exact quote", ao2:"AO2 sentence on it", bolted:"A 'bolted-on' context sentence (the weak kind)", changes:"Context that changes the reading (the strong kind)"},
 // in each explode item add:  methods:["metaphor","enjambment"],  must:true|false   (must = one of the must-know lines)
 // in each explode item add:  rv:{a:"One reading: …", b:"Another reading: …"}   (two rival readings, 20–40 words each, labelled as readings)
+// in each explode item add (anthology and unseen, all or none per poem):
+//   arg:"It helps prove: one sentence, 15–30 words, a claim a pupil could use as a topic sentence",
+//   into:"Into writing: a 2–3 sentence model (55–90 words), quotations in ‘ ’ exact; no context in unseen poems",
+//   st:"A Stretch question to argue, 16 words at most"
 // in each ao point add:      h:"Short title"  (2–5 words)
 // in each pairs item add:    sim:"what is similar", frame:"A comparative sentence starter for this pair"
 // model paras use annotated sentences instead of t:
@@ -105,7 +109,9 @@ UNSEEN_SETS.push({id:"s01", a:"raincoat", b:"sundays", idea:"parental love and u
 - `src/content/exam.js`: `EXAM` (facts: marks, AOs, timings), `AOS`, `LADDER_B`, `LADDER_C`, `PASTQ_B` (past questions), `PASTQ_C`, `HYPO_B` (hypothetical questions), `ROUTES` (`{from:"3", to:"4", moves:[…]}` and from 4 to 5), `FEEDBACK` (examiner feedback, `{x:"what goes wrong", fix:"…", d}`), `MODELS_B` (full Section B model answers at grades 3, 5, 7 and 9, annotated with AO tags), `STRETCH`.
 - `src/content/compare.js`: `PAIRS` (strong pairs), `BY_METHOD`, `CLUSTER_STRETCH`, `COMPARE_FRAMES` (connective banks).
 - `src/content/glossary.js`: `TERMS` (`{t, g:group, d:definition, ex:"exact anthology quote", p:poemId, does, weak, strong}`).
-- `src/content/teachers.js`: `TEACH` (practical strategies, including adaptations for SEND and EAL learners and lower attainers, on the Teachers page only), `RESOURCES`.
+- `src/content/teachers.js`: `TEACH` (practical strategies, including adaptations for SEND and EAL learners and lower attainers, on the Teachers page only), `TEACH_RES` (printables and offline activities, on the Teachers page).
+- `src/content/resources.js`: `PUPIL_RES`, the pupils' Resources shelves; each item `{t, src, d, yt:"v:ID"|"l:PLAYLIST", or url, poem?, d2?, d3?}`.
+- `src/content/models-c.js`: `MODELS_C`, Section C model answers `{g, a, b, t1, t2, lift}` tagged [AO1] [AO2] [CMP].
 
 ## ART (emblems)
 Each poem has one motif, drawn in-house as an SVG one-line drawing in the scrapbook style (see `docs/ART.md`): wwtp `bell`, lp `fountain`, porph `hair`, s29 `palm`, nt `pond`, lfy `envelope`, fb `hare`, wa `seed`, er `teacups`, fol `plough`, mad `tape`, bywm `shoes`, ws `swans`, ss `chapatti`, cmg `rope`.

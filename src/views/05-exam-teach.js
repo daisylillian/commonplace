@@ -1,7 +1,7 @@
 /* ================= EXAM ROOM AND TEACHER VIEWS =================
    exam, pastq, models, routes, feedback, ko, teachers, resources.
    Work saved by these views lives under U.notes.pq.<id> (plans) and U.self (ticks), nowhere else.
-   Data: EXAM, AOS, LADDER_*, PASTQ_*, HYPO_B, GRADE_ROUTES, FEEDBACK, MODELS_B, STRETCH (exam.js), TEACH, RESOURCES (teachers.js). */
+   Data: EXAM, AOS, LADDER_*, PASTQ_*, HYPO_B, GRADE_ROUTES, FEEDBACK, MODELS_B, STRETCH (exam.js), TEACH, TEACH_RES (teachers.js), PUPIL_RES (resources.js). */
 
 V.xq=V.xq||{poem:"",theme:"",kind:"all"};
 V.xOpen=V.xOpen||{};
@@ -138,6 +138,28 @@ VIEWS.models=()=>{
    <section class="home-sec">${xLinks("models")}</section>`;
 };
 ACT.xGrade=b=>{V.xGrade=b.dataset.v;rerender()};
+
+/* ---------- Section C model answers (MODELS_C, content/models-c.js): 27.1 and 27.2 at four grades ---------- */
+VIEWS.umodels=()=>{
+  if(!MODELS_C.length)return xHead("Section C","Unseen model answers","Coming soon.");
+  const m=MODELS_C.find(x=>x.g===V.ucGrade)||MODELS_C[0],i=MODELS_C.indexOf(m),nx=MODELS_C[i+1],k=V.ucQ==="2"?"2":"1";
+  const A=UN(m.a),B=UN(m.b),set=UNSEEN_SETS.find(s=>(s.a===m.a&&s.b===m.b)||(s.a===m.b&&s.b===m.a))||{};
+  const text=k==="1"?m.t1:m.t2,a=xAnnotate(text),words=text.replace(/\[[A-Z0-9]+\]/g,"").split(/\s+/).filter(Boolean).length;
+  const tags=k==="1"?["AO1","AO2"]:["AO2","CMP"];
+  return xHead("Section C · two questions, four answers","Unseen model answers","The same unseen pair answered at grades 3, 5, 7 and 9: first 27.1 on one poem, then 27.2 comparing the two. Switch on the tags to see where each mark comes from.")+
+  `<div class="filters x-mctl">
+    <div class="frow"><span class="lab">Question</span><span class="seg" role="group" aria-label="Choose a question">${segBtns("ucQ",k,[["1","27.1 · 24 marks"],["2","27.2 · 8 marks"]])}</span></div>
+    <div class="frow"><span class="lab">Grade</span><span class="seg" role="group" aria-label="Choose a grade">${segBtns("ucGrade",m.g,MODELS_C.map(x=>[x.g,"Grade "+x.g]))}</span></div>
+    <div class="frow"><span class="lab">Highlight</span><span class="row">${tags.map(t=>`<button type="button" class="tog x-tg" data-t="${t}" data-act="xAo" data-k="${t}" aria-pressed="${!!V.xAo[t]}">${X_AO_NAME[t]}${a.counts[t]?` <b>${a.counts[t]}</b>`:""}</button>`).join("")}</span></div>
+   </div>
+   <div class="qbox"><span class="mono">${k==="1"?"27.1 · AO1 12 · AO2 12":"27.2 · AO2 only"}</span>${esc(k==="1"?(A.q271||""):(set.q272||""))}</div>
+   <div class="row" style="margin-top:10px">${A?`<button type="button" class="btn sm" data-act="u271Pick" data-u="${A.id}">Read ‘${esc(A.title)}’</button>`:""}${k==="2"&&B?`<button type="button" class="btn sm" data-go="u272">Read both on 27.2</button>`:""}</div>
+   <article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${esc(A?A.title:"")}${k==="2"&&B?" + "+esc(B.title):""}</span></div>${a.html}</article>
+   <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="ucGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside>
+   <p class="note x-n">Teacher-written models, not AQA exemplars. Grade labels describe the quality of writing, not a guaranteed mark. Section C rewards AO1 and AO2 only: no context. Tags: [AO1] interpretation and evidence · [AO2] language, form and structure · [CMP] comparison.</p>`;
+};
+ACT.ucGrade=b=>{V.ucGrade=b.dataset.v;rerender()};
+ACT.ucQ=b=>{V.ucQ=b.dataset.v;rerender()};
 ACT.xAo=b=>{V.xAo[b.dataset.k]=!V.xAo[b.dataset.k];rerender()};
 
 /* ---------- grade routes: a climbing ladder ---------- */
@@ -206,13 +228,31 @@ VIEWS.teachers=()=>{
   `<div class="x-jump" role="navigation" aria-label="Jump to a section">${TEACH.map(t=>`<button type="button" class="chip" data-act="xJump" data-k="${t.k}">${esc(t.h.split(":")[0])}</button>`).join("")}</div>
    <div class="x-tgrid">${TEACH.map((t,n)=>`<details class="x-tc" id="x-t-${t.k}"${n<2?" open":""}><summary><span class="x-tn">${n+1}</span><span><b>${esc(t.h)}</b><small>${esc(t.note||"")}</small></span></summary>
      <ul>${t.items.map(it=>`<li><b>${esc(it.t)}</b> ${esc(it.how)}</li>`).join("")}</ul></details>`).join("")}</div>
-   <section class="home-sec"><p class="kick">On this site</p><div class="row"><button type="button" class="btn sm" data-go="classroom">Classroom</button><button type="button" class="btn sm" data-go="ko">Print an organiser</button><button type="button" class="btn sm" data-go="pastq">Past questions</button><button type="button" class="btn sm" data-go="resources">Resources</button></div></section>`;
+   ${TEACH_RES.map((g,n)=>`<section class="home-sec"><details class="x-tc x-tres"><summary><span class="x-tn">${["✂","☞","§","✳"][n]||"·"}</span><span><b>${esc(g.h)}</b><small>${esc(g.note||g.items.length+" ideas")}</small></span></summary>
+    <div class="x-rcs">${g.items.map((it,i)=>`<article class="x-rc" style="--r:${((i+n)%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>${g.h.indexOf("AQA")===0?`<button type="button" class="btn sm" data-act="copy" data-t="${esc(it.t)}">Copy name</button>`:""}</article>`).join("")}</div></details></section>`).join("")}
+   <section class="home-sec"><p class="kick">On this site</p><div class="row"><button type="button" class="btn sm" data-go="classroom">Classroom</button><button type="button" class="btn sm" data-go="ko">Print an organiser</button><button type="button" class="btn sm" data-go="pastq">Past questions</button><button type="button" class="btn sm" data-go="resources">Pupils’ resources</button></div></section>`;
 };
 ACT.xJump=(b,ev)=>{ev.preventDefault();const d=document.getElementById("x-t-"+b.dataset.k);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})}};
 
-/* ---------- resources ---------- */
+/* ---------- resources: the pupils' shelf (PUPIL_RES, content/resources.js), laid out like Hereafter's ---------- */
+const resURL=it=>it.url||(it.yt?(it.yt.indexOf("l:")===0?"https://www.youtube.com/playlist?list="+it.yt.slice(2):"https://www.youtube.com/watch?v="+it.yt.slice(2)):"");
+const RES_ART={watch:'<rect x="14" y="20" width="92" height="56" rx="6"/><path d="M52 36l22 12-22 12z"/><path d="M40 84h40"/>',
+  read:'<path d="M60 28c-12-8-30-9-44-5v52c14-4 32-3 44 5 12-8 30-9 44-5V23c-14-4-32-3-44 5zM60 28v52"/>',
+  listen:'<path d="M22 64V54a38 38 0 0 1 76 0v10"/><rect x="16" y="60" width="16" height="24" rx="5"/><rect x="88" y="60" width="16" height="24" rx="5"/>',
+  practise:'<path d="M30 16h50l14 14v58H30z"/><path d="M80 16v14h14"/><path d="M42 50l8 8 16-18M42 74h36"/>'};
+const resArt=k=>`<svg class="rs-art" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><g filter="url(#cp-crayon)">${RES_ART[k]||""}</g></svg>`;
+function resItem(sh,it){const href=resURL(it),p=it.poem&&POEM(it.poem),lv=it.d3?' data-d="3"':it.d2?' data-d="2"':"";
+  const tag=`${p?`<span class="chip">${esc(p.title)}</span>`:""}${it.d3?lvlChip(3):it.d2?lvlChip(2):""}`;
+  if(sh.id==="watch"&&it.yt)return `<article class="rs-v"${lv}><a class="rs-screen" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(it.t)} on YouTube (opens in a new tab)"><span class="rs-pb" aria-hidden="true"></span><span class="mono">${it.yt.indexOf("l:")===0?"Playlist":"Video"} · YouTube ↗</span></a><div class="rs-vi"><p class="mono">${esc(it.src||"")}</p><h4>${esc(it.t)}</h4><p>${esc(it.d||"")}</p><div class="row">${tag}</div></div></article>`;
+  return `<li${lv}><a class="rs-row" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span><span class="mono">${esc(it.src||"")}</span><b>${esc(it.t)}</b><span class="rs-d">${esc(it.d||"")}</span></span><span class="rs-go" aria-hidden="true">↗</span></a><span class="row">${tag}</span></li>`}
 VIEWS.resources=()=>{
-  return xHead("Things to print, cut up and try","Resources","Offline ideas and where to find the official pages. Nothing here needs a login.")+
-  RESOURCES.map((g,n)=>`<section class="home-sec"><p class="kick">${esc(g.h)}</p>${g.note?`<p class="note">${esc(g.note)}</p>`:""}
-    <div class="x-rcs">${g.items.map((it,i)=>`<article class="x-rc" style="--r:${((i+n)%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>${g.h.indexOf("AQA")===0?`<button type="button" class="btn sm" data-act="copy" data-t="${esc(it.t)}">Copy name</button>`:""}</article>`).join("")}</div></section>`).join("");
+  const all=PUPIL_RES.reduce((n,s)=>n+s.items.length,0);
+  return `<header class="head rs-head"><div><p class="kick">Beyond the book</p><h2 class="h2">Resources</h2><p class="lede">Videos, websites, podcasts and places to practise, chosen by your teacher. You don’t need all of it: start with one.</p></div>
+    <dl class="rs-stats">${PUPIL_RES.map(s=>`<div><dt>${s.items.length}</dt><dd>${esc(s.lab)}</dd></div>`).join("")}</dl></header>
+   ${all?"":`<p class="empty rs-empty"><b>The shelves are being stocked</b>Your teacher is choosing the best videos and links for these poems. Until then, every poem in this book has its own page, and Play has a shelf of games.</p>`}
+   <nav class="rs-nav" aria-label="Shelves">${PUPIL_RES.map(s=>`<button type="button" class="chip" data-act="rsJump" data-k="${s.id}">${esc(s.lab)} <b>${s.items.length}</b></button>`).join("")}</nav>
+   ${PUPIL_RES.map((s,n)=>`<section class="home-sec rs-sec" id="rs-${s.id}"><details class="rs-shelf"${s.items.length||n===0?" open":""}><summary>${resArt(s.id)}<span><span class="kick">${esc(s.lab)}</span><b>${esc(s.h)}</b><small>${s.items.length?`${s.items.length} ${s.items.length===1?"resource":"resources"}`:"Coming soon"}</small></span></summary>
+     <div class="rs-body"><p class="note">${esc(s.d)}</p>${s.items.length?(s.id==="watch"&&s.items.some(it=>it.yt)?`<div class="rs-vids">${s.items.map(it=>resItem(s,it)).join("")}</div>`:`<ol class="rs-rows">${s.items.map(it=>resItem(s,it)).join("")}</ol>`):`<p class="rs-soon">Nothing on this shelf yet. Your teacher will add ${esc(s.soon)} here.</p>`}</div></details></section>`).join("")}
+   <p class="note rs-fine">Links open in a new tab. Outside sites are not part of Commonplace: tell your teacher if one has moved.</p>`;
 };
+ACT.rsJump=(b,ev)=>{if(ev)ev.preventDefault();const s=document.getElementById("rs-"+b.dataset.k);if(!s)return;const d=$("details",s);if(d)d.open=true;s.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})};

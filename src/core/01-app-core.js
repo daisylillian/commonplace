@@ -88,8 +88,8 @@ function speak(text){
 }
 let toastT=0;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},2200)}
-/* undo for the one removal pupils regret: a kept line (memory only, the last one) */
-function toastUndo(msg){const t=$("#toast");t.innerHTML=esc(msg)+' <button type="button" class="t-undo" data-act="undoKeep">Undo</button>';t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;V.undoKeep=null},6000)}
+/* undo for the removals pupils regret: a kept line, a cleared blackout page (memory only, the last one) */
+function toastUndo(msg,act){act=act||"undoKeep";const t=$("#toast");t.innerHTML=esc(msg)+` <button type="button" class="t-undo" data-act="${act}">Undo</button>`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;V.undoKeep=null;V.undoBo=null},6000)}
 function copyText(txt){try{navigator.clipboard.writeText(txt).then(()=>toast("Copied"),()=>toast("Select the text and copy it"))}catch(e){toast("Select the text and copy it")}}
 
 /* ---------- timers (one at a time) ---------- */
@@ -177,8 +177,8 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["unseen","Unseen","Section C: the practice poems in pairs"],["cold","Read cold","Meet a poem with nothing but the words"]],
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My book","The lines and words you have kept"],["play","Play","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
-const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
-const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Printables and links"]];
+const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",umodels:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
+const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Videos and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`)+(menu?"":`<span class="tsep" aria-hidden="true"></span><button type="button" class="ntab nt-help" data-tab="help" data-go="help" title="Every tool, explained">How to use</button>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
@@ -215,10 +215,10 @@ function dispPanel(){
 
 /* ---------- routes ---------- */
 const VIEWS={},AFTER={};
-const SECTION={exam:"exam",pastq:"exam",models:"exam",routes:"exam",feedback:"exam",ko:"anth",teachers:"",resources:"",play:"anth",home:"",poems:"anth",poem:"anth",pairs:"anth",themes:"anth",quotes:"anth",recall:"anth",write:"anth",ao:"anth",unseen:"uns",cold:"uns",u271:"uns",u272:"uns",toolkit:"uns",hedging:"uns",pitfalls:"uns",mock:"uns",method:"meth",steps:"step",book:"book",classroom:"cls",credits:"",help:""};
+const SECTION={exam:"exam",pastq:"exam",models:"exam",routes:"exam",feedback:"exam",ko:"anth",teachers:"",resources:"",play:"anth",home:"",poems:"anth",poem:"anth",pairs:"anth",themes:"anth",quotes:"anth",recall:"anth",write:"anth",ao:"anth",unseen:"uns",cold:"uns",u271:"uns",u272:"uns",toolkit:"uns",hedging:"uns",pitfalls:"uns",mock:"uns",umodels:"uns",method:"meth",steps:"step",book:"book",classroom:"cls",help:""};
 const SUB={
  exam:[["exam","Exam room"],["pastq","Past questions"],["models","Model answers"],["routes","Grade routes"],["feedback","Examiners say"]],
- uns:[["unseen","The bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"]]
+ uns:[["unseen","The bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
 };
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
 let LASTKEY="",ROUTE={v:"home",a:"",b:""};
@@ -320,9 +320,17 @@ const keepBtn=(p,q,l)=>`<button type="button" class="btn sm" data-act="keep" dat
 function ptState(id){if(!V.pt[id])V.pt[id]={gloss:S.show===1,words:true,rhyme:false,tense:false,stress:false,focus:false,ann:false,pat:false};return V.pt[id]}
 ACT.pt=b=>{const st=ptState(b.dataset.p);st[b.dataset.k]=!st[b.dataset.k];if(b.dataset.k==="focus")V.focus[b.dataset.p]=0;rerender()};
 ACT.focusStep=b=>{const id=b.dataset.p;V.focus[id]=Math.max(0,(V.focus[id]||0)+(+b.dataset.d));rerender()};
-ACT.word=b=>{const k=b.dataset.w;const pc=b.closest(".pcard");const pid=(b.closest(".poem")||{}).id.replace("poem-","");const t=textOf(ANY(pid));const g=(t&&t.glossary||{})[k];if(!g)return;
-  $$(".vw[aria-pressed]",pc).forEach(x=>x.removeAttribute("aria-pressed"));b.setAttribute("aria-pressed","true");
-  const d=$("#def-"+pid);if(d)d.innerHTML=`<b>${esc(b.textContent)}</b> — ${esc(g[0])} <button type="button" class="btn sm" style="margin-left:6px" data-act="addWord" data-w="${esc(b.textContent)}" data-m="${esc(g[0])}">Add to my words</button>`};
+/* a dotted word opens its meaning on a slip just under its own line (a long poem's defbar can be off screen on a phone);
+   the defbar repeats it for screen readers. Tap the word again, or another word, to move or close the slip. */
+ACT.word=b=>{const k=b.dataset.w;const pc=b.closest(".pcard")||document;const pe=b.closest(".poem");if(!pe)return;const pid=pe.id.replace("poem-","");const t=textOf(ANY(pid));const g=(t&&t.glossary||{})[k];if(!g)return;
+  const was=b.getAttribute("aria-pressed")==="true";
+  $$(".vw[aria-pressed]",pc).forEach(x=>{x.removeAttribute("aria-pressed");x.setAttribute("aria-expanded","false")});$$(".wpop",pc).forEach(x=>x.remove());
+  const d=$("#def-"+pid);
+  if(was){if(d)d.innerHTML=`<span class="note">Tap a dotted word for its meaning.</span>`;return}
+  b.setAttribute("aria-pressed","true");b.setAttribute("aria-expanded","true");
+  const w=esc(b.textContent),m=esc(g[0]),add=`<button type="button" class="btn sm" data-act="addWord" data-w="${w}" data-m="${m}">Add to my words</button>`;
+  const ln=b.closest(".ln");if(ln)ln.insertAdjacentHTML("beforeend",`<span class="wpop" role="note"><b>${w}</b> ${m} ${add}</span>`);
+  if(d)d.innerHTML=`<b>${w}</b> — ${m}${ln?"":` <span style="margin-left:6px">${add}</span>`}`};
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m,h:""});save();toast("Added to your word list")}else toast("Already in your word list")};
 ACT.showLines=b=>{const id=b.dataset.p;V.hit[id]=b.dataset.ln.split(",").map(Number);const st=ptState(id);st.focus=false;rerender();const el=document.getElementById(`L-${id}-${V.hit[id][0]}`);if(el)el.scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})};
 

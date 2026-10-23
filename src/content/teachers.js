@@ -72,7 +72,7 @@ const TEACH = [
  ]}
 ];
 
-const RESOURCES = [
+const TEACH_RES = [
  {h:"Printable ideas", items:[
   {t:"Poem card", d:"One A5 card per poem: speaker, situation, idea, beginning–turn–ending, three quotations, two partners. Pupils fill the blank version from memory, then check."},
   {t:"Quotation strips", d:"Cut a poem’s key quotations into strips. Pupils sort them by theme and by beginning, turn and ending."},
@@ -99,6 +99,7 @@ const RESOURCES = [
  ]},
  {h:"Using this site", items:[
   {t:"Teachers page", d:"Use these strategies alongside the poem pages. The Do Now, Method and Compare pages are the most useful for starters."},
+  {t:"Pupils’ resources", d:"The Resources page (in the Menu and in Settings) is the pupils’ shelf of videos, websites, podcasts and practice."},
   {t:"Unseen practice", d:"The unseen set pairs can be used as timed practice: first reading, 24-mark plan, then the 8-mark comparison."}
  ]}
 ];

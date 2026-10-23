@@ -55,6 +55,12 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - ✓ Phone bar and Settings laid out like Hereafter's (Show, Step by step, Search, Settings; Year, Recall and Present moved into Settings; toggles two to a row) · ✓ How to use rebuilt with collapsible groups and a filter, on the navbar, `?` opens it · ✓ Did you know? facts in each poem's context (`DYK`)
 - Next: Did you know? for ‘Letters from Yorkshire’ and ‘Climbing My Grandfather’ once a fact is checked.
 
+## Phase 1i: ninth pass (Daisy, 23 Oct) · live as Version 9
+- ✓ Fix: blackout's Clear the page works (the frame blocked its confirm box; now Undo) · ✓ dotted words easy to tap on a phone, meaning under the line · ✓ Credits removed completely
+- ✓ Explosions go beyond the Method, as Hereafter's do: It helps prove, Earlier and Later, Name the method, a partner poem, Into writing, and at Stretch two readings, a zoom word and a question to argue (193 explosions)
+- ✓ Unseen model answers (`umodels`): 27.1 and 27.2 at grades 3, 5, 7 and 9, AO-tagged · ✓ a pupils' Resources page, empty, ready for videos and links (teacher printables moved to For teachers)
+- Next: Daisy adds the first videos and links to `src/content/resources.js`; a teacher read of the new `arg`, `into` and `st` writing.
+
 ## Phase 2
 - Audio: Hear it for every poem with a slower, stanza-at-a-time mode.
 - A comparison builder: pick two poems, get a scaffold that grows by Show level.

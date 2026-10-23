@@ -78,7 +78,10 @@ function dBlackoutView(pid){
 function dBoSet(){const leaf=$("#d-bo");return leaf?{leaf,pid:leaf.dataset.p,set:new Set($$(".d-w[aria-pressed=true]",leaf).map(b=>+b.dataset.i))}:null}
 ACT.dBo=b=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));const s=dBoSet();dBoPut(s.pid,s.set);if($("#d-found").innerHTML)ACT.dBoRead()};
 ACT.dBoAll=()=>{const s=dBoSet();$$(".d-w",s.leaf).forEach(b=>b.setAttribute("aria-pressed","true"));dBoPut(s.pid,dBoSet().set);$("#d-found").innerHTML=""};
-ACT.dBoClear=()=>{const s=dBoSet();if(s.set.size&&!confirm("Clear every marker stroke on this poem?"))return;$$(".d-w",s.leaf).forEach(b=>b.setAttribute("aria-pressed","false"));dBoPut(s.pid,new Set());$("#d-found").innerHTML=""};
+/* no confirm(): the artifact frame blocks browser dialogs, so the page clears at once and the toast offers Undo */
+ACT.dBoClear=()=>{const s=dBoSet();if(!s.set.size){toast("The page is already clear");return}V.undoBo={pid:s.pid,set:s.set};
+  $$(".d-w",s.leaf).forEach(b=>b.setAttribute("aria-pressed","false"));dBoPut(s.pid,new Set());$("#d-found").innerHTML="";toastUndo("Page cleared","undoBo")};
+ACT.undoBo=()=>{const u=V.undoBo;if(!u)return;V.undoBo=null;dBoPut(u.pid,u.set);$("#toast").hidden=true;toast("Marker strokes put back");if(ROUTE.v==="play")rerender()};
 ACT.dBoRead=()=>{const s=dBoSet();const p=POEM(s.pid);const st=dBoFound(p,s.set);const all=s.set.size===0;
   $("#d-found").innerHTML=all?`<p class="note">Nothing blacked out yet: this is still all ${esc(p.poet)}’s poem.</p>`:!st.length?`<p class="note">Every word is blacked out. Tap a few to rescue them.</p>`:
   `<div class="d-found-slip"><p class="mono">Found in ‘${esc(p.title)}’</p>${st.map(x=>`<p>${x.map(esc).join("<br>")}</p>`).join("")}<p class="d-hand d-sign">— you, and ${esc(p.poet)}</p></div>`};

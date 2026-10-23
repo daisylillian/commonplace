@@ -11,4 +11,5 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 9 | 23 Oct 2026 | Blackout's Clear the page fixed (with Undo); dotted words easy to tap on a phone, meaning under the line; Credits removed; Beyond the lenses on every explosion (It helps prove, Earlier and Later, the method named, a partner poem, Into writing, and at Stretch two readings and a question to argue); unseen model answers for 27.1 and 27.2 at grades 3, 5, 7 and 9; an empty pupils' Resources page. Same build as Version 9 on the test link. | [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 8 | 23 Oct 2026 | First live version, replacing the hand-written prototype (kept as `live-copy.html`): the fifteen poems, unseen pairs, the Method, Write, Exam room, Classroom boards with model answers, Play games, the flyleaf secrets, How to use and Settings. Same build as Version 8 on the test link. | [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |

@@ -300,8 +300,8 @@ const UNITS={};
 function unitsOf(pid){
   if(UNITS[pid])return UNITS[pid];
   const p=ANY(pid);let list=[];
-  if(POEM(pid))list=p.page.moments.map(m=>({id:m.id,q:m.q,l:m.l,ln:m.ln,lens:m.lens,ann:m.ann,must:m.must,k:m.k})).concat(pid==="wwtp"?WWTP_LINES.map(x=>Object.assign({},x)):[]);
-  else if(UN(pid))list=(p.moments||[]).filter(m=>m.ln).map(m=>({id:m.id,q:m.q,l:m.l,ln:m.ln,lens:m.lens,ann:m.ann,note:m.note}));
+  if(POEM(pid))list=p.page.moments.map(m=>({id:m.id,q:m.q,l:m.l,ln:m.ln,lens:m.lens,ann:m.ann,must:m.must,k:m.k,methods:m.methods,rv:m.rv,arg:m.arg,into:m.into,st:m.st})).concat(pid==="wwtp"?WWTP_LINES.map(x=>Object.assign({},x)):[]);
+  else if(UN(pid))list=(p.moments||[]).filter(m=>m.ln).map(m=>({id:m.id,q:m.q,l:m.l,ln:m.ln,lens:m.lens,ann:m.ann,note:m.note,methods:m.methods,rv:m.rv,arg:m.arg,into:m.into,st:m.st,k:m.k}));
   else if(p&&ANCH_X[pid])list=p.anchors.map((a,i)=>{const x=ANCH_X[pid][i]||{};return {id:"a"+i,q:a[0],l:a[1],ln:[],lens:{m:x.m,i:x.i,f:x.f,a:x.a,l:x.l},ann:x.ann,k:x.k,anchor:true}});
   list.forEach(u=>{u.span=spanOf(u.ln)});
   if(list.length&&list[0].span.length)list.sort((a,b)=>a.span[0]-b.span[0]);
@@ -329,13 +329,16 @@ function recallGaps(p,opt){const g={};if(!S.recall||opt.cold||UN(p.id))return g;
   const L=allLines(p);unitsOf(p.id).forEach(u=>{if(!u.k)return;const n=u.span.find(n=>new RegExp("(^|[^A-Za-z’'])"+escRe(u.k)+"($|[^A-Za-z’'])","i").test(L[n-1]||""));if(n&&!g[n])g[n]=u.k});return g}
 
 /* ---------- poem text ---------- */
+/* a gloss key matches its word whatever the case (‘Coty’, ‘Connie’) */
+const glKey=(gl,k)=>gl[k]?k:(Object.keys(gl).find(x=>x.toLowerCase().replace(/'/g,"’")===k)||"");
 function wordsHTML(line,gl,on,pset,gapW){
   let gapped=false;
   return line.split(/([A-Za-z’'\-]+)/).map(tok=>{
     if(!tok||!/^[A-Za-z’'\-]+$/.test(tok))return esc(tok);
     const k=tok.toLowerCase().replace(/'/g,"’");
     if(gapW&&!gapped&&k===gapW.toLowerCase()){gapped=true;return gapBtn(tok)}
-    let h=on&&gl[k]?`<button type="button" class="vw" data-act="word" data-w="${esc(k)}">${esc(tok)}</button>`:esc(tok);
+    const gk=on?glKey(gl,k):"";
+    let h=gk?`<button type="button" class="vw" data-act="word" data-w="${esc(gk)}" aria-expanded="false">${esc(tok)}</button>`:esc(tok);
     if(pset&&pset.has(k))h=`<mark class="ptw">${h}</mark>`;
     return h}).join("");
 }
@@ -465,7 +468,7 @@ function openUnit(pid,id){
   const hide=coldish&&(V.hideTitle||!!V.cold[pid]);
   const lab=u.l?((/[–,-]/.test(u.l)?"Lines ":"Line ")+u.l):"";
   openExplode({key:pid+"."+u.id,q:u.q,lines:lab,where:hide?"Unseen poem":"‘"+p.title+"’ · "+p.poet,lens:u.lens,p:pid,para:u.para||"",note:u.note,unseen:un||coldish,
-    nav:{pid,i,n:seq.length,prev:seq[i-1]?seq[i-1].id:"",next:seq[i+1]?seq[i+1].id:""},ln:u.span});
+    nav:{pid,i,n:seq.length,prev:seq[i-1]?seq[i-1].id:"",next:seq[i+1]?seq[i+1].id:""},ln:u.span,u});
 }
 function openExplode(o){
   const lvl=exLevel(),key=o.key,d=$("#dlg");
@@ -488,12 +491,41 @@ function openExplode(o){
      <p class="note">Use the lenses that help; never force all five. Then let them dissolve into an argument.${N&&N.n>1?" Arrow keys move through the poem.":""}</p>
      ${o.note?`<details class="more"><summary>One reader’s note</summary><p>${esc(o.note)}</p></details>`:""}
      ${o.para?`<details class="more" data-d="2"><summary>From explosion to paragraph</summary><p>${esc(o.para)}</p></details>`:""}
-   </div>`;
+   </div>${exBeyond(o)}`;
   if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}
   d.scrollTop=0;
   requestAnimationFrame(drawThreads);
   try{if(exRO)exRO.disconnect();exRO=new ResizeObserver(()=>drawThreads());exRO.observe($("#dlg .explode"))}catch(e){}
 }
+/* ---------- beyond the lenses: what the quotation is FOR (as Hereafter's explosions go past the method) ----------
+   It helps prove (arg) · the lines it sets up or pays off (read from the Link lens) · the method named ·
+   Into writing (into) · at Stretch, two rival readings (rv), one word to zoom on (k) and a question to argue (st). */
+function exChain(pid,u){
+  const t=(u.lens&&u.lens.l)||"",seen=new Set(),out=[];
+  for(const m of t.matchAll(/\((?:l{1,2}\.\s*|lines?\s*)?(\d+)(?:\s*[–-]\s*\d+)?\)|\blines?\s+(\d+)/g)){const n=+(m[1]||m[2]);const v=unitFor(pid,n);
+    if(v&&v.id!==u.id&&!seen.has(v.id)&&!(u.span||[]).includes(n)){seen.add(v.id);out.push(v)}}
+  const at=(u.span||[])[0]||0;return {before:out.filter(v=>v.span[0]<at),after:out.filter(v=>v.span[0]>at)}}
+const aoTag=k=>`<span class="lvl">${k}</span>`;
+const exTerm=m=>{const k=String(m).toLowerCase();return TERMS.find(t=>t.t.toLowerCase()===k)||TERMS.find(t=>k.indexOf(t.t.toLowerCase())===0&&t.t.length>3)};
+function exBeyond(o){
+  const u=o.u;if(!u||!(u.arg||u.into||u.rv||u.st||(u.methods||[]).length))return "";
+  const pid=o.p,un=!!UN(pid),P=POEM(pid),C=exChain(pid,u);
+  const lk=v=>`<button type="button" class="xb-lk" data-act="exStep" data-p="${pid}" data-u="${v.id}"><span class="mono">${v.l?((/[–,-]/.test(v.l)?"Lines ":"Line ")+esc(v.l)):""}</span>‘${esc(v.q.replace(/ \/ /g," / ").slice(0,70))}${v.q.length>70?"…":""}’</button>`;
+  const chain=C.before.length||C.after.length?`<div class="xb-chain">${C.before.length?`<div><p class="mono">Earlier · it is set up</p>${C.before.map(lk).join("")}</div>`:""}<div class="xb-here"><p class="mono">Here${o.lines?" · "+esc(o.lines):""}</p><p>‘${esc(u.q.replace(/ \/ /g," / ").slice(0,80))}${u.q.length>80?"…":""}’</p></div>${C.after.length?`<div><p class="mono">Later · it pays off</p>${C.after.map(lk).join("")}</div>`:""}</div>`:"";
+  const terms=(u.methods||[]).map(m=>({m,t:exTerm(m)}));
+  const named=terms.length?`<div class="xb-box" data-d="2"><p class="lab">Name the method ${aoTag("AO2")}</p><ul class="xb-terms">${terms.map(({m,t})=>`<li><b>${esc(m)}</b>${t?` ${esc(t.d)}`:""}</li>`).join("")}</ul><p class="note">Name it only to explain what it does here.</p></div>`:"";
+  const pr=!un&&P&&P.page.pairs[0],PB=pr&&POEM(pr.id);
+  const pair=PB?`<div class="xb-box" data-d="2"><p class="lab">Set it beside a partner</p><p><button type="button" class="xb-poem" data-go="poem.${PB.id}">${emb(PB.id,"sm")}‘${esc(PB.title)}’</button> ${esc(pr.sim)}</p>${pr.frame?`<p class="frame">${esc(pr.frame)}</p>`:""}</div>`:"";
+  const st=(u.rv||u.st)?`<details class="xb-st" data-d="3"${S.show===3?" open":""}><summary><span class="lvl">Stretch</span> Two readings, and a question to argue</summary>
+    ${u.rv?`<div class="xb-rv"><div><p class="mono">Reading A</p><p>${esc(u.rv.a)}</p></div><div><p class="mono">Reading B</p><p>${esc(u.rv.b)}</p></div></div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:""}
+    ${u.k?`<p class="xb-zoom"><span class="mono">Zoom</span> Write one sentence on the single word ‘${esc(u.k)}’. What would the line lose without it?</p>`:""}
+    ${u.st?`<p class="xb-q"><span class="mono">Argue it</span>${esc(u.st)}</p>`:""}</details>`:"";
+  return `<section class="xb" aria-label="Beyond the lenses"><p class="kick">Beyond the lenses · use it</p>
+    ${u.arg?`<div class="xb-box xb-arg"><p class="lab">It helps prove ${aoTag("AO1")}</p><p class="xb-claim">${esc(u.arg)}</p></div>`:""}
+    ${chain}${named}${pair}
+    ${u.into?`<div class="xb-box"><button type="button" class="xb-rev" data-act="showModel" data-lab="Into writing: compare with a model" aria-expanded="false"><span class="mono">Into writing</span>Turn your notes into two or three sentences first. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model, not the answer</p><p>${esc(u.into)}</p></div></div>`:""}
+    ${st}
+    <p class="note">Never leave a quotation alone: say what it proves, then connect it to a moment before or after${un?"":", or to its partner poem"}.</p></section>`}
 function drawThreads(){
   const ex=$("#dlg .explode");if(!ex)return;const sv=$(".threads",ex);if(!sv)return;
   const cols=getComputedStyle(ex).gridTemplateColumns.split(" ").filter(Boolean).length;

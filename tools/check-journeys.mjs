@@ -1,0 +1,172 @@
+// Journey checks: real clicks through the routes a pupil takes. Run: npm run check:journeys (builds dist/commonplace.html first).
+// JOURNEY=name runs one journey; JOURNEY_SHARD=i/n runs every nth journey (CI splits them across three runners).
+// Needs Playwright + Chromium (PLAYWRIGHT_BROWSERS_PATH, or CHROMIUM=/path/to/chrome).
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+let pw; try { pw = require("playwright"); } catch { pw = require("/opt/npm-tools/node_modules/playwright"); }
+const html = readFileSync(new URL("../dist/commonplace.html", import.meta.url), "utf8");
+const dir = mkdtempSync(join(tmpdir(), "commonplace-jy-"));
+const FILE = join(dir, "test.html");
+writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
+const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+let failures = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { failures++; console.log("  ✗ " + m); } };
+const until = async (page, fn, arg) => { try { await page.waitForFunction(fn, arg, { timeout: 3000 }); return true; } catch { return false; } };
+const store = (page, k) => page.evaluate(k => localStorage.getItem(k), k);
+
+async function fresh(width = 1280, ctx0) {
+  const ctx = ctx0 || await browser.newContext({ viewport: { width, height: 900 } });
+  const page = await ctx.newPage(); const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => { if (m.type() === "error" && !/fonts|net::|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await page.route("**/fonts.g*.com/**", r => r.abort());
+  await page.goto("file://" + FILE); await page.waitForTimeout(300);
+  return { ctx, page, errors };
+}
+
+const JOURNEYS = {
+  async "title page to a poem and an explosion"() {
+    const { ctx, page, errors } = await fresh();
+    await page.click('.door[data-go="poems"]');
+    ok(await until(page, () => location.hash === "#poems"), "the Love and Relationships door opens the poems");
+    await page.click('[data-go="poem.fol"]');
+    ok(await until(page, () => location.hash === "#poem.fol"), "a poem card opens Follower");
+    const cold = await page.$('[data-act="markStudied"]'); if (cold) await cold.click();
+    await page.click('.mom [data-act="explode"]');
+    ok(await until(page, () => document.querySelector("#dlg").open), "✳ Explode opens the five lenses");
+    ok(await page.$$eval("#dlg .lens", l => l.length) === 5, "five lenses show");
+    await page.click('#dlg [data-act="allLens"]');
+    ok(await page.$$eval("#dlg .lens .lmodel", m => m.every(x => !x.hidden)), "all five model notes open");
+    await page.keyboard.press("Escape");
+    ok(await until(page, () => !document.querySelector("#dlg").open), "Escape closes it");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "keep a line and find it in the book"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "poem.wwtp"; }); await page.waitForTimeout(200);
+    const q = await page.getAttribute('.mom [data-act="keep"]', "data-q");
+    await page.click('.mom [data-act="keep"]');
+    ok(await page.getAttribute('.mom [data-act="keep"]', "aria-pressed") === "true", "☞ Keep presses");
+    await page.waitForTimeout(400);
+    ok((await store(page, "cp-u-saved") || "").includes(q.split(" / ")[0]), "the kept line is saved under cp-u-saved");
+    await page.evaluate(() => { location.hash = "book"; }); await page.waitForTimeout(200);
+    ok((await page.textContent("#main")).includes(q.split(" / ")[0]), "the book shows the kept line");
+    await page.evaluate(() => { location.hash = "poem.wwtp"; }); await page.waitForTimeout(200);
+    await page.click('.mom [data-act="keep"][aria-pressed="true"]');
+    ok(await until(page, () => !document.querySelector("#toast").hidden && !!document.querySelector('#toast [data-act="undoKeep"]')), "removing a line offers Undo");
+    await page.click('#toast [data-act="undoKeep"]'); await page.waitForTimeout(400);
+    ok((await store(page, "cp-u-saved") || "").includes(q.split(" / ")[0]), "Undo puts the line back");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "notes survive a reload"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "poem.mad"; }); await page.waitForTimeout(200);
+    const cold = await page.$('[data-act="markStudied"]'); if (cold) await cold.click();
+    const ta = page.locator("#main textarea").first();
+    await ta.fill("A tape measure is a metaphor for growing up.");
+    await page.waitForTimeout(600);
+    await page.reload(); await page.waitForTimeout(300);
+    ok((await page.locator("#main textarea").first().inputValue()).includes("tape measure"), "the note is still there after a reload");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "Show and Recall change the page"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "poem.nt"; }); await page.waitForTimeout(200);
+    const vis = () => page.$$eval('#main [data-d="3"]', l => l.filter(x => x.offsetParent).length);
+    ok(await vis() === 0, "Must know hides the Stretch layer");
+    await page.click('#tools [data-act="setShow"][data-v="3"]');
+    ok(await until(page, () => [...document.querySelectorAll('#main [data-d="3"]')].some(x => x.offsetParent)), "+ Stretch shows it");
+    await page.click("#t-recall");
+    ok(await until(page, () => !!document.querySelector("#main .recall-ban")), "Recall puts up its banner");
+    ok(JSON.parse(await store(page, "cp-set")).recall === true, "Recall is remembered");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "secrets and content notes"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "poem.porph"; }); await page.waitForTimeout(200);
+    ok(!!(await page.$("#main .cnote")), "Porphyria’s Lover has a content note");
+    await page.click('[data-act="cnFold"]');
+    ok(!(await page.$("#main .cnote")), "the note folds away");
+    await page.evaluate(() => { const d = document.getElementById("pn-facts")?.closest("details"); if (d) d.open = true; });
+    const seal = await page.$('[data-act="secret"]');
+    ok(!!seal, "the poem has a sealed secret");
+    if (seal) { await seal.click(); await page.waitForTimeout(400);
+      ok(await page.$eval(".secret-x", e => !e.hidden), "the seal opens");
+      ok((await store(page, "cp-u-eggs") || "").includes("s.porph"), "the find is saved"); }
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "weigh the evidence, the timeline and a secret"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "quotes.weigh"; }); await page.waitForTimeout(200);
+    await page.click(".al-opt");
+    ok(await until(page, () => !!document.querySelector(".al-why")), "a pick in Weigh the evidence explains itself");
+    await page.click('[data-act="wgNext"]');
+    ok((await page.textContent(".al-c-k")).includes("Claim 2"), "Next claim moves on");
+    await page.evaluate(() => { location.hash = "timeline"; }); await page.waitForTimeout(300);
+    ok(await page.$$eval(".tl-row", r => r.length) === 15, "the timeline has fifteen poems");
+    for (const k of ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]) await page.keyboard.press(k);
+    ok(await until(page, () => (localStorage.getItem("cp-u-eggs") || "").includes("x.volta")), "the Konami code finds the volta");
+    await page.evaluate(() => { location.hash = "book"; }); await page.waitForTimeout(300);
+    ok((await page.textContent(".al-trail")).includes("The timeline"), "Your trail remembers the timeline");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "model answers on the board, and guess the grade"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "classroom"; }); await page.waitForTimeout(200);
+    await page.click('[data-act="clsB"][data-v="explode"]');
+    await page.click('[data-act="clsLensAll"]');
+    ok(await page.$$eval(".cls-notes > div", d => d.length) === 5, "the explosion board shows all five model notes");
+    await page.click('[data-act="clsB"][data-v="model"]');
+    await page.click('[data-act="clsMl"]');
+    ok(!!(await page.$(".cls-model.ann .tag")), "model paragraphs label each sentence");
+    await page.click('[data-act="clsB"][data-v="essay"]');
+    ok(!!(await page.$(".cls-essay .x-s")), "the model essays board shows a full answer");
+    await page.evaluate(() => { location.hash = "play.grade"; }); await page.waitForTimeout(200);
+    await page.click(".gg-opts .al-opt");
+    ok(await until(page, () => !!document.querySelector(".al-why")), "a guess reveals the grade");
+    await page.click('[data-act="ggNext"]');
+    ok((await page.textContent(".al-c-k")).includes("Paragraph 2"), "Next paragraph moves on");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "unseen on a phone"() {
+    const { ctx, page, errors } = await fresh(390);
+    await page.evaluate(() => { location.hash = "unseen"; }); await page.waitForTimeout(200);
+    ok((await page.textContent("#main")).includes("Those Winter Sundays"), "the unseen bank lists the sets");
+    await page.evaluate(() => { location.hash = "cold"; }); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Read cold fits a phone");
+    await page.evaluate(() => { location.hash = "u272"; }); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "27.2 fits a phone");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "a Play game plays through"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);
+    for (let i = 0; i < 8; i++) {
+      await page.click('.d-opt[data-act="shMmPick"]');
+      await page.click('[data-act="shMmNext"]');
+    }
+    ok(await page.$$eval(".d-win .d-st", s => s.length) === 8, "a result with eight star slots appears");
+    ok(/of 8/.test(await page.textContent("#main")), "the score shows");
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+};
+
+let names = Object.keys(JOURNEYS);
+if (process.env.JOURNEY) names = names.filter(n => n.includes(process.env.JOURNEY));
+if (process.env.JOURNEY_SHARD) { const [i, n] = process.env.JOURNEY_SHARD.split("/").map(Number); names = names.filter((_, k) => k % n === i - 1); }
+for (const n of names) { console.log(n); try { await JOURNEYS[n](); } catch (e) { failures++; console.log("  ✗ threw: " + e.message.split("\n")[0]); } }
+await browser.close();
+console.log(failures ? `\n${failures} failure${failures === 1 ? "" : "s"}` : `\n${names.length} journeys passed`);
+process.exit(failures ? 1 : 0);

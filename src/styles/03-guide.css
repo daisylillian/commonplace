@@ -1,0 +1,60 @@
+/* =====================================================================
+   COMMONPLACE · SECOND EDITION (October 2026): all fifteen poems in full
+   ✳ explodes a line; ☞ keeps it. The tone line, AO tabs, sealed secrets.
+   ===================================================================== */
+.ast{display:inline-block;color:var(--rose);font-weight:700;line-height:1;transform-origin:50% 55%}
+.btn .ast{color:inherit}
+.btn:hover .ast,.exa:hover .ast{animation:astspin .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes astspin{from{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.35)}to{transform:rotate(180deg) scale(1)}}
+.aotag{display:inline-block;font-family:var(--f-mono);font-size:.56rem;letter-spacing:.08em;font-weight:600;padding:1px 5px;border-radius:2px;background:var(--navy-fill);color:var(--on-navy);vertical-align:1px;margin-right:6px}
+.wholefacts dd b{font-family:var(--f-display);font-size:1.12rem;font-weight:600;color:var(--navy)}
+.wk2{border-left:3px solid var(--rose);margin-top:6px}
+.wk3{border-left:3px solid var(--cornflower);margin-top:6px}
+
+/* the tone line */
+.toneline{margin:0 0 12px;padding:10px 12px 6px;background:var(--leaf);border:1px solid var(--rule);position:relative}
+.toneline::before{content:"";position:absolute;top:-9px;right:28px;width:70px;height:17px;background:var(--tape-a);transform:rotate(4deg)}
+.toneline svg{display:block;width:100%;height:auto}
+.tl-k{font-family:var(--f-hand);font-size:15px;fill:var(--ink-3)}
+.tl-mid{stroke:var(--rule);stroke-dasharray:2 5}
+.tl-sep{stroke:var(--rule-2)}
+.tl-turn{stroke:var(--rose);stroke-width:1.5;stroke-dasharray:4 4}
+.tl-tt{font-family:var(--f-hand);font-size:15px;fill:var(--rose)}
+.tl-path{fill:none;stroke:var(--pc);stroke-width:3.2;stroke-linecap:round;filter:url(#cp-crayon);stroke-dasharray:1;stroke-dashoffset:1;animation:tldraw 1.4s .1s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes tldraw{to{stroke-dashoffset:0}}
+.tl-pt circle{fill:var(--leaf);stroke:var(--pc);stroke-width:2.2;opacity:0;animation:tlpop .3s calc(.3s + var(--i)*.18s) ease forwards}
+.tl-pt text{font-family:var(--f-hand);font-size:17px;fill:var(--ink);opacity:0;animation:tlpop .3s calc(.4s + var(--i)*.18s) ease forwards}
+@keyframes tlpop{to{opacity:1}}
+[data-calm] .tl-path,.toneline .tl-path{}
+@media (prefers-reduced-motion:reduce){.tl-path{stroke-dashoffset:0}.tl-pt circle,.tl-pt text{opacity:1}}
+[data-calm] .tl-path{stroke-dashoffset:0}[data-calm] .tl-pt circle,[data-calm] .tl-pt text{opacity:1}
+
+/* AO tabs */
+.aotabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.aotab{display:inline-flex;align-items:center;padding:6px 10px;border:1.5px solid var(--rule);border-radius:2px;font-family:var(--f-display);font-size:1.02rem;background:var(--leaf)}
+.aotab:hover{border-color:var(--ink)}
+.aotab[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.aotab[aria-pressed="true"] .aotag{background:var(--mark);color:var(--mark-ink)}
+.aolab{margin-bottom:10px}
+.aopts{display:grid;gap:0}
+.aopt{padding:12px 0;border-top:1px solid var(--rule-2);display:grid;gap:6px}
+.aopt:first-child{border-top:0;padding-top:0}
+.aopt h4{font-family:var(--f-display);font-size:1.18rem;font-weight:600}
+.aopt blockquote{margin:0;font-family:var(--f-display);font-size:1.22rem;line-height:1.25;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+
+/* Did you know? and the sealed secret */
+.facts-l{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.facts-l li{position:relative;padding:8px 12px 8px 30px;background:var(--slip);color:var(--slip-ink);font-size:.98rem;box-shadow:2px 2px 0 var(--shadow);transform:rotate(-.4deg)}
+.facts-l li:nth-child(even){transform:rotate(.5deg)}
+.facts-l li::before{content:"☞";position:absolute;left:9px;top:7px;color:var(--rose)}
+.secret{margin-top:14px;border:1.5px dashed var(--rose);padding:12px 14px;background:var(--leaf)}
+.seal-b{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-hand);font-size:1.3rem;color:var(--rose)}
+.wax{width:34px;height:34px;border-radius:50%;background:var(--rose);color:var(--leaf);display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18);transition:transform .4s}
+.seal-b:hover .wax{transform:rotate(-20deg) scale(1.08)}
+.secret.open .wax{transform:rotate(200deg) scale(.85);opacity:.7}
+.secret-x{margin-top:8px;font-style:italic;animation:rise .4s ease both}
+/* content notes */
+.cnote{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--rose);background:var(--slip);font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.cnote .mono{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.cnote .btn{margin-left:auto}
+[data-framed] [data-act="xPrint"],[data-framed] [data-act="dPrint"]{display:none!important}

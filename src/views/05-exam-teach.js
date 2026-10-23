@@ -1,0 +1,218 @@
+/* ================= EXAM ROOM AND TEACHER VIEWS =================
+   exam, pastq, models, routes, feedback, ko, teachers, resources.
+   Work saved by these views lives under U.notes.pq.<id> (plans) and U.self (ticks), nowhere else.
+   Data: EXAM, AOS, LADDER_*, PASTQ_*, HYPO_B, GRADE_ROUTES, FEEDBACK, MODELS_B, STRETCH (exam.js), TEACH, RESOURCES (teachers.js). */
+
+V.xq=V.xq||{poem:"",theme:"",kind:"all"};
+V.xOpen=V.xOpen||{};
+V.xPlan=V.xPlan||"B";
+V.xGrade=V.xGrade||"5";
+V.xAo=V.xAo||{AO1:true,AO2:true,AO3:true,CMP:false};
+V.xTest=V.xTest||"off";
+
+const xHead=(kick,title,lede)=>`<header class="head"><p class="kick">${kick}</p><h2 class="h2">${title}</h2><p class="lede">${lede}</p></header>`;
+const X_EXAM_LINKS=[["exam","Exam room","Marks, timings, the three questions"],["pastq","Past questions","Real and practice questions, with a plan scaffold"],["models","Model answers","One question, four grades"],["routes","Grade routes","Concrete moves, one grade at a time"],["feedback","Examiners say","What goes wrong and the fix"],["ko","Organisers","One page per poem"]];
+const xLinks=cur=>`<nav class="x-links" aria-label="More in the exam room">${X_EXAM_LINKS.filter(l=>l[0]!==cur).map(l=>`<button type="button" class="x-link" data-go="${l[0]}"><b>${l[1]}</b><span>${l[2]}</span></button>`).join("")}</nav>`;
+const xTape=(txt,tilt)=>`<span class="x-slip" style="--r:${tilt||-2}deg">${txt}</span>`;
+const xPoemName=id=>{const p=POEM(id);return p?p.title:id};
+
+/* ---------- exam room at a glance ---------- */
+VIEWS.exam=()=>{
+  const B=EXAM.B,C1=EXAM.C1,C2=EXAM.C2,C=EXAM.C;
+  const plan=V.xPlan==="C"?C:B, tot=plan.split.reduce((n,x)=>n+x[1],0);
+  const names=V.xPlan==="C"?["x-b1","x-b2","x-b3","x-b4","x-b5"]:["x-b1","x-b2","x-b3"];
+  const q3=(t,rows)=>`<div class="x-qc"><h3>${t}</h3><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`;
+  return xHead("Paper 2 · Poetry","Exam room","Two sections and three questions: the anthology in Section B, unseen poems in Section C. Here is the whole shape.")+
+  `<section class="home-sec"><p class="kick">The three questions</p>
+   <div class="x-three">
+    <div class="x-qcard x-t1"><span class="x-tape" aria-hidden="true"></span><p class="mono">Section B · anthology</p><p class="x-big">${B.marks}<small> marks</small></p>
+      <p class="x-stem">${esc(B.stem)}</p><dl><dt>Poems</dt><dd>One named, one you choose</dd><dt>Marks</dt><dd>${esc(B.aos)}</dd><dt>Suggested time</dt><dd>${B.mins} minutes</dd></dl>
+      <p class="note">Comparison is part of the task. AO3 (context) is worth 6.</p></div>
+    <div class="x-qcard x-t2"><span class="x-tape" aria-hidden="true"></span><p class="mono">Section C · ${esc(C1.name)} · unseen</p><p class="x-big">${C1.marks}<small> marks</small></p>
+      <p class="x-stem">${esc(C1.stem)}</p><dl><dt>Poems</dt><dd>One unseen poem</dd><dt>Marks</dt><dd>${esc(C1.aos)}</dd><dt>Suggested time</dt><dd>${C1.mins} minutes</dd></dl>
+      <p class="note">No context marks. Read it, then argue about how it is made.</p></div>
+    <div class="x-qcard x-t3"><span class="x-tape" aria-hidden="true"></span><p class="mono">Section C · ${esc(C2.name)} · unseen</p><p class="x-big">${C2.marks}<small> marks</small></p>
+      <p class="x-stem">${esc(C2.stem)}</p><dl><dt>Poems</dt><dd>The first unseen poem and a second</dd><dt>Marks</dt><dd>${esc(C2.aos)}</dd><dt>Suggested time</dt><dd>${C2.mins} minutes</dd></dl>
+      <p class="note">Methods only: how the poets write, not what they say.</p></div>
+   </div>
+   <p class="note">${esc(EXAM.numbering)} The timings are a department suggestion, not an AQA rule.</p></section>
+
+   <section class="home-sec"><p class="kick">Minutes planner</p>
+    <div class="x-plan"><div class="row"><span class="seg" role="group" aria-label="Which section">${segBtns("xPlan",V.xPlan,[["B","Section B · "+B.mins+" min"],["C","Section C · "+C.mins+" min"]])}</span></div>
+     <div class="x-bar" role="img" aria-label="${plan.split.map(s=>s[0]+" "+s[1]+" minutes").join(", ")}">${plan.split.map((s,i)=>`<span class="${names[i]}" style="flex:${s[1]}"><b>${s[1]}</b></span>`).join("")}</div>
+     <ol class="x-split">${plan.split.map((s,i)=>`<li class="${names[i]}"><b>${esc(s[0])}</b><span>${s[1]} min</span></li>`).join("")}</ol>
+     <p class="note">${tot} minutes in all. Short on time? Shorten the writing, never the plan.</p>
+     ${clockHTML("x-exam-"+V.xPlan,tot,"Practise it: one timer for the whole section",true)}</div></section>
+
+   <section class="home-sec"><p class="kick">How the three differ</p>
+    <div class="scrollx"><table class="t x-tab"><thead><tr><th></th><th>Section B</th><th>${esc(C1.name)}</th><th>${esc(C2.name)}</th></tr></thead><tbody>
+     <tr><th scope="row">Poems</th><td>Anthology: 2, compared</td><td>Unseen: 1</td><td>Unseen: 2, compared</td></tr>
+     <tr><th scope="row">Marks</th><td>${B.marks}</td><td>${C1.marks}</td><td>${C2.marks}</td></tr>
+     <tr><th scope="row">AOs</th><td>${esc(B.aos)}</td><td>${esc(C1.aos)}</td><td>${esc(C2.aos)}</td></tr>
+     <tr><th scope="row">Time</th><td>${B.mins} min</td><td>${C1.mins} min</td><td>${C2.mins} min</td></tr>
+     <tr><th scope="row">Quotations</th><td>From memory</td><td>Poem is in front of you</td><td>Both poems in front of you</td></tr>
+     <tr><th scope="row">The win</th><td>An argument that runs through both poems</td><td>A reading that follows the poem</td><td>Methods set side by side</td></tr>
+    </tbody></table></div></section>
+
+   <section class="home-sec"><p class="kick">What each objective asks</p>
+    <div class="grid3">${AOS.map(a=>`<div class="box x-ao"><p class="mono">${esc(a.k)} · ${esc(a.h)}</p><p class="note">${esc(a.w)}</p><p>${esc(a.x)}</p></div>`).join("")}</div></section>
+
+   <section class="home-sec"><p class="kick">Where next</p>${xLinks("exam")}</section>`;
+};
+ACT.xPlan=b=>{V.xPlan=b.dataset.v;rerender()};
+
+/* ---------- past and practice questions ---------- */
+function xBItems(){
+  const past=PASTQ_B.map(q=>({id:"b"+q.y+"-"+q.poem,kind:"past",tag:q.series,q:q.q,poem:q.poem,partners:((POEM(q.poem)||{}).pairs||[]).map(x=>x.w)}));
+  const hyp=HYPO_B.map(q=>({id:q.id,kind:"hyp",tag:"Practice "+q.id,q:q.q,poem:q.poem,partners:q.partners||[]}));
+  return {past,hyp};
+}
+VIEWS.pastq=()=>{
+  const f=V.xq,{past,hyp}=xBItems();
+  const fits=it=>(!f.poem||it.poem===f.poem)&&(!f.theme||((POEM(it.poem)||{}).heads||[]).includes(f.theme));
+  const showC=!f.poem&&!f.theme&&(f.kind==="all"||f.kind==="c");
+  const P=(f.kind==="all"||f.kind==="past")?past.filter(fits):[],H=(f.kind==="all"||f.kind==="hyp")?hyp.filter(fits):[];
+  const item=it=>{const p=POEM(it.poem),open=V.xOpen[it.id];
+    return `<article class="x-pq" style="--pc:${esc(p.colour||"var(--navy)")}"><div class="x-pqh">${emb(it.poem,"x-emb")}<div><p class="mono">${esc(it.tag)} · ${esc(p.title)} ${hds(p.heads)}</p><p class="x-qt">${esc(it.q)}</p></div></div>
+     <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${it.id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button><button type="button" class="btn sm" data-go="poem.${it.poem}">Open ${esc(p.title)}</button></div>
+     ${open?xScaffold(it):""}</article>`};
+  const cq=PASTQ_C.map((q,i)=>{const id="c"+q.y+"-"+i,open=V.xOpen[id];
+    return `<article class="x-pq x-c"><div class="x-pqh"><div><p class="mono">${esc(q.series)} · 24 + 8 marks</p><p class="x-qt">${esc(q.q)}</p><p class="note">Poems: ${q.poems.map(esc).join(" and ")}. 8-mark focus: ${esc(q.focus2)}.</p></div></div>
+     <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button></div>
+     ${open?`<div class="x-scaf"><p class="mono">Plan for 27.1</p><div class="grid2">${[["read","What happens, and who is speaking?"],["claim","My one-sentence answer to the question"],["pts","Three points, each with a short quotation and a method"]].map(r=>`<label>${esc(r[1])}${ta("notes.pq."+id+"."+r[0],"",3,r[1])}</label>`).join("")}</div></div>`:""}</article>`}).join("");
+  return xHead("Section B and C","Past questions","The shape of the question stays the same; only the poem and the focus change. Plan one a week and your first move gets quicker.")+
+  `<div class="filters">
+    <div class="frow"><span class="lab">Show</span><span class="seg" role="group" aria-label="Kind of question">${segBtns("xKind",f.kind,[["all","All"],["past","Past, Section B"],["hyp","Practice"],["c","Past, Section C"]])}</span></div>
+    <div class="frow"><span class="lab">Poem</span><select class="inp" id="x-poem" data-ch="xPoem" aria-label="Filter by poem"><option value="">Any poem</option>${POEMS.map(p=>`<option value="${p.id}"${p.id===f.poem?" selected":""}>P${p.n} ${esc(p.title)}</option>`).join("")}</select></div>
+    <div class="frow"><span class="lab">Theme</span><span class="row">${[["","Any"]].concat(HEADS.map(h=>[h.k,h.name])).map(([k,l])=>`<button type="button" class="chip" data-act="xTheme" data-v="${k}" aria-pressed="${f.theme===k}">${esc(l)}</button>`).join("")}</span></div>
+   </div>
+   <p class="note x-n">${esc(PASTQ_NOTE)}</p>
+   ${P.length?`<section class="home-sec"><p class="kick">Past papers · Section B</p><div class="x-pqs">${P.map(item).join("")}</div></section>`:""}
+   ${H.length?`<section class="home-sec"><p class="kick">Practice questions · Section B</p><p class="note">${esc(HYPO_NOTE)}</p><div class="x-pqs">${H.map(item).join("")}</div></section>`:""}
+   ${showC?`<section class="home-sec"><p class="kick">Past papers · Section C</p><p class="note">${esc(PASTQ_C_NOTE)}</p><div class="x-pqs">${cq}</div></section>`:""}
+   ${(!P.length&&!H.length&&!showC)?`<div class="empty"><b>Nothing here</b>No question matches that poem and theme together. Try “Any” for one of them.</div>`:""}`;
+};
+function xScaffold(it){
+  const nm=xPoemName(it.poem),pk=getPath("notes.pq."+it.id+".pw")||"";
+  const rows=[["focus","The focus, in my own words","What is this question really asking about?"],["a","Poem 1: ‘"+nm+"’","Two short quotations and what each does"],["b","Poem 2: my partner","Two short quotations and what each does"],["claim","My one-sentence answer","Both poems present … but …"]];
+  const ps=it.partners.map(id=>({id,sim:((POEM(it.poem).pairs||[]).find(x=>x.w===id)||{}).sim||"",p:POEM(id)})).filter(x=>x.p);
+  return `<div class="x-scaf"><p class="mono">Pick a partner</p>
+   <div class="x-partners">${ps.map(x=>`<button type="button" class="x-pt" data-act="xPartner" data-id="${it.id}" data-v="${x.id}" aria-pressed="${pk===x.id}">${emb(x.id,"x-emb")}<span><b>${esc(x.p.title)}</b>${x.sim?`<small>${esc(x.sim)}</small>`:""}</span></button>`).join("")||`<p class="note">Use the Pairs page to choose.</p>`}</div>
+   <p class="note">Test it: can you explain the focus in both poems, with two references each? If not, swap.${pk?` Chosen: <b>${esc(xPoemName(pk))}</b>.`:""}</p>
+   <div class="grid2">${rows.map(r=>`<label>${esc(r[1])}${ta("notes.pq."+it.id+"."+r[0],r[2],3,r[1])}</label>`).join("")}</div></div>`;
+}
+ACT.xKind=b=>{V.xq.kind=b.dataset.v;rerender()};
+CH.xPoem=t=>{V.xq.poem=t.value;rerender()};
+ACT.xTheme=b=>{V.xq.theme=b.dataset.v;rerender()};
+ACT.xPlanQ=b=>{V.xOpen[b.dataset.id]=!V.xOpen[b.dataset.id];rerender()};
+ACT.xPartner=b=>{const p="notes.pq."+b.dataset.id+".pw";setPath(p,getPath(p)===b.dataset.v?"":b.dataset.v);save();rerender()};
+
+/* ---------- model answers ---------- */
+const X_AO_NAME={AO1:"AO1 · interpretation",AO2:"AO2 · methods",AO3:"AO3 · context",CMP:"Comparison"};
+function xAnnotate(text){
+  const counts={AO1:0,AO2:0,AO3:0,CMP:0};
+  /* walk paragraph by paragraph so tags never straddle a break */
+  return {html:text.split(/\n\s*\n/).map(par=>{
+    const ps=par.split(/((?:\s?\[(?:AO[123]|CMP)\])+)/);let h="";
+    for(let i=0;i<ps.length;i+=2){
+      const s=ps[i],tg=(ps[i+1]||"").match(/AO[123]|CMP/g)||[];
+      tg.forEach(t=>counts[t]++);
+      if(!s.trim()&&!tg.length)continue;
+      const on=tg.filter(t=>V.xAo[t]);
+      h+=`<span class="x-s${on.length?" on":""}"${on.length?` data-t="${on[0]}"`:""}>${esc(s)}</span>${tg.map(t=>`<sup class="x-tag${V.xAo[t]?" on":""}" data-t="${t}">${t==="CMP"?"cmp":t.toLowerCase()}</sup>`).join("")}`;
+    }
+    return `<p>${h}</p>`}).join(""),counts};
+}
+VIEWS.models=()=>{
+  const gs=MODELS_B.map(m=>m.g),m=MODELS_B.find(x=>x.g===V.xGrade)||MODELS_B[0],i=MODELS_B.indexOf(m),nx=MODELS_B[i+1];
+  const a=xAnnotate(m.text),words=m.text.replace(/\[[A-Z0-9]+\]/g,"").split(/\s+/).filter(Boolean).length;
+  return xHead("Section B · one question, four answers","Model answers","The same question answered at grades 3, 5, 7 and 9. Switch on the tags to see where each mark comes from.")+
+  `<div class="qbox"><span class="mono">The question · ${esc(m.q.match(/\(([^)]+)\)$/)?m.q.match(/\(([^)]+)\)$/)[1]:"")}</span>${esc(m.q.replace(/\s*\([^)]*\)$/,""))}</div>
+   <div class="filters x-mctl">
+    <div class="frow"><span class="lab">Grade</span><span class="seg" role="group" aria-label="Choose a grade">${segBtns("xGrade",m.g,gs.map(g=>[g,"Grade "+g]))}</span></div>
+    <div class="frow"><span class="lab">Highlight</span><span class="row">${["AO1","AO2","AO3","CMP"].map(t=>`<button type="button" class="tog x-tg" data-t="${t}" data-act="xAo" data-k="${t}" aria-pressed="${!!V.xAo[t]}">${X_AO_NAME[t]}${a.counts[t]?` <b>${a.counts[t]}</b>`:""}</button>`).join("")}</span></div>
+   </div>
+   <article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${emb(m.poem,"x-emb sm")} ${esc(xPoemName(m.poem))} + ${esc(xPoemName(m.w))}</span></div>${a.html}</article>
+   <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="xGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside>
+   <p class="note x-n">${esc(MODELS_NOTE)}</p>
+   <section class="home-sec">${xLinks("models")}</section>`;
+};
+ACT.xGrade=b=>{V.xGrade=b.dataset.v;rerender()};
+ACT.xAo=b=>{V.xAo[b.dataset.k]=!V.xAo[b.dataset.k];rerender()};
+
+/* ---------- grade routes: a climbing ladder ---------- */
+const xTickKey=(r,i)=>"gr."+r.from+"-"+r.to+"."+i;
+VIEWS.routes=()=>{
+  const rs=GRADE_ROUTES,steps=rs.map((r,n)=>{
+    const done=r.moves.filter((_,i)=>U.self[xTickKey(r,i)]).length;
+    return `<section class="x-rung" style="--n:${n}" ${n===2?'data-d="3"':n===1?'data-d="2"':""}><div class="x-rh"><span class="x-gr"><b>${esc(r.from)}</b><i aria-hidden="true">→</i><b>${esc(r.to)}</b></span><div><h3>${esc(r.title)}</h3><p class="mono">${done} of ${r.moves.length} moves tried</p></div></div>
+     <ol class="x-moves">${r.moves.map((mv,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-k="${xTickKey(r,i)}"${U.self[xTickKey(r,i)]?" checked":""}><span>${esc(mv)}</span></label></li>`).join("")}</ol>
+     <div class="grid2 x-ba"><div class="x-bef"><p class="mono">Before</p><p>${esc(r.before)}</p></div><div class="x-aft"><p class="mono">After</p><p>${esc(r.after)}</p></div></div></section>`}).join("");
+  return xHead("Section B","Grade routes","You do not jump a grade; you climb it one move at a time. Tick a move when you have used it in your own writing.")+
+  `<div class="x-ladder">${steps}</div><p class="note x-n">${esc(LADDER_NOTE)}</p><section class="home-sec">${xLinks("routes")}</section>`;
+};
+CH.xTick=t=>{U.self[t.dataset.k]=t.checked?1:0;save();rerender()};
+
+/* ---------- examiners say ---------- */
+VIEWS.feedback=()=>{
+  const row=(f,i)=>`<article class="x-fb" data-d="${f.d}"><div class="x-fbx"><p class="mono">What goes wrong ${f.d>1?lvlChip(f.d):""}</p><p>${esc(f.x)}</p></div><div class="x-fbf"><p class="mono">The fix</p><p>${esc(f.fix)}</p></div><label class="x-me"><input type="checkbox" data-ch="xTick" data-k="fb.${i}"${U.self["fb."+i]?" checked":""}><span>I have done this</span></label></article>`;
+  const mine=FEEDBACK.filter((_,i)=>U.self["fb."+i]).length;
+  return xHead("What the markers keep writing","Examiners say","Sixteen common slips. Find the ones you make, and fix those first.")+
+  `<p class="note x-n">The Show switch at the top sets how many appear. Ticked so far: ${mine}.</p>
+   <div class="x-fbs">${FEEDBACK.map(row).join("")}</div>
+   <section class="home-sec" data-d="2"><p class="kick">Stretch: moves that mark you out</p>
+    <div class="x-str">${STRETCH.map((s,i)=>`<div class="x-st" style="--r:${(i%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h4>${esc(s.t)}</h4><p>${esc(s.how)}</p></div>`).join("")}</div></section>
+   <section class="home-sec">${xLinks("feedback")}</section>`;
+};
+
+/* ---------- knowledge organisers ---------- */
+function xGap(q){let n=0;return q.split(" ").map(w=>{const c=w.replace(/[^A-Za-z’']/g,"");if(c.length>3){n++;if(n%2===0)return w.replace(/[A-Za-z’']+/,m=>"_".repeat(Math.min(m.length,9)))}return w}).join(" ")}
+const xHide=(html,label)=>V.xTest==="off"?html:`<span class="x-t"><button type="button" class="x-cv" data-act="xRev" aria-label="Tap to check">${label}</button><button type="button" class="x-cx" data-act="xRev" hidden>${html}</button></span>`;
+VIEWS.ko=(a)=>{
+  const p=POEM(a);
+  const picker=`<div class="x-kopick" role="group" aria-label="Choose a poem">${POEMS.map(q=>`<button type="button" class="x-kp" data-go="ko.${q.id}" aria-pressed="${q.id===a}" style="--pc:${esc(q.colour||"var(--navy)")}">${emb(q.id,"x-emb")}<b>${esc(q.title)}</b><small>P${q.n} · ${esc(q.poet.split(" ").pop())}</small></button>`).join("")}</div>`;
+  if(!p)return xHead("One page per poem","Knowledge organisers","Pick a poem. You get one page you can print on a single sheet of A4, or test yourself on with the quotations hidden.")+picker+`<div class="empty"><b>Choose a poem</b>Its organiser will appear here.</div>`;
+  S.lastPoem=p.id;
+  const i=POEMS.indexOf(p),prev=POEMS[(i+14)%15],next=POEMS[(i+1)%15];
+  const hide=V.xTest;
+  const terms=(typeof TERMS!=="undefined"?TERMS.filter(t=>t.p===p.id):[]).slice(0,5);
+  const methods=[...new Set((p.explode||[]).flatMap(e=>e.methods||[]))].slice(0,5);
+  const ctx=(p.ao.find(s=>s.ao==="AO3")||{pts:[]}).pts.filter(x=>(x.d||1)===1).slice(0,2);
+  const anchors=p.anchors.map(([q,l])=>`<li>${xHide(cover("“"+esc(q)+"”"),hide==="w"?esc(xGap(q)):"“…”")} <span class="mono">l.${esc(l)}</span></li>`).join("");
+  const cv=(t,label)=>hide==="all"?xHide(t,label||"…"):t;
+  return `<div class="x-kobar"><span class="seg" role="group" aria-label="Read or test">${segBtns("xTest",V.xTest,[["off","Read"],["q","Test: quotes"],["w","Test: gaps"],["all","Test: all"]])}</span><div class="row"><button type="button" class="btn sm" data-go="ko.${prev.id}">← ${esc(prev.title)}</button><button type="button" class="btn sm" data-go="ko.${next.id}">${esc(next.title)} →</button><button type="button" class="btn sm pri" data-act="xPrint">Print this page</button></div></div>
+  <details class="x-picker"${p?"":" open"}><summary>All fifteen organisers</summary>${picker}</details>
+  <article class="x-ko" id="x-ko" style="--pc:${esc(p.colour||"var(--navy)")}" aria-label="Knowledge organiser: ${esc(p.title)}">
+   <header class="x-koh"><div>${emb(p.id,"x-koemb")}</div><div><p class="mono">Knowledge organiser · P${p.n} of 15${hide!=="off"?" · test copy":""}</p><h2 class="x-kot">${esc(p.title)}</h2><p class="x-kop">${esc(p.poet)}, ${esc(p.life)} · first published ${esc(p.pub)}${p.book?" in <i>"+esc(p.book)+"</i>":""} · ${esc(p.era)}</p></div><div class="x-kohd">${hds(p.heads,true)}<small>${p.heads.map(k=>esc(HEAD(k).name)).join(" · ")}</small></div></header>
+   <div class="x-kogrid">
+    <section class="x-kob x-w2"><h3>In a sentence</h3><p>${cv(esc(p.whole.happens))}</p><p><b>Big idea:</b> ${cv(esc(p.whole.idea))}</p></section>
+    <section class="x-kob"><h3>Anchor quotations</h3><ul class="x-qs">${anchors}</ul></section>
+    <section class="x-kob"><h3>Form and structure</h3><dl>${p.formfacts.map(f=>`<dt>${esc(f[0])}</dt><dd>${cv(esc(f[1]))}</dd>`).join("")}</dl></section>
+    <section class="x-kob"><h3>Tone and turn</h3><p>${cv(esc(p.whole.tone))}</p><p><b>The turn, line ${p.turn.l}:</b> ${cv("“"+esc(p.turn.w)+"” "+esc(p.turn.why))}</p></section>
+    <section class="x-kob"><h3>Context that matters</h3>${ctx.map(c=>`<p><b>${esc(c.h||"Context")}.</b> ${cv(esc(c.t))}</p>`).join("")||"<p>Context for this poem is on its poem page.</p>"}</section>
+    <section class="x-kob"><h3>Pairs well with</h3><ul class="x-pl">${(p.pairs||[]).slice(0,3).map(x=>`<li><b>${esc(xPoemName(x.w))}</b> ${cv(esc(x.idea))}</li>`).join("")}</ul></section>
+    <section class="x-kob"><h3>Key terms</h3>${terms.length?`<dl>${terms.map(t=>`<dt>${esc(t.t)}</dt><dd>${cv(esc(t.d))}</dd>`).join("")}</dl>`:`<p>${methods.map(m=>`<span class="chip">${esc(m)}</span>`).join(" ")||"See the glossary."}</p>`}</section>
+   </div>
+   <footer class="x-kof">Commonplace · AQA Love and relationships · a revision aid, with readings labelled as readings</footer>
+  </article>`;
+};
+ACT.xTest=b=>{V.xTest=b.dataset.v;rerender()};
+ACT.xRev=b=>{const w=b.closest(".x-t");if(w)[...w.children].forEach(c=>{c.hidden=!c.hidden})};
+ACT.xPrint=()=>{try{window.print()}catch(e){toast("Use your browser’s print option")}};
+
+/* ---------- teachers ---------- */
+VIEWS.teachers=()=>{
+  return xHead("For teachers","Teachers","Practical moves that work with this page in a real lesson. Short, in the order you would use them.")+
+  `<div class="x-jump" role="navigation" aria-label="Jump to a section">${TEACH.map(t=>`<button type="button" class="chip" data-act="xJump" data-k="${t.k}">${esc(t.h.split(":")[0])}</button>`).join("")}</div>
+   <div class="x-tgrid">${TEACH.map((t,n)=>`<details class="x-tc" id="x-t-${t.k}"${n<2?" open":""}><summary><span class="x-tn">${n+1}</span><span><b>${esc(t.h)}</b><small>${esc(t.note||"")}</small></span></summary>
+     <ul>${t.items.map(it=>`<li><b>${esc(it.t)}</b> ${esc(it.how)}</li>`).join("")}</ul></details>`).join("")}</div>
+   <section class="home-sec"><p class="kick">On this site</p><div class="row"><button type="button" class="btn sm" data-go="classroom">Classroom</button><button type="button" class="btn sm" data-go="ko">Print an organiser</button><button type="button" class="btn sm" data-go="pastq">Past questions</button><button type="button" class="btn sm" data-go="resources">Resources</button></div></section>`;
+};
+ACT.xJump=(b,ev)=>{ev.preventDefault();const d=document.getElementById("x-t-"+b.dataset.k);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})}};
+
+/* ---------- resources ---------- */
+VIEWS.resources=()=>{
+  return xHead("Things to print, cut up and try","Resources","Offline ideas and where to find the official pages. Nothing here needs a login.")+
+  RESOURCES.map((g,n)=>`<section class="home-sec"><p class="kick">${esc(g.h)}</p>${g.note?`<p class="note">${esc(g.note)}</p>`:""}
+    <div class="x-rcs">${g.items.map((it,i)=>`<article class="x-rc" style="--r:${((i+n)%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>${g.h.indexOf("AQA")===0?`<button type="button" class="btn sm" data-act="copy" data-t="${esc(it.t)}">Copy name</button>`:""}</article>`).join("")}</div></section>`).join("");
+};

@@ -1,0 +1,62 @@
+# Roadmap
+
+Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the first pass (22 Oct 2026).
+
+## Phase 0: first pass
+- ✓ Engine from Hereafter: build from pieces, checks, CI, saved work (export, import, merge, undo)
+- ✓ Literature and language explanations: full pages for all fifteen poems (whole poem first, AO-labelled language, structure, form, context, interpretations)
+- ✓ Model analyses: explosions for the best quotations in every poem; levelled model paragraphs per poem
+- ✓ Context, AOs, techniques (toolkit glossary)
+- ✓ Unseen: 22 practice poems in 12 sets with a guided first reading, 27.1 and 27.2 tasks and models
+- ✓ Past questions and an approach for each question type (Exam room)
+- ✓ Examiner feedback, including what goes wrong most at grades 3 to 5
+- ✓ Routes from grade 3 to 4, 4 to 5 and 6 to 7
+- ✓ Knowledge organisers, printable, with Test me
+- ✓ Depth for higher attainers (Stretch layer, readings in debate, stretch questions)
+- ✓ Teacher strategies, including SEND and EAL adaptations (Teachers page only), and Resources
+- ✓ Visuals: emblems, tone lines, shape on the page, pair Venns, the Play shelf
+
+## Phase 1: next small sets
+1. Daisy reviews the first pass; fix what she flags.
+2. ✓ *Famous* and *Childhood Tracks* added (Daisy's upload, 22 Oct), completing unseen pairs 6 and 7.
+3. Verify the unseen publication dates and the 2026 past questions (marked unverified).
+4. Writing improvement: a sentence-upgrade tool (weak → strong, with the AO it earns).
+5. Copy the four teaching references from Hereafter's `Reference/` into the project files, then re-check pupil-facing exam copy against them.
+
+## Phase 1b: from Hereafter (Daisy, 22 Oct)
+- ✓ Next step on each poem page · ✓ Now use it after games · ✓ Present · ✓ Undo for kept lines · ✓ I have a test soon · ✓ ribbon bookmark
+- ✓ Weigh the evidence and the interpretation clinic on Quotes · ✓ Draft, revise, compare under Write · ✓ A timeline of the fifteen poems, 1816 to 2007 · ✓ Your trail · ✓ Rival readings under every key quotation
+
+## Phase 1c: third pass (Daisy, 22 Oct)
+- ✓ Footer type credit removed · ✓ line of the day from the anthology only · ✓ Classroom: every board follows a chosen poem, plus hinge question, debate line, exit ticket and unseen board · ✓ the Method's worked examples follow any poem
+- ✓ Fix: a model note no longer replays the explosion's threads · ✓ Fix: the footer seal sits on the threads' crossing · ✓ Fix: ‘A knell to mine ear’ (the embedded text had ‘in’)
+- ✓ The flyleaf: 20 secrets with riddles, the illuminated reward · ✓ three Play games (Emblem match, Odd one out, Matchmaker) · ✓ flair (crayon title underline, emblems that redraw, kept stamp, reading thread)
+## Phase 1d: fourth pass (Daisy, 22 Oct)
+- ✓ Footer links and copy number removed (About the book is now in the Menu and Settings; the copy number moved to My book) · ✓ the seal now gathers the two threads, which meet only under it, at every width · ✓ Which poem are you? on Play · ✓ the seals of the book in My book
+
+
+## Phase 1e: fifth pass (Daisy, 22 Oct)
+- ✓ The footer seal is gone: the footer has the title page's knot of two threads, and untying it is the secret · ✓ the school crest turns Fisher More purple when pressed · ✓ Revision postcards on Play (quotation front, note to your future self on the back, flip, print)
+
+
+## Phase 1f: sixth pass (Daisy, 22 Oct)
+- ✓ The revision planner (`planner`: every poem met, then recalled days later; unseen and comparisons interleaved; fits an exam date) · ✓ Method bingo in Classroom · ✓ the season drifts down the title page (catch it: a secret) · ✓ type ‘hardy’ (a secret)
+- Ideas for later: a Section C sprint timer that pairs unseen poems by theme; an audio ‘poem walk’; a pupil-made anthology page; printable bingo and postcard sheets of twelve.
+
+- Next: Daisy reads the rival readings and the Weigh claims for tone (121 readings, 30 claims, 30 clinic sentences, all checked against the text but not yet read by a teacher).
+
+## Phase 1g: seventh pass (Daisy, 22 Oct)
+- ✓ Model answers in Classroom: the explosion board reveals the five model notes lens by lens · ✓ a Model paragraphs board (Models A to C for any poem: guess the grade, reveal it, label what each sentence does) · ✓ a Model essays board (the four Section B answers with AO highlights and what would lift each) · ✓ the unseen board shows the 27.1 model paragraphs and the 27.2 comparison model
+- ✓ Guess the grade on Play (`play.grade`): eight model paragraphs from across the anthology, best score kept
+- Ideas for later: a ‘spot the upgrade’ game (which sentence lifts a 4 to a 6); a printable model-paragraph sheet for a lesson.
+
+## Phase 1h: eighth pass (Daisy, 22–23 Oct)
+- ✓ Credits page off for now (`creditsView` kept; each poem still records `source` and `rights`) · ✓ the school name turns purple with the badge · ✓ trite and AI-style phrasing rewritten across the site · ✓ seven more secrets (kite, orbit, vines, movie, the good heart, Morse, the furrow: 29 on the flyleaf); typed secrets also work from Search on a phone
+- ✓ Phone bar and Settings laid out like Hereafter's (Show, Step by step, Search, Settings; Year, Recall and Present moved into Settings; toggles two to a row) · ✓ How to use rebuilt with collapsible groups and a filter, on the navbar, `?` opens it · ✓ Did you know? facts in each poem's context (`DYK`)
+- Next: Did you know? for ‘Letters from Yorkshire’ and ‘Climbing My Grandfather’ once a fact is checked.
+
+## Phase 2
+- Audio: Hear it for every poem with a slower, stanza-at-a-time mode.
+- A comparison builder: pick two poems, get a scaffold that grows by Show level.
+- Classroom: a seating-plan-free "cold call" quotation picker and a 27.2 relay.
+- Art: a second emblem per poem for the knowledge organisers.

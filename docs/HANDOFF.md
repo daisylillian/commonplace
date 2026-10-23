@@ -1,0 +1,69 @@
+# Handoff: how Commonplace works
+
+The page is one HTML fragment, `dist/commonplace.html`, joined from `src/` in the order of `src/manifest.txt` by `tools/build.mjs`. The script is one IIFE split across pieces: `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`.
+
+## Map of `src/`
+| Piece | What it holds |
+|---|---|
+| `markup/00-head.html`, `markup/01-body.html` | Title, fonts; the bar, `#main`, footer, dialogs (`#dlg` explode, `#sdlg` search, `#dlg-sw` My work) |
+| `styles/01-commonplace.css` | The whole look from the first prototype: tokens, light/dark, the book, every base class |
+| `styles/02-savedwork.css` | My work dialog and storage warning |
+| `styles/03-guide.css` | Tone line, AO tabs, facts and wax-seal secrets, content notes |
+| `styles/04-exam-teach.css` | Exam room, organisers (with A4 print), Teachers, Resources (`x-` classes) |
+| `styles/05-delight.css` | Play shelf, games, manicule hunt, ribbon, Test soon, night page, secrets (`d-` classes) |
+| `styles/06-steps.css` | Step by step (overrides the `.sb…` rules in the main sheet) |
+| `styles/07-shell.css` | The masthead, tabs and Menu, Settings panel, ex libris ways in, quieter italic labels, folding panels, Next step, Present |
+| `core/00-open.js` | Opens the IIFE; `lsGet`/`lsSet`; `POEMS`, `UNSEEN`, `UNSEEN_SETS`, `HEADS` |
+| `content/poems/NN-id.js` | One anthology poem each (shape: `docs/CONTENT-SCHEMA.md`) |
+| `content/unseen/NN-sNN.js` | One unseen pair each (set `s00` is the prototype's sample) |
+| `content/method.js` … `teachers.js` | `METHOD`, `EXAM` and the exam constants, `PAIRS` and comparison banks, `TERMS`, `TEACH`/`RESOURCES` |
+| `content/90-credits.js` | `CREDITS_EXTRA`, the Byron portrait |
+| `features/savedwork-version.js` | `SW_VER`, `cp-ver` |
+| `core/05-adapter.js` | Builds each poem's card layer and `p.page` from the content, so the views never read content fields directly |
+| `core/01-app-core.js` | Storage (`S`, `U`, `save()`), routing (`VIEWS`, `SECTION`, `SUB`, `SECS`), events (`ACT`, `IN`, `CH`), the tools bar, review items |
+| `core/02-third-edition.js` | Emblems (`EMB`, `emb()`), the explosion dialog and its units, the shape on the page, voice map, pair Venn, Recall |
+| `views/03-views.js` | The prototype's views, generalised: home, poems, poem page (`fullPanels`), cold read, Method, games, write, unseen, classroom, book, credits, help |
+| `views/04-poetry.js` | `toneSVG`, `aoPanels`, `factsHTML` and secrets |
+| `views/05-exam-teach.js` | `exam`, `pastq`, `models`, `routes`, `feedback`, `ko`, `teachers`, `resources` |
+| `features/delight.js` | `play` (blackout, red thread, ransom notes, certificate), the manicule hunt, the ribbon bookmark (`U.notes.ribbon`), the drawn emblem, gold stars, the night page, the footer seal, the pressed flower, Cold call in Classroom |
+| `features/testsoon.js` | `soon`: I have a test soon (Do Now, cover and recall, one model, next step) |
+| `features/firstread.js` | First reading (unstudied poems open cold) and content notes (`CN`) |
+| `core/04-steps-search.js` | Step by step (pick a poem or an unseen pair; five steps: Meet it, Feel it, Three lines, Write, Compare; teacher notes) and search |
+| `content/clinic.js` | `WEIGH` (claims, three exact lines, the one that argues back) and `CLINIC` (over-confident sentences, a repair, why) |
+| `features/shelf.js`, `styles/08-shelf.css` | Play games: Emblem match, Odd one out, Matchmaker (`play.match`, `play.odd`, `play.mm`) |
+| `features/almanac.js`, `styles/09-almanac.css` | Third pass: anthology line of the day (`lotdPool`), rival readings (`rvHTML`), `timeline`, Your trail (on `book`), `quotes.weigh`, `quotes.clinic`, `write.drc`, the flyleaf (`play.flyleaf`, `flyCard`), typed and tapped secrets, flair |
+| `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
+
+## Routes
+Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). Anthology: `poems`, `poem.<id>`, `pairs`, `themes`, `quotes`, `recall` (Games), `play[.blackout.<id>|.thread|.ransom|.cert]`, `ko[.<id>]`, `write`, `ao`. Unseen: `unseen`, `cold`, `u271`, `u272`, `toolkit`, `hedging`, `pitfalls`, `mock`. Exam room: `exam`, `pastq`, `models`, `routes`, `feedback`. Also `soon[.<poem>|.any|.uns]`, `method`, `steps[.<step>[.<poem or set>]]`, `book`, `classroom`, `credits`, `help`, `teachers`, `resources`.
+
+## Storage
+`cp-set` (settings `S`) and `cp-u-<field>` for each pupil-work field in `U_FIELDS` (saved, words, notes, ex, rc, studied, meth, plan, u271, u272, mock, bookNotes, self, sbs, eggs). New features store under `U.notes` (blackout poems, exam plans, game scores) or `U.self` (ticks), so saved work already covers them. `U.eggs` holds secrets found (`s.<poem>`) and manicules (`h.1`–`h.7`). Reserved: `cp-ver`, `cp-sw-undo`, `cp-sw-return`. The prototype's `commonplace.v1` is migrated once.
+
+## Checks
+- `tools/check.mjs`: every quotation (explosions, anchors, AO points, debates, turns, context, model paragraphs, glossary examples) against the poem text; then every view at 1280 and 390, at Must know and Stretch.
+- `tools/check-journeys.mjs`: eight real-click journeys (explode, keep and undo, notes after reload, Show and Recall, secrets and content notes, a Play game, Weigh the evidence with the timeline and a secret, unseen on a phone).
+- `tools/check-savedwork.mjs`: export, import, merge, undo, refusals, storage warning.
+- `tools/shots.mjs`: before/after images of the emblems, title page, doors and Play shelf.
+
+## Patterns
+- Long pages fold: `foldPanels` (in `views/04-poetry.js`) turns any view with four or more `section.panel` headings into `<details>`; `FOLD_OPEN` sets which start open.
+- `U.eggs` ids: `s.<poem>` sealed secrets, `h.1`–`h.7` manicules, and the flyleaf's `x.…` keys listed with their riddles in `D_FLY` (`features/delight.js`); `x.illum` marks all found and unlocks the Illuminated setting (`S.illum`).
+- Third-pass storage, all under `U.notes`: `trail` (list of "key\ttitle\tiso" strings, newest first, max 30), `seen` (poem ids opened), `drc.<poem>.d|r|c`, `clinic.c<n>`.
+- Classroom boards are `BOARDS` ([key, label, group]); the poem picker (`V.clsP`) drives every board in `CLS_POEM`. `doNow(p)` builds a Do Now for any poem. Model answers on the board: the explosion board reveals the model notes per lens (`CLS_LENS`, `V.clsLens`); `model` shows the poem's model paragraphs (`V.clsMk`, `V.clsMg`, `V.clsMl`); `essay` shows `MODELS_B` through `xAnnotate` and shares `V.xAo` with Exam room's Model answers; the unseen board shows `u.models` (27.1) and the paired set's `model` (27.2). `play.grade` (Guess the grade, `ggView` in `almanac.js`) keeps its best score in `U.notes.play.grade`.
+- The footer has no links: `ABOUT_LINKS` (help, teachers, resources, credits) appear in the Menu and in Settings. The copy number (x.copy) sits in My book's kicker.
+- The footer knot (`#col-knot`, a button holding `KNOT`) unties to open the history (x.seal). The crest gains `.lit` (purple) when pressed.
+- `planner` (revision planner) stores `U.notes.rp.date` and `U.notes.rp.done.<task>`; it is linked from Exam room and Test soon. Classroom has `bingo` (Method bingo, from `TERMS`). The title page drifts a seasonal item (`alDrift`), hidden under calm motion.
+- Play also has `play.card` (revision postcards; notes under `U.notes.cards.c_<poem>_<line>`) and `play.who` (Which poem are you?, `AL_WHO_Q`/`AL_WHO_A`; ‘Porphyria’s Lover’ is deliberately never a result). My book shows the seals (`alSeals`), computed from saved work, nothing new stored.
+- Wrapped views: `VIEWS.quotes` and `VIEWS.write` are wrapped in `almanac.js` to add their modes strip; `VIEWS.book` gains Your trail.
+
+## Known gaps
+- Some unseen publication dates and the 2026 past questions are marked unverified.
+- Hereafter's `Reference/` teaching files were not found; exam copy was checked against the Section B and C teaching notes instead.
+
+## Eighth pass (22–23 Oct)
+- Credits: `VIEWS.credits` is off; the page lives on as `creditsView` in `03-views.js` (comment says how to restore).
+- Phones (≤640px): the bar shows Show, Step by step, Search and Settings only (`07-shell.css`); `#mobtools` and the More toggle are hidden. Year, Recall and Present are in Settings (`dispPanel`), whose toggles use `.dp-tg`.
+- How to use: `HELP` and `HELP_KEYS` in `03-views.js`, a filter on `#hp-q`, `?` opens it; it is the last tab (`.nt-help`).
+- `src/content/dyk.js`: `DYK`, one fact per poet, shown in the context panel (`.dyk`). Keep facts checkable and different from each poem's `facts`.
+- New secrets in `almanac.js` (typed: kite, orbit, vines, movie; emblem taps on cmg, lfy, fol); `AL_TYPED` lets the typed ones fire from Search + Enter.

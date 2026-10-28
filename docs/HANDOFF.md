@@ -56,7 +56,7 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - The footer has no links: `ABOUT_LINKS` (help, teachers, resources) appear in the Menu and in Settings. The copy number (x.copy) sits in My book's kicker.
 - The footer knot (`#col-knot`, a button holding `KNOT`) unties to open the history (x.seal). The crest and school name turn Fisher More purple only while hovered or focused (CSS only, no class), as in Hereafter.
 - `planner` (revision planner) stores `U.notes.rp.date` and `U.notes.rp.done.<task>`; it is linked from Exam room and Test soon. Classroom has `bingo` (Method bingo, from `TERMS`). The title page drifts a seasonal item (`alDrift`), hidden under calm motion.
-- Play also has `play.card` (revision postcards; notes under `U.notes.cards.c_<poem>_<line>`) and `play.who` (Which poem are you?, `AL_WHO_Q`/`AL_WHO_A`; ‘Porphyria’s Lover’ is deliberately never a result). My book shows the seals (`alSeals`), computed from saved work, nothing new stored.
+- Play also has `play.card` (revision postcards; notes under `U.notes.cards.c_<poem>_<line>`) and `play.who` (Which poem are you?, `AL_WHO_Q`/`AL_WHO_A`; ‘Porphyria’s Lover’ is deliberately never a result). My book shows the seals (`alSeals`), computed from saved work, nothing new stored. An earned seal is drawn by a wax-blob SVG in `.al-seals li.on .al-seal` (09-almanac.css). The title underline (`alUnder` → `alUlDraw`) measures each line of `.head .h2` with ranges and draws one `.al-ul` per line (`.al-wrap` loosens a wrapped title's leading); it redraws without animating on resize and when fonts arrive.
 - Wrapped views: `VIEWS.quotes` and `VIEWS.write` are wrapped in `almanac.js` to add their modes strip; `VIEWS.book` gains Your trail.
 
 ## Known gaps

@@ -206,8 +206,18 @@ CH.drcP=t=>{V.drcP=t.value;V.drcM=false;rerender();const s=$("#drc-p");s&&s.focu
 
 /* ---------- flair ---------- */
 /* a crayon underline draws itself under each new page's title */
+/* measured from the words themselves, one stroke under each line, so it ends where the title ends however it wraps */
 const AL_UL='<svg class="al-ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C60 3 120 10 180 6S270 4 297 7"/></svg>';
-function alUnder(){const v=$("#main .view");if(!v||v.classList.contains("still"))return;const h=$(".head .h2",v);if(!h||$(".al-ul",h))return;h.insertAdjacentHTML("beforeend",AL_UL)}
+function alUlLines(h){const L=[],w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(n.parentElement.closest("svg")||!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);
+    for(const b of r.getClientRects()){if(!b.width)continue;const l=L.find(x=>Math.abs(x.b-b.bottom)<b.height/2);if(l){l.l=Math.min(l.l,b.left);l.r=Math.max(l.r,b.right)}else L.push({l:b.left,r:b.right,b:b.bottom})}}
+  return L}
+function alUlDraw(h){$$(".al-ul",h).forEach(e=>e.remove());let L=alUlLines(h);h.classList.toggle("al-wrap",L.length>1);if(L.length>1)L=alUlLines(h);const o=h.getBoundingClientRect();
+  h.insertAdjacentHTML("beforeend",L.map((x,i)=>AL_UL.replace('class="al-ul"',`class="al-ul" style="left:${(x.l-o.left).toFixed(1)}px;top:${(x.b-o.top-5).toFixed(1)}px;width:${(x.r-x.l).toFixed(1)}px;--i:${i}"`)).join(""))}
+function alUnder(){const v=$("#main .view");if(!v||v.classList.contains("still"))return;const h=$(".head .h2",v);if(!h||$(".al-ul",h))return;alUlDraw(h)}
+/* fonts arriving late, or a new width, move the words: redraw the strokes in place, without drawing them again */
+{let t=0;const again=()=>{const h=$("#main .view:not(.still) .head .h2");if(h&&$(".al-ul",h)){h.classList.add("al-ul-still");alUlDraw(h)}};
+  addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(again,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again)}
 /* a poem card's emblem redraws itself in crayon when you point at it */
 document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(".card,.qc,.tl-lab");if(!c||dQuiet()||c.dataset.inked)return;const sv=$(".emb",c);if(!sv)return;c.dataset.inked="1";
   $$("path,circle",sv).forEach((el,k)=>{if(el.getAttribute("stroke-dasharray")||el.classList.contains("f"))return;el.setAttribute("pathLength","1");el.style.setProperty("--k",k)});sv.classList.add("al-redraw");setTimeout(()=>{sv.classList.remove("al-redraw");delete c.dataset.inked},1600)});
@@ -288,7 +298,7 @@ function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).le
   cl=Object.values(U.notes.clinic||{}).filter(v=>String(v).trim().length>15).length,drc=Object.values(U.notes.drc||{}).some(o=>o&&["d","r","c"].every(k=>String(o[k]||"").trim())),
   fly=D_X.filter(x=>(U.eggs||[]).includes(x)).length,pl=Object.values(dPlay()).some(v=>+v>0);
   return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
-   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["?","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Play game",pl]]}
+   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Play game",pl]]}
 function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">One seal for each of these, once you have done it.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}

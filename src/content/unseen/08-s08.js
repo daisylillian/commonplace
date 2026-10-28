@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"boygrandad", title:"Boy Grandad", poet:"Flora de Falbe", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s08", role:"A",
   level:"Challenging",
   heads:["F","M"],
@@ -36,7 +36,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"forgetfulness", title:"Forgetfulness", poet:"Billy Collins", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s08", role:"B",
   level:"Moderate",
   heads:["M","D"],

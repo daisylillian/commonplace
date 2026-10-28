@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"otherwise", title:"Otherwise", poet:"Jane Kenyon", life:"1947–1995", pub:"",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s04", role:"A", level:"Accessible",
   heads:["M","D"], form:"One stanza of free verse in very short lines, with a repeated refrain and a one-line ending that reverses it",
   stanzas:[[
@@ -64,7 +64,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"wild", title:"The Peace of Wild Things", poet:"Wendell Berry", life:"b. 1934", pub:"",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s04", role:"B", level:"Accessible",
   heads:["M","D"], form:"One stanza of free verse in long, calm lines, moving from fear to rest",
   stanzas:[[

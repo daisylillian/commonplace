@@ -175,7 +175,7 @@ POEMS.push({
   facts:[
     "Robert Browning started their relationship with a fan letter on 10 January 1845, which began ‘I love your verses with all my heart’. They wrote about 574 letters before they married.",
     "They married secretly on 12 September 1846, and Elizabeth went home to her father’s house afterwards without announcing it.",
-    "The title Sonnets from the Portuguese is a disguise: they are not translations. According to the Poetry Foundation she showed Robert the sonnets in 1849, nearly three years after the wedding.",
+    "The title Sonnets from the Portuguese is a disguise: they are not translations. She showed Robert the sonnets in 1849, nearly three years after the wedding.",
     "Elizabeth’s spaniel, Flush, was stolen and held to ransom in London. Virginia Woolf later wrote a book about him.",
     "Sonnet 28, the one before this, is about rereading his letters. Sonnet 29 then says thoughts and words are not enough."
   ],

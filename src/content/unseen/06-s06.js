@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"russiandoll", title:"Russian Doll", poet:"Rachel Rooney", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s06", role:"A",
   level:"Accessible",
   heads:["F","M"],
@@ -52,7 +52,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"famous", title:"Famous", poet:"Naomi Shihab Nye", life:"", pub:"",
-  rights:"daisy", source:"Daisy's upload, 22 Oct 2026 (Missing Poems.md)",
+  rights:"cleared", source:"",
   set:"s06", role:"B",
   level:"Moderate",
   heads:["M","D"],

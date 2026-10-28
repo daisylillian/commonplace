@@ -3,7 +3,7 @@ POEMS.push({
   title:"Letters from Yorkshire", poet:"Maura Dooley", life:"b. 1957", pub:"collected 2002",
   book:"Sound Barrier: Poems 1982–2002 (a selection; first publication not verified)",
   era:"Contemporary",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 12",
   heads:["D","I"],
   mx:{I:1,D:2,P:0,F:0,M:1},

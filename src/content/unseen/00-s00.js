@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"voice", title:"The Voice", poet:"Thomas Hardy", life:"1840–1928", pub:"written 1912, published 1914",
-  rights:"pd", source:"AQA, ‘Building skills and confidence with unseen poetry’ (2024), with Hardy’s spelling ‘Travelling’",
+  rights:"pd", source:"",
   set:"s00", role:"A", level:"Challenging",
   heads:["D","M"], form:"Four stanzas of four lines; the first three are long-lined and rhymed, the last breaks down into short, stumbling lines",
   stanzas:[
@@ -42,7 +42,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"birthday", title:"A Birthday", poet:"Christina Rossetti", life:"1830–1894", pub:"1862",
-  rights:"pd", source:"AQA, ‘Building skills and confidence with unseen poetry’ (2024)",
+  rights:"pd", source:"",
   set:"s00", role:"B", level:"Accessible",
   heads:["I"], form:"Two octaves (eight-line stanzas) with a refrain-like final line",
   stanzas:[

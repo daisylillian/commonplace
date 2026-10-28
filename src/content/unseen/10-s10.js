@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"motherskitchen", title:"My mother’s kitchen", poet:"Choman Hardi", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s10", role:"A",
   level:"Moderate",
   heads:["F","M"],
@@ -34,7 +34,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"farmhouse", title:"Abandoned Farmhouse", poet:"Ted Kooser", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s10", role:"B",
   level:"Moderate",
   heads:["M","D"],

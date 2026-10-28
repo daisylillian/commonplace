@@ -3,7 +3,7 @@ POEMS.push({
   title:"Eden Rock", poet:"Charles Causley", life:"1917–2003", pub:"date of first publication not verified",
   book:"Collected Poems 1951–2000",
   era:"Modern",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 16",
   heads:["M","F"],
   mx:{I:0,D:2,P:0,F:2,M:2},

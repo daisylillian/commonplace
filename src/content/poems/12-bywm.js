@@ -3,7 +3,7 @@ POEMS.push({
   title:"Before You Were Mine", poet:"Carol Ann Duffy", life:"b. 1955", pub:"1993",
   book:"Mean Time",
   era:"Contemporary",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 19",
   heads:["F","M","P"],
   mx:{I:1,D:1,P:1,F:2,M:2},

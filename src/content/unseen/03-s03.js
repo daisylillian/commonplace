@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"gift", title:"The Gift", poet:"Li-Young Lee", life:"b. 1957", pub:"1986",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s03", role:"A", level:"Moderate",
   heads:["F","M"], form:"Free verse in uneven stanzas (five, seven, six and eleven lines); the memory and the present moment are joined mid-poem",
   stanzas:[
@@ -42,7 +42,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"daughter", title:"Poem for a Daughter", poet:"Anne Stevenson", life:"1933–2020", pub:"",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s03", role:"B", level:"Challenging",
   heads:["F","P"], form:"Three free-verse stanzas of eight, nine and nine lines, mixing speech, argument and aphorism",
   stanzas:[

@@ -3,7 +3,7 @@ POEMS.push({
   title:"Mother, any distance", poet:"Simon Armitage", life:"b. 1963", pub:"1993",
   book:"Book of Matches",
   era:"Contemporary",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 18",
   heads:["P","F","D"],
   mx:{I:0,D:1,P:2,F:2,M:0},

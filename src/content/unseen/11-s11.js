@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"moment", title:"The Moment", poet:"Margaret Atwood", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s11", role:"A",
   level:"Moderate",
   heads:["P","M"],
@@ -36,7 +36,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"worldends", title:"Perhaps the World Ends Here", poet:"Joy Harjo", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s11", role:"B",
   level:"Moderate",
   heads:["F","M"],

@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"handbag", title:"Handbag", poet:"Ruth Fainlight", life:"b. 1931", pub:"",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s02", role:"A", level:"Accessible",
   heads:["F","M"], form:"One stanza of twelve lines, mostly unrhymed, built from fragments and a final list",
   stanzas:[[
@@ -50,7 +50,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"notyet", title:"Not Yet My Mother", poet:"Owen Sheers", life:"b. 1974", pub:"",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s02", role:"B", level:"Moderate",
   heads:["F","M"], form:"Five quatrains of unrhymed free verse, with a repeated phrase that opens and closes the poem",
   stanzas:[

@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"trees", title:"The Trees", poet:"Philip Larkin", life:"1922–1985", pub:"written 1967",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s05", role:"A", level:"Moderate",
   heads:["M","D"], form:"Three rhyming quatrains (ABBA, CDDC, EFFE) in short iambic lines, with a central question",
   stanzas:[
@@ -41,7 +41,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"notgiving", title:"Instructions on Not Giving Up", poet:"Ada Limón", life:"b. 1976", pub:"",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s05", role:"B", level:"Moderate",
   heads:["M","D"], form:"One stanza of free verse in long, flowing lines, with a title that sounds like a set of orders",
   stanzas:[[

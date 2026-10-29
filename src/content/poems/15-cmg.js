@@ -3,7 +3,7 @@ POEMS.push({
   title:"Climbing My Grandfather", poet:"Andrew Waterhouse", life:"1958–2001", pub:"2000",
   book:"In",
   era:"Contemporary",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 23",
   heads:["F","I","M"],
   mx:{I:1,D:0,P:0,F:2,M:1},

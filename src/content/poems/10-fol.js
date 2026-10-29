@@ -3,7 +3,7 @@ POEMS.push({
   title:"Follower", poet:"Seamus Heaney", life:"1939–2013", pub:"1966",
   book:"Death of a Naturalist",
   era:"Modern",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 17",
   heads:["F","M"],
   mx:{I:0,D:1,P:1,F:2,M:2},

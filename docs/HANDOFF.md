@@ -65,6 +65,7 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 
 ## Eighth pass (22–23 Oct)
 - Credits: removed completely (Daisy, 23 Oct). Each poem still records `source` and `rights`.
+- Twelfth pass (28 Oct): no names and no file or website sources on the page. Anthology poems keep `source:"AQA anthology (2015), p. N"`; unseen poems have `source:""`. Their provenance, kept here only: sets s01–s11 from Daisy's notes (AQA Style Unseen Poems.md), except Famous and Childhood Tracks (Missing Poems.md, 22 Oct 2026); set s00 from AQA's 'Building skills and confidence with unseen poetry' (2024), with Hardy's spelling 'Travelling'. `rights:"daisy"` became `"cleared"`.
 - Explosions go beyond the lenses (`exBeyond` in `02-third-edition.js`): It helps prove (`arg`), Earlier/Later links read from the Link lens's line numbers (`exChain`), the methods named with `TERMS` definitions, the best partner poem, Into writing (`into`), and at Stretch the rival readings (`rv`), the zoom word (`w`) and a question to argue (`st`). Every anthology and unseen explosion has `arg`, `into` and `st`; `tools/check.mjs` checks their quotations and fails if a poem has some but not all.
 - Dotted words open a meaning slip under their own line (`ACT.word`, `.wpop`), with an invisible tap pad on touch screens; gloss keys match whatever the case (`glKey`).
 - Blackout's Clear the page clears at once with an Undo toast (`toastUndo(msg,act)`): the artifact frame blocks `confirm()`, so never use browser dialogs.

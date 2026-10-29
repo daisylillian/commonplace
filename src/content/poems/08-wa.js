@@ -3,7 +3,7 @@ POEMS.push({
   title:"Walking Away", poet:"Cecil Day-Lewis", life:"1904–1972", pub:"1962",
   book:"The Gate and Other Poems",
   era:"Modern",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 15",
   heads:["F","D"],
   mx:{I:0,D:2,P:1,F:2,M:1},
@@ -86,7 +86,7 @@ POEMS.push({
     {ao:"AO3", h:"Context", pts:[
       {t:"The poem was published in 1962 in The Gate. The poet’s son Sean has said that the poem is based on a real memory from 1938. So the poem is personal, but it does not need to be read as autobiography.", h:"A real memory", d:1},
       {t:"Day-Lewis was the son of a Church of Ireland minister, and he went to a boarding school himself. This may help to explain why God and separation from home matter to him, but the poem does not tell a specific religious story.", h:"A minister’s son", d:2},
-      {t:"The printed dedication is ‘For Sean’ in at least one source, but the anthology version leaves it out, so the poem can speak to any parent and child.", h:"The missing dedication", d:3}
+      {t:"The printed dedication is ‘For Sean’ in at least one printing, but the anthology version leaves it out, so the poem can speak to any parent and child.", h:"The missing dedication", d:3}
     ]},
     {ao:"AO1", h:"Interpretations", pts:[
       {t:"Reading A: the poem is a wise acceptance. The father learns that love means letting go, and the final lines express a calm truth.", h:"Wise acceptance", d:1},

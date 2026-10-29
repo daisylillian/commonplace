@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"oneart", title:"One Art", poet:"Elizabeth Bishop", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s09", role:"A",
   level:"Challenging",
   heads:["D","P"],
@@ -37,7 +37,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"eatingtogether", title:"Eating Together", poet:"Li-Young Lee", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s09", role:"B",
   level:"Moderate",
   heads:["D","F"],

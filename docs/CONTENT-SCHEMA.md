@@ -19,7 +19,7 @@ POEMS.push({
   title:"Follower", poet:"Seamus Heaney", life:"1939–2013", pub:"1966",
   book:"Death of a Naturalist",          // collection, if known
   era:"Modern",                          // Romantic | Victorian | Edwardian | Modern | Contemporary
-  rights:"daisy",                        // "pd" public domain | "daisy" used with Daisy's confirmed permission (22 Oct 2026)
+  rights:"cleared",                      // "pd" public domain | "cleared" used with confirmed permission (22 Oct 2026)
   source:"AQA anthology (2015), p. 17",
   heads:["F","M"],                       // 1–3 theme keys, strongest first
   mx:{I:0,D:1,P:1,F:2,M:2},              // 0–2 strength per theme (drives the theme matrix)
@@ -86,7 +86,7 @@ POEMS.push({
 ```js
 UNSEEN.push({
   id:"raincoat", title:"The Raincoat", poet:"Ada Limón", life:"b. 1976", pub:"2018",
-  rights:"pd" | "daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"pd" | "cleared", source:"",   // unseen: left empty, so no file or website shows on the page
   set:"s01", role:"A",            // pair id and A/B
   level:"Accessible" | "Moderate" | "Challenging",
   heads:["F"], form:"…",

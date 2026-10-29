@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"photos", title:"Going Through the Old Photos", poet:"Michael Rosen", life:"", pub:"",
-  rights:"daisy", source:"Daisy's notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s07", role:"B",
   level:"Moderate",
   heads:["F","M","D"],
@@ -35,7 +35,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"tracks", title:"Childhood Tracks", poet:"James Berry", life:"", pub:"",
-  rights:"daisy", source:"Daisy's upload, 22 Oct 2026 (Missing Poems.md)",
+  rights:"cleared", source:"",
   set:"s07", role:"A",
   level:"Accessible",
   heads:["F","M"],

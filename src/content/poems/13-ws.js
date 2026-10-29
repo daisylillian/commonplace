@@ -3,7 +3,7 @@ POEMS.push({
   title:"Winter Swans", poet:"Owen Sheers", life:"b. 1974", pub:"2005",
   book:"Skirrid Hill",
   era:"Contemporary",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), p. 20",
   heads:["I","D","M"],
   mx:{I:2,D:2,P:0,F:0,M:1},

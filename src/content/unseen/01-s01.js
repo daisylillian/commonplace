@@ -1,6 +1,6 @@
 UNSEEN.push({
   id:"raincoat", title:"The Raincoat", poet:"Ada Limón", life:"b. 1976", pub:"2018",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s01", role:"A", level:"Moderate",
   heads:["F","M"], form:"One stanza of free verse, a single story told in long sentences, with a turn near the end",
   stanzas:[[
@@ -63,7 +63,7 @@ UNSEEN.push({
 });
 UNSEEN.push({
   id:"sundays", title:"Those Winter Sundays", poet:"Robert Hayden", life:"1913–1980", pub:"1962",
-  rights:"daisy", source:"Daisy’s notes: AQA Style Unseen Poems.md",
+  rights:"cleared", source:"",
   set:"s01", role:"B", level:"Moderate",
   heads:["F","M"], form:"Three stanzas of free verse (five, four and five lines) with a closing rhetorical question",
   stanzas:[

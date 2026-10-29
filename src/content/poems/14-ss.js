@@ -3,7 +3,7 @@ POEMS.push({
   title:"Singh Song!", poet:"Daljit Nagra", life:"b. 1966", pub:"2007",
   book:"Look We Have Coming to Dover!",
   era:"Contemporary",
-  rights:"daisy",
+  rights:"cleared",
   source:"AQA anthology (2015), pp. 21–22",
   heads:["I","F","P"],
   mx:{I:2,D:0,P:1,F:2,M:0},

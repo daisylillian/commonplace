@@ -80,4 +80,4 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 
 
 ## Fix (15 Nov)
-- [x] Hinge questions in Classroom were always A: options are now shuffled, stable while the answer is revealed (also Games' Check yourself round).
+- [x] Hinge questions in Classroom were always A: options are now shuffled, stable while the answer is revealed (also Games' Check yourself round). Live as Version 14 (15 Nov).

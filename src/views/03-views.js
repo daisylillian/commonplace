@@ -439,7 +439,7 @@ ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else r
 function qOptions(it){
   if(it.type==="which"){const others=shuffle(POEMS.filter(p=>p.id!==it.ans)).slice(0,3).map(p=>p.id);return shuffle([it.ans,...others]).map(id=>({v:id,t:POEM(id).title}))}
   if(it.type==="finish"){const L=allLines(POEM(it.p));const others=shuffle(L.filter(l=>l!==it.ans&&l!==it.q)).slice(0,3);return shuffle([it.ans,...others]).map(t=>({v:t,t}))}
-  if(it.type==="mcq"){return it.o.map((t,j)=>({v:String(j),t}))}
+  if(it.type==="mcq"){return shuffle(it.o.map((t,j)=>({v:String(j),t})))}
   return null;
 }
 function gameHTML(){
@@ -747,8 +747,8 @@ VIEWS.classroom=()=>{
       <div class="row">${st<F.length?`<button type="button" class="btn pri" data-act="clsUNext">${st?"Next step":"Begin: step 1"}</button>`:`<span class="note">All six steps done. Now write the first sentence of a 27.1 answer.</span>`}${st?`<button type="button" class="btn" data-act="clsUA">${V.clsUa?"Hide model answers":"Show model answers"}</button>`:""}${(u.models||[]).length?`<button type="button" class="btn" data-act="clsUM">${V.clsUm?"Hide the model 27.1 paragraphs":"Model 27.1 paragraphs"}</button>`:""}${S2&&S2.model?`<button type="button" class="btn" data-act="clsU2">${V.clsU2?"Hide the 27.2 model":"Model 27.2 comparison"}</button>`:""}</div>
       ${V.clsUm?`<div class="cls-um">${u.models.map(x=>`<div><b>${esc(x.level)}${x.word?" · "+esc(x.word):""}</b><p>${esc(x.text)}</p></div>`).join("")}</div>`:""}
       ${V.clsU2&&S2&&S2.model?`<div class="cls-um"><div><b>27.2 · ‘${esc(u.title)}’ and ‘${esc(S2.pb.title)}’</b>${S2.q272?`<p class="note">${esc(S2.q272)}</p>`:""}<p>${esc(S2.model)}</p></div></div>`:""}</div></div>`}
-  else if(b==="hinge"){const C=P.page.check;const i=(V.clsH||0)%Math.max(1,C.length),c=C[i];
-    body=c?`<p class="kick">Hinge question ${i+1} of ${C.length} · ‘${esc(P.title)}’</p><p class="bt">${esc(c.q)}</p><ol class="cls-hinge" type="A">${c.o.map((o,j)=>`<li class="${V.clsHa&&j===c.a?"right":""}"><b>${"ABCD"[j]}</b><span>${esc(o)}</span></li>`).join("")}</ol>
+  else if(b==="hinge"){const C=P.page.check;const i=(V.clsH||0)%Math.max(1,C.length),c=C[i];const hk=P.id+"."+i;if(c&&(!V.clsHo||V.clsHo.k!==hk))V.clsHo={k:hk,o:shuffle(c.o.map((_,j)=>j))};
+    body=c?`<p class="kick">Hinge question ${i+1} of ${C.length} · ‘${esc(P.title)}’</p><p class="bt">${esc(c.q)}</p><ol class="cls-hinge" type="A">${V.clsHo.o.map((j,n)=>`<li class="${V.clsHa&&j===c.a?"right":""}"><b>${"ABCD"[n]}</b><span>${esc(c.o[j])}</span></li>`).join("")}</ol>
       <p class="note">Everyone shows a letter on their fingers or whiteboard at once. Then reveal.</p>
       <div class="row"><button type="button" class="btn pri" data-act="clsHA">${V.clsHa?"Hide the answer":"Reveal the answer"}</button><button type="button" class="btn" data-act="clsHN">Next question</button></div>${V.clsHa?`<p class="cls-why">${esc(c.why)}</p>`:""}`:`<p class="note">No questions for this poem yet.</p>`}
   else if(b==="debate"){const R=P.page.readings;

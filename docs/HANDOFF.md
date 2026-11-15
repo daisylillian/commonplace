@@ -88,4 +88,4 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - Past questions: entries with `note:"unverified"` (the 2026 Section B and C papers) sit in a "Not yet confirmed" fold (`.x-unv`).
 - `DYK` now covers all fifteen (`lfy`: Jane Austen's House residency, 2015; `cmg`: the posthumous *2nd*, 2002; both from Daisy's context notes).
 - Two typed secrets: `leveret` (x.hare, ‘The Farmer’s Bride’) and `suns` (x.suns, ‘Eden Rock’): the flyleaf has 31. Styles at the end of `09-almanac.css`.
-- Raised with Daisy, not changed: most unseen poems in s01–s11 are by living or recent poets, recorded as `rights:"cleared"`.
+- Rights: Daisy confirmed (15 Nov) that the unseen poems in s01–s11 are cleared. `rights:"cleared"` shows no badge on the site (only "Public domain" and "Permission pending" show).

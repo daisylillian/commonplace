@@ -12,7 +12,11 @@ const KNOT='<svg class="knot" viewBox="0 0 480 150"><defs><filter id="crayon" x=
 const BLACKOUT='<svg class="blackout" viewBox="0 0 460 156"><g class="bo"><rect x="10" y="10" width="120" height="13" rx="2"/><rect x="176" y="10" width="274" height="13" rx="2"/><rect x="10" y="35" width="290" height="13" rx="2"/><rect x="356" y="35" width="64" height="13" rx="2"/><rect x="10" y="60" width="58" height="13" rx="2"/><rect x="134" y="60" width="316" height="13" rx="2"/><rect x="10" y="85" width="380" height="13" rx="2"/><rect x="10" y="110" width="176" height="13" rx="2"/><rect x="238" y="110" width="212" height="13" rx="2"/><rect x="10" y="135" width="244" height="13" rx="2"/><rect x="310" y="135" width="66" height="13" rx="2"/></g><path class="thread" d="M168 22L310 36M322 50L132 62M100 76L196 112M226 122L270 134"/><text x="153" y="22" text-anchor="middle">you</text><text x="328" y="47" text-anchor="middle">have</text><text x="101" y="72" text-anchor="middle">never</text><text x="212" y="122" text-anchor="middle">read</text><text x="282" y="147" text-anchor="middle">this.</text><ellipse class="ring" cx="101" cy="66" rx="32" ry="13" transform="rotate(-5 101 66)"/></svg>';
 
 /* ---------- title page ---------- */
-function lotdPick(){const P=lotdPool(),day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1))/DAY);return P[((day*7+(V.lotdOff||0))%P.length+P.length)%P.length]}
+/* once a pupil has opened a few poems, the line of the day leans towards the ones they have not opened yet, so all fifteen get a turn */
+function lotdPick(){const all=lotdPool(),day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1))/DAY);
+  const seen=(U.notes&&U.notes.seen&&typeof U.notes.seen==="object")?U.notes.seen:{},opened=POEMS.filter(p=>seen[p.id]).length;
+  const fresh=opened>=2?all.filter(r=>POEM(r.p)&&!seen[r.p]):[],P=fresh.length?fresh:all;
+  const L=P[((day*7+(V.lotdOff||0))%P.length+P.length)%P.length];return fresh.length?Object.assign({fresh:true},L):L}
 ACT.lotdNext=()=>{V.lotdOff=(V.lotdOff||0)+1;rerender()};
 /* the ex libris: ways into the book, like Hereafter's */
 function waysHTML(){
@@ -52,7 +56,7 @@ VIEWS.home=()=>{
       <p class="sub">The fifteen <em>Love and Relationships</em> poems, the unseen poem you will meet on the day, and one way of reading that works on both.</p>
       <figure class="lotd" style="margin:0"><span class="mono">Line of the day</span>
         <blockquote class="slips" aria-label="${esc(L.q.replace(/ \/ /g," "))}">${slipsHTML(L.q.split(" / "))}${STAR}</blockquote>
-        <figcaption class="src">‘${esc(LP.title)}’ · ${esc(LP.poet)} · line${/[–-]/.test(L.l)?"s":""} ${esc(L.l)}</figcaption>
+        <figcaption class="src">‘${esc(LP.title)}’ · ${esc(LP.poet)} · line${/[–-]/.test(L.l)?"s":""} ${esc(L.l)}${L.fresh?` · <button type="button" class="lotd-new" data-go="poem.${L.p}" title="You haven’t opened this poem yet">new to you</button>`:""}</figcaption>
         <div class="row" style="margin-top:12px"><button type="button" class="btn sm pri" data-act="explode" data-p="${L.p}"${L.m?` data-u="${L.m}"`:` data-l="${parseInt(L.l)}"`}>${IC.burst} Explode it</button>${keepBtn(L.p,L.q,L.l)}<button type="button" class="btn sm" data-act="lotdNext">Another line</button></div></figure>
     </div>
   </section>
@@ -659,17 +663,24 @@ VIEWS.pitfalls=()=>`<header class="head"><p class="kick">From examiners’ repor
 /* ---------- unseen: mock ---------- */
 VIEWS.mock=()=>{
   if(!timedOn())return `<header class="head"><p class="kick">Section C · timed</p><h2 class="h2">Mock</h2></header><div class="empty" style="margin-top:18px"><b>Timed tasks are switched off</b>Year 10 learns first. Switch on <em>Timed tasks</em> in the bar to try the full 45 minutes.</div>`;
-  const set=UNSEEN_SETS[0];const A=UN(set.a),B=UN(set.b);const st=U.mock[set.id]||{};
+  /* any complete pair can be the mock; the sample pair (s00) keeps its old answer boxes (mock.s1.*) so nothing written before is lost */
+  const sets=UNSEEN_SETS.filter(s=>!s.pending&&UN(s.a)&&UN(s.b)),set=sets.find(s=>s.id===V.mockSet)||sets[0];const A=UN(set.a),B=UN(set.b);
+  const mk=set.id==="s00"?"s1":set.id,sk=set.id==="s00"?"":"_"+set.id,pn=s=>s.id.replace(/^s0?/,"")||"0";
   return `<header class="head"><p class="kick">Section C · ${EXAM.C.mins} minutes · 27.1 then 27.2</p><h2 class="h2">Mock</h2><p class="lede">The full unseen section, against the department’s timings. Read the 27.2 question before poem B.</p></header>
+   <div class="mk-pick"><p class="lab">Which pair?</p><div class="row">${sets.map(s=>`<button type="button" class="chip" data-act="mockSet" data-s="${s.id}" aria-pressed="${s===set}" >Pair ${esc(pn(s))}</button>`).join("")}<button type="button" class="btn sm" data-act="mockSet" data-s="?">✳ Surprise me</button></div>
+     <p class="note">${sets.length} pairs to choose from. In the exam the question is all you get, so look at what links the pair only after you have written.</p>
+     <details class="more"><summary>What links pair ${esc(pn(set))}?</summary><p>${esc(set.idea||"")}</p></details></div>
    <div class="timebar" style="margin-top:16px">${EXAM.C.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div>
    <div style="margin-top:12px">${clockHTML("mock",EXAM.C.mins,"45 minutes for both questions",true)}</div>
    <div class="qbox"><span class="mono">27.1 · 24 marks</span>${esc(A.q271)}</div>
-   <div class="pg" style="margin-top:14px"><div class="pcol">${poemCard(A,{cold:true})}</div><div>${ta("mock.s1.a","27.1 answer",14,"27.1 answer")}</div></div>
+   <div class="pg" style="margin-top:14px"><div class="pcol">${poemCard(A,{cold:true})}</div><div>${ta("mock."+mk+".a","27.1 answer",14,"27.1 answer")}</div></div>
    <div class="qbox"><span class="mono">27.2 · 8 marks</span>${esc(set.q272)}</div>
-   <div class="pg" style="margin-top:14px"><div class="pcol">${poemCard(B,{cold:true})}</div><div>${ta("mock.s1.b","27.2 answer",8,"27.2 answer")}</div></div>
-   <section class="home-sec"><p class="kick">Self-assessment</p><div class="grid2"><div><p class="mono muted">27.1 level</p><div class="row">${LADDER_B.map(l=>`<button type="button" class="chip" data-act="self" data-k="mock271" data-v="${l.lv}" aria-pressed="${U.self.mock271===l.lv}">${l.lv} · ${l.word}</button>`).join("")}</div></div><div><p class="mono muted">27.2 level</p><div class="row">${LADDER_272.map(l=>`<button type="button" class="chip" data-act="self" data-k="mock272" data-v="${l.lv}" aria-pressed="${U.self.mock272===l.lv}">${l.lv} · ${l.m}</button>`).join("")}</div></div></div>
+   <div class="pg" style="margin-top:14px"><div class="pcol">${poemCard(B,{cold:true})}</div><div>${ta("mock."+mk+".b","27.2 answer",8,"27.2 answer")}</div></div>
+   <section class="home-sec"><p class="kick">Self-assessment</p><div class="grid2"><div><p class="mono muted">27.1 level</p><div class="row">${LADDER_B.map(l=>`<button type="button" class="chip" data-act="self" data-k="mock271${sk}" data-v="${l.lv}" aria-pressed="${U.self["mock271"+sk]===l.lv}">${l.lv} · ${l.word}</button>`).join("")}</div></div><div><p class="mono muted">27.2 level</p><div class="row">${LADDER_272.map(l=>`<button type="button" class="chip" data-act="self" data-k="mock272${sk}" data-v="${l.lv}" aria-pressed="${U.self["mock272"+sk]===l.lv}">${l.lv} · ${l.m}</button>`).join("")}</div></div></div>
    <p class="note" style="margin-top:8px">Compare with the models in 27.1 and 27.2 when you’ve finished.</p></section>`;
 };
+
+ACT.mockSet=b=>{let s=b.dataset.s;if(s==="?"){const ids=UNSEEN_SETS.filter(z=>!z.pending&&UN(z.a)&&UN(z.b)&&z.id!==V.mockSet).map(z=>z.id);s=ids[Math.floor(Math.random()*ids.length)]||"s00"}V.mockSet=s;rerender()};
 
 /* ---------- my commonplace book ---------- */
 VIEWS.book=()=>{

@@ -216,7 +216,9 @@ const D_FLY=[
  ["x.movie","Fizzy tomorrows","Type what Duffy calls those tomorrows, bright and new, / and the page will turn to an old photograph’s hue."],
  ["x.pulse","The good heart","At the top of the grandfather’s climb, tap the drawing there, / and feel a slow pulse in the air."],
  ["x.morse","Messages","On the page of letters between two lives, / tap the drawing: see what arrives."],
- ["x.furrow","The furrow","On Heaney’s page, tap the drawing once, / and an expert’s line runs straight across."]
+ ["x.furrow","The furrow","On Heaney’s page, tap the drawing once, / and an expert’s line runs straight across."],
+ ["x.hare","Shy as a leveret","Type the young hare the farmer names, / and watch it run from all his claims."],
+ ["x.suns","Three suns","Type what lights the sky at Eden Rock, three times bright, / and the page will whiten in that light."]
 ];
 const D_X=D_FLY.map(e=>e[0]);
 const dXFound=()=>D_X.filter(k=>(U.eggs||[]).includes(k)).length;

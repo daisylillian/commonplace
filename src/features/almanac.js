@@ -64,6 +64,10 @@ function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x))
     const i=alFind("s29","wild vines");flyCard("x.vines","Wild vines",i<0?"":alQuote("s29",i,i+1),"‘Sonnet 29’, Elizabeth Barrett Browning","Her thoughts grow so thickly round him that they hide the real man. By the end of the sonnet she would rather have him there than think about him.")}
   if(buf.endsWith("movie")){buf="";const m=$("#main");if(m){m.classList.add("al-sepia");setTimeout(()=>m.classList.remove("al-sepia"),5200)}
     const i=alFind("bywm","movie tomorrows");flyCard("x.movie","Fizzy tomorrows",i<0?"":alQuote("bywm",i,i),"‘Before You Were Mine’, Carol Ann Duffy","Duffy pictures her mother as a girl, dreaming of a future like the films. ‘Fizzy’ may suggest excitement that will not last, like the bubbles in a drink.")}
+  if(buf.endsWith("leveret")){buf="";alSpawn("al-hare",'<svg viewBox="0 0 90 52"><path d="M6 44C10 30 24 24 40 26C50 27 56 22 62 16C60 8 64 2 68 4C70 6 68 12 66 16C70 12 76 8 78 11C80 14 74 18 70 20C76 22 80 28 78 34C76 40 70 42 64 42L58 46C52 48 40 48 30 46L18 48C12 49 6 48 6 44Z"/><circle class="e" cx="71" cy="25" r="1.6"/></svg>',1,4200,()=>({}));
+    const i=alFind("fb","leveret");flyCard("x.hare","Shy as a leveret",i<0?"":alQuote("fb",i,i+1),"‘The Farmer’s Bride’, Charlotte Mew","A leveret is a young hare. The farmer keeps finding animal words for his wife (a hare, a mouse, a leveret), each one tender perhaps, and each one something wild that runs from him.")}
+  if(buf.endsWith("suns")){buf="";alSpawn("al-sun","<span></span>",3,5600,k=>({left:(22+k*28)+"vw",animationDelay:(k*.35)+"s"}));const m=$("#main");if(m&&!dQuiet()){m.classList.add("al-white");setTimeout(()=>m.classList.remove("al-white"),4200)}
+    const i=alFind("er","three suns");flyCard("x.suns","Three suns",i<0?"":alQuote("er",i,i),"‘Eden Rock’, Charles Causley","No sky has three suns. The light is too bright to be ordinary, which may suggest the Trinity, or simply that this picnic is not quite of this world.")}
 })}
 
 /* ---------- secrets you tap: the knell, the tape, the little star, the ink blot ---------- */
@@ -418,6 +422,6 @@ function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" cl
   <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
 
 /* typed secrets on a phone: type the word into Search and press Enter (search still opens its top result as usual) */
-const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie"];
+const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie","leveret","suns"];
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target||e.target.id!=="s-in")return;const w=e.target.value.trim().toLowerCase();if(!AL_TYPED.includes(w))return;
   setTimeout(()=>[...w].forEach(k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true}))),350)},true);

@@ -79,3 +79,13 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - Header: the bare shield crest at 42px (34px on phones) with a gilt rule before the hand and name, as in Hereafter; title 1.6rem; the tabs keep to one row. Rules at the end of `07-shell.css`.
 - Tools above 1100px use Hereafter's size (.7rem); the Show hint hides at 1300px and below, the Class label at 1180px, How to use at 1140px, so the row never wraps. Present and Recall carry Hereafter's ring, filled when on.
 - Content notes keep dark ink on their cream slip in both themes (`.cnote`), with room for the ribbon bookmark.
+
+## Thirteenth pass (15 Nov): every poem and pair gets its turn
+- Chosen from a ranked list by an adviser (Fable 5.2); no new storage keys and no saved-work shape change.
+- Resources: each `PUPIL_RES` shelf has `here` (`{t,d,go}`), drawn by `resHere()` in `05-exam-teach.js` under the teacher's items as "☞ In this book". The shelf counts include them.
+- Line of the day (`lotdPick`, `03-views.js`): once two or more poems are in `U.notes.seen`, it picks from unopened poems only and marks the line "new to you" (a link to the poem).
+- Mock: any complete unseen pair (`V.mockSet`, chips and Surprise me; the link between the pair is folded away). Answers save under `U.mock.<set>.a|b`; the sample pair keeps the old `U.mock.s1` path. Self-assessment keys are `mock271_<set>` / `mock272_<set>` (plain `mock271`/`mock272` for s00).
+- Past questions: entries with `note:"unverified"` (the 2026 Section B and C papers) sit in a "Not yet confirmed" fold (`.x-unv`).
+- `DYK` now covers all fifteen (`lfy`: Jane Austen's House residency, 2015; `cmg`: the posthumous *2nd*, 2002; both from Daisy's context notes).
+- Two typed secrets: `leveret` (x.hare, ‘The Farmer’s Bride’) and `suns` (x.suns, ‘Eden Rock’): the flyleaf has 31. Styles at the end of `09-almanac.css`.
+- Rights: Daisy confirmed (15 Nov) that the unseen poems in s01–s11 are cleared. `rights:"cleared"` shows no badge on the site (only "Public domain" and "Permission pending" show).

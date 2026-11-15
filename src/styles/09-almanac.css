@@ -355,3 +355,25 @@ body{transition:filter 1.2s}
 .dyk{position:relative;margin-top:6px;padding:12px 14px 12px 16px;background:color-mix(in srgb,var(--gilt) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--gilt) 55%,transparent);border-radius:2px}
 .dyk .kick{color:var(--gilt);margin:0 0 2px}
 .dyk p:last-child{font-family:var(--f-display);font-size:1.05rem;line-height:1.4;margin:0}
+
+/* v13: two more typed secrets (leveret, suns), the line of the day's "new to you", Resources' ways into the book, the mock's pair picker, unconfirmed papers */
+.al-hare{left:-110px;bottom:5vh;width:96px;animation:alhare 3.8s cubic-bezier(.3,.1,.6,1) forwards}
+.al-hare svg{width:100%;fill:var(--leaf);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.al-hare .e{fill:var(--ink);stroke:none}
+@keyframes alhare{0%{transform:translate(0,0)}12%{transform:translate(14vw,-6vh)}24%{transform:translate(28vw,0)}36%{transform:translate(42vw,-6vh)}48%{transform:translate(56vw,0)}60%{transform:translate(70vw,-6vh)}72%{transform:translate(84vw,0)}100%{transform:translate(115vw,-4vh)}}
+.al-sun{top:6vh;width:0;height:0}
+.al-sun span{position:absolute;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,var(--leaf) 0 30%,var(--mark-bg) 46%,transparent 70%);opacity:0;animation:alsun 5.4s ease forwards}
+@keyframes alsun{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}75%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+#main.al-white{filter:brightness(1.12) saturate(.6);transition:filter .9s}
+.lotd .src .lotd-new{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--rose);border-bottom:1px dotted currentColor}
+.lotd .src .lotd-new:hover{color:var(--ink)}
+.rs-here{display:grid;gap:4px}
+.rs-here-h{font-family:var(--f-display);font-style:italic;font-size:1.1rem;color:var(--ink-2)}
+.rs-here-h span{color:var(--rose);font-style:normal;margin-right:4px}
+.rs-here button.rs-row{width:100%;text-align:left;font:inherit}
+.mk-pick{margin-top:16px;display:grid;gap:8px}
+.x-unv{margin-top:12px;border:1.5px dashed var(--rule);background:var(--leaf)}
+.x-unv summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.x-unv summary span{font-family:var(--f-display);font-size:1.2rem}
+.x-unv summary small{color:var(--ink-3);font-style:italic}
+.x-unv[open] summary{border-bottom:1px dashed var(--rule)}
+.x-unv .x-pqs{padding:12px 14px}

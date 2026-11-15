@@ -73,3 +73,8 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - A comparison builder: pick two poems, get a scaffold that grows by Show level.
 - Classroom: a seating-plan-free "cold call" quotation picker and a 27.2 relay.
 - Art: a second emblem per poem for the knowledge organisers.
+
+## Phase 1l: thirteenth pass (15 Nov, ideas ranked by an adviser)
+- ✓ Resources shelves point into the book (☞ In this book) until the teacher's links arrive · ✓ line of the day leans to poems not yet opened · ✓ the unseen mock works with any of the twelve pairs, with Surprise me · ✓ 2026 papers in a "Not yet confirmed" fold · ✓ Did you know? for ‘Letters from Yorkshire’ and ‘Climbing My Grandfather’ · ✓ two secrets: leveret and suns (31 on the flyleaf)
+- Next up (adviser's list): a comparison builder (pick two poems, scaffold grows by Show level); a sentence-upgrade bank with a Spot the upgrade game; Play and dark-mode contrast sweep; print checks; graded Section C models for more pairs; the My work file-save test (saving code, ships alone).
+

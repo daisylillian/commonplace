@@ -13,4 +13,6 @@ const DYK={
  bywm:"In 2009 Carol Ann Duffy became the first woman to be Poet Laureate in the post’s three hundred and forty years.",
  ws:"Owen Sheers was born in Fiji and grew up in Abergavenny, in Wales. ‘Winter Swans’ is from his collection Skirrid Hill, named after a mountain near his home.",
  ss:"In 2015 Daljit Nagra became the first poet in residence for BBC Radio 4.",
+ lfy:"In 2015 Maura Dooley was writer in residence at Jane Austen’s House in Chawton, Hampshire. The residency led to a pamphlet, A Quire of Paper.",
+ cmg:"Andrew Waterhouse died in 2001, a year after his first book won its prize. A second collection, called simply 2nd, came out in 2002 with poems he had been gathering for it.",
 };

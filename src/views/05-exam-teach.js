@@ -63,7 +63,7 @@ ACT.xPlan=b=>{V.xPlan=b.dataset.v;rerender()};
 
 /* ---------- past and practice questions ---------- */
 function xBItems(){
-  const past=PASTQ_B.map(q=>({id:"b"+q.y+"-"+q.poem,kind:"past",tag:q.series,q:q.q,poem:q.poem,partners:((POEM(q.poem)||{}).pairs||[]).map(x=>x.w)}));
+  const past=PASTQ_B.map(q=>({id:"b"+q.y+"-"+q.poem,kind:"past",tag:q.series,q:q.q,poem:q.poem,unv:q.note==="unverified",partners:((POEM(q.poem)||{}).pairs||[]).map(x=>x.w)}));
   const hyp=HYPO_B.map(q=>({id:q.id,kind:"hyp",tag:"Practice "+q.id,q:q.q,poem:q.poem,partners:q.partners||[]}));
   return {past,hyp};
 }
@@ -76,10 +76,13 @@ VIEWS.pastq=()=>{
     return `<article class="x-pq" style="--pc:${esc(p.colour||"var(--navy)")}"><div class="x-pqh">${emb(it.poem,"x-emb")}<div><p class="mono">${esc(it.tag)} · ${esc(p.title)} ${hds(p.heads)}</p><p class="x-qt">${esc(it.q)}</p></div></div>
      <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${it.id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button><button type="button" class="btn sm" data-go="poem.${it.poem}">Open ${esc(p.title)}</button></div>
      ${open?xScaffold(it):""}</article>`};
-  const cq=PASTQ_C.map((q,i)=>{const id="c"+q.y+"-"+i,open=V.xOpen[id];
+  /* reported but unconfirmed papers sit in their own fold, so they are never read as AQA's wording */
+  const unv=(L,html)=>L.length?`<details class="x-unv"><summary><span>Not yet confirmed</span><small>${L.length} reported paper${L.length===1?"":"s"}: the topic as reported after the exam, not AQA’s printed wording</small></summary><div class="x-pqs">${html}</div></details>`:"";
+  const cqi=(q,i)=>{const id="c"+q.y+"-"+i,open=V.xOpen[id];
     return `<article class="x-pq x-c"><div class="x-pqh"><div><p class="mono">${esc(q.series)} · 24 + 8 marks</p><p class="x-qt">${esc(q.q)}</p><p class="note">Poems: ${q.poems.map(esc).join(" and ")}. 8-mark focus: ${esc(q.focus2)}.</p></div></div>
      <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button></div>
-     ${open?`<div class="x-scaf"><p class="mono">Plan for 27.1</p><div class="grid2">${[["read","What happens, and who is speaking?"],["claim","My one-sentence answer to the question"],["pts","Three points, each with a short quotation and a method"]].map(r=>`<label>${esc(r[1])}${ta("notes.pq."+id+"."+r[0],"",3,r[1])}</label>`).join("")}</div></div>`:""}</article>`}).join("");
+     ${open?`<div class="x-scaf"><p class="mono">Plan for 27.1</p><div class="grid2">${[["read","What happens, and who is speaking?"],["claim","My one-sentence answer to the question"],["pts","Three points, each with a short quotation and a method"]].map(r=>`<label>${esc(r[1])}${ta("notes.pq."+id+"."+r[0],"",3,r[1])}</label>`).join("")}</div></div>`:""}</article>`};
+  const cAll=PASTQ_C.map((q,i)=>[q,i]),cq=cAll.filter(([q])=>q.note!=="unverified").map(([q,i])=>cqi(q,i)).join("")+unv(cAll.filter(([q])=>q.note==="unverified"),cAll.filter(([q])=>q.note==="unverified").map(([q,i])=>cqi(q,i)).join(""));
   return xHead("Section B and C","Past questions","The shape of the question stays the same; only the poem and the focus change. Plan one a week and your first move gets quicker.")+
   `<div class="filters">
     <div class="frow"><span class="lab">Show</span><span class="seg" role="group" aria-label="Kind of question">${segBtns("xKind",f.kind,[["all","All"],["past","Past, Section B"],["hyp","Practice"],["c","Past, Section C"]])}</span></div>
@@ -87,7 +90,7 @@ VIEWS.pastq=()=>{
     <div class="frow"><span class="lab">Theme</span><span class="row">${[["","Any"]].concat(HEADS.map(h=>[h.k,h.name])).map(([k,l])=>`<button type="button" class="chip" data-act="xTheme" data-v="${k}" aria-pressed="${f.theme===k}">${esc(l)}</button>`).join("")}</span></div>
    </div>
    <p class="note x-n">${esc(PASTQ_NOTE)}</p>
-   ${P.length?`<section class="home-sec"><p class="kick">Past papers · Section B</p><div class="x-pqs">${P.map(item).join("")}</div></section>`:""}
+   ${P.length?`<section class="home-sec"><p class="kick">Past papers · Section B</p><div class="x-pqs">${P.filter(it=>!it.unv).map(item).join("")}</div>${unv(P.filter(it=>it.unv),P.filter(it=>it.unv).map(item).join(""))}</section>`:""}
    ${H.length?`<section class="home-sec"><p class="kick">Practice questions · Section B</p><p class="note">${esc(HYPO_NOTE)}</p><div class="x-pqs">${H.map(item).join("")}</div></section>`:""}
    ${showC?`<section class="home-sec"><p class="kick">Past papers · Section C</p><p class="note">${esc(PASTQ_C_NOTE)}</p><div class="x-pqs">${cq}</div></section>`:""}
    ${(!P.length&&!H.length&&!showC)?`<div class="empty"><b>Nothing here</b>No question matches that poem and theme together. Try “Any” for one of them.</div>`:""}`;
@@ -245,14 +248,17 @@ function resItem(sh,it){const href=resURL(it),p=it.poem&&POEM(it.poem),lv=it.d3?
   const tag=`${p?`<span class="chip">${esc(p.title)}</span>`:""}${it.d3?lvlChip(3):it.d2?lvlChip(2):""}`;
   if(sh.id==="watch"&&it.yt)return `<article class="rs-v"${lv}><a class="rs-screen" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(it.t)} on YouTube (opens in a new tab)"><span class="rs-pb" aria-hidden="true"></span><span class="mono">${it.yt.indexOf("l:")===0?"Playlist":"Video"} · YouTube ↗</span></a><div class="rs-vi"><p class="mono">${esc(it.src||"")}</p><h4>${esc(it.t)}</h4><p>${esc(it.d||"")}</p><div class="row">${tag}</div></div></article>`;
   return `<li${lv}><a class="rs-row" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span><span class="mono">${esc(it.src||"")}</span><b>${esc(it.t)}</b><span class="rs-d">${esc(it.d||"")}</span></span><span class="rs-go" aria-hidden="true">↗</span></a><span class="row">${tag}</span></li>`}
+/* the shelf's ways into this book: rows that open a page here, marked with the manicule */
+function resHere(s){const H=s.here||[];if(!H.length)return "";
+  return `<div class="rs-here"><p class="rs-here-h"><span aria-hidden="true">☞</span> In this book</p><ol class="rs-rows">${H.map(it=>`<li><button type="button" class="rs-row" data-go="${esc(it.go)}"><span><b>${esc(it.t)}</b><span class="rs-d">${esc(it.d)}</span></span><span class="rs-go" aria-hidden="true">→</span></button></li>`).join("")}</ol></div>`}
 VIEWS.resources=()=>{
   const all=PUPIL_RES.reduce((n,s)=>n+s.items.length,0);
   return `<header class="head rs-head"><div><p class="kick">Beyond the book</p><h2 class="h2">Resources</h2><p class="lede">Videos, websites, podcasts and places to practise, chosen by your teacher. You don’t need all of it: start with one.</p></div>
-    <dl class="rs-stats">${PUPIL_RES.map(s=>`<div><dt>${s.items.length}</dt><dd>${esc(s.lab)}</dd></div>`).join("")}</dl></header>
-   ${all?"":`<p class="empty rs-empty"><b>The shelves are being stocked</b>Your teacher is choosing the best videos and links for these poems. Until then, every poem in this book has its own page, and Play has a shelf of games.</p>`}
+    <dl class="rs-stats">${PUPIL_RES.map(s=>`<div><dt>${s.items.length+(s.here||[]).length}</dt><dd>${esc(s.lab)}</dd></div>`).join("")}</dl></header>
+   ${all?"":`<p class="empty rs-empty"><b>The shelves are being stocked</b>Your teacher is choosing the best videos and links for these poems. Until then, each shelf points to the parts of this book that do the same job, marked ☞.</p>`}
    <nav class="rs-nav" aria-label="Shelves">${PUPIL_RES.map(s=>`<button type="button" class="chip" data-act="rsJump" data-k="${s.id}">${esc(s.lab)} <b>${s.items.length}</b></button>`).join("")}</nav>
-   ${PUPIL_RES.map((s,n)=>`<section class="home-sec rs-sec" id="rs-${s.id}"><details class="rs-shelf"${s.items.length||n===0?" open":""}><summary>${resArt(s.id)}<span><span class="kick">${esc(s.lab)}</span><b>${esc(s.h)}</b><small>${s.items.length?`${s.items.length} ${s.items.length===1?"resource":"resources"}`:"Coming soon"}</small></span></summary>
-     <div class="rs-body"><p class="note">${esc(s.d)}</p>${s.items.length?(s.id==="watch"&&s.items.some(it=>it.yt)?`<div class="rs-vids">${s.items.map(it=>resItem(s,it)).join("")}</div>`:`<ol class="rs-rows">${s.items.map(it=>resItem(s,it)).join("")}</ol>`):`<p class="rs-soon">Nothing on this shelf yet. Your teacher will add ${esc(s.soon)} here.</p>`}</div></details></section>`).join("")}
+   ${PUPIL_RES.map((s,n)=>`<section class="home-sec rs-sec" id="rs-${s.id}"><details class="rs-shelf"${s.items.length||n===0?" open":""}><summary>${resArt(s.id)}<span><span class="kick">${esc(s.lab)}</span><b>${esc(s.h)}</b><small>${s.items.length?`${s.items.length} ${s.items.length===1?"resource":"resources"}`:"Links coming soon"}${(s.here||[]).length?` · ${s.here.length} in this book`:""}</small></span></summary>
+     <div class="rs-body"><p class="note">${esc(s.d)}</p>${s.items.length?(s.id==="watch"&&s.items.some(it=>it.yt)?`<div class="rs-vids">${s.items.map(it=>resItem(s,it)).join("")}</div>`:`<ol class="rs-rows">${s.items.map(it=>resItem(s,it)).join("")}</ol>`):`<p class="rs-soon">Your teacher will add ${esc(s.soon)} here.</p>`}${resHere(s)}</div></details></section>`).join("")}
    <p class="note rs-fine">Links open in a new tab. Outside sites are not part of Commonplace: tell your teacher if one has moved.</p>`;
 };
 ACT.rsJump=(b,ev)=>{if(ev)ev.preventDefault();const s=document.getElementById("rs-"+b.dataset.k);if(!s)return;const d=$("details",s);if(d)d.open=true;s.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})};

@@ -89,3 +89,6 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 - `DYK` now covers all fifteen (`lfy`: Jane Austen's House residency, 2015; `cmg`: the posthumous *2nd*, 2002; both from Daisy's context notes).
 - Two typed secrets: `leveret` (x.hare, ‘The Farmer’s Bride’) and `suns` (x.suns, ‘Eden Rock’): the flyleaf has 31. Styles at the end of `09-almanac.css`.
 - Rights: Daisy confirmed (15 Nov) that the unseen poems in s01–s11 are cleared. `rights:"cleared"` shows no badge on the site (only "Public domain" and "Permission pending" show).
+
+## Fix (15 Nov): hinge answers no longer always A
+- The authored `mcq` answers sit mostly first (poems 1 to 5) or second. Check yourself already shuffled through `order`; the Classroom hinge board and the Games "Check yourself" round showed options in authored order. Both now shuffle: the hinge board keeps one order per question in `V.clsHo` (keyed `poem.index`) so revealing the answer does not reorder the board; Games shuffles in `qOptions`. Content is unchanged, so the `a` index still names the right option.

@@ -78,3 +78,6 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - ✓ Resources shelves point into the book (☞ In this book) until the teacher's links arrive · ✓ line of the day leans to poems not yet opened · ✓ the unseen mock works with any of the twelve pairs, with Surprise me · ✓ 2026 papers in a "Not yet confirmed" fold · ✓ Did you know? for ‘Letters from Yorkshire’ and ‘Climbing My Grandfather’ · ✓ two secrets: leveret and suns (31 on the flyleaf)
 - Next up (adviser's list): a comparison builder (pick two poems, scaffold grows by Show level); a sentence-upgrade bank with a Spot the upgrade game; Play and dark-mode contrast sweep; print checks; graded Section C models for more pairs; the My work file-save test (saving code, ships alone).
 
+
+## Fix (15 Nov)
+- [x] Hinge questions in Classroom were always A: options are now shuffled, stable while the answer is revealed (also Games' Check yourself round). Live as Version 14 (15 Nov).

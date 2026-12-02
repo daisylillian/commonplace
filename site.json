@@ -1,0 +1,11 @@
+{
+  "name": "commonplace",
+  "title": "Commonplace",
+  "text": "AQA Love and Relationships poems, and unseen poetry",
+  "exam": "AQA GCSE English Literature Paper 2, Sections B and C",
+  "page": "dist/commonplace.html",
+  "prefix": "cp",
+  "live": "https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV",
+  "test": "https://claude.ai/artifact/DXFtvPerF6NFUpRr3tCqE7",
+  "source": "the embedded poem texts (src/content/poems/, src/content/unseen/)"
+}

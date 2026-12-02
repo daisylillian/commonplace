@@ -209,8 +209,8 @@ function dispPanel(){
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
    </div>
    <div class="disp-row"><span class="lab">Hear it: speed</span><span class="seg" role="group" aria-label="Reading speed">${segBtns("setRate",S.rate,[[0.8,"Slower"],[0.95,"Normal"],[1.1,"Faster"]])}</span></div></div>
-   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
+   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
   </div>`;
 }
 
@@ -224,8 +224,9 @@ const SUB={
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
 let LASTKEY="",ROUTE={v:"home",a:"",b:""};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:h}}
-function go(h){if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
+function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 function render(keep){
+  if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;
@@ -260,7 +261,7 @@ window.addEventListener("hashchange",()=>render(false));
 const ACT={},IN={},CH={};
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");
-  if(g){e.preventDefault();if($("#sdlg").open)$("#sdlg").close();go(g.dataset.go);return}
+  if(g){e.preventDefault();if($("#sdlg").open)$("#sdlg").close();if(g.dataset.go!=="help"&&$("#hdlg").open)$("#hdlg").close();go(g.dataset.go);return}
   const a=e.target.closest("[data-act]");
   if(a&&ACT[a.dataset.act]){ACT[a.dataset.act](a,e);return}
   if(V.disp&&!e.target.closest(".disp")){V.disp=false;drawTools()}

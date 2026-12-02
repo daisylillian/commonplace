@@ -79,5 +79,8 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - Next up (adviser's list): a comparison builder (pick two poems, scaffold grows by Show level); a sentence-upgrade bank with a Spot the upgrade game; Play and dark-mode contrast sweep; print checks; graded Section C models for more pairs; the My work file-save test (saving code, ships alone).
 
 
+## Consistency set (2 Dec)
+- [x] How to use opens over the page, like Hereafter's; Classroom board controls match the other sites; Settings order matches. Live as Version 15 (2 Dec).
+
 ## Fix (15 Nov)
 - [x] Hinge questions in Classroom were always A: options are now shuffled, stable while the answer is revealed (also Games' Check yourself round). Live as Version 14 (15 Nov).

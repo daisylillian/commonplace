@@ -171,8 +171,14 @@ function drawTools(){
   <span class="disp"><button type="button" class="tog" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Settings</button>${V.disp?dispPanel():""}</span>
   <button type="button" class="tog" data-go="help" title="Every tool, explained">How to use</button>
 `;
+  fitHint();
   const mt=$("#mobtools");if(mt)mt.innerHTML=`<button type="button" class="tog s7" data-act="stepsBtn" aria-pressed="${inSteps}">${IC.stairs}Step by step</button><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" data-rc>Recall</button><button type="button" class="tog srch" data-act="openSearch" aria-label="Search">${SRCH_IC}</button>`;
 }
+/* the hint after Show shows only while the whole toolbar fits on one row, so it never pushes How to use onto a second row (as in the sister books) */
+function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.classList.remove("hint-off");if(!h.offsetWidth)return;
+  const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16)h.classList.add("hint-off")}
+addEventListener("resize",()=>fitHint(),{passive:true});
+try{document.fonts&&document.fonts.ready.then(()=>fitHint())}catch(e){}
 /* the tabs: one row, grouped like Hereafter's (the poems · the unseen · writing and the exam · your book and the classroom) */
 const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads: Intimacy, Distance, Power, Family, Memory"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
  [["unseen","Unseen","Section C: the practice poems in pairs"],["cold","Read cold","Meet a poem with nothing but the words"]],

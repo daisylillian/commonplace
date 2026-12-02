@@ -99,3 +99,6 @@ Tabs (one row, `TABS` in `01-app-core.js`; below 1100px they fold into a Menu). 
 
 ## Consistency set (2 Dec 2026)
 Small changes so the three sites behave alike (audit: https://claude.ai/artifact/Kp1HRfvr5qMHHK8TxsJr6h). How to use is no longer a page: `openHelp()` (in `src/views/03-views.js`) draws `helpHTML()` into `<dialog id="hdlg">`; `go("help")`, `data-go="help"`, the ? key and an old `#help` hash all open it over the current page (the hash is put back with `replaceState`). The first group is "Start here", as in Hereafter. Classroom: Board mode, Full screen, Copy text (`ACT.clsCopy`) and Print (`ACT.clsPrint`, prints only `#board`), plus `.board-exit` in board mode. Settings: Your work before About the book. Journeys: "How to use opens over the page" and "Classroom board controls". `#help` is out of the view list in `tools/check.mjs`.
+
+## Header and toolbar set (2 Dec 2026)
+The three sites' headers now behave alike. Here: toolbar labels (Show, Class) and the Menu word use Hereafter's spaced capitals, like the buttons (Daisy, 2 Dec 2026). The hint after Show (`.showhint`) shows only while the tools strip fits on one row (`fitHint()` in `01-app-core.js`, run from `drawTools`, resize and font load); the old width rules that hid it, the Class label and How to use at tablet widths are gone, so How to use and both labels stay in the strip above 640px.

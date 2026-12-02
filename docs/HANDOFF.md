@@ -102,3 +102,4 @@ Small changes so the three sites behave alike (audit: https://claude.ai/artifact
 
 ## Header and toolbar set (2 Dec 2026)
 The three sites' headers now behave alike. Here: toolbar labels (Show, Class) and the Menu word use Hereafter's spaced capitals, like the buttons (Daisy, 2 Dec 2026). The hint after Show (`.showhint`) shows only while the tools strip fits on one row (`fitHint()` in `01-app-core.js`, run from `drawTools`, resize and font load); the old width rules that hid it, the Class label and How to use at tablet widths are gone, so How to use and both labels stay in the strip above 640px.
+The Settings panel opens rightwards (`fitPanel()`, run from `drawTools` and resize) when Settings sits near the left edge on tablets.

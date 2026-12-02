@@ -6,7 +6,7 @@ Read this first in any new session. It is loaded automatically when this reposit
 Commonplace is Daisy's interactive guide to AQA GCSE English Literature Paper 2 poetry: the fifteen *Love and Relationships* poems (Section B) and unseen poetry (Section C). Its key idea: one Method for meeting any poem, so every anthology poem is read cold once, as an unseen. The whole site is **one self-contained HTML page**, `dist/commonplace.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
 - Test link: https://claude.ai/artifact/DXFtvPerF6NFUpRr3tCqE7
-- Live link (to be): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV, the original prototype artifact. Publish there only after Daisy says yes.
+- Live link: https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV (the original prototype artifact, live since version 1; pupils use it).
 - First prototype (hand-written, one file): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
 - Engine copied from Hereafter (github.com/daisylillian/hereafter), Daisy's *Macbeth* guide. The two now diverge.
 - Read next: `docs/HANDOFF.md` (the code map), `docs/ROADMAP.md` (what next), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ART.md` (the look).
@@ -25,11 +25,11 @@ Commonplace is Daisy's interactive guide to AQA GCSE English Literature Paper 2 
 6. Poem texts are used with Daisy's permission (22 Oct 2026); each poem records its `source` and `rights`.
 
 ## Workflow for every change
-1. If the live artifact may have changed since the last commit, read it, run `python3 tools/from-artifact.py <saved> /tmp/live.html` and diff against `dist/`. If they differ, commit the live copy as `live-copy.html` first.
+1. If the live artifact may have changed since the last commit, read it with the Artifact tool and run `npm run live-check -- <saved file>`. It says whether live is this build, an earlier commit (merged but not live) or none; if none, run it again with `--save` and commit `live-copy.html` first.
 2. Edit the right piece in `src/` (`grep -rn "text" src/`), with exact, unique replacements. LF line endings.
 3. `npm run check:views` (build, every quotation, every view at 1280 and 390 at two Show levels). `npm run check:journeys` (real clicks; `JOURNEY=name` runs one). `npm run check:savedwork` when touching storage or saved work. Run the quick checks locally and let CI run the rest; the full local run only for saving, import or security code.
 4. Commit `src/` and the rebuilt `dist/commonplace.html` together. One PR per set of work.
-5. Publish to the test link first. Go live only after Daisy says yes; then add the README version row and say "live and recorded". The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
+5. Small, low-risk sets go straight to the live link; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes (Daisy, 2 Dec 2026). Then add the README version row and say "live and recorded". The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
 6. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
 
 ## Code gotchas

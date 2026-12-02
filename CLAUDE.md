@@ -9,6 +9,7 @@ Commonplace is Daisy's interactive guide to AQA GCSE English Literature Paper 2 
 - Live link: https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV (the original prototype artifact, live since version 1; pupils use it).
 - First prototype (hand-written, one file): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
 - Engine copied from Hereafter (github.com/daisylillian/hereafter), Daisy's *Macbeth* guide. The two now diverge.
+- Shared tools, CI and `.gitattributes` come from the kit, `daisylillian/revision-kit`: files listed in `kit.lock.json` are changed there, then `npm run sync-kit` here (`npm run kit-check` fails on a local edit). Links, prefix and quotation source are also in `site.json`.
 - Read next: `docs/HANDOFF.md` (the code map), `docs/ROADMAP.md` (what next), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ART.md` (the look).
 
 ## Three layers, kept apart

@@ -161,6 +161,41 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "Classroom board controls"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await page.evaluate(() => { location.hash = "classroom"; }); await page.waitForTimeout(200);
+      ok((await page.$$eval(".cls-top .row button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print", `${w}px: the four board controls, in order`);
+      await page.click('.cls-top [data-act="boardMode"]');
+      ok(await page.evaluate(() => document.documentElement.dataset.board !== undefined && getComputedStyle(document.querySelector(".bar")).display === "none"), `${w}px: Board mode hides the bar`);
+      await page.click(".board-exit");
+      ok(await page.evaluate(() => document.documentElement.dataset.board === undefined), `${w}px: Leave board mode leaves it`);
+      ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+      await ctx.close();
+    }
+  },
+  async "How to use opens over the page"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await page.evaluate(() => { location.hash = "poems"; }); await page.waitForTimeout(200);
+      await page.keyboard.press("?");
+      ok(await until(page, () => document.querySelector("#hdlg").open), `${w}px: ? opens How to use as a dialog`);
+      ok(await page.evaluate(() => location.hash === "#poems" && !!document.querySelector("#v-poems")), `${w}px: the page underneath stays put`);
+      ok(await page.$$eval("#hdlg details.hp-g", d => d.length >= 5 && d[0].open), `${w}px: the groups show, the first one open`);
+      await page.fill("#hp-q", "overlay");
+      ok(await page.$$eval("#hdlg .hp-g:not(.hp-sec)", d => d.filter(x => !x.hidden).length >= 1 && d.some(x => x.hidden)), `${w}px: searching narrows the guide`);
+      await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+      ok(await until(page, () => !document.querySelector("#hdlg").open), `${w}px: Escape closes it (the first press clears the search box)`);
+      await page.evaluate(() => { location.hash = "help"; });
+      ok(await until(page, () => document.querySelector("#hdlg").open && location.hash === "#poems"), `${w}px: an old #help link opens the guide over the same page`);
+      const to = await page.getAttribute("#hdlg details[open] .hp-go", "data-go");
+      await page.click("#hdlg details[open] .hp-go");
+      ok(await until(page, t => !document.querySelector("#hdlg").open && location.hash === "#" + t, to), `${w}px: an Open link closes the guide and goes there`);
+      ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${w}px: no sideways scroll`);
+      ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+      await ctx.close();
+    }
+  },
 };
 
 let names = Object.keys(JOURNEYS);

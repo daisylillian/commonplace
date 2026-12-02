@@ -777,7 +777,8 @@ VIEWS.classroom=()=>{
   else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsT" data-v="${m}" aria-pressed="${V.clsT===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsT||10,"",true)}</div><p class="note">7 plan and 26 write for 27.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
   const groups=[...new Set(BOARDS.map(x=>x[2]||"More"))];
   return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
-     <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button></div></header>
+     <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="clsPrint">Print</button></div></header>
+   <button type="button" class="btn sm board-exit" data-act="boardMode">Leave board mode</button>
    <div class="cls"><nav aria-label="Boards" class="cls-nav">${groups.map(g=>`<p class="cls-g">${esc(g)}</p>${BOARDS.filter(x=>(x[2]||"More")===g).map(([k,l])=>`<button type="button" data-act="clsB" data-v="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}`).join("")}</nav><div class="board" id="board">${poemPick}${body}</div></div>`;
 };
 CH.clsP=t=>{V.clsP=t.value;V.clsQ=null;V.clsLens={};V.clsMk=0;V.clsMg=false;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;S.lastPoem=t.value;save();rerender();const s=$("#cls-p");s&&s.focus()};
@@ -796,12 +797,14 @@ CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsPair=t=>{V.clsPair=+t.value;rerende
 ACT.dnA=()=>{V.dnA=!V.dnA;rerender()};
 ACT.clsT=b=>{V.clsT=+b.dataset.v;T={id:"cls",left:V.clsT*60,running:false};rerender()};
 ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}};
+ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
+ACT.clsPrint=()=>{R.classList.add("print-board");setTimeout(()=>{try{window.print()}catch(e){toast("Printing isn’t available here: use your browser’s print option")}setTimeout(()=>R.classList.remove("print-board"),400)},60)};
 ACT.fullscreen=()=>{const el=$("#board");try{const p=el.requestFullscreen?el.requestFullscreen():null;if(p&&p.catch)p.catch(()=>toast("Full screen isn’t available here: try Board mode"))}catch(e){toast("Full screen isn’t available here: try Board mode")}};
 
 /* ---------- help ---------- */
 /* How to use: three quick steps, a filter, and collapsible groups (laid out like Hereafter's guide). Each item can open its page. */
 const HELP=[
- ["Getting started",[
+ ["Start here",[
   ["Say who’s reading.","Choose Year 10 or 11 on the title page or in Settings. Year 10 hides timed tasks until you switch them on.",""],
   ["Show","sets how much is on the page: Must know, then + Useful, then + Stretch. It changes the sentence frames, how much help the explosion gives, which models you see and how essays are shaped. Nothing is hidden for good: more appears as you go up.",""],
   ["Step by step","(the button with the stairs) is a calmer route: one poem, five short steps, plain English, Hear it, sentence starters and three ticks per step. Press it again to return to the full site.","steps"],
@@ -846,14 +849,17 @@ const HELP=[
   ["Saving","Everything you keep, write or tick stays in this browser, on this device and at this web address.",""],
   ["Moving it","Settings › Save or move my work saves it all to one file. Open the site on another computer and bring the file in there.",""]]]];
 const HELP_KEYS=[["/","Search everything"],["Esc","Close a box, or leave board mode"],["← →","Move between explosions"],["?","Open this guide"]];
-VIEWS.help=()=>`<header class="head"><p class="kick">A short guide</p><h2 class="h2">How to use</h2><p class="lede">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></header>
+/* How to use opens over the page you are on (as Hereafter's does), from the header, the Menu, Search or the ? key; old #help links open it too */
+const helpHTML=()=>`<div class="dlg-top"><div><p class="kick">A short guide</p><h2 id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
   <ol class="hp-quick"><li><b>Choose your year.</b> Year 10 or 11, on the title page or in Settings.</li><li><b>Pick a way in.</b> Each card on the title page opens one part; the Menu lists every page.</li><li><b>Make it comfortable.</b> Settings has quick set-ups, text size, a colour overlay and calmer motion.</li></ol>
   <label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" class="inp" placeholder="Search this guide: explode, recall, overlay…" autocomplete="off"></label><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
   ${HELP.map(([g,items],i)=>`<details class="hp-g"${i===0?" open":""}><summary>${esc(g)} <span class="mono">${items.length}</span></summary><ul>${items.map(([h,t,go])=>`<li><b>${h}</b> ${t}${go?` <button type="button" class="hp-go" data-go="${go}">Open</button>`:""}</li>`).join("")}</ul></details>`).join("")}
   <details class="hp-g"><summary>Keyboard shortcuts <span class="mono">${HELP_KEYS.length}</span></summary><dl class="hp-keys">${HELP_KEYS.map(([k,v])=>`<div><dt>${k.split(" ").map(x=>`<kbd>${x}</kbd>`).join(" ")}</dt><dd>${v}</dd></div>`).join("")}</dl></details>
   <details class="hp-g hp-sec"><summary>Secrets</summary><p>The book hides ${D_FLY.length} secrets. The flyleaf, on the Play shelf, has a rhyming clue for each one and shows which you have found.</p><button type="button" class="btn sm" data-go="play.flyleaf">Open the flyleaf</button></details>`;
 document.addEventListener("input",ev=>{if(ev.target.id!=="hp-q")return;const q=ev.target.value.trim().toLowerCase();let any=false;
-  $$("#main .hp-g:not(.hp-sec)").forEach((d,i)=>{let n=0;$$("li,.hp-keys > div",d).forEach(li=>{const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
-  const s=$("#main .hp-sec");if(s)s.hidden=!!q;const no=$("#main .hp-none");if(no)no.hidden=any});
-document.addEventListener("keydown",e=>{if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||"")){e.preventDefault();go("help")}});
+  $$("#hdlg .hp-g:not(.hp-sec)").forEach((d,i)=>{let n=0;$$("li,.hp-keys > div",d).forEach(li=>{const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
+  const s=$("#hdlg .hp-sec");if(s)s.hidden=!!q;const no=$("#hdlg .hp-none");if(no)no.hidden=any});
+document.addEventListener("keydown",e=>{if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||"")){e.preventDefault();openHelp()}});
+function openHelp(){const d=$("#hdlg");if(d.open)return;d.innerHTML=helpHTML();try{d.showModal()}catch(e){d.setAttribute("open","")}}
+ACT.closeHelp=()=>{const d=$("#hdlg");if(d.open)d.close()};
 

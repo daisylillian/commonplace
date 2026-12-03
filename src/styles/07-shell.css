@@ -36,7 +36,6 @@
 /* tools: one row */
 .tools{gap:8px 10px}
 .showhint{font-family:var(--f-body);font-style:italic;font-size:.92rem;color:var(--ink-3);margin-left:4px;white-space:nowrap}
-@media (max-width:1180px){.showhint{display:none}}
 .srch kbd{font-family:var(--f-mono);font-size:.6rem;border:1px solid currentColor;border-radius:2px;padding:0 4px;opacity:.6;margin-left:2px}
 .srch svg{width:13px;height:13px}
 .mobtools .srch kbd,.mobtools .srch span{display:none}
@@ -93,7 +92,7 @@ details.panel[open] .pn-peek{display:none}
 .tp-begun .ed{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none}
 .door .tab{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none}
 .lotd>.mono{font-family:var(--f-body);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--rose)}
-@media (max-width:1100px){#tools > [data-go="help"],#tools #lab-yr{display:none}.srch kbd{display:none}}
+@media (max-width:1100px){.srch kbd{display:none}}
 
 /* the quotation bank, folded by poem */
 .qfolds{display:grid;gap:8px;margin-top:10px}
@@ -220,9 +219,7 @@ details.panel[open] .pn-peek{display:none}
 .tools .srch kbd{display:none}
 #t-present::before,#t-recall::before{content:"";width:9px;height:9px;flex:none;border:1.5px solid currentColor;border-radius:50%}
 #t-present[aria-pressed="true"]::before,#t-recall[aria-pressed="true"]::before{background:var(--rose);border-color:var(--rose)}
-@media (max-width:1300px){.tools .showhint{display:none}}
-@media (min-width:1101px) and (max-width:1180px){.tools .tog,.tools .seg button{letter-spacing:.04em}.tools .seg button{padding-inline:8px}.tools .tog{padding-inline:8px}#tools #lab-yr{display:none}}
-@media (max-width:1140px){#tools > [data-go="help"]{display:none}}
+@media (min-width:1101px) and (max-width:1180px){.tools .tog,.tools .seg button{letter-spacing:.04em}.tools .seg button{padding-inline:8px}.tools .tog{padding-inline:8px}}
 @media (max-width:1100px){.mark .wm{font-size:1.45rem}}
 @media (max-width:640px){.crest{height:34px;width:auto;padding:0;margin-right:-2px}.crest+.mark{padding-left:12px}.mk-glyph{width:32px;height:27px}.mark .wm{font-size:1.3rem}}
 
@@ -231,3 +228,9 @@ details.panel[open] .pn-peek{display:none}
 .cnote .mono{color:#9E2F2A}
 .cnote .btn{color:var(--slip-ink);border-color:rgba(30,26,22,.45);background:transparent}
 .cnote .btn:hover{background:rgba(30,26,22,.08)}
+
+/* the toolbar, matched with the sister books (Daisy, 2 Dec 2026): Hereafter's spaced capitals for the buttons and the small labels (Show, Class, Menu);
+   the hint after Show shows only while the row fits (fitHint); from tablets up, the Class label and How to use stay in the strip, which wraps like the others when it must */
+.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.bar-in .menu-btn{letter-spacing:.12em}
+.tools .showhint.hint-off{display:none}

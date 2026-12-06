@@ -2480,6 +2480,17 @@ details.panel[open] .pn-peek{display:none}
 .tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .bar-in .menu-btn{letter-spacing:.12em}
 .tools .showhint.hint-off{display:none}
+
+/* proportions matched with the sister books (Daisy, 3 Dec 2026): on phones every button is a full tap target, as in Hereafter
+   (44px, small buttons and chips 40px, the toolbar 40px), and the toolbar lettering stays at Hereafter's size */
+@media (max-width:640px){
+  .seg button,.tog,.btn,.opt{min-height:44px}
+  .btn.sm,button.chip{min-height:40px}
+  .tools .tog,.tools .seg button,.bar-in .menu-btn{min-height:40px}
+  .tools .tog,.tools .seg button{font-size:.7rem}
+  .tools,.tools.open{gap:8px}
+  .tools > .tog,.tools > .disp > .tog{padding-inline:9px}
+}
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
 .d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
 .d-art .sh-dr{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

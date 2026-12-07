@@ -12,6 +12,7 @@ src/styles/06-steps.css
 src/styles/07-shell.css
 src/styles/08-shelf.css
 src/styles/09-almanac.css
+src/styles/10-year.css
 > </style>
 src/markup/01-body.html
 > <script>
@@ -53,6 +54,7 @@ src/content/glossary.js
 src/content/teachers.js
 src/content/resources.js
 src/content/90-portrait.js
+src/content/year.js
 src/features/savedwork-version.js
 src/core/05-adapter.js
 src/core/01-app-core.js
@@ -65,6 +67,7 @@ src/features/shelf.js
 src/features/firstread.js
 src/features/testsoon.js
 src/features/almanac.js
+src/features/year.js
 src/core/04-steps-search.js
 src/features/savedwork.js
 src/init.js

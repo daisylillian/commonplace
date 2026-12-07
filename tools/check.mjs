@@ -15,10 +15,10 @@ const bad = m => { failures++; console.log("  ✗ " + m); };
 /* ---------- 1. quotations ---------- */
 console.log("Quotations");
 const content = ["src/content/poems", "src/content/unseen"].flatMap(d => readdirSync(ROOT + d).filter(f => f.endsWith(".js")).sort().map(f => d + "/" + f))
-  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js"]);
+  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js"]);
 const code = content.map(f => readFileSync(ROOT + f, "utf8")).join("\n;\n");
 const POEMS = [], UNSEEN = [], SETS = [];
-const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[]};")(POEMS, UNSEEN, SETS);
+const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[]};")(POEMS, UNSEEN, SETS);
 const norm = s => String(s).replace(/\s+/g, " ").replace(/^[“"‘']+|[”"’']+$/g, "").trim();
 const textOf = p => p.stanzas.flat().join(" / ");
 const has = (txt, q) => String(q).split(/\s*…\s*/).every(part => { part = norm(part).replace(/[.,;:!?]+$/, ""); return !part || txt.includes(part); });
@@ -30,6 +30,8 @@ const want = (p, q, where, also) => {
   const txts = [p, ...(also || [])].filter(Boolean).map(textOf);
   if (!txts.some(t => has(t, q))) bad(`${p.id} ${where}: “${q}” is not in the text`);
 };
+// Through the year (src/content/year.js): each day's lines, and ‘quoted’ words in its note
+for (const [k, d] of Object.entries(C.YEAR_DAYS)) { const p = BY[d.p]; if (!p) { bad(`year ${k}: no poem ${d.p}`); continue; } want(p, d.q, "year " + k); quotesIn(d.n, q => want(p, q, "year " + k + " note"), new Set()); }
 for (const p of [...POEMS, ...UNSEEN]) {
   const L = p.stanzas.flat();
   (p.explode || []).forEach((e, i) => want(p, e.q, "explode " + (i + 1)));

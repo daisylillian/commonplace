@@ -86,4 +86,4 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 - [x] Hinge questions in Classroom were always A: options are now shuffled, stable while the answer is revealed (also Games' Check yourself round). Live as Version 14 (15 Nov).
 
 ## Through the year (Daisy, 7 Dec 2026)
-- [x] Seasonal charms that reward coming back, alongside the title-page drift: advent lights (a line a day to name, 1 to 24 December), Christmas, New Year, Halloween, Valentine's Day, Mothering Sunday and Father's Day, each opening one poem. Built 7 Dec 2026.
+- [x] Seasonal charms that reward coming back, alongside the title-page drift: advent lights (a line a day to name, 1 to 24 December), Christmas, New Year, Halloween, Valentine's Day, Mothering Sunday and Father's Day, each opening one poem. Built 7 Dec 2026. Live as version 18, 7 Dec 2026 (PR #14).

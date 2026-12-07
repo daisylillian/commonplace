@@ -191,6 +191,13 @@ const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Videos and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
+/* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
+const MENU_GROUPS=["The poems","The unseen","Writing and the exam","Yours"];
+const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`;
+const mGroup=(i,name,items)=>`<div class="mg"><button type="button" class="mg-h" id="mg-h-${i}" data-act="mgTog" aria-expanded="false" aria-controls="mg-l-${i}">${name}</button><div class="mg-l" id="mg-l-${i}" role="group" aria-labelledby="mg-h-${i}" hidden>${items.map(mItem).join("")}</div></div>`;
+const menuHTML=()=>`<button type="button" class="ntab m-top" data-tab="home" data-go="home">Title page</button>`+TABS.map((g,i)=>mGroup(i,MENU_GROUPS[i]||"More",g)).join("")+mGroup(TABS.length,"About the book",ABOUT_LINKS);
+function mgSet(g,on){const h=g&&g.querySelector(".mg-h"),l=g&&g.querySelector(".mg-l");if(!h||!l)return;h.setAttribute("aria-expanded",String(on));l.hidden=!on}
+function mgOpenCurrent(){const m=$("#menu");if(!m)return;const cur=m.querySelector('.mg [aria-current="true"]'),gc=cur&&cur.closest(".mg");m.querySelectorAll(".mg").forEach((g,i)=>mgSet(g,gc?g===gc:i===0))}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 function stepsGo(){if(ROUTE.v==="steps")go(V.full||"home");else go("steps"+(U.sbs.last&&SB_IDS.includes(U.sbs.last)?"."+U.sbs.last:""))}
 function syncBar(r){const on=r.v==="steps";$$('[data-act="stepsBtn"]').forEach(b=>{b.setAttribute("aria-pressed",String(on));b.title=on?"Leave Step by step for the full site":"A calmer route through Paper 2 poetry, for pupils working towards a 4"});if(!on)V.full=r.key}
@@ -280,7 +287,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();ACT.openSearch()}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="link"][data-go]')){e.preventDefault();go(e.target.dataset.go)}
   if(e.key==="Escape"&&V.disp){V.disp=false;drawTools()}
-  if(e.key==="Escape")closeMenu();
+  if(e.key==="Escape"){const m=$("#menu"),inside=m&&!m.hidden&&m.contains(document.activeElement);closeMenu();if(inside)$("#menu-btn").focus()}
   if(e.key==="Escape"&&R.dataset.board!==undefined){delete R.dataset.board}
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.store){setPath(t.dataset.store,t.value)}if(t.dataset.in&&IN[t.dataset.in])IN[t.dataset.in](t,e)});
@@ -289,7 +296,8 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CH[t.da
 ACT.setShow=b=>{S.show=+b.dataset.v;S.chosen=true;V.exLvl=null;V.pt={};applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed=null;S.chosen=true;applySettings();rerender()};
 ACT.setTimed=()=>{S.timed=!timedOn();applySettings();rerender()};
-ACT.menu=b=>{const m=$("#menu"),open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("button");f&&f.focus()}};
+ACT.mgTog=b=>mgSet(b.closest(".mg"),b.getAttribute("aria-expanded")!=="true");
+ACT.menu=b=>{const m=$("#menu"),open=m.hidden;if(open)mgOpenCurrent();m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("button");f&&f.focus()}};
 ACT.preset=b=>{const k=b.dataset.k;
   if(k==="first")Object.assign(S,{year:"10",show:1,first:true,timed:null});
   else if(k==="revise")Object.assign(S,{year:"11",show:2,first:false,timed:true});

@@ -2269,13 +2269,25 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .menu-btn svg{width:15px;height:15px}
 .mb-now{font-family:var(--f-body);font-style:italic;text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--cloth-ink-2)}
 .menu-btn[aria-expanded="true"] .mb-now{color:inherit}
-.menu{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;padding:12px 0 6px}
+/* the Menu folds like Hereafter's: Title page, then group headings that open a grid of cards */
+.menu{flex-basis:100%;display:block;padding:10px 0 8px;border-top:1px solid var(--cloth-rule)}
 .menu[hidden]{display:none}
-.mg{display:grid;gap:2px;align-content:start}
-.mg-h{font-family:var(--f-body);font-style:italic;color:var(--gilt-b);font-size:.95rem;margin:0 0 4px;border-bottom:1px solid var(--cloth-rule);padding-bottom:3px}
-.menu .ntab{display:grid;text-align:left;padding:5px 0;white-space:normal}
-.menu .ntab small{font-family:var(--f-body);font-size:.82rem;color:var(--cloth-ink-2);font-style:italic}
+.menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--gilt-b);border-radius:2px;font-family:var(--f-display);font-size:1.2rem;color:var(--gilt-b);text-align:left}
+.mg{margin-top:6px}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--cloth-rule);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-b);cursor:pointer;text-align:left}
+.menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.menu .mg-h:hover{border-color:var(--gilt-b)}
+.menu .mg-h:focus-visible{outline:2px solid var(--gilt-b);outline-offset:2px}
+.mg-l{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.mg-l[hidden]{display:none}
+.menu .ntab{display:grid;align-content:start;text-align:left;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--cloth-rule);border-radius:2px;white-space:normal;color:var(--cloth-ink)}
+.menu .ntab:hover{border-color:var(--cloth-ink-2)}
+.menu .ntab small{font-family:var(--f-body);font-size:.82rem;line-height:1.25;color:var(--cloth-ink-2);font-style:italic}
+.menu .ntab[aria-current="true"]{color:var(--gilt-b);border-color:var(--gilt-b)}
 .menu .ntab[aria-current="true"]::after{display:none}
+@media (min-width:360px) and (max-width:640px){.mg-l{grid-template-columns:1fr 1fr}}
+@media (max-width:359px){.mg-l{grid-template-columns:1fr}}
 @media (max-width:1100px){.tabs{display:none}.menu-btn{display:inline-flex}.mark .wm{font-size:1.5rem}}
 @media (max-width:640px){.mark small{display:none}.mk-glyph{width:34px;height:29px}.mark .wm{font-size:1.35rem}.mb-now{display:none}}
 
@@ -8783,6 +8795,13 @@ const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Videos and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
+/* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
+const MENU_GROUPS=["The poems","The unseen","Writing and the exam","Yours"];
+const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`;
+const mGroup=(i,name,items)=>`<div class="mg"><button type="button" class="mg-h" id="mg-h-${i}" data-act="mgTog" aria-expanded="false" aria-controls="mg-l-${i}">${name}</button><div class="mg-l" id="mg-l-${i}" role="group" aria-labelledby="mg-h-${i}" hidden>${items.map(mItem).join("")}</div></div>`;
+const menuHTML=()=>`<button type="button" class="ntab m-top" data-tab="home" data-go="home">Title page</button>`+TABS.map((g,i)=>mGroup(i,MENU_GROUPS[i]||"More",g)).join("")+mGroup(TABS.length,"About the book",ABOUT_LINKS);
+function mgSet(g,on){const h=g&&g.querySelector(".mg-h"),l=g&&g.querySelector(".mg-l");if(!h||!l)return;h.setAttribute("aria-expanded",String(on));l.hidden=!on}
+function mgOpenCurrent(){const m=$("#menu");if(!m)return;const cur=m.querySelector('.mg [aria-current="true"]'),gc=cur&&cur.closest(".mg");m.querySelectorAll(".mg").forEach((g,i)=>mgSet(g,gc?g===gc:i===0))}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 function stepsGo(){if(ROUTE.v==="steps")go(V.full||"home");else go("steps"+(U.sbs.last&&SB_IDS.includes(U.sbs.last)?"."+U.sbs.last:""))}
 function syncBar(r){const on=r.v==="steps";$$('[data-act="stepsBtn"]').forEach(b=>{b.setAttribute("aria-pressed",String(on));b.title=on?"Leave Step by step for the full site":"A calmer route through Paper 2 poetry, for pupils working towards a 4"});if(!on)V.full=r.key}
@@ -8872,7 +8891,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();ACT.openSearch()}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="link"][data-go]')){e.preventDefault();go(e.target.dataset.go)}
   if(e.key==="Escape"&&V.disp){V.disp=false;drawTools()}
-  if(e.key==="Escape")closeMenu();
+  if(e.key==="Escape"){const m=$("#menu"),inside=m&&!m.hidden&&m.contains(document.activeElement);closeMenu();if(inside)$("#menu-btn").focus()}
   if(e.key==="Escape"&&R.dataset.board!==undefined){delete R.dataset.board}
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.store){setPath(t.dataset.store,t.value)}if(t.dataset.in&&IN[t.dataset.in])IN[t.dataset.in](t,e)});
@@ -8881,7 +8900,8 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CH[t.da
 ACT.setShow=b=>{S.show=+b.dataset.v;S.chosen=true;V.exLvl=null;V.pt={};applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed=null;S.chosen=true;applySettings();rerender()};
 ACT.setTimed=()=>{S.timed=!timedOn();applySettings();rerender()};
-ACT.menu=b=>{const m=$("#menu"),open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("button");f&&f.focus()}};
+ACT.mgTog=b=>mgSet(b.closest(".mg"),b.getAttribute("aria-expanded")!=="true");
+ACT.menu=b=>{const m=$("#menu"),open=m.hidden;if(open)mgOpenCurrent();m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("button");f&&f.focus()}};
 ACT.preset=b=>{const k=b.dataset.k;
   if(k==="first")Object.assign(S,{year:"10",show:1,first:true,timed:null});
   else if(k==="revise")Object.assign(S,{year:"11",show:2,first:false,timed:true});
@@ -12518,7 +12538,7 @@ function boot(){
   try{R.style.setProperty("--today",JSON.stringify(new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).replace(/,/g,"")))}catch(e){}
   $(".bar-in").insertAdjacentHTML("beforeend",'<span class="mobtools" id="mobtools"></span><button type="button" class="tog ttog" data-act="ttog" aria-expanded="false" aria-controls="tools">More</button>');
   $("#tabs").innerHTML=tabsHTML(false);
-  $("#menu").innerHTML=TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${["The poems","The unseen","Writing and the exam","Yours"][i]}</p>${g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">About the book</p>${ABOUT_LINKS.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`;
+  $("#menu").innerHTML=menuHTML();
   {const k=$("#col-knot");if(k)k.innerHTML=KNOT.replace('id="crayon"','id="crayon2"').replace('url(#crayon)','url(#crayon2)').replace('<svg class="knot"','<svg class="knot" aria-hidden="true" focusable="false"')}
   applySettings();render(false);
 }

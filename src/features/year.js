@@ -29,7 +29,7 @@ function yrDoorLine(n){const i=((n-1)*4)%15,p=POEMS[i];if(!p)return null;const A
 const YR_STAR='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 3L24.5 15H37L27 22.5L31 35L20 27.5L9 35L13 22.5L3 15H15.5Z"/></svg>';
 const YR_BOW='<svg viewBox="0 0 40 30" aria-hidden="true" focusable="false"><path class="r" d="M20 9C14 2 4 1 3 7C2 13 12 14 20 11C28 14 38 13 37 7C36 1 26 2 20 9Z"/><path class="r" d="M18 11L11 28L16 25L18 29L20 12ZM22 11L29 28L24 25L22 29L20 12Z"/><circle class="k" cx="20" cy="10" r="3"/></svg>';
 const YR_COL=["var(--rose)","var(--cornflower)","var(--mark)","var(--ok)"];
-function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;let h="";
+function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="newyear"){const lit=T.k==="advent"?T.door:24;let w="M0 3";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 24 "+(i*100+100)+" 3";
   h='<svg class="yr-wire" viewBox="0 0 2400 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(4+(i-.5)*(92/24)).toFixed(2),st='left:'+x+'%;--i:'+i+';--c:'+YR_COL[i%4],cls="yr-b"+(i<=lit?" lit":"");

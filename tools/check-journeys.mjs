@@ -148,6 +148,20 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "the Menu folds like Hereafter's"() {
+    const { ctx, page, errors } = await fresh(390);
+    await page.evaluate(() => { location.hash = "exam"; }); await page.waitForTimeout(200);
+    await page.click("#menu-btn");
+    ok(await page.isVisible('#menu [data-go="exam"]') && !(await page.isVisible('#menu [data-go="poems"]')), "the Menu opens on the group that holds this page, the rest folded");
+    await page.locator("#menu .mg", { has: page.locator('[data-go="poems"]') }).locator(".mg-h").click();
+    await page.click('#menu [data-go="poems"]');
+    await page.waitForTimeout(200);
+    ok(await page.evaluate(() => location.hash === "#poems") && await page.isHidden("#menu"), "a card opens its page and the Menu closes");
+    await page.click("#menu-btn"); await page.keyboard.press("Escape");
+    ok(await page.isHidden("#menu") && await page.evaluate(() => document.activeElement.id === "menu-btn"), "Escape closes the Menu and returns to its button");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 23 | 11 Dec 2026 | Plainer page phrases: each heading now says what the page is for (Daisy found the first set read like AI). | live 1797006930-c5f6 |
 | 22 | 11 Dec 2026 | Page shape (cross-site set B): phrase headings with the page name on the small italic line, Start here buttons in spaced capitals, the trail and headings clear the Christmas trim. | live 1797006295-c601 |
 | 21 | 11 Dec 2026 | AQA set (cross-site set E): the Exam room gains Before you finish, six questions for the last minutes, including real analysis of the second poem, 27.2 kept short, and Section A's 45 minutes on the same paper. | live 1796995601-8ce6 |
 | 20 | 11 Dec 2026 | Names and wayfinding like the sister sites (cross-site set A): My book is now My notebook in the tabs and How to use (its page keeps the title My commonplace book), Play is now Scrapbook, Your trail runs along the top of every page as on Hereafter, Learn the poems heads the Menu, and How to use opens with "Choose your year and how much to show". | live 1796995292-dafb |

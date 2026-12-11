@@ -260,3 +260,12 @@ details.panel[open] .pn-peek{display:none}
   .tools,.tools.open{gap:8px}
   .tools > .tog,.tools > .disp > .tog{padding-inline:9px}
 }
+
+/* Comfort settings shared by all four sites (cross-site set C): line and letter spacing, high contrast, bigger buttons. */
+:root[data-spacing="wide"] :is(p,li,dd,dt,blockquote,label,td,th):not(.mono){line-height:1.85;letter-spacing:.03em;word-spacing:.1em}
+:root[data-spacing="wider"] :is(p,li,dd,dt,blockquote,label,td,th):not(.mono){line-height:2.1;letter-spacing:.06em;word-spacing:.18em}
+:root[data-contrast]:not([data-theme="dark"]){--paper:#fff;--leaf:#fff;--leaf-2:#f0f0f0;--ink:#000;--ink-2:#000;--ink-3:#333;--rule:#000;--rule-2:#333;--rose:#9c0000;--dot:transparent;--label:#fff;--label-ink:#000;--label-ink-2:#000;--slip:#fff;--slip-ink:#000;--margin:#9c0000}
+:root[data-contrast][data-theme="dark"]{--paper:#000;--leaf:#000;--leaf-2:#151515;--ink:#fff;--ink-2:#fff;--ink-3:#d6d6d6;--rule:#fff;--rule-2:#ccc;--rose:#ff8a80;--dot:transparent}
+:root[data-contrast] body{background-image:none}
+:root[data-contrast] :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+:root[data-tap="large"] :is(.btn,.tog,.seg button,.chip,.way,.subnav button,.crumbs .link){min-height:44px}

@@ -23,7 +23,7 @@ function load(){
   if(old&&typeof old==="object"){if(old.S&&!lsGet("cp-set"))o.S=old.S;if(old.U)Object.keys(U_FIELDS).forEach(f=>{if(o.U[f]===undefined&&old.U[f]!==undefined)o.U[f]=old.U[f]})}
   return o}
 const STORED=load();
-const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true},STORED.S||{});
+const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 {const D0={show:1,year:"10",size:"m",ov:"off",ovA:45,theme:"auto",rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards"};Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in D0?D0[k]:null})}
 delete S.aim;
@@ -141,6 +141,9 @@ const OVC={off:"transparent",cream:"#FFF1BF",peach:"#FFD2AE",rose:"#FFC3D0",mint
 function applySettings(){
   R.dataset.show=S.show;R.dataset.year=S.year;R.dataset.timed=timedOn()?"on":"off";R.dataset.size=S.size;
   if(S.clear)R.dataset.read="clear";else delete R.dataset.read;
+  if(S.spacing==="wide"||S.spacing==="wider")R.dataset.spacing=S.spacing;else delete R.dataset.spacing;
+  if(S.contrast)R.dataset.contrast="high";else delete R.dataset.contrast;
+  if(S.big)R.dataset.tap="large";else delete R.dataset.tap;
   if(S.calm)R.dataset.calm="";else delete R.dataset.calm;if(S.present)R.dataset.present="";else delete R.dataset.present;
   if(S.recall)R.dataset.recall="";else delete R.dataset.recall;
   if(S.illum&&(U.eggs||[]).includes("x.illum"))R.dataset.illum="";else delete R.dataset.illum;
@@ -215,11 +218,14 @@ function dispPanel(){
      <p class="note">Recall hides key words and covers answers. First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
+   <div class="disp-row"><span class="lab">Line and letter spacing</span><span class="seg" role="group" aria-label="Line and letter spacing">${segBtns("setSpacing",S.spacing||"normal",[["normal","Normal"],["wide","Wide"],["wider","Wider"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
    <div class="disp-row"><span class="lab">Page</span><span class="seg" role="group" aria-label="Light or dark">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Light"],["dark","Dark"]])}</span></div>${(U.eggs||[]).includes("x.illum")?`<div class="disp-row"><span class="lab">Found every secret</span><button type="button" class="tog" data-act="tglS" data-k="illum" aria-pressed="${!!S.illum}" title="Gold leaf on the page: your reward for the flyleaf">Illuminated</button></div>`:""}
    <div class="row dp-tg">
      <button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board">Present</button>
+     <button type="button" class="tog" data-act="tglS" data-k="big" aria-pressed="${!!S.big}" title="Larger tap targets">Bigger buttons</button>
+     <button type="button" class="tog" data-act="tglS" data-k="contrast" aria-pressed="${!!S.contrast}" title="Black and white, stronger colours, no paper texture">High contrast</button>
      <button type="button" class="tog" data-act="tglS" data-k="clear" aria-pressed="${S.clear}" title="Plainer font, larger text">Clear reading</button>
      <button type="button" class="tog" data-act="tglS" data-k="ruler" aria-pressed="${S.ruler}" title="A band that follows your pointer">Reading ruler</button>
      <button type="button" class="tog" data-act="tglS" data-k="calm" aria-pressed="${S.calm}" title="Turn off animation">Calmer motion</button>
@@ -312,6 +318,7 @@ ACT.preset=b=>{const k=b.dataset.k;
   S.chosen=true;V.disp=false;applySettings();rerender();toast({first:"Set up for a first time through",revise:"Set up for revising",plain:"Plain and steady: clear reading, calmer motion"}[k])};
 ACT.toggleDisp=()=>{V.disp=!V.disp;drawTools();if(V.disp){const f=$("#disp-panel button");f&&f.focus()}};
 ACT.setSize=b=>{S.size=b.dataset.v;applySettings();setStick()};
+ACT.setSpacing=b=>{S.spacing=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings()};

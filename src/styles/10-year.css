@@ -47,3 +47,5 @@
 @media print{:root.yr-xmas .bookplate::after{display:none}}
 /* the trim hangs 28px below the bar: Your trail starts under it */
 .bar:has(.yr) ~ .crumbs{padding-top:34px}
+.bar:has(.yr) ~ .crumbs[hidden] ~ .subnav:not([hidden]){margin-top:26px}
+.bar:has(.yr) ~ .crumbs[hidden] ~ .subnav[hidden] ~ #main>.view:not(#v-home){padding-top:26px}

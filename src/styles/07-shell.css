@@ -95,6 +95,8 @@ details.panel[open] .pn-peek{display:none}
 .way.pri{background:var(--rose);border-color:var(--rose);color:#fff}
 .way.pri span{color:rgba(255,255,255,.88)}
 .way:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+/* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
+.way b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
 .bookplate .q{margin-top:6px}
 .bp-show{display:grid;gap:4px;justify-items:center}
 .bookplate .seg{flex-wrap:nowrap}

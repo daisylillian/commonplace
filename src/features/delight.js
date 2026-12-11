@@ -229,7 +229,7 @@ const dQuiet=()=>!!S.calm||(window.matchMedia&&matchMedia("(prefers-reduced-moti
 
 /* 1. the ribbon: a red silk bookmark hanging from the top of the page. U.notes.ribbon={h,t,at} */
 function dRib(){const r=U.notes.ribbon;return r&&typeof r==="object"&&typeof r.h==="string"&&r.h?r:null}
-function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?h.textContent.replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
+function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?(h.dataset.place||h.textContent).replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
 function dRibbon(){const main=$("#main");if(!main)return;let w=$("#d-rib-w");
   if(!w){w=document.createElement("div");w.id="d-rib-w";w.className="d-rib-w";w.innerHTML='<button type="button" class="d-ribbon" data-act="dRibbon"><span class="sr"></span></button><span class="d-rib-tag" aria-hidden="true"></span>';main.before(w)}
   const b=$(".d-ribbon",w),r=dRib(),home=ROUTE.v==="home",here=!!r&&r.h===ROUTE.key&&!home;

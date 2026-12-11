@@ -2341,6 +2341,8 @@ details.panel[open] .pn-peek{display:none}
 .way.pri{background:var(--rose);border-color:var(--rose);color:#fff}
 .way.pri span{color:rgba(255,255,255,.88)}
 .way:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+/* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
+.way b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
 .bookplate .q{margin-top:6px}
 .bp-show{display:grid;gap:4px;justify-items:center}
 .bookplate .seg{flex-wrap:nowrap}
@@ -2976,6 +2978,8 @@ body{transition:filter 1.2s}
 @media print{:root.yr-xmas .bookplate::after{display:none}}
 /* the trim hangs 28px below the bar: Your trail starts under it */
 .bar:has(.yr) ~ .crumbs{padding-top:34px}
+.bar:has(.yr) ~ .crumbs[hidden] ~ .subnav:not([hidden]){margin-top:26px}
+.bar:has(.yr) ~ .crumbs[hidden] ~ .subnav[hidden] ~ #main>.view:not(#v-home){padding-top:26px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -8114,6 +8118,34 @@ const STRETCH = [
   {t:"Find the detail that complicates you", how:"Look for the line that doesn’t fit your claim, and work it in. It often shows the poem is subtler than your thesis."},
   {t:"Say why the difference matters", how:"After a contrast, add one sentence on what it shows about the poets’ attitudes, not only about their techniques."}
 ];
+/* Page phrases, after Hereafter's manner (cross-site set B, Dec 2026): the page's name becomes the kicker above and the
+   phrase, ending in a full stop, is the heading. Keyed by the heading as the page draws it. Applied in render() by
+   cpPhrase(); a kicker that names the section (Section B …, Paper 2 …) is kept after the name. */
+const PHRASES={
+  "Fifteen poems":"Fifteen ways to love someone.",
+  "Pairs":"Poems that answer each other.",
+  "Themes":"Five heads to file a poem under.",
+  "Quotes":"Lines worth keeping.",
+  "Games":"Learn the lines by heart.",
+  "Unseen":"The poem you haven’t met yet.",
+  "Read cold":"Nothing but the words.",
+  "The Method":"One way into any poem.",
+  "Write":"From two poems to one argument.",
+  "Exam room":"Know what each mark is for.",
+  "AO guide":"What earns the marks.",
+  "Past questions":"Every question so far.",
+  "Model answers":"Answers to learn from.",
+  "Grade routes":"From one level to the next.",
+  "Examiners say":"What the markers keep writing.",
+  "Knowledge organisers":"Each poem on one page.",
+  "My commonplace book":"Everything you have kept.",
+  "Scrapbook":"Cut, paste and play.",
+  "Classroom":"For the front of the room.",
+  "Resources":"More to watch, read and hear.",
+  "Weigh the evidence":"Test the claim against the lines.",
+  "Interpretation clinic":"Make the claim fair.",
+  "Draft, revise, compare":"Write it, then improve it."
+};
 /* ---------- Section C model answers: one unseen pair, 27.1 and 27.2, at four grades ----------
    Teacher-written models, not AQA exemplars. Shape: {g, a, b, t1, t2, lift}
    a, b: unseen poem ids (27.1 is on poem a; 27.2 compares a and b). The questions come from the poems and their set.
@@ -8871,12 +8903,17 @@ const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","meth
 let LASTKEY="",ROUTE={v:"home",a:"",b:""};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:h}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
+/* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
+function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
+  return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
+    const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
+  try{html=cpPhrase(html)}catch(e){console.error(e)}
   if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
@@ -11025,7 +11062,7 @@ const dQuiet=()=>!!S.calm||(window.matchMedia&&matchMedia("(prefers-reduced-moti
 
 /* 1. the ribbon: a red silk bookmark hanging from the top of the page. U.notes.ribbon={h,t,at} */
 function dRib(){const r=U.notes.ribbon;return r&&typeof r==="object"&&typeof r.h==="string"&&r.h?r:null}
-function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?h.textContent.replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
+function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?(h.dataset.place||h.textContent).replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
 function dRibbon(){const main=$("#main");if(!main)return;let w=$("#d-rib-w");
   if(!w){w=document.createElement("div");w.id="d-rib-w";w.className="d-rib-w";w.innerHTML='<button type="button" class="d-ribbon" data-act="dRibbon"><span class="sr"></span></button><span class="d-rib-tag" aria-hidden="true"></span>';main.before(w)}
   const b=$(".d-ribbon",w),r=dRib(),home=ROUTE.v==="home",here=!!r&&r.h===ROUTE.key&&!home;

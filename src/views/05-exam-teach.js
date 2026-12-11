@@ -44,6 +44,10 @@ VIEWS.exam=()=>{
      <p class="note">${tot} minutes in all. Short on time? Shorten the writing, never the plan.</p>
      ${clockHTML("x-exam-"+V.xPlan,tot,"Practise it: one timer for the whole section",true)}</div></section>
 
+   <section class="home-sec x-check"><p class="kick">Before you finish</p>
+    <p class="note">Six questions to ask in the last few minutes, from what examiners reward. Tick them in your head, then fix the one that fails.</p>
+    <ol class="list">${EXAM.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></section>
+
    <section class="home-sec"><p class="kick">How the three differ</p>
     <div class="scrollx"><table class="t x-tab"><thead><tr><th></th><th>Section B</th><th>${esc(C1.name)}</th><th>${esc(C2.name)}</th></tr></thead><tbody>
      <tr><th scope="row">Poems</th><td>Anthology: 2, compared</td><td>Unseen: 1</td><td>Unseen: 2, compared</td></tr>

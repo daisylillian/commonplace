@@ -45,3 +45,7 @@
 :root.yr-xmas .bookplate{position:relative}
 :root.yr-xmas .bookplate::after{content:"";position:absolute;right:-12px;top:-14px;width:60px;height:39px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill='%232E6B3F' d='M3 9C7 7 9 4 9 1C12 4 15 4 18 3C17 6 18 9 21 11C17 11 14 13 13 16C10 13 6 12 3 9Z'/%3E%3Cpath fill='%232E6B3F' d='M37 9C33 7 31 4 31 1C28 4 25 4 22 3C23 6 22 9 19 11C23 11 26 13 27 16C30 13 34 12 37 9Z'/%3E%3Cpath fill='none' stroke='%231f4a2b' stroke-width='.7' d='M5 9C10 9 15 10 19 11M35 9C30 9 25 10 21 11'/%3E%3Ccircle fill='%23B23B35' cx='17' cy='15' r='3.2'/%3E%3Ccircle fill='%23B23B35' cx='23' cy='15' r='3.2'/%3E%3Ccircle fill='%23B23B35' cx='20' cy='20.5' r='3.2'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='16' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='22' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='19' cy='19.5' r='.9'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(12deg);pointer-events:none;filter:url(#cp-crayon)}
 @media print{:root.yr-xmas .bookplate::after{display:none}}
+/* the trim hangs 28px below the bar: Your trail starts under it */
+.bar:has(.yr) ~ .crumbs{padding-top:34px}
+.bar:has(.yr) ~ .crumbs[hidden] ~ .subnav:not([hidden]){margin-top:26px}
+.bar:has(.yr) ~ .crumbs[hidden] ~ .subnav[hidden] ~ #main>.view:not(#v-home){padding-top:26px}

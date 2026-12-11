@@ -809,10 +809,11 @@ const HELP=[
   ["Show","sets how much is on the page: Must know, then + Useful, then + Stretch. It changes the sentence frames, how much help the explosion gives, which models you see and how essays are shaped. Nothing is hidden for good: more appears as you go up.",""],
   ["Step by step","(the button with the stairs) is a calmer route: one poem, five short steps, plain English, Hear it, sentence starters and three ticks per step. Press it again to return to the full site.","steps"],
   ["Settings","has quick set-ups (First time through, Revising, Plain and steady), Recall, First reading, text size, a colour overlay, light or dark, and more.",""],
-  ["The Menu","lists every page. On a computer the same pages run along the top.",""]]],
+  ["The Menu","lists every page. On a computer the same pages run along the top.",""],
+  ["Your trail","runs along the top of each page once you have opened two: the places you have just been. Tap one to go back to the same place on the page; Clear starts again.",""]]],
  ["Reading a poem",[
   ["Explode any line.","Tap ${IC.burst} beside a line, or on any quotation, to open the five lenses (meaning, imagery, feeling, the writer’s aims, links) with a model note for each. The arrows move through the poem without closing the box.","poems"],
-  ["Keep a line.","Tap the hand ☞ beside a line, or Keep on a quotation, and it goes into My book with room for your own note.","book"],
+  ["Keep a line.","Tap the hand ☞ beside a line, or Keep on a quotation, and it goes into My notebook with room for your own note.","book"],
   ["Reading tools","sit above each poem: Plain English, Words (dotted words have meanings), Notes in the margin, Patterns (a set of words traced through the poem), Rhyme, Time and Stresses.","poems"],
   ["First reading","opens a poem you haven’t studied as a cold read: title, poet and notes hidden, so you meet it as you would an unseen poem.","cold"],
   ["Beyond the lenses","sits under every explosion: what the line helps prove, the lines before and after it connects to, the method named, and an Into writing model. At Stretch it adds two readings and a question to argue.","poems"],
@@ -833,9 +834,9 @@ const HELP=[
   ["Unseen","has practice pairs for Section C: question 27.1, then 27.2, and a timed mock.","unseen"],
   ["Unseen models","answer one unseen pair at grades 3, 5, 7 and 9, for both 27.1 and 27.2, with the marks tagged.","umodels"],
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
- ["My book and Play",[
-  ["My book","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
-  ["Play","is a shelf of games: blackout poems, the red thread, ransom notes, Emblem match, Odd one out, Matchmaker, Guess the grade, Which poem are you?, revision postcards and the flyleaf.","play"]]],
+ ["My notebook and Scrapbook",[
+  ["My notebook","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
+  ["Scrapbook","is a shelf of games: blackout poems, the red thread, ransom notes, Emblem match, Odd one out, Matchmaker, Guess the grade, Which poem are you?, revision postcards and the flyleaf.","play"]]],
  ["For teachers",[
   ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
   ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
@@ -851,11 +852,11 @@ const HELP=[
 const HELP_KEYS=[["/","Search everything"],["Esc","Close a box, or leave board mode"],["← →","Move between explosions"],["?","Open this guide"]];
 /* How to use opens over the page you are on (as Hereafter's does), from the header, the Menu, Search or the ? key; old #help links open it too */
 const helpHTML=()=>`<div class="dlg-top"><div><p class="kick">A short guide</p><h2 id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
-  <ol class="hp-quick"><li><b>Choose your year.</b> Year 10 or 11, on the title page or in Settings.</li><li><b>Pick a way in.</b> Each card on the title page opens one part; the Menu lists every page.</li><li><b>Make it comfortable.</b> Settings has quick set-ups, text size, a colour overlay and calmer motion.</li></ol>
+  <ol class="hp-quick"><li><b>Choose your year and how much to show.</b> Year 10 or 11, then Must know, + Useful or + Stretch: on the title page, or in the bar at the top.</li><li><b>Pick a way in.</b> Each card on the title page opens one part; the Menu lists every page.</li><li><b>Make it comfortable.</b> Settings has quick set-ups, text size, a colour overlay and calmer motion.</li></ol>
   <label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" class="inp" placeholder="Search this guide: explode, recall, overlay…" autocomplete="off"></label><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
   ${HELP.map(([g,items],i)=>`<details class="hp-g"${i===0?" open":""}><summary>${esc(g)} <span class="mono">${items.length}</span></summary><ul>${items.map(([h,t,go])=>`<li><b>${h}</b> ${t}${go?` <button type="button" class="hp-go" data-go="${go}">Open</button>`:""}</li>`).join("")}</ul></details>`).join("")}
   <details class="hp-g"><summary>Keyboard shortcuts <span class="mono">${HELP_KEYS.length}</span></summary><dl class="hp-keys">${HELP_KEYS.map(([k,v])=>`<div><dt>${k.split(" ").map(x=>`<kbd>${x}</kbd>`).join(" ")}</dt><dd>${v}</dd></div>`).join("")}</dl></details>
-  <details class="hp-g hp-sec"><summary>Secrets</summary><p>The book hides ${D_FLY.length} secrets. The flyleaf, on the Play shelf, has a rhyming clue for each one and shows which you have found.</p><button type="button" class="btn sm" data-go="play.flyleaf">Open the flyleaf</button></details>`;
+  <details class="hp-g hp-sec"><summary>Secrets</summary><p>The book hides ${D_FLY.length} secrets. The flyleaf, in the Scrapbook, has a rhyming clue for each one and shows which you have found.</p><button type="button" class="btn sm" data-go="play.flyleaf">Open the flyleaf</button></details>`;
 document.addEventListener("input",ev=>{if(ev.target.id!=="hp-q")return;const q=ev.target.value.trim().toLowerCase();let any=false;
   $$("#hdlg .hp-g:not(.hp-sec)").forEach((d,i)=>{let n=0;$$("li,.hp-keys > div",d).forEach(li=>{const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
   const s=$("#hdlg .hp-sec");if(s)s.hidden=!!q;const no=$("#hdlg .hp-none");if(no)no.hidden=any});

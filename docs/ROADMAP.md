@@ -90,3 +90,9 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 
 ## Menu like Hereafter's (Daisy, 7 Dec 2026)
 - [x] The Menu folds like Hereafter's: Title page at the top, then one heading per group (The poems, The unseen, Writing and the exam, Yours, About the book) that opens a grid of cards; the group holding the current page opens with the Menu. Built 7 Dec 2026. Live as version 19, 7 Dec 2026 (PR #15).
+
+## Cross-site alignment (Daisy, 11 Dec 2026)
+From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv): align what a pupil has to learn to use, keep and sharpen each site's look. Sets A to F, one PR per site per set.
+- ✓ Set A, names and wayfinding (live 11 Dec 2026): My book is My notebook (tab, Menu, How to use; the page keeps its title My commonplace book); Play is Scrapbook (route id stays `play`); Your trail along the top of every page (`#crumbs`, `crumbs()` at the end of `src/features/almanac.js`, this visit only, not saved work); Learn the poems heads the Menu; How to use opens with "Choose your year and how much to show". Version 20.
+- ✓ Set E, AQA (live 11 Dec 2026): Before you finish in the exam room.
+- ☑ Set B: page shape and proportions (live 11 Dec 2026). ☐ Set C: shared tools. ☐ Set D: Classroom and teachers. ☐ Set F: small faults and kit checks. ☐ More its own.

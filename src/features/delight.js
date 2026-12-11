@@ -25,7 +25,7 @@ VIEWS.play=(a,b)=>{
   if(typeof shelfView==="function"){const h=shelfView(a,b);if(h)return h}
   if(typeof flyleafView==="function"&&a==="flyleaf")return flyleafView();
   const P=dPlay(),f=dFound(),kept=Object.keys(U.notes.blackout||{}).filter(k=>POEM(k)&&U.notes.blackout[k]).length;
-  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Play</h2><p class="lede">Short games. Each one makes you look closely at the words of the poems.</p></header>
+  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Scrapbook</h2><p class="lede">Short games. Each one makes you look closely at the words of the poems.</p></header>
   <div class="d-shelf">
     <button type="button" class="d-piece d-p1" data-go="play.blackout.${esc(S.lastPoem||"fol")}">
       <span class="d-tape" aria-hidden="true"></span>
@@ -59,7 +59,7 @@ function dBoWords(p){let n=0;return p.text.stanzas.map(st=>st.map(l=>l.split(" "
 function dBoFound(p,set){return p.text.stanzas.length?dBoWords(p).map(st=>st.map(l=>l.filter(x=>!set.has(x.i)).map(x=>x.w).join(" ")).filter(Boolean)).filter(st=>st.length):[]}
 function dBlackoutView(pid){
   const p=POEM(pid)||POEM(S.lastPoem)||POEMS[0];const set=dBoGet(p.id);
-  return `${dBack}<header class="head"><p class="kick">Play · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. The words you leave make a found poem. Your marker strokes keep themselves.</p></header>
+  return `${dBack}<header class="head"><p class="kick">Scrapbook · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. The words you leave make a found poem. Your marker strokes keep themselves.</p></header>
   <div class="d-pick" role="group" aria-label="Choose a poem">${POEMS.map(q=>`<button type="button" class="chip" data-go="play.blackout.${q.id}" aria-pressed="${q.id===p.id}">${esc(q.title)}</button>`).join("")}</div>
   <div class="d-bo">
     <div class="d-bo-leaf" id="d-bo" data-p="${p.id}">
@@ -95,7 +95,7 @@ const dTof=id=>V.dT.done.find(i=>V.dT.pairs[i].a===id||V.dT.pairs[i].b===id);
 function dThreadView(){
   if(!V.dT)dThreadNew();const T=V.dT,win=T.done.length===T.pairs.length;
   if(win&&!T.counted){T.counted=true;dBump("thread")}
-  return `${dBack}<header class="head"><p class="kick">Play · comparison</p><h2 class="h2">The red thread</h2><p class="lede">Eight poems are pinned to the board. Tap one, then tap the poem it pairs with best. A right pair is tied with red thread, and you see the idea they share.</p></header>
+  return `${dBack}<header class="head"><p class="kick">Scrapbook · comparison</p><h2 class="h2">The red thread</h2><p class="lede">Eight poems are pinned to the board. Tap one, then tap the poem it pairs with best. A right pair is tied with red thread, and you see the idea they share.</p></header>
   <div class="d-board" id="d-board"><svg class="d-threads" id="d-threads" aria-hidden="true"></svg>
    ${T.cards.map((id,k)=>{const p=POEM(id),d=dTof(id);const lab=`‘${p.title}’ by ${p.poet}`+(d!==undefined?", tied to ‘"+POEM(V.dT.pairs[d].a===id?V.dT.pairs[d].b:V.dT.pairs[d].a).title+"’":"");
      return `<button type="button" class="d-pc${d!==undefined?" tied":""}" style="--r:${((dRnd(k,3)-.5)*5).toFixed(2)}deg" data-act="dTh" data-id="${id}" aria-pressed="${T.sel===id}" aria-label="${esc(lab)}"${d!==undefined?' aria-disabled="true"':""}><span class="d-pinhead" aria-hidden="true"></span>${emb(id)}<b>${esc(p.title)}</b><span class="mono">${esc(p.poet)}</span></button>`}).join("")}
@@ -128,12 +128,12 @@ function dRansomNew(){V.dR={n:0,score:0,res:[],qs:shuffle(POEMS).slice(0,8).map(
 function dRansomView(){
   if(!V.dR)dRansomNew();const Z=V.dR,N=Z.qs.length;
   if(Z.n>=N){const P=dPlay();const best=+P.ransom||0;
-    return `${dBack}<header class="head"><p class="kick">Play · quotation memory</p><h2 class="h2">Ransom note</h2></header>
+    return `${dBack}<header class="head"><p class="kick">Scrapbook · quotation memory</p><h2 class="h2">Ransom note</h2></header>
     <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" Every note returned to its owner.":Z.score>=best&&Z.score?" Your best yet.":""}</p>
     <p class="note">The ones that got away: ${Z.qs.filter((q,i)=>!Z.res[i]).map(q=>`‘${esc(POEM(q.p).anchors[q.ai][0])}’ (${esc(POEM(q.p).title)})`).join("; ")||"none at all"}.</p>
     <div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-act="dRNew">Eight more notes</button><button type="button" class="btn sm" data-go="quotes">The quotation bank</button></div></div>`}
   const Q=Z.qs[Z.n],p=POEM(Q.p),a=p.anchors[Q.ai];
-  return `${dBack}<header class="head"><p class="kick">Play · quotation memory · note ${Z.n+1} of ${N}</p><h2 class="h2">Ransom note</h2><p class="lede">Someone has cut a must-know line out of the anthology and stuck it back together. Which poem was it taken from?</p></header>
+  return `${dBack}<header class="head"><p class="kick">Scrapbook · quotation memory · note ${Z.n+1} of ${N}</p><h2 class="h2">Ransom note</h2><p class="lede">Someone has cut a must-know line out of the anthology and stuck it back together. Which poem was it taken from?</p></header>
   <div class="d-rbar">${dStars(Z.score,N)}</div>
   <figure class="d-note"><span class="d-tape" aria-hidden="true"></span><blockquote><span class="sr">${esc(a[0].replace(/ \/ /g," "))}</span><span aria-hidden="true">${dRansom(a[0],Q.seed)}</span></blockquote></figure>
   <div class="d-opts" role="group" aria-label="Which poem?">${Q.opts.map(id=>{const c=Z.pick?(id===Q.p?" ok":id===Z.pick?" bad":""):"";return `<button type="button" class="btn d-opt${c}" data-act="dR" data-id="${id}"${Z.pick?' aria-disabled="true"':""}>${emb(id)}<span>‘${esc(POEM(id).title)}’</span></button>`}).join("")}</div>
@@ -150,7 +150,7 @@ function dHands(){const v=ROUTE.v;const h=D_HANDS.find(x=>x[1]===v);if(!h)return
 ACT.dMani=b=>{const k="h."+b.dataset.n;if(!Array.isArray(U.eggs))U.eggs=[];
   if(U.eggs.includes(k)){toast("You’ve found this one already · "+dFound()+" of 7");return}
   U.eggs.push(k);save();b.classList.add("got","pop");b.setAttribute("aria-label","A small pointing hand, already found");const f=dFound();
-  toast(f===7?"7 of 7 manicules found! A certificate waits on the Play page":f+" of 7 manicules found")};
+  toast(f===7?"7 of 7 manicules found! A certificate waits in the Scrapbook":f+" of 7 manicules found")};
 
 function dCertView(){
   const f=dFound();
@@ -229,7 +229,7 @@ const dQuiet=()=>!!S.calm||(window.matchMedia&&matchMedia("(prefers-reduced-moti
 
 /* 1. the ribbon: a red silk bookmark hanging from the top of the page. U.notes.ribbon={h,t,at} */
 function dRib(){const r=U.notes.ribbon;return r&&typeof r==="object"&&typeof r.h==="string"&&r.h?r:null}
-function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?h.textContent.replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
+function dPlace(){if(ROUTE.v==="poem")return pname(ROUTE.a||S.lastPoem)||"A poem";if(ROUTE.v==="soon"&&V.soon&&typeof soonName==="function")return "Test soon: "+soonName(V.soon.k);const h=$("#main h2");const t=h?(h.dataset.place||h.textContent).replace(/\s+/g," ").trim():"";return (t||ROUTE.v).slice(0,48)}
 function dRibbon(){const main=$("#main");if(!main)return;let w=$("#d-rib-w");
   if(!w){w=document.createElement("div");w.id="d-rib-w";w.className="d-rib-w";w.innerHTML='<button type="button" class="d-ribbon" data-act="dRibbon"><span class="sr"></span></button><span class="d-rib-tag" aria-hidden="true"></span>';main.before(w)}
   const b=$(".d-ribbon",w),r=dRib(),home=ROUTE.v==="home",here=!!r&&r.h===ROUTE.key&&!home;

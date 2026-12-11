@@ -40,7 +40,7 @@ function shMatchView(){
   if(won&&!M.saved){M.saved=true;shSave("match",sc)}
   const btnE=id=>{const d=M.done.includes(id);return `<button type="button" class="sh-e${M.sel===id?" sel":""}${d?" done":""}" data-act="shMatchPick" data-side="e" data-id="${id}" aria-pressed="${M.sel===id}" aria-label="Drawing for ‘${esc(POEM(id).title)}’${d?", matched":""}"${d?' aria-disabled="true"':""}>${emb(id)}${d?SH_TICK:""}</button>`};
   const btnT=id=>{const d=M.done.includes(id);return `<button type="button" class="sh-t${d?" done":""}${M.shake===id&&!dQuiet()?" shake":""}" data-act="shMatchPick" data-side="t" data-id="${id}"${d?' aria-disabled="true"':""}><b>${esc(POEM(id).title)}</b><span class="mono">${esc(POEM(id).poet)}</span>${d?SH_TICK:""}</button>`};
-  return `${shHead("Play · motifs","Emblem match","Each poem has a small crayon drawing in this book. Can you tell whose is whose? Tap a drawing, then the title it belongs to.")}
+  return `${shHead("Scrapbook · motifs","Emblem match","Each poem has a small crayon drawing in this book. Can you tell whose is whose? Tap a drawing, then the title it belongs to.")}
   <div class="d-rbar">${dStars(sc,6)}<span class="mono">${M.done.length} of 6 matched</span></div>
   <div class="sh-cols"><div class="sh-col" role="group" aria-label="Drawings">${M.left.map(btnE).join("")}</div><div class="sh-col" role="group" aria-label="Titles">${M.right.map(btnT).join("")}</div></div>
   <p class="d-msg" id="sh-msg" tabindex="-1" aria-live="polite">${won?"":esc(M.msg)}</p>
@@ -64,11 +64,11 @@ function shOddNew(){const pool=POEMS.filter(p=>p.anchors.length>=3);
   V.sh=Object.assign(V.sh||{},{o:{n:0,score:0,res:[],qs,pick:null}})}
 function shOddView(){
   if(!V.sh||!V.sh.o)shOddNew();const Z=V.sh.o,N=Z.qs.length;
-  if(Z.n>=N){return `${shHead("Play · quotation memory","Odd one out")}
+  if(Z.n>=N){return `${shHead("Scrapbook · quotation memory","Odd one out")}
     <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" A keen eye for a voice.":""}</p>
     <div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-act="shOddNew">Eight more rounds</button><button type="button" class="btn sm" data-go="quotes">The quotation bank</button></div></div>`}
   const Q=Z.qs[Z.n];
-  return `${shHead(`Play · quotation memory · round ${Z.n+1} of ${N}`,"Odd one out","Three of these four lines come from the same poem. One has wandered in from another. Tap the stranger.")}
+  return `${shHead(`Scrapbook · quotation memory · round ${Z.n+1} of ${N}`,"Odd one out","Three of these four lines come from the same poem. One has wandered in from another. Tap the stranger.")}
   <div class="d-rbar">${dStars(Z.score,N)}</div>
   <div class="sh-quotes" role="group" aria-label="Four quotations">${Q.items.map((it,i)=>{const c=Z.pick!==null?(it.odd?" ok":i===Z.pick?" bad":""):"";
     return `<button type="button" class="sh-q${c}" data-act="shOddPick" data-i="${i}"${Z.pick!==null?' aria-disabled="true"':""}><span>“${esc(shQ(it.q))}”</span>${Z.pick!==null?`<span class="mono sh-src">‘${esc(POEM(it.p).title)}’ · line ${esc(it.l)}</span>`:""}</button>`}).join("")}</div>
@@ -85,11 +85,11 @@ function shMmNew(){const qs=shuffle(POEMS.filter(p=>(p.pairs||[]).length&&p.pair
   V.sh=Object.assign(V.sh||{},{x:{n:0,score:0,res:[],qs,pick:null}})}
 function shMmView(){
   if(!V.sh||!V.sh.x)shMmNew();const Z=V.sh.x,N=Z.qs.length;
-  if(Z.n>=N){return `${shHead("Play · comparison","Matchmaker")}
+  if(Z.n>=N){return `${shHead("Scrapbook · comparison","Matchmaker")}
     <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" Every poem found its partner.":""}</p>
     <div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-act="shMmNew">Eight more matches</button><button type="button" class="btn sm" data-go="pairs">Pairs in the book</button></div></div>`}
   const Q=Z.qs[Z.n],p=POEM(Q.p),pr=Q.pair;
-  return `${shHead(`Play · comparison · match ${Z.n+1} of ${N}`,"Matchmaker","Here is one poem. Which of these four would you pair it with in a comparison? Think about what they share.")}
+  return `${shHead(`Scrapbook · comparison · match ${Z.n+1} of ${N}`,"Matchmaker","Here is one poem. Which of these four would you pair it with in a comparison? Think about what they share.")}
   <div class="d-rbar">${dStars(Z.score,N)}</div>
   <div class="sh-lone">${emb(p.id)}<div><b>‘${esc(p.title)}’</b><span class="mono">${esc(p.poet)}</span></div></div>
   <div class="d-opts" role="group" aria-label="Which poem pairs best?">${Q.opts.map(id=>{const c=Z.pick?(id===Q.ans?" ok":id===Z.pick?" bad":""):"";return `<button type="button" class="btn d-opt${c}" data-act="shMmPick" data-id="${id}"${Z.pick?' aria-disabled="true"':""}>${emb(id)}<span>‘${esc(POEM(id).title)}’</span></button>`}).join("")}</div>

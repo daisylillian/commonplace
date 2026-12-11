@@ -5,6 +5,13 @@ const EXAM = {
      real:{q:"Compare how poets present powerful feelings about love in ‘Neutral Tones’ and in one other poem from ‘Love and relationships’.", src:"AQA, June 2024, Paper 2"}},
   C1:{name:"27.1", marks:24, aos:"AO1 12 · AO2 12", mins:35, stem:"In ‘[title]’, how does the poet present [the speaker’s feelings about …]?"},
   C2:{name:"27.2", marks:8, aos:"AO2 only", mins:10, stem:"In both poems the speakers describe [a shared idea]. What are the similarities and/or differences between the methods the poets use to present these feelings?"},
+  check:[
+    "Have I answered the question on the paper, every part of it, with its exact focus?",
+    "In Section B, have I compared, and given the second poem real analysis, not a quick mention?",
+    "Have I made an argument, and supported it with short, exact references?",
+    "Have I explained how the poets’ choices shape the meaning, not just named the methods?",
+    "In 27.2, have I compared methods in both poems, and kept it short?",
+    "Have I left time for every question? Section A, the modern text, is on the same paper and needs about 45 minutes."],
   C:{mins:45, split:[["Plan",7],["27.1 write",26],["Check",2],["Read poem B",3],["27.2",7]]},
   numbering:"Question numbers can shift between years: the 2025 paper labelled the unseen tasks 28.1 and 28.2."
 };

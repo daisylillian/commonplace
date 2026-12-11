@@ -425,3 +425,21 @@ function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" cl
 const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie","leveret","suns"];
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target||e.target.id!=="s-in")return;const w=e.target.value.trim().toLowerCase();if(!AL_TYPED.includes(w))return;
   setTimeout(()=>[...w].forEach(k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true}))),350)},true);
+
+/* ---------- Your trail along the top (Hereafter's): the places opened in this visit, newest last, up to six.
+   Going back to one returns to the same place on the page; the title page starts a new trail. This visit only, not saved work. ---------- */
+const TRAIL=[];let TRAIL_Y=null;
+function crumbs(r){
+  const n=$("#crumbs");if(!n)return;
+  const cur=TRAIL[TRAIL.length-1];if(cur&&cur.key!==r.key)cur.y=V.lastY||0;
+  const at=TRAIL.findIndex(x=>x.key===r.key);
+  if(r.v==="home")TRAIL.length=0;
+  else if(r.v==="steps"){n.hidden=true;n.innerHTML="";return}
+  else if(at>=0)TRAIL.length=at+1;
+  else{TRAIL.push({key:r.key,t:dPlace(),y:0});if(TRAIL.length>6)TRAIL.shift()}
+  if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
+  n.hidden=false;
+  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`}
+ACT.trailGo=b=>{const x=TRAIL[+b.dataset.k];if(!x)return;TRAIL_Y=x.y||0;go(x.key)};
+ACT.trailClear=()=>{TRAIL.splice(0,TRAIL.length-1);crumbs(ROUTE)};
+addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});

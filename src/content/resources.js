@@ -25,5 +25,5 @@ const PUPIL_RES = [
         {t:"Past questions", d:"Every Section B and C question since 2017, each with a plan to fill in.", go:"pastq"},
         {t:"The unseen mock", d:"Section C against the clock, with any of the unseen pairs.", go:"mock"},
         {t:"The revision planner", d:"Tell it your exam date; it spaces out all fifteen poems and the unseen practice.", go:"planner"},
-        {t:"The Play shelf", d:"Blackout poems, the red thread, Guess the grade and more.", go:"play"}]}
+        {t:"The Scrapbook", d:"Blackout poems, the red thread, Guess the grade and more.", go:"play"}]}
 ];

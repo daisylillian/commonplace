@@ -377,3 +377,19 @@ body{transition:filter 1.2s}
 .x-unv summary small{color:var(--ink-3);font-style:italic}
 .x-unv[open] summary{border-bottom:1px dashed var(--rule)}
 .x-unv .x-pqs{padding:12px 14px}
+/* Your trail along the top (Hereafter's): a pencilled line of the places opened this visit, the current one underlined in red */
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:1280px;margin:0 auto;padding:12px 0 0;font-family:var(--f-body)}
+.crumbs[hidden]{display:none!important}
+.crumbs .tr-h{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.crumbs ol{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:.92rem}
+.crumbs li{display:inline-flex;align-items:center;min-width:0}
+.crumbs li+li::before{content:"›";content:"›"/"";margin:0 8px;color:var(--rose)}
+.crumbs .link{max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;border-bottom:1px solid var(--rule);padding:4px 1px;min-height:32px;font:inherit;color:var(--ink);cursor:pointer}
+.crumbs .link:hover{color:var(--rose);border-bottom-color:currentColor}
+.crumbs .crumb-here{color:var(--rose);font-weight:600;border-bottom:2px solid currentColor;padding:4px 1px 3px;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs .tr-x{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;min-height:30px;background:none;border:1px solid var(--rule);color:var(--ink-2);margin-left:auto;cursor:pointer}
+.crumbs .tr-x:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:640px){.crumbs .link,.crumbs .crumb-here{max-width:16ch}}
+@media (pointer:coarse){.crumbs .link,.crumbs .tr-x{min-height:44px}}
+:root[data-present] .crumbs,[data-board] .crumbs{display:none!important}
+@media print{.crumbs{display:none!important}}

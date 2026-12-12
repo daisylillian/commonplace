@@ -808,7 +808,7 @@ const HELP=[
   ["Say who’s reading.","Choose Year 10 or 11 on the title page or in Settings. Year 10 hides timed tasks until you switch them on.",""],
   ["Show","sets how much is on the page: Must know, then + Useful, then + Stretch. It changes the sentence frames, how much help the explosion gives, which models you see and how essays are shaped. Nothing is hidden for good: more appears as you go up.",""],
   ["Step by step","(the button with the stairs) is a calmer route: one poem, five short steps, plain English, Hear it, sentence starters and three ticks per step. Press it again to return to the full site.","steps"],
-  ["Settings","has quick set-ups (First time through, Revising, Plain and steady), Recall, First reading, text size, a colour overlay, light or dark, and more.",""],
+  ["Settings","has quick set-ups (First time through, Revising, Plain and steady), Recall, First reading, text size, a colour overlay, Lighting (Daylight or Lamplight), line and letter spacing, High contrast, Bigger buttons and more.",""],
   ["The Menu","lists every page. On a computer the same pages run along the top.",""],
   ["Your trail","runs along the top of each page once you have opened two: the places you have just been. Tap one to go back to the same place on the page; Clear starts again.",""]]],
  ["Reading a poem",[
@@ -842,7 +842,7 @@ const HELP=[
   ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
   ["For teachers","has practical lesson moves for this site.","teachers"]]],
  ["Comfort and access",[
-  ["Text and colour","Settings has four text sizes, a colour overlay with a strength slider, light or dark pages, and Clear reading (a plainer font).",""],
+  ["Text and colour","Settings has four text sizes, a colour overlay with a strength slider, Lighting (Daylight or Lamplight), line and letter spacing, High contrast, Bigger buttons and Clear reading (a plainer font).",""],
   ["Reading ruler","is a band that follows your pointer down the page.",""],
   ["Calmer motion","turns the animations off. Your device’s reduced-motion setting does the same.",""],
   ["Hear it","reads a poem or a box aloud in a British English voice. Change its speed in Settings.",""]]],

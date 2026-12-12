@@ -189,7 +189,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("cp-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"cp-set":"Settings","cp-u-saved":"Kept lines","cp-u-words":"Word list","cp-u-eggs":"Secrets found","cp-u-studied":"Poems studied","cp-u-rc":"Review records",
  "cp-u-notes":"Your notes","cp-u-ex":"Explosion notes","cp-u-meth":"Method steps","cp-u-plan":"Plans","cp-u-u271":"Unseen 27.1","cp-u-u272":"Unseen 27.2","cp-u-mock":"Mock","cp-u-bookNotes":"Notes on kept lines","cp-u-self":"Self-assessment","cp-u-sbs":"Step by step"};
-const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Light or dark",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
+const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="cp-set")return base+" · "+(SW_SET[path[0]]||path[0]);

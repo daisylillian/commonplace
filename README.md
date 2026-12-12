@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 25 | 12 Dec 2026 | Comfort settings (cross-site set C, part 1): Settings gains line and letter spacing, High contrast and Bigger buttons, as on the sister sites. | live 1797096164-2040 |
 | 24 | 11 Dec 2026 | Small fixes (cross-site set F): the wordmark stays in place while the phone Menu is open; a viewport tag in the page head. | live 1797008244-c093 |
 | 23 | 11 Dec 2026 | Plainer page phrases: each heading now says what the page is for (Daisy found the first set read like AI). | live 1797006930-c5f6 |
 | 22 | 11 Dec 2026 | Page shape (cross-site set B): phrase headings with the page name on the small italic line, Start here buttons in spaced capitals, the trail and headings clear the Christmas trim. | live 1797006295-c601 |

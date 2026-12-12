@@ -1483,6 +1483,13 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .ghub .gstub.due{border-color:var(--margin)}
 .ghub .gstub[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--margin)}
 @media (max-width:900px){.ghub{grid-template-columns:minmax(0,1fr)}}
+/* Classroom: We have read (Set D) */
+.cls-read{margin:10px 0 14px;border:1px solid var(--rule);padding:8px 12px;background:var(--paper)}
+.cls-read summary{cursor:pointer;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);min-height:28px;display:flex;align-items:center}
+.cls-read .row{flex-wrap:wrap;gap:6px;margin-top:8px}
+.cls-read .chip{min-height:32px;cursor:pointer}
+.cls-read .chip:not([aria-pressed="true"]){background:var(--paper)}
+[data-board] .cls-read{display:none}
 /* ---------- Saved work: the My work dialogue and the storage warning (prefix sw-) ---------- */
 dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .sw-dlg h2:focus,.sw-dlg h4:focus{outline:none}
@@ -8901,7 +8908,7 @@ const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pa
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My notebook","The lines and words you have kept"],["play","Scrapbook","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",umodels:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
-const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["teachers","For teachers","Lesson ideas and the boards"],["resources","Resources","Videos and links"]];
+const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["steps.teachers","For teachers","Teacher notes, lesson ideas and the boards"],["resources","Resources","Videos and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 /* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
@@ -10393,10 +10400,12 @@ ACT.copyBook=()=>{
 
 /* ---------- classroom ---------- */
 /* boards in four groups; most follow the poem chosen at the top, so every board works for all fifteen */
-const BOARDS=[["donow","Do Now","Start"],["call","Cold call","Start"],["quote","Big quotation","Teach"],["explode","Explosion board","Teach"],["turn","The turn","Teach"],["method","Method card","Teach"],["pair","Pair board","Teach"],["model","Model paragraphs","Teach"],["essay","Model essays","Teach"],["unseen","Unseen poem","Teach"],["hinge","Hinge question","Check"],["debate","Debate line","Check"],["exit","Exit ticket","Check"],["timer","Timer","Time"]];
+const BOARDS=[["donow","Do Now","Start"],["call","Cold call","Start"],["quote","A line","Teach"],["explode","Explode a line","Teach"],["turn","The turn","Teach"],["method","Method card","Teach"],["pair","Pair board","Teach"],["model","Model paragraphs","Teach"],["essay","Model essays","Teach"],["unseen","Unseen poem","Teach"],["hinge","Hinge question","Check"],["debate","Debate line","Check"],["exit","Exit ticket","Check"],["timer","Timer","Time"]];
 const CLS_POEM=["donow","quote","explode","turn","hinge","debate","exit","model"];
 const CLS_LENS=[["m","Meaning"],["i","Imagery"],["f","Feeling"],["a","Writer’s aims"],["l","Link"]];
-const clsPoem=()=>POEM(V.clsP)||POEM(S.lastPoem)||POEM("wwtp");
+/* We have read (the sister sites' "We have read up to"): the poems the class has been taught. Boards offer only those, so nothing spoils a poem still to come. Empty means all fifteen. */
+const clsTaught=()=>{const t=(V.clsT||[]).filter(id=>POEM(id));return t.length?POEMS.filter(p=>t.includes(p.id)):POEMS};
+const clsPoem=()=>{const T=clsTaught(),ok=id=>T.some(p=>p.id===id);return ok(V.clsP)?POEM(V.clsP):ok(S.lastPoem)?POEM(S.lastPoem):T[0]};
 /* a Do Now for any poem: who and when, finish the line, the turn, the idea, and one line from another poem */
 function doNow(p){
   if(p.id==="wwtp"&&typeof DONOW!=="undefined")return DONOW;
@@ -10412,7 +10421,7 @@ function doNow(p){
   ].filter(Boolean)}
 VIEWS.classroom=()=>{
   const b=V.cls,P=clsPoem();let body="";
-  const poemPick=CLS_POEM.includes(b)?`<div class="row cls-top cls-pick"><label class="lab" for="cls-p">Poem</label><select class="inp" id="cls-p" data-ch="clsP">${POEMS.map(x=>`<option value="${x.id}"${x.id===P.id?" selected":""}>${esc(x.title)} · ${esc(x.poet)}</option>`).join("")}</select></div>`:"";
+  const poemPick=CLS_POEM.includes(b)?`<div class="row cls-top cls-pick"><label class="lab" for="cls-p">Poem</label><select class="inp" id="cls-p" data-ch="clsP">${clsTaught().map(x=>`<option value="${x.id}"${x.id===P.id?" selected":""}>${esc(x.title)} · ${esc(x.poet)}</option>`).join("")}</select></div>`:"";
   if(b==="donow"){const D=doNow(P);body=`<p class="kick">Do Now · ‘${esc(P.title)}’</p><ol class="dn">${D.map(d=>`<li><span>${esc(d.q)}</span>${V.dnA?`<span class="a">${esc(d.a)}</span>`:""}</li>`).join("")}</ol><div class="row"><button type="button" class="btn" data-act="dnA">${V.dnA?"Hide answers":"Show answers"}</button>${clockHTML("donow",5,"",true)}</div>`}
   else if(b==="quote"||b==="explode"){const M=P.page.moments,m=M.find(x=>x.id===V.clsQ)||M[0];
     const pick=`<div class="row cls-top"><select class="inp" id="cls-q" data-ch="clsQ" aria-label="Choose a quotation">${M.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.q)}</option>`).join("")}</select></div>`;
@@ -10422,8 +10431,8 @@ VIEWS.classroom=()=>{
       ${CLS_LENS.some(([k])=>(V.clsLens||{})[k])?`<div class="cls-notes">${CLS_LENS.filter(([k])=>(V.clsLens||{})[k]&&m.lens[k]).map(([k,l])=>`<div class="cn-${k}"><b>${IC[k]} ${l}</b><p>${esc(m.lens[k])}</p></div>`).join("")}</div>`:""}`}
   else if(b==="turn"){const p=P;body=`<p class="bt">‘${esc(p.title)}’: where does it turn?</p>${toneSVG(p)}<div class="tones">${p.page.turn.stanzas.map((s,i)=>`<div><b>${i+1}. ${esc(s.tone)}</b>${esc(s.time)}</div>`).join("")}</div>${turnSVG(p)}<ul style="font-size:1.2rem">${p.page.turn.turns.map(t=>`<li><b>Line ${t.line}</b>: ${esc(t.label)}</li>`).join("")}</ul>`}
   else if(b==="method")body=`<p class="bt">The Method</p><div class="pocket">${METHOD.map(m=>`<div><b>${m.n}</b><span>${esc(m.t)}</span><i>${esc(m.ask)}</i></div>`).join("")}</div><p class="rule">${esc(METHOD_RULE)}</p>`;
-  else if(b==="pair"){const e=STRONG_PAIRS[V.clsPair]||STRONG_PAIRS[0];const A=POEM(e.a),B=POEM(e.b);
-    body=`<div class="row cls-top"><select class="inp" id="cls-pair" data-ch="clsPair" aria-label="Choose a pair">${STRONG_PAIRS.map((x,i)=>`<option value="${i}"${i===V.clsPair?" selected":""}>P${POEM(x.a).n} ↔ P${POEM(x.b).n} · ${esc(x.idea)}</option>`).join("")}</select></div>
+  else if(b==="pair"){const tg=clsTaught().map(p=>p.id),PL=STRONG_PAIRS.map((x,i)=>[x,i]).filter(([x])=>tg.includes(x.a)&&tg.includes(x.b)),cur=PL.find(([,i])=>i===V.clsPair)||PL[0];const e=cur?cur[0]:STRONG_PAIRS[0];const A=POEM(e.a),B=POEM(e.b);
+    body=`<div class="row cls-top"><select class="inp" id="cls-pair" data-ch="clsPair" aria-label="Choose a pair">${(PL.length?PL:STRONG_PAIRS.map((x,i)=>[x,i])).map(([x,i])=>`<option value="${i}"${x===e?" selected":""}>P${POEM(x.a).n} ↔ P${POEM(x.b).n} · ${esc(x.idea)}</option>`).join("")}</select></div>
       <p class="bt">${esc(e.idea)}</p>${pairVenn(e.a,e.b)}<div class="side" style="font-size:1.15rem">${[A,B].map(p=>`<div><span class="mono">P${p.n} · ${esc(p.poet)}</span><b class="h3">${esc(p.title)}</b><p>${esc(p.idea)}</p><ul class="anch">${p.anchors.map(a=>`<li>“${esc(a[0])}”</li>`).join("")}</ul></div>`).join("")}</div><p class="cap">Productive difference: ${esc(e.diff)}</p>`}
   else if(b==="unseen"){const u=UNSEEN.find(x=>x.id===V.clsU)||UNSEEN[0],st=V.clsUs||0,F=u.first||[];
     const S2=(()=>{const s=UNSEEN_SETS.find(z=>!z.pending&&(z.a===u.id||z.b===u.id));if(!s)return null;const o=UNSEEN.find(z=>z.id===(s.a===u.id?s.b:s.a));return o?{model:s.model,q272:s.q272,pb:o}:null})();
@@ -10465,9 +10474,11 @@ VIEWS.classroom=()=>{
   return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
      <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="clsPrint">Print</button></div></header>
    <button type="button" class="btn sm board-exit" data-act="boardMode">Leave board mode</button>
+   <details class="cls-read"${(V.clsT||[]).length?" open":""}><summary>We have read: ${(V.clsT||[]).length?`${clsTaught().length} of 15 poems`:"all fifteen poems"}</summary><div class="row" role="group" aria-label="Poems the class has read"><button type="button" class="chip" data-act="clsT" data-v="" aria-pressed="${!(V.clsT||[]).length}">All fifteen</button>${POEMS.map(p=>`<button type="button" class="chip" data-act="clsT" data-v="${p.id}" aria-pressed="${(V.clsT||[]).includes(p.id)}">${esc(p.title)}</button>`).join("")}</div><p class="note">Boards only offer the poems you tick, so nothing spoils a poem still to come.</p></details>
    <div class="cls"><nav aria-label="Boards" class="cls-nav">${groups.map(g=>`<p class="cls-g">${esc(g)}</p>${BOARDS.filter(x=>(x[2]||"More")===g).map(([k,l])=>`<button type="button" data-act="clsB" data-v="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}`).join("")}</nav><div class="board" id="board">${poemPick}${body}</div></div>`;
 };
 CH.clsP=t=>{V.clsP=t.value;V.clsQ=null;V.clsLens={};V.clsMk=0;V.clsMg=false;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;S.lastPoem=t.value;save();rerender();const s=$("#cls-p");s&&s.focus()};
+ACT.clsT=b=>{const v=b.dataset.v;let t=(V.clsT||[]).slice();if(!v)t=[];else if(t.includes(v))t=t.filter(x=>x!==v);else t.push(v);V.clsT=t;V.clsQ=null;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;rerender()};
 CH.clsU=t=>{V.clsU=t.value;V.clsUs=0;V.clsUa=false;V.clsUm=false;rerender()};
 ACT.clsUM=()=>{V.clsUm=!V.clsUm;rerender()};ACT.clsU2=()=>{V.clsU2=!V.clsU2;rerender()};
 ACT.clsEg=b=>{V.clsEg=+b.dataset.v;V.clsEl=false;rerender()};ACT.clsEh=()=>{V.clsEh=!V.clsEh;rerender()};ACT.clsEl=()=>{V.clsEl=!V.clsEl;rerender()};
@@ -10526,7 +10537,7 @@ const HELP=[
  ["For teachers",[
   ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
   ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
-  ["For teachers","has practical lesson moves for this site.","teachers"]]],
+  ["For teachers","is in Step by step: a note for each step, then practical lesson moves for the whole guide.","steps.teachers"]]],
  ["Comfort and access",[
   ["Text and colour","Settings has four text sizes, a colour overlay with a strength slider, Lighting (Daylight or Lamplight), line and letter spacing, High contrast, Bigger buttons and Clear reading (a plainer font).",""],
   ["Reading ruler","is a band that follows your pointer down the page.",""],
@@ -10864,15 +10875,15 @@ ACT.xRev=b=>{const w=b.closest(".x-t");if(w)[...w.children].forEach(c=>{c.hidden
 ACT.xPrint=()=>{try{window.print()}catch(e){toast("Use your browser’s print option")}};
 
 /* ---------- teachers ---------- */
-VIEWS.teachers=()=>{
-  return xHead("For teachers","Teachers","Practical moves that work with this page in a real lesson. Short, in the order you would use them.")+
-  `<div class="x-jump" role="navigation" aria-label="Jump to a section">${TEACH.map(t=>`<button type="button" class="chip" data-act="xJump" data-k="${t.k}">${esc(t.h.split(":")[0])}</button>`).join("")}</div>
+/* Teacher notes live in one place on every site: Step by step's teacher notes (Daisy, 12 Dec 2026). The lesson moves that were
+   this page now fold in there (sbTeachers calls teachMoves); #teachers opens that page. */
+const teachMoves=()=>`<div class="x-jump" role="navigation" aria-label="Jump to a section">${TEACH.map(t=>`<button type="button" class="chip" data-act="xJump" data-k="${t.k}">${esc(t.h.split(":")[0])}</button>`).join("")}</div>
    <div class="x-tgrid">${TEACH.map((t,n)=>`<details class="x-tc" id="x-t-${t.k}"${n<2?" open":""}><summary><span class="x-tn">${n+1}</span><span><b>${esc(t.h)}</b><small>${esc(t.note||"")}</small></span></summary>
      <ul>${t.items.map(it=>`<li><b>${esc(it.t)}</b> ${esc(it.how)}</li>`).join("")}</ul></details>`).join("")}</div>
    ${TEACH_RES.map((g,n)=>`<section class="home-sec"><details class="x-tc x-tres"><summary><span class="x-tn">${["✂","☞","§","✳"][n]||"·"}</span><span><b>${esc(g.h)}</b><small>${esc(g.note||g.items.length+" ideas")}</small></span></summary>
     <div class="x-rcs">${g.items.map((it,i)=>`<article class="x-rc" style="--r:${((i+n)%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>${g.h.indexOf("AQA")===0?`<button type="button" class="btn sm" data-act="copy" data-t="${esc(it.t)}">Copy name</button>`:""}</article>`).join("")}</div></details></section>`).join("")}
    <section class="home-sec"><p class="kick">On this site</p><div class="row"><button type="button" class="btn sm" data-go="classroom">Classroom</button><button type="button" class="btn sm" data-go="ko">Print an organiser</button><button type="button" class="btn sm" data-go="pastq">Past questions</button><button type="button" class="btn sm" data-go="resources">Pupils’ resources</button></div></section>`;
-};
+VIEWS.teachers=()=>VIEWS.steps("teachers");
 ACT.xJump=(b,ev)=>{ev.preventDefault();const d=document.getElementById("x-t-"+b.dataset.k);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})}};
 
 /* ---------- resources: the pupils' shelf (PUPIL_RES, content/resources.js), laid out like Hereafter's ---------- */
@@ -12355,6 +12366,7 @@ function sbTeachers(){
   </div>
   ${sbPlainSec("t-access","Access arrangements and timings","",`<ul class="sbtl"><li>Check each pupil’s approved arrangements with your SENCo, and practise in the same conditions: a reader or computer reader, a scribe or word processor, rest breaks, extra time.</li><li>With 25% extra time, Section B’s ${EXAM.B.mins} minutes become about ${xt(EXAM.B.mins)}, and Section C’s ${EXAM.C.mins} become about ${xt(EXAM.C.mins)}. Work each pupil’s timings out with them.</li><li>Hear it is a practice tool. Whether a reader may be used in the exam is set by the current JCQ regulations.</li></ul>`)}
   ${sbPlainSec("t-sess","Six short sessions","About 25 minutes each, or the second half of a lesson.",`<ol class="sbsess">${SB_SESS.map(s=>`<li><span class="n">${s[0]}</span><b>${s[1]}</b><span>${esc(s[2])}</span></li>`).join("")}</ol>`)}
+  ${typeof teachMoves==="function"?sbPlainSec("t-moves","Lesson moves for the whole guide","Practical moves that work with any page in a real lesson, in the order you would use them.",teachMoves()):""}
   <nav class="sbnav" aria-label="Back"><button type="button" data-go="steps"><span class="mono">Back</span>The start</button><button type="button" class="nx" data-go="classroom"><span class="mono">For the board</span>Classroom</button></nav>`;
 }
 

@@ -123,3 +123,6 @@ On phones (640px and under) the side ornaments hide and the page drops a little 
 
 ## Set C part 2: shared tools (12 Dec 2026)
 Quotes: one-tap pills for Poem, Theme and Method (the commonest methods; search finds the rest), Core lines only and Kept only. A core line is one of the poem's `anchors` (☆, `quoteBank()` marks one moment per anchor). Card buttons: Explode, Read it, Keep, Copy. Explosion lenses carry AO tags on anthology poems (none on the unseen). Games: three groups (`GHUB`): Remember it (Review today first), Make something (the Scrapbook pieces), Think like an examiner (Guess the grade, Weigh the evidence, Interpretation clinic).
+
+## Set D: Classroom and teacher notes (12 Dec 2026)
+Classroom: A line and Explode a line (were Big quotation, Explosion board). We have read (`V.clsT`, `clsTaught()`): tick the poems taught and the boards offer only those (poem picker, pairs). Teacher notes live in one place, Step by step's teacher notes (Daisy, 12 Dec 2026): the For teachers lesson moves are `teachMoves()`, folded into `sbTeachers()`; `#teachers` opens `steps.teachers`.

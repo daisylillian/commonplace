@@ -2992,6 +2992,13 @@ body{transition:filter 1.2s}
 .bar:has(.yr) ~ .crumbs{padding-top:34px}
 .bar:has(.yr) ~ .crumbs[hidden] ~ .subnav:not([hidden]){margin-top:26px}
 .bar:has(.yr) ~ .crumbs[hidden] ~ .subnav[hidden] ~ #main>.view:not(#v-home){padding-top:26px}
+
+/* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
+   space, and the page below clears the bulbs instead of meeting them */
+@media (max-width:640px){
+ .yr-orn{display:none}
+ :root:has(.yr .yr-b) #main{padding-top:14px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">

@@ -117,3 +117,6 @@ Names and wayfinding aligned with the sister sites: My book is My notebook (tab,
 
 ## Shared pages, set 1 (12 Dec 2026)
 A page now arrives with Hereafter's quiet .24s fade (`@keyframes arrive` in `01-commonplace.css`) instead of rising.
+
+## Advent lights on phones (12 Dec 2026)
+On phones (640px and under) the side ornaments hide and the page drops a little lower when the advent lights hang, so the bulbs clear the cover (12 Dec 2026).

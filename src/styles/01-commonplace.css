@@ -1477,3 +1477,10 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .ghub .gstub.due{border-color:var(--margin)}
 .ghub .gstub[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--margin)}
 @media (max-width:900px){.ghub{grid-template-columns:minmax(0,1fr)}}
+/* Classroom: We have read (Set D) */
+.cls-read{margin:10px 0 14px;border:1px solid var(--rule);padding:8px 12px;background:var(--paper)}
+.cls-read summary{cursor:pointer;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);min-height:28px;display:flex;align-items:center}
+.cls-read .row{flex-wrap:wrap;gap:6px;margin-top:8px}
+.cls-read .chip{min-height:32px;cursor:pointer}
+.cls-read .chip:not([aria-pressed="true"]){background:var(--paper)}
+[data-board] .cls-read{display:none}

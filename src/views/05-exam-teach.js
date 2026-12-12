@@ -230,15 +230,15 @@ ACT.xRev=b=>{const w=b.closest(".x-t");if(w)[...w.children].forEach(c=>{c.hidden
 ACT.xPrint=()=>{try{window.print()}catch(e){toast("Use your browser’s print option")}};
 
 /* ---------- teachers ---------- */
-VIEWS.teachers=()=>{
-  return xHead("For teachers","Teachers","Practical moves that work with this page in a real lesson. Short, in the order you would use them.")+
-  `<div class="x-jump" role="navigation" aria-label="Jump to a section">${TEACH.map(t=>`<button type="button" class="chip" data-act="xJump" data-k="${t.k}">${esc(t.h.split(":")[0])}</button>`).join("")}</div>
+/* Teacher notes live in one place on every site: Step by step's teacher notes (Daisy, 12 Dec 2026). The lesson moves that were
+   this page now fold in there (sbTeachers calls teachMoves); #teachers opens that page. */
+const teachMoves=()=>`<div class="x-jump" role="navigation" aria-label="Jump to a section">${TEACH.map(t=>`<button type="button" class="chip" data-act="xJump" data-k="${t.k}">${esc(t.h.split(":")[0])}</button>`).join("")}</div>
    <div class="x-tgrid">${TEACH.map((t,n)=>`<details class="x-tc" id="x-t-${t.k}"${n<2?" open":""}><summary><span class="x-tn">${n+1}</span><span><b>${esc(t.h)}</b><small>${esc(t.note||"")}</small></span></summary>
      <ul>${t.items.map(it=>`<li><b>${esc(it.t)}</b> ${esc(it.how)}</li>`).join("")}</ul></details>`).join("")}</div>
    ${TEACH_RES.map((g,n)=>`<section class="home-sec"><details class="x-tc x-tres"><summary><span class="x-tn">${["✂","☞","§","✳"][n]||"·"}</span><span><b>${esc(g.h)}</b><small>${esc(g.note||g.items.length+" ideas")}</small></span></summary>
     <div class="x-rcs">${g.items.map((it,i)=>`<article class="x-rc" style="--r:${((i+n)%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>${g.h.indexOf("AQA")===0?`<button type="button" class="btn sm" data-act="copy" data-t="${esc(it.t)}">Copy name</button>`:""}</article>`).join("")}</div></details></section>`).join("")}
    <section class="home-sec"><p class="kick">On this site</p><div class="row"><button type="button" class="btn sm" data-go="classroom">Classroom</button><button type="button" class="btn sm" data-go="ko">Print an organiser</button><button type="button" class="btn sm" data-go="pastq">Past questions</button><button type="button" class="btn sm" data-go="resources">Pupils’ resources</button></div></section>`;
-};
+VIEWS.teachers=()=>VIEWS.steps("teachers");
 ACT.xJump=(b,ev)=>{ev.preventDefault();const d=document.getElementById("x-t-"+b.dataset.k);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})}};
 
 /* ---------- resources: the pupils' shelf (PUPIL_RES, content/resources.js), laid out like Hereafter's ---------- */

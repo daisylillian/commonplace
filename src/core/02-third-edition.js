@@ -473,7 +473,7 @@ function openUnit(pid,id){
 function openExplode(o){
   const lvl=exLevel(),key=o.key,d=$("#dlg");
   const lensBox=([k,name,q,st])=>{const model=o.lens&&o.lens[k];const qq=(k==="l"&&o.unseen)?"How does it connect to the rest of the poem? (No context in Section C.)":q;
-    return `<div class="lens" data-l="${k}"><div class="lens-top"><span class="lico" title="${name}">${IC[k]}</span><span class="lname">${name}</span></div>
+    return `<div class="lens" data-l="${k}"><div class="lens-top"><span class="lico" title="${name}">${IC[k]}</span><span class="lname">${name}</span>${o.unseen?"":`<span class="lao">${({m:["AO1","AO2"],i:["AO2"],f:["AO1","AO2"],a:["AO2","AO1"],l:["AO1","AO3"]}[k]||[]).map(x=>`<span class="ao-t">${x}</span>`).join("")}</span>`}</div>
       <p class="lq">${esc(qq)}</p><p class="lst">${esc(st)}</p>${ta("ex."+key+"."+k,"Your note",2,name)}
       ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Compare with a model note" aria-expanded="false">Compare with a model note</button><p class="lmodel" hidden>${esc(model)}</p>`:""}</div>`};
   const N=o.nav;const nav=N&&N.n>1?`<span class="ex-nav" role="group" aria-label="Move through the poem"><button type="button" class="btn sm" data-act="exStep" data-p="${N.pid}" data-u="${N.prev}"${N.prev?"":" disabled"} aria-label="Previous quotation">←</button><span class="mono">${N.i+1} / ${N.n}</span><button type="button" class="btn sm" data-act="exStep" data-p="${N.pid}" data-u="${N.next}"${N.next?"":" disabled"} aria-label="Next quotation">→</button></span>`:"";

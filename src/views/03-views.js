@@ -271,24 +271,31 @@ VIEWS.method=()=>{
 
 /* ---------- quotes ---------- */
 function quoteBank(){
-  return POEMS.flatMap(p=>p.page.moments.map(m=>({p:p.id,q:m.q,l:m.l,heads:m.heads,methods:m.methods,must:m.must,m:m.id,k:m.k,rv:m.rv})));
+  const nq=t=>String(t||"").toLowerCase().replace(/[‘’“”"'.,;:!?…\/–-]/g," ").replace(/\s+/g," ").trim();
+  /* a core line is one of the poem's anchors (3–5 a poem): ☆ on the card, as Hereafter's ★ and Tidings' ❦ */
+  return POEMS.flatMap(p=>{const M=p.page.moments,T=M.map(m=>nq(m.q)),core=new Set();
+    /* each anchor marks one line: the same words if the bank has them, else the shortest line that holds them, else the first it sits inside */
+    (p.anchors||[]).forEach(an=>{const a=nq(an[0]);if(!a)return;let i=T.indexOf(a);if(i<0){const h=T.map((t,k)=>[t,k]).filter(([t])=>t.includes(a)).sort((x,y)=>x[0].length-y[0].length)[0];i=h?h[1]:T.findIndex(t=>t&&a.includes(t))}if(i>=0)core.add(i)});
+    return M.map((m,i)=>({p:p.id,q:m.q,l:m.l,heads:m.heads,methods:m.methods,must:m.must,m:m.id,k:m.k,rv:m.rv,core:core.has(i)}))});
 }
 VIEWS.quotes=()=>{
   const f=V.qf;const all=quoteBank();
-  const methods=[...new Set(all.flatMap(x=>x.methods))].sort();
-  const list=all.filter(x=>(!f.p||x.p===f.p)&&(!f.h||x.heads.includes(f.h))&&(!f.m||x.methods.includes(f.m))&&(!f.s||(x.q+" "+POEM(x.p).title).toLowerCase().includes(f.s.toLowerCase()))&&(!f.kept||isKept(x.p,x.q)));
-  return `<header class="head"><p class="kick">The quotation bank</p><h2 class="h2">Quotes</h2><p class="lede">Three anchors a poem to begin with, more as you teach them. A short, exact reference beats a long, misremembered one. Every quotation explodes, with model notes.</p></header>
+  /* the commonest methods as pills (and the one chosen); search finds the rest */
+  const mc={};all.forEach(x=>x.methods.forEach(m=>{mc[m]=(mc[m]||0)+1}));const methods=Object.keys(mc).filter(m=>mc[m]>=4||m===f.m).sort();
+  const list=all.filter(x=>(!f.p||x.p===f.p)&&(!f.h||x.heads.includes(f.h))&&(!f.m||x.methods.includes(f.m))&&(!f.s||(x.q+" "+POEM(x.p).title+" "+x.methods.join(" ")).toLowerCase().includes(f.s.toLowerCase()))&&(!f.kept||isKept(x.p,x.q))&&(!f.core||x.core));
+  return `<header class="head"><p class="kick">The quotation bank</p><h2 class="h2">Quotes</h2><p class="lede">Each poem has three to five anchors, marked ☆: learn those first, then more as you teach them. A short, exact reference beats a long, misremembered one. Every quotation explodes, with model notes.</p></header>
    <div class="filters">
-    <div class="frow"><label class="lab" for="q-s">Search</label><input class="inp" style="max-width:340px" id="q-s" data-in="qs" value="${esc(f.s||"")}" placeholder="a word, or a poem"></div>
-    <div class="frow"><span class="lab">Poem</span><select class="inp" id="q-p" data-ch="qp"><option value="">All fifteen</option>${POEMS.map(p=>`<option value="${p.id}"${f.p===p.id?" selected":""}>P${p.n} ${esc(p.title)}</option>`).join("")}</select>
-      <span class="lab">Method</span><select class="inp" id="q-m" data-ch="qm"><option value="">Any</option>${methods.map(m=>`<option${f.m===m?" selected":""}>${esc(m)}</option>`).join("")}</select></div>
-    <div class="frow"><span class="lab">Theme</span>${[["","All"]].concat(HEADS.map(h=>[h.k,h.name])).map(([k,l])=>`<button type="button" class="chip" data-act="qh" data-v="${k}" aria-pressed="${(f.h||"")===k}">${l}</button>`).join("")}<button type="button" class="chip" data-act="qkept" aria-pressed="${!!f.kept}">Kept only</button></div>
+    <div class="frow"><label class="lab" for="q-s">Search</label><input class="inp" style="max-width:340px" id="q-s" data-in="qs" value="${esc(f.s||"")}" placeholder="a word, a poem or a method"></div>
+    ${qPills("Poem","qp",f.p,[["","All fifteen"]].concat(POEMS.map(p=>[p.id,p.title])))}
+    ${qPills("Theme","qh",f.h,[["","Any theme"]].concat(HEADS.map(h=>[h.k,h.name])))}
+    ${qPills("Method","qm",f.m,[["","Any method"]].concat(methods.map(m=>[m,m])))}
+    <div class="frow qpills"><span class="lab">Show</span><span class="qp-o"><button type="button" class="chip" data-act="qcore" aria-pressed="${!!f.core}" title="The anchor lines: the ones that answer the most questions">☆ Core lines only</button><button type="button" class="chip" data-act="qkept" aria-pressed="${!!f.kept}">Kept only</button>${f.p||f.h||f.m||f.s||f.kept||f.core?`<button type="button" class="link" data-act="qclear">Clear filters</button>`:""}</span></div>
    </div>
    <p class="mono muted" style="margin-top:14px" id="q-count">${list.length} quotation${list.length===1?"":"s"}${S.recall?" · Recall is on: tap a gap to check":""}</p>
-   ${(()=>{const card=x=>{const P=POEM(x.p);return `<div class="qc${isKept(x.p,x.q)?" kept":""}" style="--hc:var(--th-${x.heads[0].toLowerCase()})"><span class="qc-emb">${emb(x.p)}</span><blockquote><span>${gapText(x.q,x.k)}</span></blockquote><p class="src">P${P.n} · ${esc(P.title)} · line ${esc(x.l)}</p><div class="row" style="gap:4px">${hds(x.heads)}${x.methods.map(m=>`<span class="chip">${esc(m)}</span>`).join("")}</div>
-     <div class="row"><button type="button" class="btn sm pri" data-act="explode" data-p="${x.p}"${x.m?` data-m="${x.m}"`:` data-a="${x.a}"`}>${IC.burst} Explode</button>${keepBtn(x.p,x.q,x.l)}<button type="button" class="btn sm" data-go="poem.${x.p}${x.m?".moments":""}">Open</button></div>${rvHTML(x.rv)}</div>`};
+   ${(()=>{const card=x=>{const P=POEM(x.p);return `<div class="qc${isKept(x.p,x.q)?" kept":""}" style="--hc:var(--th-${x.heads[0].toLowerCase()})"><span class="qc-emb">${emb(x.p)}</span><blockquote><span>${gapText(x.q,x.k)}</span></blockquote><p class="src">${x.core?`<span class="qc-core" title="Core line: one of the poem’s anchors">☆<span class="sr"> Core line</span></span>`:""}P${P.n} · ${esc(P.title)} · line ${esc(x.l)}</p><div class="row" style="gap:4px">${hds(x.heads)}${x.methods.map(m=>`<span class="chip">${esc(m)}</span>`).join("")}</div>
+     <div class="row"><button type="button" class="btn sm pri" data-act="explode" data-p="${x.p}"${x.m?` data-m="${x.m}"`:` data-a="${x.a}"`}>${IC.burst} Explode</button><button type="button" class="btn sm" data-go="poem.${x.p}" title="Open the poem">Read it</button>${keepBtn(x.p,x.q,x.l)}<button type="button" class="btn sm" data-act="copy" data-t="${esc("“"+x.q.replace(/ \/ /g," / ")+"” (‘"+P.title+"’, line "+x.l+")")}">Copy</button></div>${rvHTML(x.rv)}</div>`};
      if(!list.length)return `<div class="empty"><b>No matches</b>Try another word, or clear the filters.</div>`;
-     const filtered=f.p||f.h||f.m||f.s||f.kept;
+     const filtered=f.p||f.h||f.m||f.s||f.kept||f.core;
      if(filtered)return `<div class="qcards">${list.map(card).join("")}</div>`;
      /* no filter: one fold per poem, so the bank is fifteen lines long until you open one */
      return `<div class="qfolds">${POEMS.map(P=>{const L=list.filter(x=>x.p===P.id);if(!L.length)return "";
@@ -403,7 +410,10 @@ ACT.themeHead=b=>{V.themeHead=b.dataset.v;rerender()};
 
 /* ---------- quotes ---------- */
 let qsT=0;IN.qs=t=>{V.qf.s=t.value;clearTimeout(qsT);qsT=setTimeout(()=>{rerender();const i=$("#q-s");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)};
-CH.qp=t=>{V.qf.p=t.value;rerender()};CH.qm=t=>{V.qf.m=t.value;rerender()};
+/* one-tap filters, Hereafter's way: a row of pills for poem, theme and method */
+const qPills=(lab,act,cur,opts)=>`<div class="frow qpills" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><span class="qp-o">${opts.map(([k,l])=>`<button type="button" class="chip" data-act="${act}" data-v="${esc(k)}" aria-pressed="${(cur||"")===k}">${esc(l)}</button>`).join("")}</span></div>`;
+ACT.qp=b=>{V.qf.p=b.dataset.v;rerender()};ACT.qm=b=>{V.qf.m=b.dataset.v;rerender()};
+ACT.qcore=()=>{V.qf.core=!V.qf.core;rerender()};ACT.qclear=()=>{V.qf={p:"",h:"",m:"",s:"",kept:false,core:false};rerender()};
 ACT.qh=b=>{V.qf.h=b.dataset.v;rerender()};ACT.qkept=()=>{V.qf.kept=!V.qf.kept;rerender()};
 
 /* ---------- now use it: one sentence after every game, so recall turns into writing (from Hereafter) ---------- */
@@ -422,8 +432,12 @@ const GAMES=[
  ["gap","Fill the gap","Type the missing word in a key moment."],
  ["first","First letters","A stanza as first letters: say it, then check."],
  ["order","Stanza order","Put a poem’s stanzas back in order."],
- ["queue","Review queue","Everything due today, from every game."]
+ ["queue","Review today","Questions that are due, from every game."]
 ];
+/* the hub on the sister sites' layout (Set C part 2, 12 Dec 2026): three named groups, each game with one line saying what it trains, Review today first */
+const GHUB=()=>[["Remember it","Quick recall: name the poem, finish the line, put it in order.",["queue","which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return g&&{k,t:g[1],d:g[2]}}).filter(Boolean)],
+ ["Make something","Black it out, pin it together, write it on a card.",[{go:"play.blackout."+(S.lastPoem||"fol"),t:"Blackout poem",d:"Black out words until a smaller poem is left."},{go:"play.thread",t:"The red thread",d:"Pin two poems together that share an idea."},{go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: name the poem it came from."},{go:"play.card",t:"Revision postcards",d:"A quotation on the front, your note on the back."},{go:"play.who",t:"Which poem are you?",d:"Six light-hearted questions, then a poem to read."}]],
+ ["Think like an examiner","Judge the writing and argue with the reading.",[{go:"play.grade",t:"Guess the grade",d:"Read a model paragraph and decide its grade."},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."}]]];
 function newGame(type){
   let list=[];const must=S.show===1;
   if(type==="which")list=shuffle(Object.values(ITEMS).filter(i=>i.type==="which"&&(!must||i.must))).slice(0,8);
@@ -435,7 +449,7 @@ function newGame(type){
   if(type==="queue")list=shuffle(dueItems()).slice(0,12);
   V.game={type,list,i:0,res:[],done:false,opts:null,order:[],ans:null};
 }
-ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else rerender()};
+ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else{rerender();/* the game opens under the hub: bring it into view */const q=$("#main .qz");if(q&&q.getBoundingClientRect().top>innerHeight*.7)q.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches||S.calm?"auto":"smooth"})}};
 function qOptions(it){
   if(it.type==="which"){const others=shuffle(POEMS.filter(p=>p.id!==it.ans)).slice(0,3).map(p=>p.id);return shuffle([it.ans,...others]).map(id=>({v:id,t:POEM(id).title}))}
   if(it.type==="finish"){const L=allLines(POEM(it.p));const others=shuffle(L.filter(l=>l!==it.ans&&l!==it.q)).slice(0,3);return shuffle([it.ans,...others]).map(t=>({v:t,t}))}
@@ -446,7 +460,7 @@ function gameHTML(){
   const g=V.game;if(!g)return"";
   if(!g.list.length)return `<div class="qz"><p class="ask">Nothing is due right now.</p><p class="muted">Play any game and the lines you meet join your queue. Each comes back after 1, 3, 7 and 14 days while you keep getting it right.</p></div>`;
   const dots=`<div class="dots">${g.list.map((x,i)=>`<i class="${i<g.res.length?(g.res[i]?"ok":"no"):(i===g.i?"cur":"")}"></i>`).join("")}</div>`;
-  if(g.done){const n=g.res.filter(Boolean).length;return `<div class="qz">${dots}<p class="ask">${n} of ${g.list.length}</p><p class="muted">${n===g.list.length?"Every one. These come back later to check they’ve stuck.":"The ones you missed are in your review queue and in what I don’t know yet."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="startGame" data-g="${g.type}">Play again</button><button type="button" class="btn" data-act="startGame" data-g="queue">Review queue</button></div>${useItHTML(g.type)}</div>`}
+  if(g.done){const n=g.res.filter(Boolean).length;return `<div class="qz">${dots}<p class="ask">${n} of ${g.list.length}</p><p class="muted">${n===g.list.length?"Every one. These come back later to check they’ve stuck.":"The ones you missed come back in Review today and in what I don’t know yet."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="startGame" data-g="${g.type}">Play again</button><button type="button" class="btn" data-act="startGame" data-g="queue">Review today</button></div>${useItHTML(g.type)}</div>`}
   const it=g.list[g.i];const answered=g.ans!==null;
   if(!g.opts)g.opts=qOptions(it);
   let inner="";
@@ -477,7 +491,7 @@ VIEWS.recall=(a)=>{
   if(a==="queue"&&(!V.game||V.game.type!=="queue"))newGame("queue");
   const due=dueItems().length,ny=notYet();
   return `<header class="head"><p class="kick">The second poem is recalled, not read</p><h2 class="h2">Games</h2><p class="lede">Section B asks you to bring a poem from memory. Short, frequent retrieval keeps all fifteen ready; for a quieter test, switch on <em>Recall</em> in the bar and key words vanish from every page.${S.show===1?" Must know: games focus on the must-know quotations.":""}</p></header>
-   <div class="games">${GAMES.map(([k,t,d])=>`<button type="button" class="game" data-act="startGame" data-g="${k}" aria-pressed="${!!(V.game&&V.game.type===k)}"><b>${t}${k==="queue"?` · ${due}`:""}</b><span>${d}</span></button>`).join("")}</div>
+   <div class="ghub">${GHUB().map(([h,d,L],gi)=>`<section class="ghub-g" aria-labelledby="gh-${gi}"><h3 class="ghub-h" id="gh-${gi}">${esc(h)}</h3><p class="ghub-d">${esc(d)}</p><div class="ghub-l">${L.map(g=>g.k?`<button type="button" class="game gstub${g.k==="queue"&&due?" due":""}" data-act="startGame" data-g="${g.k}" aria-pressed="${!!(V.game&&V.game.type===g.k)}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span>${g.k==="queue"?`<i class="gs-n">${due?due+" due":"Nothing due"}</i>`:""}</button>`:`<button type="button" class="game gstub" data-go="${g.go}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join("")}</div></section>`).join("")}</div>
    ${gameHTML()}
    <section class="home-sec"><p class="kick">What I don’t know yet · ${ny.length}</p>${ny.length?`<div class="qcards">${ny.slice(0,24).map(it=>`<div class="qc"><blockquote style="font-size:1.1rem">${esc(it.q||("Stanza "+((it.s||0)+1)+" from memory"))}</blockquote><p class="src">${esc({which:"Which poem?",finish:"Finish the line",gap:"Fill the gap",mcq:"Check yourself",first:"First letters"}[it.type]||"")}${it.ans&&POEM(it.ans)?" · "+esc(POEM(it.ans).title):""}</p></div>`).join("")}</div>`:`<p class="note">Nothing yet. Lines you miss land here until you get them right twice.</p>`}</section>`;
 };
@@ -820,7 +834,7 @@ const HELP=[
   ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
-  ["Games","has six quizzes and a review queue: lines you miss come back after 1, 3, 7 and 14 days.","recall"],
+  ["Games","has quick recall games with Review today first (lines you miss come back after 1, 3, 7 and 14 days), then things to make and games that think like an examiner.","recall"],
   ["Quotes","is the quotation bank, with Weigh the evidence (which line argues back?) and the Interpretation clinic (rewrite a sentence that says too much).","quotes"],
   ["Organisers","give one printable page per poem, or test yourself with the quotations hidden.","ko"],
   ["I have a test soon","is fifteen minutes: a Do Now, cover and recall, one model and one next step.","soon"],

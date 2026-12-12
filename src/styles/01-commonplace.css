@@ -1451,3 +1451,29 @@ dialog{border:1px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
 .xb-zoom .mono,.xb-q .mono{color:var(--stretch);font-size:.6rem}
 .xb-q{font-family:var(--f-display);font-size:1.25rem;line-height:1.3;padding-bottom:12px}
 @media (max-width:640px){.xb-rv{grid-template-columns:1fr}}
+
+/* Set C part 2: the quotation bank's one-tap pills and core mark (12 Dec 2026) */
+.qpills{align-items:baseline;flex-wrap:nowrap}
+.qpills>.lab{flex:0 0 74px}
+.qp-o{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qp-o .chip{min-height:32px;display:inline-flex;align-items:center;cursor:pointer}
+.qp-o .chip:not([aria-pressed="true"]){background:var(--paper)}
+.qp-o .link{font-size:.9rem}
+.qc-core{color:var(--margin);margin-right:6px;font-family:var(--f-body);font-size:1.5em;line-height:0;vertical-align:-.12em;letter-spacing:0}
+@media (max-width:640px){.qpills{flex-wrap:wrap}.qpills>.lab{flex-basis:100%}}
+/* the marks each lens earns, as on Hereafter and Tidings (anthology poems only: the unseen questions are marked differently) */
+.lens-top .lao{margin-left:auto;display:flex;gap:4px}
+.ao-t{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.04em;padding:1px 5px;border:1px solid var(--rule);border-radius:2px;color:var(--ink-3);line-height:1.4}
+.explode[data-lvl="icons"] .lao{display:none}
+
+/* Set C part 2: the games hub in three named groups, as on the sister sites */
+.ghub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin-top:18px}
+.ghub-h{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink-2);margin:0;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.ghub-d{margin:6px 0 8px;font-size:.95rem;font-style:italic;color:var(--ink-3);line-height:1.35}
+.ghub-l{display:grid;gap:8px}
+.ghub .gstub{position:relative;padding:10px 12px;gap:2px;border-width:1px}
+.ghub .gstub b{font-size:1.1rem}
+.ghub .gstub .gs-n{position:absolute;top:10px;right:10px;font-style:normal;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);padding:1px 6px;color:var(--ink-2)}
+.ghub .gstub.due{border-color:var(--margin)}
+.ghub .gstub[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--margin)}
+@media (max-width:900px){.ghub{grid-template-columns:minmax(0,1fr)}}

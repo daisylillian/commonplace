@@ -117,3 +117,9 @@ Names and wayfinding aligned with the sister sites: My book is My notebook (tab,
 
 ## Shared pages, set 1 (12 Dec 2026)
 A page now arrives with Hereafter's quiet .24s fade (`@keyframes arrive` in `01-commonplace.css`) instead of rising.
+
+## Advent lights on phones (12 Dec 2026)
+On phones (640px and under) the side ornaments hide and the page drops a little lower when the advent lights hang, so the bulbs clear the cover (12 Dec 2026).
+
+## Set C part 2: shared tools (12 Dec 2026)
+Quotes: one-tap pills for Poem, Theme and Method (the commonest methods; search finds the rest), Core lines only and Kept only. A core line is one of the poem's `anchors` (☆, `quoteBank()` marks one moment per anchor). Card buttons: Explode, Read it, Keep, Copy. Explosion lenses carry AO tags on anthology poems (none on the unseen). Games: three groups (`GHUB`): Remember it (Review today first), Make something (the Scrapbook pieces), Think like an examiner (Guess the grade, Weigh the evidence, Interpretation clinic).

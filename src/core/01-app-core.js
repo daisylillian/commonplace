@@ -161,7 +161,9 @@ const segBtns=(act,cur,opts)=>opts.map(([v,l])=>`<button type="button" data-act=
 
 const SHOWHINT={1:"The core first.",2:"More notes, more models.",3:"Argue about it."};
 const SRCH_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-function drawTools(){
+/* redrawing the toolbar keeps your place in an open Settings panel (on a phone it used to jump to the top; Daisy, 12 Dec 2026) */
+function drawTools(){const dp=$("#disp-panel"),sy=dp?dp.scrollTop:0;drawToolsNow();const d2=$("#disp-panel");if(d2&&sy)d2.scrollTop=sy}
+function drawToolsNow(){
   const t=$("#tools");const inSteps=!!(ROUTE&&ROUTE.v==="steps");
   t.innerHTML=`
   <span class="grp"><span class="lab" id="lab-show">Show</span><span class="seg" role="group" aria-labelledby="lab-show">${showBtns()}</span><span class="showhint">${SHOWHINT[S.show]}</span></span>
@@ -221,7 +223,7 @@ function dispPanel(){
    <div class="disp-row"><span class="lab">Line and letter spacing</span><span class="seg" role="group" aria-label="Line and letter spacing">${segBtns("setSpacing",S.spacing||"normal",[["normal","Normal"],["wide","Wide"],["wider","Wider"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
-   <div class="disp-row"><span class="lab">Page</span><span class="seg" role="group" aria-label="Light or dark">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Light"],["dark","Dark"]])}</span></div>${(U.eggs||[]).includes("x.illum")?`<div class="disp-row"><span class="lab">Found every secret</span><button type="button" class="tog" data-act="tglS" data-k="illum" aria-pressed="${!!S.illum}" title="Gold leaf on the page: your reward for the flyleaf">Illuminated</button></div>`:""}
+   <div class="disp-row"><span class="lab">Lighting</span><span class="seg" role="group" aria-label="Lighting">${segBtns("setTheme",S.theme,[["auto","Auto"],["light","Daylight"],["dark","Lamplight"]])}</span></div>${(U.eggs||[]).includes("x.illum")?`<div class="disp-row"><span class="lab">Found every secret</span><button type="button" class="tog" data-act="tglS" data-k="illum" aria-pressed="${!!S.illum}" title="Gold leaf on the page: your reward for the flyleaf">Illuminated</button></div>`:""}
    <div class="row dp-tg">
      <button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board">Present</button>
      <button type="button" class="tog" data-act="tglS" data-k="big" aria-pressed="${!!S.big}" title="Larger tap targets">Bigger buttons</button>

@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 27 | 12 Dec 2026 | A page arrives with Hereafter's quiet fade instead of rising (shared pages set 1). | live 1797108463-f02f |
 | 26 | 12 Dec 2026 | Lighting with its own names (Auto, Daylight, Lamplight), as on the sister sites; changing a setting on a phone keeps your place in Settings. | live 1797097397-cba5 |
 | 25 | 12 Dec 2026 | Comfort settings (cross-site set C, part 1): Settings gains line and letter spacing, High contrast and Bigger buttons, as on the sister sites. | live 1797096164-2040 |
 | 24 | 11 Dec 2026 | Small fixes (cross-site set F): the wordmark stays in place while the phone Menu is open; a viewport tag in the page head. | live 1797008244-c093 |

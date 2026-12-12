@@ -114,3 +114,6 @@ Daisy asked for every site's Menu to work like Hereafter's. Here: `menuHTML()` i
 
 ## Cross-site set A (11 Dec 2026)
 Names and wayfinding aligned with the sister sites: My book is My notebook (tab, Menu, How to use; the page keeps its title My commonplace book); Play is Scrapbook (route id stays `play`); Your trail along the top of every page (`#crumbs`, `crumbs()` at the end of `src/features/almanac.js`, this visit only, not saved work); Learn the poems heads the Menu; How to use opens with "Choose your year and how much to show". Version 20. Shared vocabulary from now on: **My notebook** (kept lines and notes), **Save or move my work** (the saving dialog), **How much to show** and **year** together as How to use's first step.
+
+## Shared pages, set 1 (12 Dec 2026)
+A page now arrives with Hereafter's quiet .24s fade (`@keyframes arrive` in `01-commonplace.css`) instead of rising.

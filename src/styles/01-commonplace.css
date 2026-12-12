@@ -115,8 +115,9 @@ a{color:var(--navy)}
 .subnav .crumb{margin-left:auto;align-self:center;font-family:var(--f-body);font-style:italic;color:var(--ink-3);font-size:.92rem;padding-bottom:4px}
 
 main{max-width:1280px;margin:0 auto}
-.view{margin-top:26px;animation:rise .3s ease both}
+.view{margin-top:26px;animation:arrive .24s ease-out}
 @keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes arrive{from{opacity:.25}to{opacity:1}}   /* a page arrives with a quiet fade, as in Hereafter (12 Dec 2026) */
 
 /* ---------- generic ---------- */
 .btn{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:9px 13px;border:1.5px solid var(--ink);border-radius:2px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}

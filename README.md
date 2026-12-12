@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 29 | 12 Dec 2026 | Set C part 2: Quotes with one-tap pills and ☆ core lines (the anchors), cards with Explode, Read it, Keep, Copy; AO tags on the lenses; Games in three groups with Review today first. | live 1797109892-c36f |
 | 28 | 12 Dec 2026 | The advent lights fit on phones: the side ornaments hide and the page sits a little lower so the bulbs clear the cover. | live 1797108949-25a9 |
 | 27 | 12 Dec 2026 | A page arrives with Hereafter's quiet fade instead of rising (shared pages set 1). | live 1797108463-f02f |
 | 26 | 12 Dec 2026 | Lighting with its own names (Auto, Daylight, Lamplight), as on the sister sites; changing a setting on a phone keeps your place in Settings. | live 1797097397-cba5 |

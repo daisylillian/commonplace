@@ -350,7 +350,7 @@ ACT.annot=b=>{const m=b.closest(".model");m.classList.toggle("ann");b.textConten
 ACT.allModels=b=>{const k=b.dataset.p;V.showAllModels[k]=!V.showAllModels[k];rerender()};
 ACT.jump=b=>{const el=document.getElementById("pn-"+b.dataset.k);if(!el)return;const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
 ACT.ptOn=b=>{const st=ptState(b.dataset.p);st[b.dataset.k]=!st[b.dataset.k];rerender();const pc=$("#poem-"+b.dataset.p);if(pc&&window.innerWidth<1020)pc.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
-ACT.planFrom=b=>{const P=POEM(b.dataset.p);U.plan.named=b.dataset.p;U.plan.partner=(P&&P.page.write.partner)||U.plan.partner;save();go("write")};
+ACT.planFrom=b=>{const P=POEM(b.dataset.p);if(!P){go("write");return}U.plan.named=b.dataset.p;U.plan.partner=(P.page&&P.page.write&&P.page.write.partner)||U.plan.partner;save();go("write")};
 ACT.drill=b=>{V.u272set="drill";V.drillA=b.dataset.a||"wwtp";V.drill=b.dataset.b;go("u272")};
 
 /* cold read */
@@ -498,15 +498,17 @@ VIEWS.recall=(a)=>{
 
 /* ---------- write (Section B planner) ---------- */
 VIEWS.write=()=>{
-  const P=U.plan;const named=P.named||"wwtp";const A=POEM(named);const head=P.head||"";
-  const ranks=rankPartners(named,head).slice(0,4);const partner=P.partner&&POEM(P.partner)?P.partner:ranks[0].p.id;const B=POEM(partner);
+  /* guard every saved choice: a plan may name an unseen poem (planned from Read cold) or an old id, and a theme may leave no partner */
+  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={});const named=P.named&&POEM(P.named)?P.named:"wwtp";const A=POEM(named);const head=P.head&&HEADS.some(x=>x.k===P.head)?P.head:"";
+  let ranks=rankPartners(named,head).slice(0,4);if(!ranks.length)ranks=rankPartners(named,"").slice(0,4);
+  const partner=P.partner&&POEM(P.partner)&&P.partner!==named?P.partner:(ranks[0]?ranks[0].p.id:POEMS.find(x=>x.id!==named).id);const B=POEM(partner);
   const sv=S.show;
   const structure={
    1:`<p><b>Linked blocks.</b> Write about ${esc(A.title)}, then ${esc(B.title)}, then a short paragraph drawing them together. Put a comparison connective at each join.</p><div class="timebar" style="margin-top:8px"><span>Poem A · 2–3 points</span><span>Similarly / In contrast</span><span>Poem B · 2–3 points</span><span class="on">Both: similarity + difference</span></div>`,
    2:`<p><b>From linked blocks to integrated.</b> The same argument, two ways:</p><div class="side" style="margin-top:8px"><div><span class="mono">Linked blocks</span><p>Byron’s grief stays in silence (A). Similarly, Hardy’s memory stays fixed (B). Both last, but one is still sad and one is bitter.</p></div><div><span class="mono">Integrated</span><p>Both speakers are held by a memory, but Byron’s ‘silence’ keeps the grief raw, whereas Hardy’s fixed pond turns it into a rule.</p></div></div>`,
    3:`<p><b>Integrated, thesis-led.</b> Every paragraph is one comparative idea with both poems inside it. Compare outcomes, not just themes; track how each ending revises its opening.</p><p style="margin-top:6px"><b>Then make it conceptual.</b> Let the comparison generate the argument. Go beyond ‘both… but’: say what the difference shows.</p>`
   }[sv];
-  const models=A.page.write.models;
+  const models=(A.page&&A.page.write&&A.page.write.models)||[];
   const mv=i=>`<div class="move"><h4>Move ${i}</h4>${ta(`plan.m${i}.idea`,"Comparative idea",2,"Move "+i+" idea")}<div class="grid2" style="gap:8px">${ta(`plan.m${i}.a`,A.title+": reference + method",2,"Poem A evidence")}${ta(`plan.m${i}.b`,B.title+": reference + method",2,"Poem B evidence")}</div>${ta(`plan.m${i}.d`,"The difference, and why it matters",2,"Difference")}</div>`;
   return `<header class="head"><p class="kick">Section B · ${EXAM.B.marks} marks · ${EXAM.B.aos}</p><h2 class="h2">Write</h2><p class="lede">Compare the printed poem with one from memory. Integrated or linked blocks both work; there is no compulsory alternating formula.</p></header>
    <div class="qbox"><span class="mono">${esc(EXAM.B.real.src)}</span>${esc(EXAM.B.real.q)}</div>

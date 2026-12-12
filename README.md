@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 32 | 12 Dec 2026 | Write no longer fails when a saved plan names an unseen poem, an old theme or a missing partner (live 1797114226-6bad) |
 | 31 | 12 Dec 2026 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. (live 1797111714-41b1) |
 | 30 | 12 Dec 2026 | Set D: A line and Explode a line; We have read (the poems taught) on Classroom; For teachers now in Step by step’s teacher notes. | live 1797110668-d4f5 |
 | 29 | 12 Dec 2026 | Set C part 2: Quotes with one-tap pills and ☆ core lines (the anchors), cards with Explode, Read it, Keep, Copy; AO tags on the lenses; Games in three groups with Review today first. | live 1797109892-c36f |

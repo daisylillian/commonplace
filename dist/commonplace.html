@@ -2550,6 +2550,13 @@ details.panel[open] .pn-peek{display:none}
 :root[data-contrast] body{background-image:none}
 :root[data-contrast] :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 :root[data-tap="large"] :is(.btn,.tog,.seg button,.chip,.way,.subnav button,.crumbs .link){min-height:44px}
+
+/* every control at least 24px each way on a phone (WCAG 2.2 target size; npm run check:a11y): the ✳ and ☞ beside each line keep their size, only the tap area grows */
+summary{min-height:24px}
+.ln .exl,.ln .keep{height:24px}
+.ln .exl{width:24px}
+button.h3{min-height:24px}
+button[data-act="plHead"]{min-width:24px}
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
 .d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
 .d-art .sh-dr{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

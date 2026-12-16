@@ -269,3 +269,10 @@ details.panel[open] .pn-peek{display:none}
 :root[data-contrast] body{background-image:none}
 :root[data-contrast] :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 :root[data-tap="large"] :is(.btn,.tog,.seg button,.chip,.way,.subnav button,.crumbs .link){min-height:44px}
+
+/* every control at least 24px each way on a phone (WCAG 2.2 target size; npm run check:a11y): the ✳ and ☞ beside each line keep their size, only the tap area grows */
+summary{min-height:24px}
+.ln .exl,.ln .keep{height:24px}
+.ln .exl{width:24px}
+button.h3{min-height:24px}
+button[data-act="plHead"]{min-width:24px}

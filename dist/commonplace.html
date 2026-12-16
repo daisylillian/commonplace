@@ -2490,7 +2490,7 @@ details.panel[open] .pn-peek{display:none}
 .hp-g li{line-height:1.55}
 .hp-g li b{font-family:var(--f-display);font-weight:600;color:var(--navy)}
 .hp-g li svg{width:1.05em;height:1.05em;vertical-align:-.15em;display:inline-block;color:var(--rose)}
-.hp-go{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);padding:2px 7px;margin-left:4px;vertical-align:.1em}
+.hp-go{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);min-height:28px;padding:2px 9px;margin-left:4px;vertical-align:.1em}
 .hp-go:hover{border-color:var(--ink)}
 .hp-keys{display:grid;gap:8px;margin:0 0 14px;padding-left:1.6em}
 .hp-keys div{display:grid;grid-template-columns:7em 1fr;gap:10px;align-items:baseline}
@@ -3041,6 +3041,9 @@ body{transition:filter 1.2s}
  .yr .yr-star{left:-14px}
  .yr .yr-bow{right:-20px}
 }
+/* today's light: a tap area of 32px around the small bulb (the bulb itself does not move) */
+.yr-b.today{width:32px;height:34px;margin-left:-16px;z-index:2}
+.yr-b.today::after{left:5px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -9952,7 +9955,7 @@ VIEWS.method=()=>{
    <p class="rule">${esc(METHOD_RULE)}</p>
    ${depthSVG()}
    <div class="filters"><div class="frow"><span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("mSpeed",sp,[["learn","Learn"],["practise","Practise"]].concat(timedOn()?[["timed","Timed"]]:[]))}</span>
-   <span class="note">${{learn:"Each step explained, then worked on the poem you choose.",practise:"Any poem; steps unlock one at a time, each with a worked example to compare.",timed:"Steps 1–6 in 7 minutes, then write for 26."}[sp]}</span></div></div>
+   <span class="note">${{learn:"Each step explained, then worked on the poem you choose.",practise:"Any poem; steps open one at a time, each with a worked example to compare.",timed:"Steps 1–6 in 7 minutes, then write for 26."}[sp]}</span></div></div>
    <div style="margin-top:16px">${body}</div>
    <section class="home-sec"><p class="kick">Pocket card</p>${pocket}<p class="note">The same six steps are the exam reminder: jot the numbers at the top of your answer booklet. Classroom shows this card full-screen.</p></section>`;
 };
@@ -9997,7 +10000,7 @@ VIEWS.cold=(a)=>{
   const p=ANY(V.coldPick)&&visible(ANY(V.coldPick))?ANY(V.coldPick):opts[0];
   const sp=V.coldSpeed==="timed"&&timedOn()?"timed":"practise";
   const titleShown=!V.hideTitle;const un=(U.meth[p.id]&&U.meth[p.id].u)||1;
-  return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns unlock at step 5, notes at step 6.</p></header>
+  return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns open at step 5, notes at step 6.</p></header>
    <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?"":" (anthology)"):esc(x.title)}</option>`).join("")}</select>
      <button type="button" class="tog" data-act="hideTitle" aria-pressed="${V.hideTitle}">Hide the title</button>
      <span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("coldSpeed",sp,[["practise","Practise"]].concat(timedOn()?[["timed","Timed"]]:[]))}</span></div>

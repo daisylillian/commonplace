@@ -126,3 +126,6 @@ Quotes: one-tap pills for Poem, Theme and Method (the commonest methods; search 
 
 ## Set D: Classroom and teacher notes (12 Dec 2026)
 Classroom: A line and Explode a line (were Big quotation, Explosion board). We have read (`V.clsT`, `clsTaught()`): tick the poems taught and the boards offer only those (poem picker, pairs). Teacher notes live in one place, Step by step's teacher notes (Daisy, 12 Dec 2026): the For teachers lesson moves are `teachMoves()`, folded into `sbTeachers()`; `#teachers` opens `steps.teachers`.
+
+## Tap areas (16 Dec 2026)
+Today's advent light has a 32px tap area on phones (the bulb does not move). The Open buttons in How to use are 28px tall; the Method and Read cold copy says steps "open", not "unlock".

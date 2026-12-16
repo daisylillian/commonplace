@@ -264,7 +264,7 @@ VIEWS.method=()=>{
    <p class="rule">${esc(METHOD_RULE)}</p>
    ${depthSVG()}
    <div class="filters"><div class="frow"><span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("mSpeed",sp,[["learn","Learn"],["practise","Practise"]].concat(timedOn()?[["timed","Timed"]]:[]))}</span>
-   <span class="note">${{learn:"Each step explained, then worked on the poem you choose.",practise:"Any poem; steps unlock one at a time, each with a worked example to compare.",timed:"Steps 1–6 in 7 minutes, then write for 26."}[sp]}</span></div></div>
+   <span class="note">${{learn:"Each step explained, then worked on the poem you choose.",practise:"Any poem; steps open one at a time, each with a worked example to compare.",timed:"Steps 1–6 in 7 minutes, then write for 26."}[sp]}</span></div></div>
    <div style="margin-top:16px">${body}</div>
    <section class="home-sec"><p class="kick">Pocket card</p>${pocket}<p class="note">The same six steps are the exam reminder: jot the numbers at the top of your answer booklet. Classroom shows this card full-screen.</p></section>`;
 };
@@ -309,7 +309,7 @@ VIEWS.cold=(a)=>{
   const p=ANY(V.coldPick)&&visible(ANY(V.coldPick))?ANY(V.coldPick):opts[0];
   const sp=V.coldSpeed==="timed"&&timedOn()?"timed":"practise";
   const titleShown=!V.hideTitle;const un=(U.meth[p.id]&&U.meth[p.id].u)||1;
-  return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns unlock at step 5, notes at step 6.</p></header>
+  return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns open at step 5, notes at step 6.</p></header>
    <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?"":" (anthology)"):esc(x.title)}</option>`).join("")}</select>
      <button type="button" class="tog" data-act="hideTitle" aria-pressed="${V.hideTitle}">Hide the title</button>
      <span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("coldSpeed",sp,[["practise","Practise"]].concat(timedOn()?[["timed","Timed"]]:[]))}</span></div>

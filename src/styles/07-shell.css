@@ -209,7 +209,7 @@ details.panel[open] .pn-peek{display:none}
 .hp-g li{line-height:1.55}
 .hp-g li b{font-family:var(--f-display);font-weight:600;color:var(--navy)}
 .hp-g li svg{width:1.05em;height:1.05em;vertical-align:-.15em;display:inline-block;color:var(--rose)}
-.hp-go{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);padding:2px 7px;margin-left:4px;vertical-align:.1em}
+.hp-go{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);min-height:28px;padding:2px 9px;margin-left:4px;vertical-align:.1em}
 .hp-go:hover{border-color:var(--ink)}
 .hp-keys{display:grid;gap:8px;margin:0 0 14px;padding-left:1.6em}
 .hp-keys div{display:grid;grid-template-columns:7em 1fr;gap:10px;align-items:baseline}

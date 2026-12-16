@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 34 | 16 Dec 2026 | Phones: the ✳ and ☞ beside each poem line, poem-title buttons and fold headings are at least 24px to tap (icons unchanged); new shared check `check:a11y`. | 1797427296-8087 |
 | 33 | 16 Dec 2026 | Phones: today's advent light and the Open buttons in How to use have bigger tap areas; the Method and Read cold say steps "open" (was "unlock"). | 1797423307-ce3d |
 | 32 | 12 Dec 2026 | Write no longer fails when a saved plan names an unseen poem, an old theme or a missing partner (live 1797114226-6bad) |
 | 31 | 12 Dec 2026 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. (live 1797111714-41b1) |

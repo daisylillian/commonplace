@@ -2375,6 +2375,9 @@ details.panel[open] .pn-peek{display:none}
 .way:hover{transform:translateY(-1px);box-shadow:2px 3px 0 var(--navy-wash)}
 .way.pri{background:var(--rose);border-color:var(--rose);color:#fff}
 .way.pri span{color:rgba(255,255,255,.88)}
+/* dark: the pale rose is too light behind white type, so the main way in takes a deeper rose */
+:root[data-theme="dark"] .way.pri{background:#B5473F;border-color:#B5473F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .way.pri{background:#B5473F;border-color:#B5473F}}
 .way:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 /* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
 .way b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}

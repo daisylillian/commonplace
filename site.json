@@ -7,5 +7,21 @@
   "prefix": "cp",
   "live": "https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV",
   "test": "https://claude.ai/artifact/DXFtvPerF6NFUpRr3tCqE7",
-  "source": "the embedded poem texts (src/content/poems/, src/content/unseen/)"
+  "source": "the embedded poem texts (src/content/poems/, src/content/unseen/)",
+  "a11y": {
+    "small": [
+      {
+        "sel": ".d-ribbon",
+        "why": "the ribbon bookmark hanging from the page edge: drawn thin on purpose, and the place is also kept by Your trail"
+      },
+      {
+        "sel": ".al-dr",
+        "why": "the drifting things on the title page are a secret to catch: small on purpose"
+      },
+      {
+        "sel": ".d-w",
+        "why": "in Blackout each word of the poem is its own button, set at the size of the poem line"
+      }
+    ]
+  }
 }

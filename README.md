@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 36 | 22 Dec 2026 | Title page: the fifteen poems as emblems on two crossing threads (studied poems turn gilt); emblems in the pair circles and beside the strong routes on Themes. | 1797903440-3502 |
 | 35 | 17 Dec 2026 | Dark lighting: the title page’s Meet the poems button is a deeper rose so its white words stand out. | 1797499854-7db0 |
 | 34 | 16 Dec 2026 | Phones: the ✳ and ☞ beside each poem line, poem-title buttons and fold headings are at least 24px to tap (icons unchanged); new shared check `check:a11y`. | 1797427296-8087 |
 | 33 | 16 Dec 2026 | Phones: today's advent light and the Open buttons in How to use have bigger tap areas; the Method and Read cold say steps "open" (was "unlock"). | 1797423307-ce3d |

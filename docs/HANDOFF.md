@@ -141,3 +141,12 @@ Today's advent light has a 32px tap area on phones (the bulb does not move). The
 - **The fifteen poems** on the title page: `fifteenHTML()` and `threadRow()` in `src/core/02-third-edition.js`, styles in `src/styles/11-threads.css`. Three lines of five emblems; the rose and cornflower threads cross and open round each poem, and a studied poem's space is washed gilt (`U.studied`, already saved).
 - Emblems also sit in the pair circles (`vennHTML`) and beside the strong routes on Themes. On phones, Open and Plan sit side by side on Pairs.
 - Journey: "the fifteen poems on the title page".
+
+## Quality pass (22 Dec 2026)
+Improving what was there, no new tools.
+- **Always in reach** (`src/features/reach.js`, `src/styles/13-reach.css`). Where the tabs fold into the Menu (1100 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--bar-pin` lifts `.bar`; `--stick` is what stays plus 14. A Top button appears after a screen or so. No storage.
+- **Your trail on a phone** is one line.
+- **Emblems**: `EMB_WASH` (`src/core/02-third-edition.js`) puts a flat rub of rose, cornflower or gilt under each drawing, a little off the line; six were redrawn (wwtp, er, fol, mad, bywm, cmg). Washes sit in `.em-w`, outside the crayon filter, and take no part in the drawing-in animation. Styles in `src/styles/12-emblems.css`. A new emblem needs a wash too.
+- **Section B door**: `DOOR_TIE`, two people joined by the tangled threads. `KNOT` stays in the footer.
+- **Next step** at the foot of the main pages: `NEXT_PAGE` and `pageNext(r)` in `reach.js`. Poem pages keep `nextStepHTML`.
+- Room under headings for the drawn underline; one emblem per poem page (header on a wide screen, taped on a phone); the shape strip on Write wraps on a phone.

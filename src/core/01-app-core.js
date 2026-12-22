@@ -269,6 +269,7 @@ function render(keep){
   try{foldPanels(r)}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{crumbs(r)}catch(e){console.error(e)}
+  try{pageNext(r)}catch(e){console.error(e)}
   setStick();
   if(keep||same)window.scrollTo(0,y);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
@@ -284,7 +285,7 @@ function subnav(r){
   const crumb=r.v==="poem"?pname(r.a||S.lastPoem):"";
   n.innerHTML=`<span class="sr">${sec==="anth"?"Love and Relationships":"Unseen"}: views</span>`+SUB[sec].map(([v,l])=>`<button type="button" data-go="${v==="poem"?"poem."+(S.lastPoem||"wwtp"):v}" aria-current="${r.v===v}"${v==="mock"?' class="timed"':""}>${l}</button>`).join("")+(crumb?`<span class="crumb">${esc(crumb)}</span>`:"");
 }
-function setStick(){const b=$(".bar");const st=getComputedStyle(b).position==="sticky";R.style.setProperty("--stick",(st?b.offsetHeight+14:14)+"px")}
+function setStick(){const b=$(".bar");const st=getComputedStyle(b).position==="sticky";const p=st?headPin(b):0;R.style.setProperty("--bar-pin",p+"px");R.style.setProperty("--stick",(st?b.offsetHeight-p+14:60)+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));
 

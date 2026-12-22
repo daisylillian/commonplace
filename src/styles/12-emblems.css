@@ -1,0 +1,17 @@
+/* ---------- the emblems' wash: a flat rub of crayon under each line drawing (22 Dec 2026) ---------- */
+.emb .em-w path,.emb .em-w circle{stroke:none!important;animation:none!important}
+.emb .wr{fill:color-mix(in srgb,var(--rose) 24%,transparent)}
+.emb .wb{fill:color-mix(in srgb,var(--cornflower) 24%,transparent)}
+.emb .wy{fill:color-mix(in srgb,var(--gilt) 34%,transparent)}
+.emb .f{stroke:var(--rose);stroke-width:3;stroke-linecap:round}
+.emb circle.f{stroke:none}
+.knot.tie{max-width:none}
+.knot.tie g[transform] path{stroke-width:2}
+.knot.tie .em-w path{stroke-dasharray:none}
+/* room under a heading for its hand-drawn underline */
+.head .h2{margin-bottom:9px}
+.tp-leaf .lotd{margin-top:14px!important}
+/* one emblem per poem page: the header's on a wide screen, the taped one on a phone */
+@media (min-width:761px){#v-poem .ph + .coldban ~ .pg .pc-emb,#v-poem .ph ~ .pg .pc-emb{display:none}}
+/* the shape strip on Write: whole words on a phone */
+@media (max-width:640px){.timebar{flex-wrap:wrap}.timebar span{flex:1 1 40%;white-space:normal;box-shadow:0 1px 0 var(--ink)}}

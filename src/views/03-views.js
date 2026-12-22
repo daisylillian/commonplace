@@ -58,6 +58,7 @@ VIEWS.home=()=>{
         <blockquote class="slips" aria-label="${esc(L.q.replace(/ \/ /g," "))}">${slipsHTML(L.q.split(" / "))}${STAR}</blockquote>
         <figcaption class="src">‘${esc(LP.title)}’ · ${esc(LP.poet)} · line${/[–-]/.test(L.l)?"s":""} ${esc(L.l)}${L.fresh?` · <button type="button" class="lotd-new" data-go="poem.${L.p}" title="You haven’t opened this poem yet">new to you</button>`:""}</figcaption>
         <div class="row" style="margin-top:12px"><button type="button" class="btn sm pri" data-act="explode" data-p="${L.p}"${L.m?` data-u="${L.m}"`:` data-l="${parseInt(L.l)}"`}>${IC.burst} Explode it</button>${keepBtn(L.p,L.q,L.l)}<button type="button" class="btn sm" data-act="lotdNext">Another line</button></div></figure>
+      ${fifteenHTML()}
     </div>
   </section>
   <div class="doors">
@@ -99,7 +100,7 @@ function cardHTML(p){
    <p class="by">${esc(p.poet)}<span>${esc(p.life)} · PUB. ${p.pub}</span></p>
    <p class="idea">${cover(esc(p.idea),"The idea: tap to reveal")}</p>
    <dl data-d="2"><dt>Voice</dt><dd>${esc(p.voice)}</dd><dt>Shape</dt><dd>${esc(p.shape)}</dd><dt>Context</dt><dd>${esc(p.context)}</dd></dl>
-   <ul class="anch">${p.anchors.map((a,i)=>{const u=unitFor(p.id,parseInt(a[1]));const k=u?u.k:"";return `<li><span class="aq">“${gapText(a[0],k)}”</span><span>${esc(a[1])}</span><button type="button" class="exa" data-act="explode" data-p="${p.id}"${u?` data-u="${u.id}"`:` data-a="${i}"`} aria-label="Explode “${esc(a[0])}”" title="Explode">${IC.burst}</button></li>`}).join("")}</ul>
+   <ul class="anch c-anch">${p.anchors.map((a,i)=>{const u=unitFor(p.id,parseInt(a[1]));const k=u?u.k:"";return `<li><span class="aq">“${gapText(a[0],k)}”</span><span>${esc(a[1])}</span><button type="button" class="exa" data-act="explode" data-p="${p.id}"${u?` data-u="${u.id}"`:` data-a="${i}"`} aria-label="Explode “${esc(a[0])}”" title="Explode">${IC.burst}</button></li>`}).join("")}</ul>
    ${P?`<p class="pairl"><b class="mono" style="font-size:.58rem">Pair</b> P${P.n} <button type="button" data-go="poem.${P.id}" style="text-decoration:underline;text-underline-offset:2px">${esc(P.title)}</button> · ${esc(p.pair[1])}</p>`:""}
    ${p.dont?`<p class="dont" data-d="2">✗ ${esc(p.dont)}</p>`:""}
    <p class="str" data-d="3"><b>STRETCH</b>${esc(p.stretch)}</p>
@@ -376,7 +377,7 @@ VIEWS.pairs=()=>{
     <div><div class="rank">${ranks.map((r,i)=>{const info=r.sp||r.rt;return `<div class="rk"><span class="r">${i+1}</span><div><h4>P${r.p.n} ${esc(r.p.title)}</h4><p class="muted" style="font-size:.9rem">${esc(r.p.poet)} · ${hds(r.p.heads)}</p>
       ${info?`<p style="margin-top:6px"><b>Shared idea:</b> ${esc(info.idea)}<br><b>Productive difference:</b> ${esc(info.diff)}</p>`:`<div class="side" style="margin-top:6px"><div><span class="mono">${esc(A.title)}</span>${esc(A.idea)}</div><div><span class="mono">${esc(r.p.title)}</span>${esc(r.p.idea)}</div></div>`}
       <p class="note" style="margin-top:4px">Why: ${esc(r.why.join("; ")||"shares a theme")}${r.meth.length?" · compare by method: "+esc(r.meth.join(", ")):""}</p></div>
-      <div class="row" style="flex-direction:column;align-items:stretch"><button type="button" class="btn sm" data-go="poem.${r.p.id}">Open</button><button type="button" class="btn sm" data-act="planPair" data-a="${a}" data-b="${r.p.id}">Plan</button></div></div>`}).join("")}</div></div>
+      <div class="row rk-go"><button type="button" class="btn sm" data-go="poem.${r.p.id}">Open</button><button type="button" class="btn sm" data-act="planPair" data-a="${a}" data-b="${r.p.id}">Plan</button></div></div>`}).join("")}</div></div>
     <div style="display:grid;gap:16px">
       <div class="box"><p class="kick">Strong route test · all four</p><div class="checks" style="margin-top:8px">${ROUTE_TEST.map((t,i)=>`<label><input type="checkbox" id="rt-${i}"> ${esc(t)}</label>`).join("")}</div><p style="margin-top:8px"><b>One “no”? Switch comparator.</b></p>
         <p class="note" style="margin-top:8px">✗ Reject: ${REJECT.join(" · ")}.</p></div>
@@ -398,7 +399,7 @@ VIEWS.themes=()=>{
   return `<header class="head"><p class="kick">Five heads, as a commonplace book was indexed</p><h2 class="h2">Themes</h2><p class="lede">${esc(BIG_QUESTION)}</p></header>
    <div class="thumbs" role="group" aria-label="Choose a theme">${HEADS.map(x=>`<button type="button" class="thumb" data-act="themeHead" data-v="${x.k}" aria-pressed="${x.k===h.k}"><b>${x.k} · ${x.name}</b><i>${x.sub} · ${x.latin}</i></button>`).join("")}</div>
    <div class="grid2" style="margin-top:18px;align-items:start">
-     <div><p class="kick">Strong routes</p><div class="mlist" style="margin-top:6px">${strong.map(p=>`<div class="mom"><p><b class="mono">P${p.n}</b> <button type="button" data-go="poem.${p.id}" class="h3" style="font-size:1.25rem">${esc(p.title)}</button></p><p class="muted">${esc(p.idea)}</p></div>`).join("")}</div>
+     <div><p class="kick">Strong routes</p><div class="mlist" style="margin-top:6px">${strong.map(p=>`<div class="mom th-p">${emb(p.id)}<p><b class="mono">P${p.n}</b> <button type="button" data-go="poem.${p.id}" class="h3" style="font-size:1.25rem">${esc(p.title)}</button></p><p class="muted">${esc(p.idea)}</p></div>`).join("")}</div>
        ${part.length?`<p class="kick" style="margin-top:14px" data-d="2">Usable, partial</p><p data-d="2">${part.map(p=>`<button type="button" class="chip" data-go="poem.${p.id}">P${p.n} ${esc(p.title)}</button>`).join(" ")}</p>`:""}</div>
      <div style="display:grid;gap:14px"><div class="box"><p class="kick">Pairs inside this theme</p>${pairs.length?`<ul style="margin:8px 0 0;padding-left:1.1rem">${pairs.map(e=>`<li><b>P${POEM(e.a).n} ↔ P${POEM(e.b).n}</b> ${esc(e.idea)}: <i>${esc(e.diff)}</i></li>`).join("")}</ul>`:`<p class="note">No named pairs sit wholly inside this theme; use the matrix.</p>`}</div>
        <div class="box" data-d="3"><p class="kick">Stretch questions</p><ul style="margin:8px 0 0;padding-left:1.1rem">${CLUSTER_STRETCH.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div></div>

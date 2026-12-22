@@ -8,4 +8,5 @@ From Daisy's mood board (`poetry_visual_reference.pdf` in her notes folder) and 
 - **Colour**: only the tokens in `src/styles/01-commonplace.css` (`--paper --ink --navy --rose --cornflower --gilt --mark …`), so light and dark both work. Each poem has one accent (`colour` in its content file).
 - **Type**: EB Garamond for display, Newsreader for reading, IBM Plex Mono for labels, Caveat for handwriting in the margin. Atkinson Hyperlegible for Clear reading.
 - **Motion**: small and kind (a line drawing itself, a slip settling, a seal opening). Everything stops under Calmer motion and `prefers-reduced-motion`.
+- **The two threads**: rose for one voice, cornflower for the other. They cross on the title page (one thread row for every five poems) and make the two circles of a pair. Use the same two colours whenever two things are compared.
 - **Icons**: ✳ explodes a line; ☞ keeps it.

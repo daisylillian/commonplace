@@ -210,6 +210,19 @@ const JOURNEYS = {
       await ctx.close();
     }
   },
+  async "the fifteen poems on the title page"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await page.evaluate(() => { location.hash = "home"; }); await page.waitForTimeout(200);
+      ok(await page.$$eval(".f15 .f15-p", b => b.length === 15 && b.every(x => x.getAttribute("aria-label"))), `${w}px: fifteen emblems, each named`);
+      ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${w}px: no sideways scroll`);
+      const to = await page.locator(".f15 .f15-p").nth(6).getAttribute("data-go");
+      await page.locator(".f15 .f15-p").nth(6).click();
+      ok(await until(page, t => location.hash === "#" + t, to), `${w}px: an emblem opens its poem`);
+      ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+      await ctx.close();
+    }
+  },
 };
 
 let names = Object.keys(JOURNEYS);

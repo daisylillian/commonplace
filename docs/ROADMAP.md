@@ -2,6 +2,8 @@
 
 Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the first pass (22 Oct 2026).
 
+**Agreed next (Daisy, 22 Dec 2026):** index-entry headings (as long as they don't cause confusion), notes in the margin when a line is exploded, kept lines pasted in, an index of first lines, a keeper for the secrets. Craft pass done 22 Dec 2026 (the fifteen on two threads).
+
 ## Phase 0: first pass
 - ✓ Engine from Hereafter: build from pieces, checks, CI, saved work (export, import, merge, undo)
 - ✓ Literature and language explanations: full pages for all fifteen poems (whole poem first, AO-labelled language, structure, form, context, interpretations)

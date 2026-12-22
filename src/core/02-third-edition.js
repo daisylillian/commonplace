@@ -450,10 +450,22 @@ function threadsSVG(){
     ${[1,2,3].map(i=>`<text class="lb" x="${(24+(i-.5)*197).toFixed(0)}" y="172" text-anchor="middle">Idea ${i}: both poems</text>`).join("")}</g>
   </svg><figcaption class="note">${s===1?"Linked blocks are fine for a 4: there is no compulsory alternating formula.":s===2?"The same argument either way; integrated keeps both poems in every move.":"Integrated: let each paragraph be one comparative idea, both poems inside it."}</figcaption></figure>`;
 }
+/* ---------- the fifteen on two threads: the title page's way into any poem ----------
+   Three lines of five. The rose and cornflower threads run through each line and open into an eye around every emblem.
+   The threads are one stretched SVG per line (viewBox 500 x 100, strokes kept even); the emblems are ordinary buttons over it.
+   A poem marked as studied has its eye coloured in. */
+function threadRow(k,ps){
+  const wav=s=>{let d="";for(let x=0;x<=500;x+=10){const j=Math.sin(x*.043+k*2+s)*2.2;d+=(d?" L":"M")+x+" "+(46+s*Math.sin(x/100*Math.PI)*40+j).toFixed(1)}return d};
+  const eye=i=>{let u="",l="";for(let t=0;t<=10;t++){const x=i*100+t*10,y=Math.sin(t/10*Math.PI)*40;u+=(t?" L":"M")+x+" "+(46-y).toFixed(1);l=" L"+x+" "+(46+y).toFixed(1)+l}return `<path class="eye" d="${u}${l}Z"/>`};
+  return `<svg class="f15-th" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${ps.map((p,i)=>U.studied[p.id]?eye(i):"").join("")}<path class="r" pathLength="1" d="${wav(1)}"/><path class="b" pathLength="1" d="${wav(-1)}"/></svg>`}
+function fifteenHTML(){
+  return `<nav class="f15" aria-label="The fifteen poems"><p class="f15-h">The fifteen poems</p>${[0,1,2].map(k=>{const ps=POEMS.slice(k*5,k*5+5);
+    return `<div class="f15-r" style="--k:${k}">${threadRow(k,ps)}${ps.map(p=>`<button type="button" class="f15-p" data-go="poem.${p.id}" title="${esc(p.title)}, ${esc(p.poet)}" aria-label="${esc(p.title)}, ${esc(p.poet)}${U.studied[p.id]?", studied":""}">${emb(p.id)}<span>${esc(p.short||p.title)}</span></button>`).join("")}</div>`}).join("")}</nav>`}
+
 /* ---------- same and different: a pair drawn as two circles ---------- */
 function vennHTML(A,B,shared,left,right){
   return `<div class="venn" role="group" aria-label="${esc(A.title)} and ${esc(B.title)} compared"><svg viewBox="0 0 600 250" aria-hidden="true"><g filter="url(#cp-crayon)"><ellipse class="b" cx="222" cy="125" rx="196" ry="114"/><ellipse class="r" cx="378" cy="125" rx="196" ry="114"/></g></svg>
-   <div class="vt vl"><b>${esc(A.title)}</b><span>${esc(left)}</span></div><div class="vt vm"><span class="mono">Both</span><span>${esc(shared)}</span></div><div class="vt vr"><b>${esc(B.title)}</b><span>${esc(right)}</span></div></div>`;
+   <div class="vt vl">${emb(A.id,"v-emb")}<b>${esc(A.title)}</b><span>${esc(left)}</span></div><div class="vt vm"><span class="mono">Both</span><span>${esc(shared)}</span></div><div class="vt vr">${emb(B.id,"v-emb")}<b>${esc(B.title)}</b><span>${esc(right)}</span></div></div>`;
 }
 function pairVenn(a,b){const A=POEM(a),B=POEM(b);const info=pairInfo(a,b)||routeInfo(a,b);
   if(info){let [l,r]=info.diff.split(/\s*↔\s*/);if(info.a!==a)[l,r]=[r,l];return vennHTML(A,B,info.idea,l||A.idea,r||B.idea)}

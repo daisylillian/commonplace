@@ -1,0 +1,34 @@
+/* ---------- the fifteen on two threads (title page) ---------- */
+.f15{margin-top:clamp(26px,3.4vw,40px);padding-top:16px;border-top:1px solid var(--rule);min-width:0}
+.f15-h{font-style:italic;color:var(--rose);margin-bottom:8px}
+.f15-r{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 calc(-1*clamp(8px,2vw,28px))}
+.f15-th{position:absolute;left:0;top:0;width:100%;height:clamp(66px,8.2vw,104px);overflow:visible;pointer-events:none}
+.f15-th path{fill:none;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.f15-th .r{stroke:var(--rose)} .f15-th .b{stroke:var(--cornflower)}
+.f15-th .eye{fill:color-mix(in srgb,var(--gilt) 20%,transparent);stroke:none}
+.f15-p{position:relative;display:grid;justify-items:center;align-content:start;min-width:0;padding:0 2px 12px;text-align:center;color:var(--ink)}
+.f15-p .emb{box-sizing:border-box;height:clamp(66px,8.2vw,104px);width:min(62%,78px);padding-bottom:8%}
+.f15-p span{font-family:var(--f-display);font-style:italic;font-size:.92rem;line-height:1.12;max-width:11ch;text-wrap:balance}
+.f15-p:hover .emb,.f15-p:focus-visible .emb{transform:rotate(-4deg) scale(1.08)}
+.f15-p:hover span{color:var(--rose);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:600px){.f15-r{margin:0 -8px}.f15-p span{font-size:.76rem}.f15-p .emb{width:min(66%,52px)}}
+
+/* ---------- emblems beside the poems they stand for ---------- */
+.venn .v-emb{position:static;display:block;width:clamp(52px,7vw,84px);height:auto;margin:0 auto 2px}
+.venn .v-emb .r,.venn .v-emb .b{fill:none}
+@media (min-width:601px){.home-sec>.venn{max-width:860px}.home-sec>.venn .vt{font-size:.98rem}.home-sec>.venn .vt b{font-size:1.3rem}}
+@media (max-width:600px){.venn .v-emb{width:46px;margin:0;grid-row:span 2}.vl:has(.v-emb),.vr:has(.v-emb){grid-template-columns:46px 1fr;column-gap:14px;align-items:center}}
+.th-p{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px;align-items:center}
+.th-p .emb{grid-row:span 2}
+.th-p:hover .emb{transform:rotate(-4deg)}
+
+/* ---------- a poem card's lines: the line number stays with its line, the burst keeps its own column ---------- */
+.c-anch li{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:baseline;gap:0 6px;padding:1px 0}
+.c-anch li>span:not(.aq){margin:0}
+.c-anch .exa{margin:0}
+.ufold .ucards{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+
+/* ---------- a shortlisted pair: Open and Plan side by side on a phone ---------- */
+.rk-go{flex-direction:column;align-items:stretch}
+.rk-go .btn{justify-content:center;text-align:center}
+@media (max-width:600px){.rk-go{flex-direction:row}.rk-go .btn{flex:1}}

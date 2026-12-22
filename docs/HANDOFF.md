@@ -136,3 +136,8 @@ Today's advent light has a 32px tap area on phones (the bulb does not move). The
 
 ## Visual polish pass (17 Dec 2026)
 - Dark theme: the title page's main way in (`.way.pri`) is a deeper rose (#B5473F) behind white type; the pale rose was 2.6:1.
+
+## Craft pass (22 Dec 2026)
+- **The fifteen poems** on the title page: `fifteenHTML()` and `threadRow()` in `src/core/02-third-edition.js`, styles in `src/styles/11-threads.css`. Three lines of five emblems; the rose and cornflower threads cross and open round each poem, and a studied poem's space is washed gilt (`U.studied`, already saved).
+- Emblems also sit in the pair circles (`vennHTML`) and beside the strong routes on Themes. On phones, Open and Plan sit side by side on Pairs.
+- Journey: "the fifteen poems on the title page".

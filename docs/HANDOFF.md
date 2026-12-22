@@ -133,3 +133,6 @@ Today's advent light has a 32px tap area on phones (the bulb does not move). The
 ## Phone and motion check (16 Dec 2026)
 - `tools/check-a11y.mjs` (kit 1.1.0, `npm run check:a11y`, its own CI job) walks the page at 390px from the title page, opens every fold, and fails on a control with no name, a control under 24 × 24px that is not inline in text, a console error, or anything still animating with reduced motion on. Deliberate exceptions live in `site.json` `a11y.small`, each with its reason.
 - Fixes it asked for: every `summary` at least 24px tall, the ✳ and ☞ beside each poem line 24px tall (icons unchanged), poem-title buttons (`button.h3`) and the plan heading picker 24px (in `src/styles/07-shell.css`).
+
+## Visual polish pass (17 Dec 2026)
+- Dark theme: the title page's main way in (`.way.pri`) is a deeper rose (#B5473F) behind white type; the pale rose was 2.6:1.

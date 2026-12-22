@@ -27,6 +27,6 @@
 }
 @media (min-width:1101px) and (min-height:481px){.bar{top:calc(env(safe-area-inset-top,0px) - var(--bar-pin,0px))}#menu{max-height:calc(100dvh - 150px);overflow:auto}}
 @media (max-width:1100px),(max-height:480px){.bar{position:static}}
-/* the trail on a phone: one line, the last place and this one */
-@media (max-width:640px){.crumbs .tr-h,.crumbs li:not(:nth-last-child(-n+2)){display:none}.crumbs li:nth-last-child(2)::before{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs li{flex:0 1 auto}.crumbs .link,.crumbs .crumb-here{max-width:100%}.crumbs .tr-x{flex:none}}
+/* the trail on a phone: one line, swiped sideways, with this page in view */
+@media (max-width:640px){.crumbs .tr-h{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs ol{overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}.crumbs li{flex:none}.crumbs .tr-x{flex:none}}
 .pg-next{margin-top:44px}

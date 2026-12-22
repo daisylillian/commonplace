@@ -145,7 +145,7 @@ Today's advent light has a 32px tap area on phones (the bulb does not move). The
 ## Quality pass (22 Dec 2026)
 Improving what was there, no new tools.
 - **Always in reach** (`src/features/reach.js`, `src/styles/13-reach.css`). Where the tabs fold into the Menu (1100 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--bar-pin` lifts `.bar`; `--stick` is what stays plus 14. A Top button appears after a screen or so. No storage.
-- **Your trail on a phone** is one line.
+- **Your trail on a phone** is one line that swipes sideways, scrolled to this page.
 - **Emblems**: `EMB_WASH` (`src/core/02-third-edition.js`) puts a flat rub of rose, cornflower or gilt under each drawing, a little off the line; six were redrawn (wwtp, er, fol, mad, bywm, cmg). Washes sit in `.em-w`, outside the crayon filter, and take no part in the drawing-in animation. Styles in `src/styles/12-emblems.css`. A new emblem needs a wash too.
 - **Section B door**: `DOOR_TIE`, two people joined by the tangled threads. `KNOT` stays in the footer.
 - **Next step** at the foot of the main pages: `NEXT_PAGE` and `pageNext(r)` in `reach.js`. Poem pages keep `nextStepHTML`.

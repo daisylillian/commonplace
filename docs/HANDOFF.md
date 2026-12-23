@@ -162,4 +162,4 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Look closer**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`).
 - **Reading in the dark**: small grey and coloured text raised to at least 4.5:1 (`src/styles/01-commonplace.css`), and the Next step cards stand out again.
 - Pitfalls no longer name department files. Eden Rock is dated 1988, from *A Field of Vision* (it said “not verified”).
-- No coloured stripes down the left edge of a box anywhere: a box is ruled all round. The red margin of the page stays.
+- No coloured stripes down the left edge of a box: a box is ruled all round. Two things that look like one stay, because they belong to the book: the cloth spines of the poem cards and the red margin of the page.

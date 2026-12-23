@@ -11,7 +11,7 @@ const dRnd=(n,s)=>{let x=Math.sin(n*12.9898+(s||0)*78.233)*43758.5453;return x-M
 function dPlay(){if(!U.notes.play||typeof U.notes.play!=="object")U.notes.play={};return U.notes.play}
 function dBump(k){const P=dPlay();P[k]=(+P[k]||0)+1;save()}
 const dStars=(on,total)=>`<span class="d-stars" role="img" aria-label="${on} gold star${on===1?"":"s"}${total?" out of "+total:""}">${Array.from({length:total||on},(_,i)=>`<span class="d-st${i<on?" on":""}">${D_STAR}</span>`).join("")}</span>`;
-const dBack=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
+const dBack=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
 
 /* ---------- the shelf ---------- */
 const D_HANDS=[[1,"home",".tp-begun"],[2,"poems",".head .lede"],[3,"poem",".meta"],[4,"quotes",".head .lede"],[5,"pairs",".head .lede"],[6,"method",".head .lede"],[7,"book",".head .lede"]];
@@ -29,18 +29,19 @@ VIEWS.play=(a,b)=>{
   <div class="d-shelf">
     <button type="button" class="d-piece d-p1" data-go="play.blackout.${esc(S.lastPoem||"fol")}">
       <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><g class="d-bars"><rect x="6" y="8" width="58" height="9" rx="2"/><rect x="116" y="8" width="38" height="9" rx="2"/><rect x="6" y="30" width="20" height="9" rx="2"/><rect x="72" y="30" width="82" height="9" rx="2"/><rect x="40" y="52" width="114" height="9" rx="2"/></g><text x="84" y="16">love</text><text x="48" y="38">is</text><text x="20" y="60">a</text></svg></span>
+      <span class="d-art" aria-hidden="true">${spot("blackout")}</span>
       <h3 class="h3">Blackout poem</h3><p>Take one of the fifteen poems and black out words with a marker until a new, smaller poem is left.${kept?` <b>${kept} on the go.</b>`:""}</p></button>
     <button type="button" class="d-piece d-p2" data-go="play.thread">
       <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><rect class="d-card" x="8" y="14" width="44" height="46" rx="2"/><rect class="d-card" x="108" y="10" width="44" height="46" rx="2"/><path class="d-thr" d="M30 16Q80 66 130 12"/><circle class="d-pin" cx="30" cy="16" r="4"/><circle class="d-pin" cx="130" cy="12" r="4"/></svg></span>
+      <span class="d-art" aria-hidden="true">${spot("thread")}</span>
       <h3 class="h3">The red thread</h3><p>Pin two poems together that share an idea. Tie all four threads to finish a board.${+P.thread?` <b>Boards finished: ${+P.thread}.</b>`:""}</p></button>
     <button type="button" class="d-piece d-p3" data-go="play.ransom">
       <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art d-art-r" aria-hidden="true">${dRansom("Who wrote me?",3)}</span>
+      <span class="d-art" aria-hidden="true">${spot("ransom")}</span>
       <h3 class="h3">Ransom note</h3><p>A must-know quotation, cut from magazines. Name the poem it was stolen from. Eight notes, eight gold stars.${+P.ransom?` <b>Best: ${+P.ransom} of 8.</b>`:""}</p></button>
     <div class="d-piece d-p4 d-riddle">
       <span class="d-tape" aria-hidden="true"></span>
+      <span class="d-art" aria-hidden="true">${spot("hands")}</span>
       <p class="d-hand">Seven small hands point from the margins of this book.</p>
       <p class="d-hand d-sm">One waits where the book was begun. One sits beside a poet’s dates. Others hide in the quiet sentences under big headings. Look small.</p>
       <p class="mono" style="margin-top:8px">${f?`${f} of 7`:"☞ ? of 7"}</p>

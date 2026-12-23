@@ -26,7 +26,8 @@
  .reach .rc-top:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 @media (min-width:1101px) and (min-height:481px){.bar{top:calc(env(safe-area-inset-top,0px) - var(--bar-pin,0px))}#menu{max-height:calc(100dvh - 150px);overflow:auto}}
-@media (max-width:1100px),(max-height:480px){.bar{position:static}}
+/* relative, not static: the festive trim hangs from the bar's foot */
+@media (max-width:1100px),(max-height:480px){.bar{position:relative;top:auto}}
 /* the trail on a phone: one line, swiped sideways, with this page in view */
 @media (max-width:640px){.crumbs .tr-h{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs ol{overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}.crumbs li{flex:none}.crumbs .tr-x{flex:none}}
 .pg-next{margin-top:44px}

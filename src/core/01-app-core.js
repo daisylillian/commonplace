@@ -75,7 +75,8 @@ function allLines(p){const t=textOf(p);return t?t.stanzas.flat():[]}
 const rightsBadge=p=>p.rights==="pending"?'<span class="badge pend">Permission pending</span>':p.rights==="pd"?'<span class="badge">Public domain</span>':"";
 const hds=(arr,on)=>arr.map(k=>`<span class="hd${on?" on":""}" data-k="${k}" title="${esc(HEAD(k).name+" "+HEAD(k).sub)}">${k}</span>`).join("");
 const pname=id=>{const p=ANY(id);return p?"‘"+p.title+"’":""};
-const lvlChip=d=>`<span class="lvl">${SHOWNAME[d]}</span>`;
+/* at Must know everything on show is must-know, so the tag would only repeat itself */
+const lvlChip=d=>d===1&&S.show===1?"":`<span class="lvl">${SHOWNAME[d]}</span>`;
 
 /* ---------- speech ---------- */
 let VOICE=null;

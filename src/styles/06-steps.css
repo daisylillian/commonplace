@@ -37,6 +37,7 @@
 .sbpk{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:.68rem;font-family:var(--f-mono);background:var(--ok);color:var(--leaf);border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
 .sbun{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border:1.5px solid var(--navy);border-radius:50%;color:var(--navy);font-family:var(--f-display);font-size:1rem;transform:rotate(-6deg)}
 .sbun.big{width:52px;height:52px;font-size:1.6rem}
+.sbuo{display:grid;gap:3px;flex:none;grid-row:span 2;align-self:center}.sbuo .emb.sbpe{width:44px}
 
 /* ---------- head ---------- */
 .sbstep .sbhead{padding-bottom:12px}
@@ -55,7 +56,7 @@
 .sbbuild .ta{width:100%}
 .sbsaved{margin-top:6px;font-size:.84rem}
 .sbsay{font-family:var(--f-display);font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.35;margin:0 0 8px}
-.sbwho{margin-top:12px;padding-left:12px;border-left:3px solid var(--rule)}
+.sbwho{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
 .sbwho .mono{display:block;font-size:.74rem;color:var(--ink-3)}
 .sbdo{margin:0 0 10px}
 .sbpl{display:block;font-family:var(--sbf);font-size:.84rem;line-height:1.35;color:var(--ink-3);margin:1px 0 5px}
@@ -96,7 +97,7 @@
 .sbtone ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
 .sbtone li{font-size:.86rem;padding:1px 8px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
 .sbtone li .mono{margin-right:5px}
-.sbturn{margin-top:12px;padding:10px 14px;border-left:4px solid var(--rose);background:var(--paper)}
+.sbturn{margin-top:12px;padding:10px 14px;border:1px solid var(--rose);background:var(--paper)}
 .sbturn blockquote{font-size:1.3rem;margin:2px 0 4px;background:linear-gradient(transparent 58%,var(--mark-bg) 58%);display:inline}
 .sbturn p{margin:8px 0 6px}
 

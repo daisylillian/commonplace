@@ -1,7 +1,7 @@
 POEMS.push({
   id:"er", n:9,
-  title:"Eden Rock", poet:"Charles Causley", life:"1917–2003", pub:"date of first publication not verified",
-  book:"Collected Poems 1951–2000",
+  title:"Eden Rock", poet:"Charles Causley", life:"1917–2003", pub:"1988",
+  book:"A Field of Vision (1988)",
   era:"Modern",
   rights:"cleared",
   source:"AQA anthology (2015), p. 16",

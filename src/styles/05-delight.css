@@ -17,14 +17,10 @@
 .d-p2 .d-tape{left:24%;transform:translateX(-50%) rotate(4deg)} .d-p4 .d-tape{left:72%}
 button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-piece p{color:var(--ink-2)} .d-piece b{color:var(--ink)}
-.d-art{display:block;height:80px;margin-bottom:4px}
-.d-art svg{height:100%;width:auto;max-width:100%;overflow:visible}
-.d-art .d-bars rect{fill:var(--d-marker)}
-.d-art text{font-family:var(--f-display);font-size:13px;fill:var(--ink)}
-.d-art .d-card{fill:var(--leaf);stroke:var(--rule)}
+.d-art{display:block;height:112px;margin:-2px 0 6px}
+.d-art .spot{height:100%;width:auto;max-width:100%;overflow:visible}
 .d-thr{fill:none;stroke:var(--d-thread);stroke-width:2.2;stroke-linecap:round}
 .d-pin{fill:var(--rose)}
-.d-art-r{height:auto;font-size:1.3rem;line-height:1.6}
 .d-riddle .mono{color:var(--navy)}
 
 /* blackout */
@@ -65,7 +61,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-pc.tied .mono{color:var(--slip-ink)}
 .d-msg{min-height:1.6em;margin-top:16px;font-size:1.05rem}
 .d-tied{display:grid;gap:8px;margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
-.d-tie{display:grid;gap:2px;padding-left:16px;border-left:3px solid var(--d-thread)}
+.d-tie{display:grid;gap:2px;padding:8px 0;border-bottom:1px dotted var(--rule)}
 .d-tie span:not(.note){color:var(--ink-2)}
 .d-win{display:grid;justify-items:center;gap:8px;text-align:center;margin:22px auto 0;padding:20px 16px;max-width:560px;background:var(--leaf);border:1px dashed var(--rule)}
 
@@ -206,7 +202,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 
 /* I have a test soon */
 .d-soon-kick{font-size:1.35rem;color:var(--rose);transform:rotate(-1.5deg);transform-origin:left;margin-bottom:-2px}
-.d-soon-last{margin:16px 0 0;padding:10px 14px;border-left:3px solid var(--gilt);background:var(--leaf);max-width:70ch}
+.d-soon-last{margin:16px 0 0;padding:10px 14px;border:1px solid var(--rule);background:var(--leaf);max-width:70ch}
 .d-soon-last .d-hand{font-size:1.25rem}
 .d-soon-h{font-family:var(--f-display);font-size:1.45rem;font-weight:500;margin:24px 0 12px}
 .d-soon-h small{font-family:var(--f-body);font-size:.85rem;color:var(--ink-3);font-weight:400;margin-left:6px}
@@ -239,7 +235,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-soon-sub{color:var(--ink-2);max-width:68ch;margin-bottom:14px}
 .d-soon-dn{margin:0 0 14px;padding-left:1.4rem;display:grid;gap:12px;max-width:72ch}
 .d-soon-dn li::marker{font-family:var(--f-display);color:var(--rose)}
-.d-soon-a{margin:6px 0 6px;padding:6px 10px;background:var(--mark-bg);border-left:3px solid var(--mark);animation:rise .3s ease both}
+.d-soon-a{margin:6px 0 6px;padding:6px 10px;background:var(--mark-bg);animation:rise .3s ease both}
 .d-soon-mk button,.d-soon-q .seg button{font-size:.85rem}
 .d-soon-qs{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:12px}
 .d-soon-q{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);background:var(--paper);transition:border-color .2s}

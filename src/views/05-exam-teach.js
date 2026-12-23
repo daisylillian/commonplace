@@ -35,7 +35,7 @@ VIEWS.exam=()=>{
       <p class="x-stem">${esc(C2.stem)}</p><dl><dt>Poems</dt><dd>The first unseen poem and a second</dd><dt>Marks</dt><dd>${esc(C2.aos)}</dd><dt>Suggested time</dt><dd>${C2.mins} minutes</dd></dl>
       <p class="note">Methods only: how the poets write, not what they say.</p></div>
    </div>
-   <p class="note">${esc(EXAM.numbering)} The timings are a department suggestion, not an AQA rule.</p></section>
+   <p class="note">${esc(EXAM.numbering)} The timings are advice, not an AQA rule.</p></section>
 
    <section class="home-sec"><p class="kick">Minutes planner</p>
     <div class="x-plan"><div class="row"><span class="seg" role="group" aria-label="Which section">${segBtns("xPlan",V.xPlan,[["B","Section B · "+B.mins+" min"],["C","Section C · "+C.mins+" min"]])}</span></div>
@@ -77,7 +77,7 @@ VIEWS.pastq=()=>{
   const showC=!f.poem&&!f.theme&&(f.kind==="all"||f.kind==="c");
   const P=(f.kind==="all"||f.kind==="past")?past.filter(fits):[],H=(f.kind==="all"||f.kind==="hyp")?hyp.filter(fits):[];
   const item=it=>{const p=POEM(it.poem),open=V.xOpen[it.id];
-    return `<article class="x-pq" style="--pc:${esc(p.colour||"var(--navy)")}"><div class="x-pqh">${emb(it.poem,"x-emb")}<div><p class="mono">${esc(it.tag)} · ${esc(p.title)} ${hds(p.heads)}</p><p class="x-qt">${esc(it.q)}</p></div></div>
+    return `<article class="x-pq" style="--pc:${esc(p.colour||"var(--navy)")}"><div class="x-pqh">${emb(it.poem,"x-emb")}<div><p class="mono">${esc(it.tag)} · ${esc(p.title)} <span class="x-hds">${hds(p.heads)}</span></p><p class="x-qt">${esc(it.q)}</p></div></div>
      <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${it.id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button><button type="button" class="btn sm" data-go="poem.${it.poem}">Open ${esc(p.title)}</button></div>
      ${open?xScaffold(it):""}</article>`};
   /* reported but unconfirmed papers sit in their own fold, so they are never read as AQA's wording */
@@ -139,8 +139,8 @@ VIEWS.models=()=>{
     <div class="frow"><span class="lab">Grade</span><span class="seg" role="group" aria-label="Choose a grade">${segBtns("xGrade",m.g,gs.map(g=>[g,"Grade "+g]))}</span></div>
     <div class="frow"><span class="lab">Highlight</span><span class="row">${["AO1","AO2","AO3","CMP"].map(t=>`<button type="button" class="tog x-tg" data-t="${t}" data-act="xAo" data-k="${t}" aria-pressed="${!!V.xAo[t]}">${X_AO_NAME[t]}${a.counts[t]?` <b>${a.counts[t]}</b>`:""}</button>`).join("")}</span></div>
    </div>
-   <article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${emb(m.poem,"x-emb sm")} ${esc(xPoemName(m.poem))} + ${esc(xPoemName(m.w))}</span></div>${a.html}</article>
-   <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="xGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside>
+   <div class="x-two"><article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${emb(m.poem,"x-emb sm")} ${esc(xPoemName(m.poem))} + ${esc(xPoemName(m.w))}</span></div>${a.html}</article>
+   <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="xGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside></div>
    <p class="note x-n">${esc(MODELS_NOTE)}</p>
    <section class="home-sec">${xLinks("models")}</section>`;
 };
@@ -160,9 +160,9 @@ VIEWS.umodels=()=>{
     <div class="frow"><span class="lab">Highlight</span><span class="row">${tags.map(t=>`<button type="button" class="tog x-tg" data-t="${t}" data-act="xAo" data-k="${t}" aria-pressed="${!!V.xAo[t]}">${X_AO_NAME[t]}${a.counts[t]?` <b>${a.counts[t]}</b>`:""}</button>`).join("")}</span></div>
    </div>
    <div class="qbox"><span class="mono">${k==="1"?"27.1 · AO1 12 · AO2 12":"27.2 · AO2 only"}</span>${esc(k==="1"?(A.q271||""):(set.q272||""))}</div>
-   <div class="row" style="margin-top:10px">${A?`<button type="button" class="btn sm" data-act="u271Pick" data-u="${A.id}">Read ‘${esc(A.title)}’</button>`:""}${k==="2"&&B?`<button type="button" class="btn sm" data-go="u272">Read both on 27.2</button>`:""}</div>
-   <article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${esc(A?A.title:"")}${k==="2"&&B?" + "+esc(B.title):""}</span></div>${a.html}</article>
-   <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="ucGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside>
+   <div class="row" style="margin:12px 0 14px">${A?`<button type="button" class="btn sm" data-act="u271Pick" data-u="${A.id}">Read ‘${esc(A.title)}’</button>`:""}${k==="2"&&B?`<button type="button" class="btn sm" data-go="u272">Read both on 27.2</button>`:""}</div>
+   <div class="x-two"><article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${esc(A?A.title:"")}${k==="2"&&B?" + "+esc(B.title):""}</span></div>${a.html}</article>
+   <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="ucGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside></div>
    <p class="note x-n">Teacher-written models, not AQA exemplars. Grade labels describe the quality of writing, not a guaranteed mark. Section C rewards AO1 and AO2 only: no context. Tags: [AO1] interpretation and evidence · [AO2] language, form and structure · [CMP] comparison.</p>`;
 };
 ACT.ucGrade=b=>{V.ucGrade=b.dataset.v;rerender()};
@@ -257,12 +257,11 @@ function resHere(s){const H=s.here||[];if(!H.length)return "";
   return `<div class="rs-here"><p class="rs-here-h"><span aria-hidden="true">☞</span> In this book</p><ol class="rs-rows">${H.map(it=>`<li><button type="button" class="rs-row" data-go="${esc(it.go)}"><span><b>${esc(it.t)}</b><span class="rs-d">${esc(it.d)}</span></span><span class="rs-go" aria-hidden="true">→</span></button></li>`).join("")}</ol></div>`}
 VIEWS.resources=()=>{
   const all=PUPIL_RES.reduce((n,s)=>n+s.items.length,0);
-  return `<header class="head rs-head"><div><p class="kick">Beyond the book</p><h2 class="h2">Resources</h2><p class="lede">Videos, websites, podcasts and places to practise, chosen by your teacher. You don’t need all of it: start with one.</p></div>
-    <dl class="rs-stats">${PUPIL_RES.map(s=>`<div><dt>${s.items.length+(s.here||[]).length}</dt><dd>${esc(s.lab)}</dd></div>`).join("")}</dl></header>
-   ${all?"":`<p class="empty rs-empty"><b>The shelves are being stocked</b>Your teacher is choosing the best videos and links for these poems. Until then, each shelf points to the parts of this book that do the same job, marked ☞.</p>`}
-   <nav class="rs-nav" aria-label="Shelves">${PUPIL_RES.map(s=>`<button type="button" class="chip" data-act="rsJump" data-k="${s.id}">${esc(s.lab)} <b>${s.items.length}</b></button>`).join("")}</nav>
-   ${PUPIL_RES.map((s,n)=>`<section class="home-sec rs-sec" id="rs-${s.id}"><details class="rs-shelf"${s.items.length||n===0?" open":""}><summary>${resArt(s.id)}<span><span class="kick">${esc(s.lab)}</span><b>${esc(s.h)}</b><small>${s.items.length?`${s.items.length} ${s.items.length===1?"resource":"resources"}`:"Links coming soon"}${(s.here||[]).length?` · ${s.here.length} in this book`:""}</small></span></summary>
+  return `<header class="head rs-head"><div><p class="kick">Beyond the book</p><h2 class="h2">Resources</h2><p class="lede">${all?"Videos, websites, podcasts and places to practise, chosen by your teacher. You don’t need all of it: start with one.":"Four ways to revise: something to watch, read, listen to or practise. For now each one opens a page in this book; videos and websites will join them when your teacher has chosen them."}</p></div>
+    ${all?`<dl class="rs-stats">${PUPIL_RES.map(s=>`<div><dt>${s.items.length+(s.here||[]).length}</dt><dd>${esc(s.lab)}</dd></div>`).join("")}</dl>`:""}</header>
+   ${all?`<nav class="rs-nav" aria-label="Shelves">${PUPIL_RES.map(s=>`<button type="button" class="chip" data-act="rsJump" data-k="${s.id}">${esc(s.lab)} <b>${s.items.length}</b></button>`).join("")}</nav>`:`<div class="rs-two">${PUPIL_RES.map(s=>`<section class="rs-pick">${resArt(s.id)}<h3>${esc(s.lab)}</h3><ol class="rs-rows">${(s.here||[]).map(it=>`<li><button type="button" class="rs-row" data-go="${esc(it.go)}"><span><b>${esc(it.t)}</b><span class="rs-d">${esc(it.d)}</span></span><span class="rs-go" aria-hidden="true">→</span></button></li>`).join("")}</ol></section>`).join("")}</div>`}
+   ${!all?"":PUPIL_RES.map((s,n)=>`<section class="home-sec rs-sec" id="rs-${s.id}"><details class="rs-shelf"${s.items.length||n===0?" open":""}><summary>${resArt(s.id)}<span><span class="kick">${esc(s.lab)}</span><b>${esc(s.h)}</b><small>${s.items.length?`${s.items.length} ${s.items.length===1?"resource":"resources"}`:"Links coming soon"}${(s.here||[]).length?` · ${s.here.length} in this book`:""}</small></span></summary>
      <div class="rs-body"><p class="note">${esc(s.d)}</p>${s.items.length?(s.id==="watch"&&s.items.some(it=>it.yt)?`<div class="rs-vids">${s.items.map(it=>resItem(s,it)).join("")}</div>`:`<ol class="rs-rows">${s.items.map(it=>resItem(s,it)).join("")}</ol>`):`<p class="rs-soon">Your teacher will add ${esc(s.soon)} here.</p>`}${resHere(s)}</div></details></section>`).join("")}
-   <p class="note rs-fine">Links open in a new tab. Outside sites are not part of Commonplace: tell your teacher if one has moved.</p>`;
+   ${all?`<p class="note rs-fine">Links open in a new tab. Outside sites are not part of this book: tell your teacher if one has moved.</p>`:""}`;
 };
 ACT.rsJump=(b,ev)=>{if(ev)ev.preventDefault();const s=document.getElementById("rs-"+b.dataset.k);if(!s)return;const d=$("details",s);if(d)d.open=true;s.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"})};

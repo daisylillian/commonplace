@@ -40,7 +40,7 @@ function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
 function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
   return whoPiece()+cardPiece()+gradePiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
-    <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="fly-pg" d="M20 6H140V64H20Z"/><path class="fly-pl" d="M34 20C60 16 90 22 124 18M34 32C58 30 92 34 118 30M34 44C62 42 86 46 110 42"/><path class="fly-q" d="M128 50c0-6 8-6 8-1 0 4-4 4-4 8M132 61v1"/></svg></span>
+    <span class="d-art" aria-hidden="true">${spot("flyleaf")}</span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
   return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
@@ -122,16 +122,16 @@ VIEWS.timeline=()=>{
   const pubs=L.filter(r=>r.pub).map(r=>r.pub),lo=Math.min(...pubs),hi=Math.max(...pubs),after60=pubs.filter(y=>y>=1960).length;
   const rows=L.map((r,i)=>{const {p,life,pub}=r;const end=life.d||new Date().getFullYear();const lit=(U.eggs||[]).includes("x.bday")&&nb&&nb.id===p.id;
     return `<li class="tl-row" style="--i:${i};--pc:${esc(p.colour||"var(--rose)")}"><button type="button" class="tl-lab" data-go="poem.${p.id}"><span class="tl-emb">${emb(p.id)}</span><span><b>${esc(p.title)}</b><span>${esc(p.poet)} · ${esc(p.life)}</span></span></button>
-      <div class="tl-track" aria-hidden="true"><span class="tl-life${life.d?"":" alive"}" style="left:${(x(life.b)/10).toFixed(2)}%;width:${((x(end)-x(life.b))/10).toFixed(2)}%"></span>${pub?`<span class="tl-pub" style="left:${(x(pub)/10).toFixed(2)}%"><i>${pub}</i></span>`:""}
+      <div class="tl-track" aria-hidden="true"><span class="tl-life${life.d?"":" alive"}" style="left:${(x(life.b)/10).toFixed(2)}%;width:${((x(end)-x(life.b))/10).toFixed(2)}%"></span>${pub?`<span class="tl-pub${pub>1955?" end":""}" style="left:${(x(pub)/10).toFixed(2)}%"><i>${pub}</i></span>`:""}
       ${nb&&nb.id===p.id?`<button type="button" class="tl-candle${lit?" lit":""}" data-act="alCandle" style="left:${(x(life.b)/10).toFixed(2)}%" aria-label="A candle by ${esc(p.poet)}’s birth year"><svg viewBox="0 0 20 34"><path class="fl" d="M10 2C13 7 13 10 10 12C7 10 7 7 10 2Z"/><path class="wx" d="M6 14H14V32H6Z"/></svg></button>`:""}</div>
-      <span class="sr">${esc(p.poet)}, ${esc(p.life)}. ${pub?"Published "+pub+".":"Date of first publication not verified."}</span></li>`}).join("");
+      <span class="sr">${esc(p.poet)}, ${esc(p.life)}. ${pub?"Published "+pub+".":""}</span></li>`}).join("");
   const axis=[1800,1850,1900,1950,2000].map(y=>`<span style="left:${(x(y)/10).toFixed(2)}%">${y}</span>`).join("");
-  const eras=AL_ERAS.map(([n,a,b],i)=>`<span class="tl-era e${i}" style="left:${(x(a)/10).toFixed(2)}%;width:${((x(b)-x(a))/10).toFixed(2)}%"><i>${n}</i></span>`).join("");
+  const eras=AL_ERAS.map(([n,a,b],i)=>`<span class="tl-era e${i}${b-a<20?" nar":""}" style="left:${(x(a)/10).toFixed(2)}%;width:${((x(b)-x(a))/10).toFixed(2)}%"><i>${n}</i></span>`).join("");
   const ev=AL_EVENTS.map(([y,t])=>`<span class="tl-ev" style="left:${(x(y)/10).toFixed(2)}%" title="${y}: ${esc(t)}"></span>`).join("");
   return `<header class="head"><p class="kick">Context, told through dates</p><h2 class="h2">The timeline</h2><p class="lede">Fifteen poems written across ${hi-lo} years, from ${lo} to ${hi}. Each line is a poet’s life; each dot is the year the poem first appeared. Tap a poem to open it.</p></header>
    <div class="filters"><div class="frow"><span class="lab">Order</span><span class="seg" role="group" aria-label="Order">${segBtns("tlOrd",ord,[["date","By date"],["order","Anthology order"]])}</span></div></div>
    <div class="tl-wrap"><div class="tl-grid"><div class="tl-bg" aria-hidden="true">${eras}${ev}</div><ol class="tl-rows">${rows}</ol><div class="tl-axis" aria-hidden="true">${axis}</div></div></div>
-   <p class="note">Eras are this book’s rough groupings, not fixed dates. ‘Eden Rock’ has no dot: its first publication date is not yet verified. Living poets’ lines run on to today.</p>
+   <p class="note">Eras are this guide’s rough groupings, not fixed dates. Living poets’ lines run on to today.</p>
    <section class="home-sec"><p class="kick">What the dates tell you</p><ul class="tl-facts">
      <li><b>${pubs.filter(y=>y<1901).length} poems</b> come from the nineteenth century, when the speaker’s feelings often had to be hidden or shaped by strict manners: think of the ‘secret’ in ‘When We Two Parted’.</li>
      <li><b>${after60} poems</b> were published after 1960, and most of these turn from lovers to families: parents, children, grandparents.</li>
@@ -280,7 +280,7 @@ const AL_WHO_A={
  ws:"You would rather walk in silence than talk it through, and somehow it is all mended by the end of the walk.",
  ss:"Funny, romantic and terrible at running the shop. Some things are priceless, and you know exactly which.",
  cmg:"Patient, curious and up for a challenge. You would climb a mountain, especially if the mountain were someone you love."};
-function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
+function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
   if(W.i<AL_WHO_Q.length){const [q,os]=AL_WHO_Q[W.i];
     return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2><p class="lede">Six questions, and your answers choose a poem.</p></header>
      <div class="al-claim who"><p class="al-c-k">Question ${W.i+1} of ${AL_WHO_Q.length}</p><p class="al-c-q">${esc(q)}</p><div class="al-opts">${os.map(([t],j)=>`<button type="button" class="al-opt" data-act="whoPick" data-j="${j}">${esc(t)}</button>`).join("")}</div>
@@ -294,7 +294,7 @@ ACT.whoPick=b=>{const W=V.who;const [,os]=AL_WHO_Q[W.i];os[+b.dataset.j][1].forE
 ACT.whoAgain=()=>{V.who=null;rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="who"?whoView():_p(a,b)}
 function whoPiece(){return `<button type="button" class="d-piece d-p6 who-piece" data-go="play.who"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="who-m" d="M58 14H102V58H58Z"/><path class="who-q" d="M72 28c0-8 16-8 16 0 0 6-8 6-8 13M80 48v1"/><path class="who-h" d="M30 40c-6-8 4-14 8-6 4-8 14-2 8 6l-8 9Z"/><path class="who-h2" d="M118 26c-5-6 3-11 6-5 3-6 11-1 6 5l-6 7Z"/></svg></span>
+  <span class="d-art" aria-hidden="true">${spot("who")}</span>
   <h3 class="h3">Which poem are you?</h3><p>Six light-hearted questions, then a poem to go and read.</p></button>`}
 
 /* ---------- the seals of the book: small things done, shown as wax seals in My book ---------- */
@@ -302,7 +302,7 @@ function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).le
   cl=Object.values(U.notes.clinic||{}).filter(v=>String(v).trim().length>15).length,drc=Object.values(U.notes.drc||{}).some(o=>o&&["d","r","c"].every(k=>String(o[k]||"").trim())),
   fly=D_X.filter(x=>(U.eggs||[]).includes(x)).length,pl=Object.values(dPlay()).some(v=>+v>0);
   return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
-   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Play game",pl]]}
+   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Scrapbook game",pl]]}
 function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">One seal for each of these, once you have done it.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
@@ -313,7 +313,7 @@ function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).
   const P=POEM(V.pcP)||POEM(S.lastPoem)||POEMS[0];const anch=P.anchors.map(a=>({p:P.id,q:a[0],l:String(a[1])}));
   return V.pcSrc==="kept"&&kept.length?kept:anch}
 function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key="c_"+c.p+"_"+String(c.l).replace(/[^\w]/g,"_");const kept=U.saved.length;
-  return `<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>
+  return `<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>
   <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">A quotation on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself; print the ones worth keeping.</p></header>
   <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"poem",[["poem","A poem’s anchors"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
    ${V.pcSrc==="kept"&&kept?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
@@ -330,7 +330,7 @@ ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip){const t=$(".pc-back textarea");t&&setTimeout(()=>t.focus({preventScroll:true}),500)}}};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="card"?cardView():_p(a,b)}
 function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="pcp-c" d="M22 10H138V62H22Z"/><path class="pcp-s" d="M112 16H130V36H112Z"/><path class="pcp-l" d="M32 30C50 28 70 31 92 29M32 40C52 38 66 41 84 39M32 50C46 49 60 51 74 49"/><circle class="pcp-m" cx="104" cy="44" r="9"/></svg></span>
+  <span class="d-art" aria-hidden="true">${spot("card")}</span>
   <h3 class="h3">Revision postcards</h3><p>A quotation on the front and your own note on the back. Turn it over to test yourself, and print the ones you want.</p></button>`}
 
 /* ---------- the season on the title page: a few things drift down (leaves, snow, blossom or seeds); catch one ---------- */
@@ -399,7 +399,7 @@ const AL_GG_N=8;
 const AL_GG_TELL={"4":"One point at a time, a quotation, and what it ‘shows’.","6":"Zooms in on a word and explores its effect, with the poems linked.","8":"An argument about the whole poem, weighing what a choice might mean."};
 function ggDeal(){const ps=shuffle(POEMS.filter(p=>(p.page.write.models||[]).length>1)).slice(0,AL_GG_N);
   return {r:ps.map(p=>{const M=p.page.write.models,j=Math.floor(Math.random()*M.length);return {p:p.id,j}}),i:0,pick:null,sc:0,ann:false}}
-function ggView(){const G=V.gg||(V.gg=ggDeal());const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the shelf</button></p>`;
+function ggView(){const G=V.gg||(V.gg=ggDeal());const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
   const head=`<header class="head"><p class="kick">Be the examiner</p><h2 class="h2">Guess the grade</h2><p class="lede">${AL_GG_N} model paragraphs from across the anthology, each written at grade 4, 6 or 8. Read one, decide, then see what gave it away.</p></header>`;
   if(G.i>=G.r.length){const P=dPlay(),best=+P.grade||0;if(G.sc>best){P.grade=G.sc;save()}
     return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" Full marks.":G.sc>=5?" A sharp marker.":" Try again: look for what each sentence does."}</p><div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
@@ -418,7 +418,7 @@ ACT.ggNext=()=>{const G=V.gg;G.i++;G.pick=null;G.ann=false;rerender()};
 ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="grade"?ggView():_p(a,b)}
 function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="gg-pg" d="M24 8H112V64H24Z"/><path class="gg-ln" d="M34 22H100M34 32H96M34 42H102M34 52H80"/><path class="gg-ring" d="M120 22c14-6 30 4 26 18-4 14-24 16-32 6-6-8-2-20 8-24"/><path class="gg-n" d="M128 30v14M136 30v14M128 38h10"/></svg></span>
+  <span class="d-art" aria-hidden="true">${spot("grade")}</span>
   <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
 
 /* typed secrets on a phone: type the word into Search and press Enter (search still opens its top result as usual) */

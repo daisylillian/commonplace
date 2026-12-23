@@ -446,12 +446,17 @@ function voiceSVG(pid){
 function depthSVG(){
   const P=[[122,44],[232,56],[348,98],[462,122],[576,146],[692,176]];
   const path="M"+P.map(([x,y])=>x+" "+y).join(" L");
-  return `<figure class="depth" style="margin:0"><svg viewBox="0 0 780 214" role="img" aria-label="The Method read downwards: steps 1 and 2 at the surface, steps 3 to 5 in depth, step 6, naming methods, at the bottom.">
+  const st=(m,x,y,lx,ly,an)=>`<g class="st" data-act="jumpStep" data-n="${m.n}" role="button" tabindex="0" aria-label="Step ${m.n}: ${esc(m.t)}"><circle cx="${x}" cy="${y}" r="17"/><text class="sn" x="${x}" y="${y+6}" text-anchor="middle">${m.n}</text><text class="sl" x="${lx}" y="${ly}" text-anchor="${an}">${esc(m.t)}</text></g>`;
+  /* on a phone the same six steps go straight down, with the names beside them at a size you can read */
+  const T=[[28,30],[42,78],[62,140],[82,188],[102,236],[122,290]];
+  const tall=`<svg class="dt" viewBox="0 0 340 322" role="group" aria-label="The Method read downwards, step by step"><rect class="dz" x="0" y="108" width="340" height="214"/><rect class="dz2" x="0" y="262" width="340" height="60"/><path class="wv" d="M0 108C28 102 44 114 72 108S118 102 144 108 190 114 216 108 262 102 288 108 322 113 340 108"/>
+    <text class="zl" x="334" y="16" text-anchor="end">Surface</text><text class="zl" x="334" y="132" text-anchor="end">Depth</text><text class="zl" x="334" y="314" text-anchor="end">Method</text><path class="pl" d="M${T.map(p=>p.join(" ")).join(" L")}"/>${METHOD.map((m,i)=>st(m,T[i][0],T[i][1],T[i][0]+27,T[i][1]+7,"start")).join("")}</svg>`;
+  return `<figure class="depth" style="margin:0">${tall}<svg class="dw" viewBox="0 0 780 214" role="group" aria-label="The Method read downwards: steps 1 and 2 at the surface, steps 3 to 5 in depth, step 6, naming methods, at the bottom.">
     <rect class="dz" x="0" y="66" width="780" height="148"/><rect class="dz2" x="0" y="160" width="780" height="54"/>
     <path class="wv" d="M0 66C40 60 70 72 110 66S180 60 220 66 290 72 330 66 400 60 440 66 510 72 550 66 620 60 660 66 730 72 780 66"/>
     <text class="zl" x="8" y="20">Surface</text><text class="zl" x="8" y="92">Depth</text><text class="zl" x="8" y="204">Method</text>
     <path class="pl" d="${path}"/>
-    ${METHOD.map((m,i)=>{const [x,y]=P[i];return `<g class="st" data-act="jumpStep" data-n="${m.n}" role="button" tabindex="0" aria-label="Step ${m.n}: ${esc(m.t)}"><circle cx="${x}" cy="${y}" r="17"/><text class="sn" x="${x}" y="${y+6}" text-anchor="middle">${m.n}</text><text class="sl" x="${x}" y="${y<90?y-24:y+32}" text-anchor="middle">${esc(m.t)}</text></g>`}).join("")}
+    ${METHOD.map((m,i)=>{const [x,y]=P[i];return st(m,x,y,x,y<90?y-24:y+32,"middle")}).join("")}
   </svg><figcaption class="note">Read downwards. Name a method only when you reach the bottom: meaning first.</figcaption></figure>`;
 }
 ACT.jumpStep=b=>{const el=document.getElementById("ms-"+b.dataset.n);if(el){el.scrollIntoView({behavior:S.calm?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400)}};
@@ -460,7 +465,7 @@ ACT.jumpStep=b=>{const el=document.getElementById("ms-"+b.dataset.n);if(el){el.s
 function threadsSVG(){
   const wav=(x1,x2,y,ph,a)=>{let d="";for(let x=x1;x<=x2;x+=6){d+=(d?" L":"M")+x+" "+(y+Math.sin(((x-x1)/200)*Math.PI*2+ph)*a).toFixed(1)}return d};
   const s=S.show;
-  return `<figure class="thr" style="margin:0"><svg viewBox="0 0 640 180" role="img" aria-label="Two ways to shape a comparison. Linked blocks: poem A, then poem B, then both together. Integrated: both poems braided through every paragraph.">
+  return `<figure class="thr" style="margin:0"><svg viewBox="0 0 640 180" role="img" class="thr-s" aria-label="Two ways to shape a comparison. Linked blocks: poem A, then poem B, then both together. Integrated: both poems braided through every paragraph.">
    <g class="row${s===3?" dim":""}"><text class="tl" x="24" y="18">Linked blocks</text>
     <g filter="url(#cp-crayon)"><path class="r" d="M24 46C90 42 160 50 230 46"/><path class="b" d="M280 46C340 42 400 50 456 46"/><path class="r" d="${wav(486,616,46,0,7)}"/><path class="b" d="${wav(486,616,46,Math.PI,7)}"/></g>
     <circle class="kn" cx="255" cy="46" r="4"/><circle class="kn" cx="471" cy="46" r="4"/>
@@ -485,8 +490,10 @@ function fifteenHTML(){
 /* ---------- same and different: a pair drawn as two circles ---------- */
 function vennHTML(A,B,shared,left,right){
   return `<div class="venn" role="group" aria-label="${esc(A.title)} and ${esc(B.title)} compared"><svg viewBox="0 0 600 250" aria-hidden="true"><g filter="url(#cp-crayon)"><ellipse class="b" cx="222" cy="125" rx="196" ry="114"/><ellipse class="r" cx="378" cy="125" rx="196" ry="114"/></g></svg>
-   <div class="vt vl">${emb(A.id,"v-emb")}<b>${esc(A.title)}</b><span>${esc(left)}</span></div><div class="vt vm"><span class="mono">Both</span><span>${esc(shared)}</span></div><div class="vt vr">${emb(B.id,"v-emb")}<b>${esc(B.title)}</b><span>${esc(right)}</span></div></div>`;
+   <div class="vt vl">${emb(A.id,"v-emb")}<b>${esc(A.title)}</b><span>${esc(left)}</span>${vq(A)}</div><div class="vt vm"><span class="mono">Both</span><span>${esc(shared)}</span></div><div class="vt vr">${emb(B.id,"v-emb")}<b>${esc(B.title)}</b><span>${esc(right)}</span>${vq(B)}</div></div>`;
 }
+/* one line to use from each poem, shown where the circles are drawn large */
+function vq(p){const a=(p.anchors||[])[0];return a?`<i class="v-q">“${esc(a[0])}”</i>`:""}
 function pairVenn(a,b){const A=POEM(a),B=POEM(b);const info=pairInfo(a,b)||routeInfo(a,b);
   if(info){let [l,r]=info.diff.split(/\s*↔\s*/);if(info.a!==a)[l,r]=[r,l];return vennHTML(A,B,info.idea,l||A.idea,r||B.idea)}
   const sh=A.heads.filter(k=>B.heads.includes(k)).map(k=>HEAD(k).name.toLowerCase());return vennHTML(A,B,sh.length?sh.join(" and "):"love and relationships",A.idea,B.idea)}

@@ -23,6 +23,7 @@ The page is one HTML fragment, `dist/commonplace.html`, joined from `src/` in th
 | `features/savedwork-version.js` | `SW_VER`, `cp-ver` |
 | `core/05-adapter.js` | Builds each poem's card layer and `p.page` from the content, so the views never read content fields directly |
 | `core/01-app-core.js` | Storage (`S`, `U`, `save()`), routing (`VIEWS`, `SECTION`, `SUB`, `SECS`), events (`ACT`, `IN`, `CH`), the tools bar, review items |
+| `core/02-unseen-emblems.js` | Emblems for the twenty-two unseen poems, and `SPOT`, the drawings for steps and games (23 Dec 2026) |
 | `core/02-third-edition.js` | Emblems (`EMB`, `emb()`), the explosion dialog and its units, the shape on the page, voice map, pair Venn, Recall |
 | `views/03-views.js` | The prototype's views, generalised: home, poems, poem page (`fullPanels`), cold read, Method, games, write, unseen, classroom, book, help |
 | `views/04-poetry.js` | `toneSVG`, `aoPanels`, `factsHTML` and secrets |
@@ -150,3 +151,15 @@ Improving what was there, no new tools.
 - **Section B door**: `DOOR_TIE`, two people joined by the tangled threads. `KNOT` stays in the footer.
 - **Next step** at the foot of the main pages: `NEXT_PAGE` and `pageNext(r)` in `reach.js`. Poem pages keep `nextStepHTML`.
 - Room under headings for the drawn underline; one emblem per poem page (header on a wide screen, taped on a phone); the shape strip on Write wraps on a phone.
+
+## Improving what exists (23 Dec 2026)
+Every page of the four sites looked at again on a laptop and a phone, light and dark, and the weak parts redone. No new tools and nothing new saved.
+- **Drawings** (`src/core/02-unseen-emblems.js`): an emblem for each of the twenty-two unseen poems (added to `EMB` and `EMB_WASH`), and `SPOT`, small drawings for the five steps, every game and the flyleaf, drawn with `spot(id, cls)`. The same two crayons and the same washes as the anthology’s emblems.
+- **Step by step** opens on the title page’s two threads climbing through five loops (`sbArt()` in `src/core/04-steps-search.js`); a loop fills when its step has its three ticks. The poems and the unseen pairs are cards with their emblems.
+- **Search** finds pages, themes, games and glossary words as well, and ranks them: a title that matches beats a line that mentions the word (`score` in `04-steps-search.js`). A theme or a game opens where it lives.
+- **The timeline** names its eras along the top and gives each poet’s life a bar with the year of the poem marked (`src/features/almanac.js`).
+- **Poem cards**, Pairs, Themes, the Toolkit, Write, Resources and the revision planner laid out again, quieter: one rule where there were several, one accent to a card. The Method’s diagram has a layout of its own on a phone.
+- **Look closer**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`).
+- **Reading in the dark**: small grey and coloured text raised to at least 4.5:1 (`src/styles/01-commonplace.css`), and the Next step cards stand out again.
+- Pitfalls no longer name department files. Eden Rock is dated 1988, from *A Field of Vision* (it said “not verified”).
+- No coloured stripes down the left edge of a box anywhere: a box is ruled all round. The red margin of the page stays.

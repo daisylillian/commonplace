@@ -10,7 +10,7 @@
 .rv-2 p{position:relative;padding:10px 12px 10px 38px;background:var(--paper);border:1px solid var(--rule);font-size:.97rem;line-height:1.45}
 .rv-2 p:first-child{transform:rotate(-.4deg)} .rv-2 p:last-child{transform:rotate(.5deg)}
 .rv-k{position:absolute;left:10px;top:9px;font-family:var(--f-hand);font-size:1.35rem;line-height:1;color:var(--rose)}
-.rv-2 p:last-child .rv-k{color:var(--cornflower)}
+.rv-2 p:last-child .rv-k{color:color-mix(in oklab,var(--cornflower),var(--ink) 24%)}
 .rv-ask{font-family:var(--f-hand);font-size:1.15rem;color:var(--ink-2);margin-top:6px}
 .cls-rv>summary{cursor:pointer;font-style:italic;color:var(--navy)}
 .cls-rv .side{font-size:1.15rem;margin-top:8px}
@@ -352,7 +352,7 @@ body{transition:filter 1.2s}
 .al-furrow span:nth-child(2){animation-delay:.3s,0s}.al-furrow span:nth-child(3){animation-delay:.6s,0s}
 @keyframes alfurrow{to{transform:scaleX(1)}}
 .dyk{position:relative;margin-top:6px;padding:12px 14px 12px 16px;background:color-mix(in srgb,var(--gilt) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--gilt) 55%,transparent);border-radius:2px}
-.dyk .kick{color:var(--gilt);margin:0 0 2px}
+.dyk .kick{color:color-mix(in oklab,var(--gilt),var(--ink) 34%);margin:0 0 2px}
 .dyk p:last-child{font-family:var(--f-display);font-size:1.05rem;line-height:1.4;margin:0}
 
 /* v13: two more typed secrets (leveret, suns), the line of the day's "new to you", Resources' ways into the book, the mock's pair picker, unconfirmed papers */

@@ -114,7 +114,7 @@ UNSEEN_SETS.push({id:"s01", a:"raincoat", b:"sundays", idea:"parental love and u
 - `src/content/models-c.js`: `MODELS_C`, Section C model answers `{g, a, b, t1, t2, lift}` tagged [AO1] [AO2] [CMP].
 
 ## ART (emblems)
-Each poem has one motif, drawn in-house as an SVG one-line drawing in the scrapbook style (see `docs/ART.md`): wwtp `bell`, lp `fountain`, porph `hair`, s29 `palm`, nt `pond`, lfy `envelope`, fb `hare`, wa `seed`, er `teacups`, fol `plough`, mad `tape`, bywm `shoes`, ws `swans`, ss `chapatti`, cmg `rope`.
+Each poem has one motif, drawn in-house as an SVG one-line drawing in the scrapbook style (see `docs/ART.md`): wwtp `bell`, lp `fountain`, porph `hair`, s29 `palm`, nt `pond`, lfy `envelope`, fb `hare`, wa `seed`, er `teacups`, fol `plough`, mad `tape`, bywm `shoes`, ws `swans`, ss `chapatti`, cmg `rope`. Each unseen poem has one as well, keyed by the poem’s id, and each game and step has a drawing in `SPOT` (`src/core/02-unseen-emblems.js`). A new poem or game needs a drawing and a wash there.
 
 ## Poem ids (anthology order, checked against the AQA anthology for exams from 2017; still current for 2026–27)
 1 wwtp When We Two Parted · 2 lp Love’s Philosophy · 3 porph Porphyria’s Lover · 4 s29 Sonnet 29 – ‘I think of thee!’ · 5 nt Neutral Tones · 6 lfy Letters from Yorkshire · 7 fb The Farmer’s Bride · 8 wa Walking Away · 9 er Eden Rock · 10 fol Follower · 11 mad Mother, any distance · 12 bywm Before You Were Mine · 13 ws Winter Swans · 14 ss Singh Song! · 15 cmg Climbing My Grandfather

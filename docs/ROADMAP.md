@@ -2,7 +2,7 @@
 
 Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the first pass (22 Oct 2026).
 
-**Agreed next (Daisy, 22 Dec 2026):** index-entry headings (as long as they don't cause confusion), notes in the margin when a line is exploded, kept lines pasted in, an index of first lines, a keeper for the secrets. Craft pass done 22 Dec 2026 (the fifteen on two threads). Quality pass done the same day (coloured emblems, new Section B door, Menu, Search and Top always in reach, Next step on every page).
+**Agreed next (Daisy, 22 Dec 2026):** index-entry headings (as long as they don't cause confusion), notes in the margin when a line is exploded, kept lines pasted in, an index of first lines, a keeper for the secrets. Craft pass done 22 Dec 2026 (the fifteen on two threads). Quality pass done the same day (coloured emblems, new Section B door, Menu, Search and Top always in reach, Next step on every page). Improving what exists done 23 Dec 2026 (emblems for the unseen poems, drawings for the games, a new Step by step picture, Search that finds pages, themes and games, a clearer timeline, calmer cards).
 
 ## Phase 0: first pass
 - ✓ Engine from Hereafter: build from pieces, checks, CI, saved work (export, import, merge, undo)

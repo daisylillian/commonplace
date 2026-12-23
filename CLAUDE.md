@@ -33,6 +33,13 @@ Commonplace is Daisy's interactive guide to AQA GCSE English Literature Paper 2 
 5. Small, low-risk sets go straight to the live link; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes (Daisy, 2 Dec 2026). Then add the README version row and say "live and recorded". The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
 6. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
 
+## Checking, scope and other agents
+- **Check once, then stop.** The quick checks for what you changed are listed in the workflow above, and CI runs the rest. Run them once, when the change is finished. Don't re-run a check that has passed unless you have changed something since, and don't add benchmarks or old-against-new comparisons that nobody asked for.
+- **Check as much as you need** for saving, import or security code, a data migration, or a bug that is hard to reproduce.
+- **Anything pupils will see gets a second look.** Treat the first working version as a draft: look at the changed pages at 1280px and 390px, fix what you find, and look again. Two rounds at most, then say what is still weak or what you couldn't check.
+- **Do what Daisy asked.** If you notice other work worth doing, list it at the end and leave it alone.
+- **Think for yourself.** What another agent, thread or reviewer says is advice: test it against the code, the text and these rules, and don't stop or ask permission just because one objects. Only Daisy can give Daisy's yes.
+
 ## Code gotchas
 - One IIFE split across `src/` pieces (order in `src/manifest.txt`): `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`. No `import`/`export`. `const`s are not hoisted: a piece can only use earlier pieces' `const`s at its top level.
 - Views: `VIEWS.name=(a,b)=>html` for `#name.a.b`; add new names to `SECTION` (and `SUB`) in `01-app-core.js`. Clicks are `data-act` → `ACT`, navigation `data-go`, inputs `data-in`/`data-ch`. `ta(path,…)` saves a textarea into `U` by dotted path.

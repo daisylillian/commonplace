@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 38 | 23 Dec 2026 | A crayon emblem for each of the 22 unseen poems; drawings for the Scrapbook, every game and Step by step; Search finds pages, themes and games; a clearer timeline; calmer poem cards; Pairs, Themes, Toolkit, Write, Resources and the planner laid out again; the Christmas lights fixed on phones; the quotation stays in view in Look closer; faint text darkened. | 1798023986-6c25, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 37 | 22 Dec 2026 | Coloured emblems, six redrawn; new Section B door; Menu, Search and Top always in reach; Next step on the main pages; one-line trail on phones. | 1797908173-00c1, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 36 | 22 Dec 2026 | Title page: the fifteen poems as emblems on two crossing threads (studied poems turn gilt); emblems in the pair circles and beside the strong routes on Themes. | 1797903440-3502 |
 | 35 | 17 Dec 2026 | Dark lighting: the title page’s Meet the poems button is a deeper rose so its white words stand out. | 1797499854-7db0 |

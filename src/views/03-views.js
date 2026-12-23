@@ -123,7 +123,7 @@ VIEWS.poems=()=>{
   else body=`<div class="cards">${POEMS.map(cardHTML).join("")}</div>`;
   return `<header class="head"><p class="kick">Section B · Love and Relationships</p><h2 class="h2">Fifteen poems</h2><p class="lede">${esc(BIG_QUESTION)}</p></header>
    <div class="filters"><div class="frow"><span class="lab">Show as</span><span class="seg" role="group" aria-label="Show as">${segBtns("setPV",vw,[["cards","Cards"],["spec","Specimens"],["map","Constellation"]])}</span>
-   ${vw==="cards"?`<span class="lab" style="margin-left:10px">Group by</span><span class="seg" role="group" aria-label="Group by">${segBtns("setPG",grp,[["order","Anthology order"],["head","Theme"],["era","Era"]])}</span>`:""}</div>
+   ${vw==="cards"?`<span class="lab lab-2">Group by</span><span class="seg" role="group" aria-label="Group by">${segBtns("setPG",grp,[["order","Anthology order"],["head","Theme"],["era","Era"]])}</span>`:""}<button type="button" class="btn sm frow-go" data-go="timeline">Open the timeline</button></div>
    <p class="note">Each card has the poem’s main idea and ${S.show===1?"three":"its"} key lines to learn. ${IC.burst} explodes a line, with model notes.</p><p class="note thkey"><span>The tags show its strongest themes:</span>${HEADS.map(h=>`<span>${hds([h.k])} ${h.name.toLowerCase()}</span>`).join("")}</p></div>
    <div style="margin-top:14px">${body}</div>`;
 };

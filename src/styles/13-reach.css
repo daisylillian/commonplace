@@ -31,3 +31,18 @@
 /* the trail on a phone: one line, swiped sideways, with this page in view */
 @media (max-width:640px){.crumbs .tr-h{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs ol{overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}.crumbs li{flex:none}.crumbs .tr-x{flex:none}}
 .pg-next{margin-top:44px}
+/* the tabs of a section on a phone: five or more run on one line, swiped sideways, out to the edges of the screen (subStrip in 01-app-core.js),
+   as on the other guides. The rule they stand on is drawn inside the box, so that the open tab still joins the page below it. */
+@media (max-width:640px){
+ .subnav:has(>button:nth-of-type(5)){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);border-bottom:0;box-shadow:inset 0 -1px 0 var(--rule)}
+ .subnav:has(>button:nth-of-type(5))::-webkit-scrollbar{display:none}
+ .subnav:has(>button:nth-of-type(5))>button{flex:none;white-space:nowrap;margin-bottom:0}
+ .subnav[data-more="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent)}
+ .subnav[data-more="l"]{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent)}
+ .subnav[data-more="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent)}
+}
+/* the fifteen poems: the way to the timeline stands at the end of the row of filters, or under them, in line, where there is no room */
+.lab-2{margin-left:10px}
+.frow-go{margin-left:auto}
+@media (max-width:900px){.frow-go{margin-left:94px}}
+@media (max-width:640px){.lab-2{margin-left:0}}

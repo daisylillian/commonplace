@@ -280,12 +280,21 @@ function render(keep){
 const rerender=()=>render(true);
 function subnav(r){
   const sec=SECTION[r.v],n=$("#subnav");
-  if(sec==="step"){n.hidden=false;n.innerHTML=`<span class="sr">Step by step: pages</span>`+[["","Start: choose a poem"],["teachers","Teacher notes"]].map(([k,l])=>`<button type="button" data-go="steps${k?"."+k:""}" aria-current="${(r.a||"")===k}">${l}</button>`).join("");return}
+  if(sec==="step"){n.hidden=false;n.innerHTML=`<span class="sr">Step by step: pages</span>`+[["","Start: choose a poem"],["teachers","Teacher notes"]].map(([k,l])=>`<button type="button" data-go="steps${k?"."+k:""}" aria-current="${(r.a||"")===k}">${l}</button>`).join("");subStrip(n,true);return}
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const crumb=r.v==="poem"?pname(r.a||S.lastPoem):"";
   n.innerHTML=`<span class="sr">${sec==="anth"?"Love and Relationships":"Unseen"}: views</span>`+SUB[sec].map(([v,l])=>`<button type="button" data-go="${v==="poem"?"poem."+(S.lastPoem||"wwtp"):v}" aria-current="${r.v===v}"${v==="mock"?' class="timed"':""}>${l}</button>`).join("")+(crumb?`<span class="crumb">${esc(crumb)}</span>`:"");
+  subStrip(n,true);
 }
+/* on a phone five or more views run on one line that slides sideways (look: .subnav in 13-reach.css); the current one
+   starts in the middle, and data-more says which edge has more to come, so that edge fades */
+function subStrip(n,centre){
+  const c=centre&&n.querySelector('[aria-current="true"]'),mark=()=>{const most=n.scrollWidth-n.clientWidth;n.dataset.more=most<3?"":(n.scrollLeft>2?"l":"")+(n.scrollLeft<most-2?"r":"")};
+  if(c)n.scrollLeft+=c.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-c.offsetWidth)/2;
+  n.onscroll=mark;mark();
+}
+window.addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)},{passive:true});
 function setStick(){const b=$(".bar");const st=getComputedStyle(b).position==="sticky";const p=st?headPin(b):0;R.style.setProperty("--bar-pin",p+"px");R.style.setProperty("--stick",(st?b.offsetHeight-p+14:60)+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));

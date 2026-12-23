@@ -3205,6 +3205,21 @@ body{transition:filter 1.2s}
 /* the trail on a phone: one line, swiped sideways, with this page in view */
 @media (max-width:640px){.crumbs .tr-h{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs ol{overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}.crumbs li{flex:none}.crumbs .tr-x{flex:none}}
 .pg-next{margin-top:44px}
+/* the tabs of a section on a phone: five or more run on one line, swiped sideways, out to the edges of the screen (subStrip in 01-app-core.js),
+   as on the other guides. The rule they stand on is drawn inside the box, so that the open tab still joins the page below it. */
+@media (max-width:640px){
+ .subnav:has(>button:nth-of-type(5)){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);border-bottom:0;box-shadow:inset 0 -1px 0 var(--rule)}
+ .subnav:has(>button:nth-of-type(5))::-webkit-scrollbar{display:none}
+ .subnav:has(>button:nth-of-type(5))>button{flex:none;white-space:nowrap;margin-bottom:0}
+ .subnav[data-more="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent)}
+ .subnav[data-more="l"]{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent)}
+ .subnav[data-more="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent)}
+}
+/* the fifteen poems: the way to the timeline stands at the end of the row of filters, or under them, in line, where there is no room */
+.lab-2{margin-left:10px}
+.frow-go{margin-left:auto}
+@media (max-width:900px){.frow-go{margin-left:94px}}
+@media (max-width:640px){.lab-2{margin-left:0}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cp-crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="bar">
@@ -9177,12 +9192,21 @@ function render(keep){
 const rerender=()=>render(true);
 function subnav(r){
   const sec=SECTION[r.v],n=$("#subnav");
-  if(sec==="step"){n.hidden=false;n.innerHTML=`<span class="sr">Step by step: pages</span>`+[["","Start: choose a poem"],["teachers","Teacher notes"]].map(([k,l])=>`<button type="button" data-go="steps${k?"."+k:""}" aria-current="${(r.a||"")===k}">${l}</button>`).join("");return}
+  if(sec==="step"){n.hidden=false;n.innerHTML=`<span class="sr">Step by step: pages</span>`+[["","Start: choose a poem"],["teachers","Teacher notes"]].map(([k,l])=>`<button type="button" data-go="steps${k?"."+k:""}" aria-current="${(r.a||"")===k}">${l}</button>`).join("");subStrip(n,true);return}
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const crumb=r.v==="poem"?pname(r.a||S.lastPoem):"";
   n.innerHTML=`<span class="sr">${sec==="anth"?"Love and Relationships":"Unseen"}: views</span>`+SUB[sec].map(([v,l])=>`<button type="button" data-go="${v==="poem"?"poem."+(S.lastPoem||"wwtp"):v}" aria-current="${r.v===v}"${v==="mock"?' class="timed"':""}>${l}</button>`).join("")+(crumb?`<span class="crumb">${esc(crumb)}</span>`:"");
+  subStrip(n,true);
 }
+/* on a phone five or more views run on one line that slides sideways (look: .subnav in 13-reach.css); the current one
+   starts in the middle, and data-more says which edge has more to come, so that edge fades */
+function subStrip(n,centre){
+  const c=centre&&n.querySelector('[aria-current="true"]'),mark=()=>{const most=n.scrollWidth-n.clientWidth;n.dataset.more=most<3?"":(n.scrollLeft>2?"l":"")+(n.scrollLeft<most-2?"r":"")};
+  if(c)n.scrollLeft+=c.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-c.offsetWidth)/2;
+  n.onscroll=mark;mark();
+}
+window.addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)},{passive:true});
 function setStick(){const b=$(".bar");const st=getComputedStyle(b).position==="sticky";const p=st?headPin(b):0;R.style.setProperty("--bar-pin",p+"px");R.style.setProperty("--stick",(st?b.offsetHeight-p+14:60)+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));
@@ -10130,7 +10154,7 @@ VIEWS.poems=()=>{
   else body=`<div class="cards">${POEMS.map(cardHTML).join("")}</div>`;
   return `<header class="head"><p class="kick">Section B · Love and Relationships</p><h2 class="h2">Fifteen poems</h2><p class="lede">${esc(BIG_QUESTION)}</p></header>
    <div class="filters"><div class="frow"><span class="lab">Show as</span><span class="seg" role="group" aria-label="Show as">${segBtns("setPV",vw,[["cards","Cards"],["spec","Specimens"],["map","Constellation"]])}</span>
-   ${vw==="cards"?`<span class="lab" style="margin-left:10px">Group by</span><span class="seg" role="group" aria-label="Group by">${segBtns("setPG",grp,[["order","Anthology order"],["head","Theme"],["era","Era"]])}</span>`:""}</div>
+   ${vw==="cards"?`<span class="lab lab-2">Group by</span><span class="seg" role="group" aria-label="Group by">${segBtns("setPG",grp,[["order","Anthology order"],["head","Theme"],["era","Era"]])}</span>`:""}<button type="button" class="btn sm frow-go" data-go="timeline">Open the timeline</button></div>
    <p class="note">Each card has the poem’s main idea and ${S.show===1?"three":"its"} key lines to learn. ${IC.burst} explodes a line, with model notes.</p><p class="note thkey"><span>The tags show its strongest themes:</span>${HEADS.map(h=>`<span>${hds([h.k])} ${h.name.toLowerCase()}</span>`).join("")}</p></div>
    <div style="margin-top:14px">${body}</div>`;
 };

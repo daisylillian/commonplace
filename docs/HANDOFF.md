@@ -157,7 +157,8 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Drawings** (`src/core/02-unseen-emblems.js`): an emblem for each of the twenty-two unseen poems (added to `EMB` and `EMB_WASH`), and `SPOT`, small drawings for the five steps, every game and the flyleaf, drawn with `spot(id, cls)`. The same two crayons and the same washes as the anthology’s emblems.
 - **Step by step** opens on the title page’s two threads climbing through five loops (`sbArt()` in `src/core/04-steps-search.js`); a loop fills when its step has its three ticks. The poems and the unseen pairs are cards with their emblems.
 - **Search** finds pages, themes, games and glossary words as well, and ranks them: a title that matches beats a line that mentions the word (`score` in `04-steps-search.js`). A theme or a game opens where it lives.
-- **The timeline** names its eras along the top and gives each poet’s life a bar with the year of the poem marked (`src/features/almanac.js`).
+- **The timeline** names its eras along the top and gives each poet’s life a bar with the year of the poem marked (`src/features/almanac.js`). The Poems page now has a button to it: it could only be opened from Search, Resources and the guide.
+- **Section tabs on a phone** (Unseen, Exam room) keep to one line, swiped sideways, with the open one in view (`subStrip` in `src/core/01-app-core.js`), as on Reckoning and Tidings.
 - **Poem cards**, Pairs, Themes, the Toolkit, Write, Resources and the revision planner laid out again, quieter: one rule where there were several, one accent to a card. The Method’s diagram has a layout of its own on a phone.
 - **Look closer**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`).
 - **Reading in the dark**: small grey and coloured text raised to at least 4.5:1 (`src/styles/01-commonplace.css`), and the Next step cards stand out again.

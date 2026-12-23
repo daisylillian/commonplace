@@ -109,8 +109,9 @@ const JOURNEYS = {
     ok(await until(page, () => !!document.querySelector(".al-why")), "a pick in Weigh the evidence explains itself");
     await page.click('[data-act="wgNext"]');
     ok((await page.textContent(".al-c-k")).includes("Claim 2"), "Next claim moves on");
-    await page.evaluate(() => { location.hash = "timeline"; }); await page.waitForTimeout(300);
-    ok(await page.$$eval(".tl-row", r => r.length) === 15, "the timeline has fifteen poems");
+    await page.evaluate(() => { location.hash = "poems"; }); await page.waitForTimeout(200);
+    await page.click('#main [data-go="timeline"]');
+    ok(await until(page, () => location.hash === "#timeline" && document.querySelectorAll(".tl-row").length === 15), "the Poems page opens the timeline, with all fifteen poems");
     for (const k of ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]) await page.keyboard.press(k);
     ok(await until(page, () => (localStorage.getItem("cp-u-eggs") || "").includes("x.volta")), "the Konami code finds the volta");
     await page.evaluate(() => { location.hash = "book"; }); await page.waitForTimeout(300);
@@ -141,6 +142,9 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "unseen"; }); await page.waitForTimeout(200);
     ok((await page.textContent("#main")).includes("Those Winter Sundays"), "the unseen bank lists the sets");
+    ok(await page.evaluate(() => { const t = [...document.querySelectorAll("#subnav button")].filter(b => b.offsetParent); return t.length > 5 && new Set(t.map(b => Math.round(b.getBoundingClientRect().top))).size === 1; }), "the tabs of the section keep to one line");
+    await page.evaluate(() => { location.hash = "umodels"; }); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => { const c = document.querySelector('#subnav [aria-current="true"]').getBoundingClientRect(); return c.left >= 0 && c.right <= innerWidth; }), "the last tab slides into view when its page opens");
     await page.evaluate(() => { location.hash = "cold"; }); await page.waitForTimeout(200);
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Read cold fits a phone");
     await page.evaluate(() => { location.hash = "u272"; }); await page.waitForTimeout(200);

@@ -381,19 +381,20 @@ function sbStart(){const k=sbKey(),nx=sbNextStep(k);
     <div class="sbart">${sbArt(k)}</div></header>
    <ol class="sbfive">${SB_PAGES.map(P=>`<li><span class="n">${P.n}</span><b>${P.t}</b><span>${P.h}</span></li>`).join("")}</ol>
    <section class="sbsec plain" id="pn-anth"><header class="sbsh"><h2>The fifteen poems</h2><p class="sbsub">Section B. The dots show which steps you have kept.</p></header>
-    <ol class="sbgrid15">${POEMS.map(p=>card(p.id,"‘"+esc(p.title)+"’",esc(p.poet),emb(p.id,"sbpe"),p.id)).join("")}</ol></section>
+    <ol class="sbgrid15">${POEMS.map(p=>card(p.id,esc(p.title),esc(p.poet),emb(p.id,"sbpe"),p.id)).join("")}</ol></section>
    <section class="sbsec plain" id="pn-uns"><header class="sbsh"><h2>Unseen pairs</h2><p class="sbsub">Section C: read a poem you have never seen (27.1), then compare it with a second (27.2).</p></header>
-    <ol class="sbgrid15 u">${sbSets().map((s,i)=>card(s.id,esc(UN(s.a).title)+(s.b&&UN(s.b)?" + "+esc(UN(s.b).title):""),esc(UN(s.a).difficulty||""),`<span class="sbun" aria-hidden="true">${i+1}</span>`,s.id)).join("")}</ol></section>
+    <ol class="sbgrid15 u">${sbSets().map((s,i)=>card(s.id,esc(UN(s.a).title)+(s.b&&UN(s.b)?" + "+esc(UN(s.b).title):""),(n=>(n?"Pair "+n:"Sample pair"))(s.id.replace(/^s0?/,"").replace(/^0$/,""))+(UN(s.a).difficulty?" · "+esc(UN(s.a).difficulty.toLowerCase()):""),`<span class="sbuo">${emb(s.a,"sbpe")}${s.b?emb(s.b,"sbpe"):""}</span>`,s.id)).join("")}</ol></section>
    ${sbFold("u","start-help","Make it easier to read",`<div class="row"><button type="button" class="tog" data-act="sbSet" data-k="clear" aria-pressed="${S.clear}">Clear reading</button><button type="button" class="tog" data-act="sbSet" data-k="size" data-v="${S.size==="l"?"m":"l"}" aria-pressed="${S.size==="l"||S.size==="xl"}">Bigger text</button><button type="button" class="tog" data-act="sbSet" data-k="ruler" aria-pressed="${S.ruler}">Reading ruler</button><button type="button" class="tog" data-act="sbSet" data-k="calm" aria-pressed="${S.calm}">Calmer motion</button></div><p class="lab" id="sb-ov">Colour overlay</p><span class="ov-sw" role="group" aria-labelledby="sb-ov">${Object.keys(OVC).map(c=>`<button type="button" data-act="sbSet" data-k="ov" data-v="${c}" aria-pressed="${S.ov===c}" aria-label="${c} overlay" title="${c}" style="--sw:${OVC[c]}"></button>`).join("")}</span>`)}
    ${sbFold("u","start-ao","What the examiner wants",`<ul class="sbaol">${Object.keys(SB_AOT).map(a=>`<li><span class="sbao">${a}</span><span>${esc(SB_AOT[a].replace(/^AO\d: /,""))}</span></li>`).join("")}</ul><p class="note">Section C has no marks for context: AO3 is for Section B only.</p>`)}
    <section class="sbbox sbtcta"><div><h2>Teacher notes</h2><p>A note for each step, a quick diagnosis table, adaptations, access arrangements and a six-session plan.</p></div><button type="button" class="btn" data-go="steps.teachers">Teacher notes →</button></section>`}
-/* title art: five highlighter steps on a ruled page, for the current poem */
+/* title art: the title page's two threads, climbing; one drawing in each loop, and a loop fills once its step is kept */
 function sbArt(k){
-  const L=[];for(let y=30;y<=210;y+=20)L.push(`<line class="r" x1="0" x2="300" y1="${y}" y2="${y}"/>`);
-  const pt=i=>[56+i*44,190-i*40];
-  const steps=SB_PAGES.map((P,i)=>{const [x,y]=pt(i);const done=sbDone(P.id,k)===3;return `<g style="--i:${i}"><rect class="sw${done?" on":""}" x="${x}" y="${y-14}" width="70" height="16"/><text class="nm" x="${x+3}" y="${y-1}">${P.n}</text><text class="lb" x="${x+20}" y="${y-3}">${P.t.split(" ")[0]}</text><circle class="knot" cx="${x-7}" cy="${y-5}" r="3.2"/></g>`}).join("");
-  const rope="M24 226 L"+SB_PAGES.map((_,i)=>{const [x,y]=pt(i);return (x-7)+" "+(y-5)}).join(" L")+" L292 6";
-  return `<svg viewBox="0 0 300 230" aria-hidden="true" focusable="false">${L.join("")}<line class="mg" x1="30" x2="30" y1="0" y2="230"/><line class="mg" x1="33.5" x2="33.5" y1="0" y2="230"/><path class="rope" d="${rope}"/>${steps}</svg>`;
+  const dx=80,dy=-39,K=i=>[18+i*dx,224+i*dy],q=(i,s)=>{const [x,y]=K(i),[u,v]=K(i+1);return `${(x+u)/2+s*28} ${(y+v)/2+s*56} ${u} ${v}`},N=SB_PAGES.length;
+  const thread=s=>"M"+K(0).join(" ")+SB_PAGES.map((_,i)=>"Q"+q(i,i%2?-s:s)).join("");
+  const eye=i=>`<path class="eye" d="M${K(i).join(" ")}Q${q(i,1)}Q${(K(i)[0]+K(i+1)[0])/2-28} ${(K(i)[1]+K(i+1)[1])/2-56} ${K(i).join(" ")}Z"/>`;
+  const steps=SB_PAGES.map((P,i)=>{const x=(K(i)[0]+K(i+1)[0])/2,y=(K(i)[1]+K(i+1)[1])/2,s=spot("sb"+(i+1));
+    return `<g style="--i:${i}">${s.replace("<svg ",`<svg x="${x-27}" y="${y-20}" width="54" height="40.5" `)}<text class="nm" x="${x+1}" y="${y+50}">${P.n}</text><text class="lb" x="${x+16}" y="${y+49}">${esc(P.t)}</text></g>`}).join("");
+  return `<svg viewBox="0 0 440 282" aria-hidden="true" focusable="false">${SB_PAGES.map((P,i)=>sbDone(P.id,k)===3?eye(i):"").join("")}<path class="th r" pathLength="1" d="${thread(1)}"/><path class="th b" pathLength="1" d="${thread(-1)}"/>${steps}</svg>`;
 }
 function sbPlainSec(id,h,sub,body){return `<section class="sbsec plain" id="pn-${id}" aria-labelledby="h-${id}"><header class="sbsh"><h2 id="h-${id}">${h}</h2>${sub?`<p class="sbsub">${sub}</p>`:""}</header>${body}</section>`}
 
@@ -441,22 +442,34 @@ ACT.sbPillX=()=>{V.sbFrom=null;$("#sbpill").hidden=true};
 /* ---------- search ---------- */
 let INDEX=[];
 function buildIndex(){
-  const pages=[["home","Title page"],["poems","Poems: all fifteen"],["pairs","Pairs: choose the comparator"],["themes","Themes and matrix"],["quotes","Quotation bank"],["recall","Games: recall the poems"],["write","Write: Section B planner"],["ao","AO guide and levels"],["method","The Method"],["unseen","Unseen bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare methods"],["toolkit","Methods toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["mock","Mock"],["umodels","Unseen model answers"],["book","My commonplace book"],["resources","Resources: videos and links"],["classroom","Classroom"],["help","How to use"]];
-  pages.forEach(([v,t])=>INDEX.push({k:"Page",t,s:"",go:v}));
+  /* every page a pupil might ask for, with the words they are likely to type */
+  const pages=[["home","Title page",""],["poems","Poems: all fifteen","The anthology, Love and Relationships"],["pairs","Pairs: which poems to compare","Compare, comparison, second poem"],["themes","The poems by theme","Which poems suit which question"],["quotes","Quotations to learn","Quotes and key lines from every poem"],["quotes.weigh","Weigh the evidence","Which line argues against the claim?"],["quotes.clinic","Interpretation clinic","Rewrite a sentence that says too much"],["recall","Games to learn the poems","Test yourself, revise, recall"],["play","Scrapbook","Blackout poems, ransom notes and other small games"],["write","Plan and write a comparison","Essay planner for Section B"],["ko","Knowledge organisers","One page to print for each poem"],["timeline","When the poems were written","Timeline: dates, poets’ lives and events for context"],["ao","AO guide and levels","Mark scheme in plain words: what AO1, AO2 and AO3 reward"],["exam","The exam: Paper 2","Times, marks and what you have to do"],["planner","Exam plan","Revision planner: a timetable for the weeks you have"],["pastq","Past questions","Every Section B and Section C question so far"],["models","Model answers","Whole essays at different grades"],["routes","Grade routes","How to move up from grade 4 to 9"],["feedback","Examiners say","What helped, and what did not"],["method","The Method","Six steps for any poem you have not seen before"],["unseen","Unseen poems to practise","Section C, in pairs"],["cold","Read a poem cold","A first meeting, with no notes"],["u271","27.1: one unseen poem","24 marks"],["u272","27.2: compare two unseen poems","8 marks"],["toolkit","Methods toolkit","Terms and what they do: techniques, devices"],["hedging","Hedging bank","Ways to say perhaps"],["pitfalls","Pitfalls and how to fix them","The mistakes that cost marks"],["mock","Unseen mock exam","45 minutes, both questions"],["umodels","Unseen model answers","Grades 3, 5, 7 and 9"],["book","My commonplace book","Lines, words and notes you have kept"],["resources","Resources: videos and links","Watch, listen, read and practise"],["classroom","Classroom","Boards for lessons"],["help","How to use this guide",""]].filter(([v])=>VIEWS[v.split(".")[0]]||v==="help");
+  pages.forEach(([v,t,s])=>INDEX.push({k:"Page",t,s,go:v}));
   INDEX.push({k:"Page",t:"Step by step",s:"A calmer route: one job at a time, with plain English and sentence starters",go:"steps"});
   SB_PAGES.forEach(P=>INDEX.push({k:"Page",t:"Step by step · "+P.n+" "+P.h,s:P.goal,go:"steps."+P.id}));
   INDEX.push({k:"Page",t:"Step by step · teacher notes",s:"Diagnose, EAL, SEND, access arrangements, six sessions",go:"steps.teachers"});
   POEMS.forEach(p=>INDEX.push({k:"Poem",t:p.title,s:p.poet+" · "+p.idea,go:"poem."+p.id}));
+  HEADS.forEach(h=>INDEX.push({k:"Theme",t:h.name+" "+h.sub,s:"Strongest in "+POEMS.filter(p=>p.mx[h.k]===2).map(p=>p.title).join(", "),go:"themes",th:h.k}));
+  GHUB().forEach(([,,L])=>L.forEach(g=>INDEX.push({k:"Game",t:g.t,s:g.d,go:g.go||"recall",g:g.k})));
+  POEMS.forEach(p=>Object.entries((p.text&&p.text.glossary)||p.glossary||{}).forEach(([w,m])=>INDEX.push({k:"Word",t:w,s:(Array.isArray(m)?m[0]:m)+" · "+p.title,go:"poem."+p.id})));
+  POEMS.forEach(p=>["must","useful","stretch"].forEach(l=>(((p.page||{}).context||{})[l]||[]).forEach(c=>INDEX.push({k:"Context",t:c.t,s:p.title+" · "+c.x,go:"poem."+p.id+".context"}))));
+  PASTQ_B.forEach(q=>INDEX.push({k:"Past question",t:q.q,s:q.series,go:"pastq"}));
   quoteBank().forEach(x=>INDEX.push({k:"Quotation",t:x.q,s:POEM(x.p).title+", line "+x.l,go:"poem."+x.p+(x.m?".moments":"")}));
   POEMS.forEach(p=>allLines(p).forEach((l,i)=>INDEX.push({k:"Line",t:l,s:p.title+", line "+(i+1),go:"poem."+p.id})));
   TOOLKIT.forEach(t=>INDEX.push({k:"Method",t:t.t,s:t.d,go:"toolkit"}));
   UNSEEN.forEach(u=>INDEX.push({k:"Unseen",t:u.title,s:u.poet,go:visible(u)?"cold."+u.id:"unseen"}));
   PITFALLS.forEach(p=>INDEX.push({k:"Pitfall",t:p.x,s:p.fix,go:"pitfalls"}));
 }
-ACT.openSearch=()=>{const d=$("#sdlg");d.innerHTML=`<div class="dlg-top"><h2>Search</h2><button type="button" class="x" data-act="closeS">Close</button></div><input class="inp" id="s-in" data-in="search" placeholder="A poem, a line, a method…" autocomplete="off" style="margin-top:12px"><div class="sres" id="s-res" role="list"></div>`;try{d.showModal()}catch(e){d.setAttribute("open","")}setTimeout(()=>{const i=$("#s-in");i&&i.focus()},20)};
+ACT.openSearch=()=>{const d=$("#sdlg");d.innerHTML=`<div class="dlg-top"><h2>Search</h2><button type="button" class="x" data-act="closeS">Close</button></div><input class="inp" id="s-in" data-in="search" aria-label="Search" placeholder="A poem, a theme, a game, a line…" autocomplete="off" style="margin-top:12px"><div class="sres" id="s-res" role="list"></div>`;try{d.showModal()}catch(e){d.setAttribute("open","")}setTimeout(()=>{const i=$("#s-in");i&&i.focus()},20)};
 ACT.closeS=()=>$("#sdlg").close();
 IN.search=t=>{const q=t.value.trim().toLowerCase();const r=$("#s-res");if(!q){r.innerHTML="";return}
-  const words=q.split(/\s+/);const res=INDEX.filter(x=>{const h=(x.t+" "+x.s).toLowerCase();return words.every(w=>h.includes(w))}).slice(0,30);
-  r.innerHTML=res.map(x=>`<button type="button" data-go="${x.go}" role="listitem"><span class="k">${x.k}</span><span><span class="t">${esc(x.t)}</span><span class="s">${esc(x.s)}</span></span></button>`).join("")||`<p class="note" style="padding:10px 0">No matches.</p>`};
+  /* the title beats the small print, and a page, poem or theme beats a single line */
+  const words=q.split(/\s+/),plain=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[‘“”]/g,""),q2=plain(q),w2=words.map(plain),ord=["Page","Poem","Theme","Game","Method","Unseen","Word","Context","Quotation","Past question","Pitfall","Line"];
+  const small={Word:1,Context:1.5,Quotation:1.5,"Past question":2,Pitfall:2,Line:2};
+  const score=x=>{const t=plain(x.t).replace(/^the /,"");return ((t===q2?0:t.startsWith(q2)?1:w2.every(w=>t.includes(w))?2:3)+(small[x.k]||0))*20+ord.indexOf(x.k)};
+  const res=INDEX.filter(x=>{const h=plain(x.t+" "+x.s);return w2.every(w=>h.includes(w))}).map((x,i)=>[score(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,30).map(z=>z[2]);
+  r.innerHTML=res.map(x=>`<button type="button" ${x.g?`data-act="sGame" data-g="${x.g}"`:x.th?`data-act="sTheme" data-v="${x.th}"`:`data-go="${x.go}"`} role="listitem"><span class="k">${x.k}</span><span><span class="t">${esc(x.t)}</span><span class="s">${esc(x.s)}</span></span></button>`).join("")||`<p class="note" style="padding:10px 0">Nothing for “${esc(t.value.trim())}”. Try one word from it, or check the spelling.</p>`};
+ACT.sGame=b=>{$("#sdlg").close();ACT.startGame(b)};
+ACT.sTheme=b=>{$("#sdlg").close();V.themeHead=b.dataset.v;if(ROUTE.v==="themes")rerender();else go("themes")};
 
 /* ---------- boot ---------- */

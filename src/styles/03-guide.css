@@ -8,8 +8,8 @@
 @keyframes astspin{from{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.35)}to{transform:rotate(180deg) scale(1)}}
 .aotag{display:inline-block;font-family:var(--f-mono);font-size:.56rem;letter-spacing:.08em;font-weight:600;padding:1px 5px;border-radius:2px;background:var(--navy-fill);color:var(--on-navy);vertical-align:1px;margin-right:6px}
 .wholefacts dd b{font-family:var(--f-display);font-size:1.12rem;font-weight:600;color:var(--navy)}
-.wk2{border-left:3px solid var(--rose);margin-top:6px}
-.wk3{border-left:3px solid var(--cornflower);margin-top:6px}
+.wk2{margin-top:6px}
+.wk3{margin-top:6px}
 
 /* the tone line */
 .toneline{margin:0 0 12px;padding:10px 12px 6px;background:var(--leaf);border:1px solid var(--rule);position:relative}
@@ -54,7 +54,7 @@
 .secret.open .wax{transform:rotate(200deg) scale(.85);opacity:.7}
 .secret-x{margin-top:8px;font-style:italic;animation:rise .4s ease both}
 /* content notes */
-.cnote{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--rose);background:var(--slip);font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.cnote{margin:0 0 14px;padding:10px 14px;border:1px solid var(--rose);background:var(--slip);color:var(--slip-ink);font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .cnote .mono{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
 .cnote .btn{margin-left:auto}
 [data-framed] [data-act="xPrint"],[data-framed] [data-act="dPrint"]{display:none!important}

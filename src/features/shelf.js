@@ -13,15 +13,15 @@ function shFocus(){const m=$("#sh-msg");m&&m.focus()}
 function shelfPieces(){
   return `<button type="button" class="d-piece d-p5" data-go="play.match">
       <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><rect class="d-card" x="8" y="12" width="40" height="44" rx="2"/><rect class="d-card" x="112" y="14" width="40" height="44" rx="2"/><circle class="sh-dr" cx="28" cy="30" r="10"/><path class="sh-dr" d="M18 46h20"/><path class="sh-dr" d="M54 34h52" stroke-dasharray="3 5"/><path class="sh-dr sh-ok" d="M122 36l7 8 14-18"/></svg></span>
+      <span class="d-art" aria-hidden="true">${spot("match")}</span>
       <h3 class="h3">Emblem match</h3><p>Six little crayon drawings, six poem titles. Join each drawing to its poem.${shBest("match",6)}</p></button>
     <button type="button" class="d-piece d-p6" data-go="play.odd">
       <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><g class="d-bars"><rect x="8" y="8" width="64" height="9" rx="2"/><rect x="8" y="26" width="64" height="9" rx="2"/><rect x="8" y="44" width="64" height="9" rx="2"/></g><rect class="sh-odd" x="88" y="22" width="64" height="26" rx="3"/><text x="104" y="40">odd?</text></svg></span>
+      <span class="d-art" aria-hidden="true">${spot("odd")}</span>
       <h3 class="h3">Odd one out</h3><p>Three quotations share a poem. One is a stranger. Spot it. Eight rounds.${shBest("odd",8)}</p></button>
     <button type="button" class="d-piece d-p7" data-go="play.mm">
       <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true"><svg viewBox="0 0 160 70"><path class="sh-dr" d="M80 58C30 30 40 8 62 14c9 3 15 10 18 16 3-6 9-13 18-16 22-6 32 16-18 44Z"/><circle class="d-pin" cx="22" cy="40" r="4"/><circle class="d-pin" cx="138" cy="40" r="4"/></svg></span>
+      <span class="d-art" aria-hidden="true">${spot("mm")}</span>
       <h3 class="h3">Matchmaker</h3><p>Here is one poem. Which of four others is its best partner for a comparison? Eight rounds.${shBest("mm",8)}</p></button>`;
 }
 

@@ -151,10 +151,10 @@ details.panel[open] .pn-peek{display:none}
 .nextstep::before{content:"☞";position:absolute;left:-14px;top:-16px;font-size:1.8rem;color:var(--rose);transform:rotate(-8deg)}
 .ns-h{font-family:var(--f-display);font-size:1.3rem;margin:0 0 8px}
 .ns-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.ns-go{display:grid;gap:3px;text-align:left;padding:10px 12px;border:1.5px solid var(--rose);background:var(--rose);color:#fff}
-.ns-go span{font-style:italic;font-size:.92rem;opacity:.92}
+.ns-go{display:grid;gap:3px;text-align:left;align-content:center;padding:12px 14px;border:1.5px solid var(--rose-fill);background:var(--rose-fill);color:#fff}
+.ns-go span{font-style:italic;font-size:.95rem}
 .ns-go b{font-family:var(--f-display);font-weight:600;font-size:1.08rem}
-.ns-2{background:transparent;color:var(--ink);border-color:var(--rule)}
+.ns-2{background:transparent;color:var(--ink);border-color:var(--rule)}.ns-2 span{color:var(--ink-2)}
 .ns-go:hover{transform:translateY(-1px)}
 .ns-go:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 

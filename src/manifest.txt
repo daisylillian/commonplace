@@ -63,6 +63,7 @@ src/features/savedwork-version.js
 src/core/05-adapter.js
 src/core/01-app-core.js
 src/core/02-third-edition.js
+src/core/02-unseen-emblems.js
 src/views/03-views.js
 src/views/04-poetry.js
 src/views/05-exam-teach.js
@@ -74,6 +75,7 @@ src/features/almanac.js
 src/features/year.js
 src/core/04-steps-search.js
 src/features/reach.js
+src/features/pinquote.js
 src/features/savedwork.js
 src/init.js
 > </script>

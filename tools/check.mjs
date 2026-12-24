@@ -15,10 +15,10 @@ const bad = m => { failures++; console.log("  ✗ " + m); };
 /* ---------- 1. quotations ---------- */
 console.log("Quotations");
 const content = ["src/content/poems", "src/content/unseen"].flatMap(d => readdirSync(ROOT + d).filter(f => f.endsWith(".js")).sort().map(f => d + "/" + f))
-  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js"]);
+  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/weave.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js"]);
 const code = content.map(f => readFileSync(ROOT + f, "utf8")).join("\n;\n");
 const POEMS = [], UNSEEN = [], SETS = [];
-const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[]};")(POEMS, UNSEEN, SETS);
+const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[],PAIRS:typeof PAIRS!=='undefined'?PAIRS:[],WEAVE:typeof WEAVE!=='undefined'?WEAVE:{}};")(POEMS, UNSEEN, SETS);
 const norm = s => String(s).replace(/\s+/g, " ").replace(/^[“"‘']+|[”"’']+$/g, "").trim();
 const textOf = p => p.stanzas.flat().join(" / ");
 const has = (txt, q) => String(q).split(/\s*…\s*/).every(part => { part = norm(part).replace(/[.,;:!?]+$/, ""); return !part || txt.includes(part); });
@@ -60,6 +60,11 @@ C.MODELS_C.forEach(m => { const a = BY[m.a], b = BY[m.b]; if (!a || !b) { bad(`m
   const ttl = new Set([...POEMS, ...UNSEEN].map(x => x.title));
   [m.t1, m.t2].forEach(t => quotesIn(String(t || "").replace(/“/g, "‘").replace(/”/g, "’"), q => want(a, q, "models-c grade " + m.g, [b]), ttl)); });
 C.TERMS.forEach(t => { if (t.ex && t.p && BY[t.p]) want(BY[t.p], t.ex, "glossary " + t.t); });
+// Weave a comparison: every strong pair has six claims, each proved by exact words from the poem it is about
+for (const pr of C.PAIRS) { const k = pr.a + "-" + pr.b, w = C.WEAVE[k]; if (!w) { bad("weave: no claims for " + k); continue; }
+  if (w.c.length !== 6) bad(`weave ${k}: ${w.c.length} claims, not 6`);
+  w.c.forEach((c, i) => { if (c.s.includes("a") !== !!c.qa || c.s.includes("b") !== !!c.qb) bad(`weave ${k} ${i + 1}: proof does not match “${c.s}”`); want(BY[pr.a], c.qa, "weave"); want(BY[pr.b], c.qb, "weave"); });
+  for (const m of w.model.matchAll(/‘([^’]+)’/g)) want(BY[pr.a], m[1], "weave model", [BY[pr.b]]); }
 C.WEIGH.forEach(x => (x.o || []).forEach(q => want(BY[x.p], q, "weigh")));
 {
   const ttl = new Set([...POEMS, ...UNSEEN].map(x => x.title));
@@ -83,7 +88,7 @@ else {
   const dir = mkdtempSync(join(tmpdir(), "commonplace-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "play.who", "play.card", "play.grade", "planner", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources", "umodels"];
+  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.weave", "play.weave.wwtp-nt", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "play.who", "play.card", "play.grade", "planner", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources", "umodels"];
   const routes = fixed.concat(POEMS.map(p => "poem." + p.id), POEMS.map(p => "ko." + p.id));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   for (const w of [1280, 390]) {

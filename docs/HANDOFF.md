@@ -164,3 +164,12 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Reading in the dark**: small grey and coloured text raised to at least 4.5:1 (`src/styles/01-commonplace.css`), and the Next step cards stand out again.
 - Pitfalls no longer name department files. Eden Rock is dated 1988, from *A Field of Vision* (it said “not verified”).
 - No coloured stripes down the left edge of a box: a box is ruled all round. Two things that look like one stay, because they belong to the book: the cloth spines of the poem cards and the red margin of the page.
+
+## More its own, and new tools (24 Dec 2026)
+- **Index entries** (`src/content/index-heads.js`, `INDEX_HEADS`; drawn by `ixEntry()` in `src/core/01-app-core.js`): beside a page's name, “Of memory. See also Quotations, Scrapbook”, the way a commonplace book was indexed. The cross-references are links. The plain heading stays the heading.
+- **Index of first lines** (`firstLines()` in `src/views/03-views.js`): a fourth way to show the Poems page (`S.pv==="first"`), alphabetical, with Cover the titles to make it a test.
+- **The pencil in the explosion** (`exRing`, `exPencil` in `src/core/02-third-edition.js`): the word to look at (`w` in the poem file) is ringed, with a handwritten note. It fades with the help: Guided gives the note, Icons asks about the word, Alone leaves the page clean.
+- **Notebook**: a kept line is a slip of paper taped in (`.entry` in `src/styles/14-hand.css`).
+- **The last owner** (`OWNER` in `index-heads.js`, `ownerHTML()` in `almanac.js`): a bookplate on the flyleaf, and a letter that turns up in pieces as secrets are found. She is made up, and the page says so.
+- **Weave a comparison** (`src/features/weave.js`, content in `src/content/weave.js`, routes `play.weave` and `play.weave.<a>-<b>`): the ten strong pairs in `PAIRS`, six claims each, sorted into one poem, the other or both. Each answer weaves a band of cloth. The best score is `dPlay().weave_<a>_<b>` and the sentence is `U.notes.weave.<a>_<b>`, both under the existing notes rules. `check:views` checks every proof against the poems.
+- **Faults found**: a line with no notes of its own opened an explosion with an empty quotation; it shows the line now. Your trail listed Step by step pages by their icon (“☞Read”); it uses the step and the poem (`dPlace()`).

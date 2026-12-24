@@ -113,6 +113,9 @@ UNSEEN_SETS.push({id:"s01", a:"raincoat", b:"sundays", idea:"parental love and u
 - `src/content/resources.js`: `PUPIL_RES`, the pupils' Resources shelves; each item `{t, src, d, yt:"v:ID"|"l:PLAYLIST", or url, poem?, d2?, d3?}`.
 - `src/content/models-c.js`: `MODELS_C`, Section C model answers `{g, a, b, t1, t2, lift}` tagged [AO1] [AO2] [CMP].
 
+## `weave.js`: `WEAVE`; `index-heads.js`: `INDEX_HEADS`, `OWNER`
+`WEAVE["a-b"]` for each entry in `PAIRS`: six claims `{s:"a"|"b"|"ab", t, qa, qb}` with the exact words that prove each one, and a `model` sentence. `INDEX_HEADS`: page name to `{of, see:[[route, words]]}`. `OWNER`: the bookplate and the letter (`at` = how many secrets bring out each piece).
+
 ## ART (emblems)
 Each poem has one motif, drawn in-house as an SVG one-line drawing in the scrapbook style (see `docs/ART.md`): wwtp `bell`, lp `fountain`, porph `hair`, s29 `palm`, nt `pond`, lfy `envelope`, fb `hare`, wa `seed`, er `teacups`, fol `plough`, mad `tape`, bywm `shoes`, ws `swans`, ss `chapatti`, cmg `rope`. Each unseen poem has one as well, keyed by the poem’s id, and each game and step has a drawing in `SPOT` (`src/core/02-unseen-emblems.js`). A new poem or game needs a drawing and a wash there.
 

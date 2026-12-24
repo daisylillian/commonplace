@@ -166,6 +166,21 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "weave a comparison: six claims make a cloth, and the sentence is kept"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "play.weave"; }); await page.waitForTimeout(200);
+    ok(await page.$$eval(".wv-sw", s => s.length) === 10, "ten pairs to choose from");
+    await page.click('[data-go="play.weave.wwtp-nt"]'); await page.waitForTimeout(200);
+    for (let i = 0; i < 6; i++) { await page.click('.wv-o.ab'); ok(await page.isVisible(".wv-q"), "the proof is quoted"); await page.click('[data-act="wvNext"]'); }
+    ok(await page.$$eval(".wv-w", w => w.length) === 24 && await page.$$eval(".wv-knot", k => k.length) === 4, "a whole cloth, with a knot for each wrong answer");
+    await page.fill(".wv-side textarea", "Both speakers remember."); await page.waitForTimeout(700);
+    await page.evaluate(() => { location.hash = "play.weave"; }); await page.waitForTimeout(200);
+    ok(/Best: 2 of 6/.test(await page.textContent(".wv-sw.done")), "the pair shows its best score");
+    await page.reload(); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => Object.keys(localStorage).some(k => /^cp-u-notes/.test(k) && localStorage[k].includes("Both speakers remember."))), "the sentence is kept");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

@@ -251,9 +251,12 @@ let LASTKEY="",ROUTE={v:"home",a:"",b:""};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:h}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 /* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
+/* the index entry beside a page's name: “Of memory; see also Quotations”, as a commonplace book was indexed (src/content/index-heads.js) */
+function ixEntry(t){const X=typeof INDEX_HEADS!=="undefined"?INDEX_HEADS[t]:null;if(!X)return "";
+  return `<p class="ix-of"><i>${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
 function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
   return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
-    const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
+    const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${ixEntry(t.trim())}${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;

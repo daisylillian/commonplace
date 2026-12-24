@@ -42,9 +42,13 @@ function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
   return whoPiece()+cardPiece()+gradePiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
     <span class="d-art" aria-hidden="true">${spot("flyleaf")}</span>
     <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
+/* the bookplate, and as much of the last owner's letter as the secrets found so far have brought out (OWNER) */
+function ownerHTML(n){const O=typeof OWNER!=="undefined"?OWNER:null;if(!O)return "";const got=O.letter.filter(x=>n>=x.at),nx=O.letter.find(x=>n<x.at);
+  return `<section class="own"><div class="own-plate"><p class="mono">${esc(O.plate[0])}</p><p class="own-name">${esc(O.plate[1])}</p><p>${esc(O.plate[2])}</p></div>
+    <div class="own-letter"><p class="lab">A letter, in pieces</p>${got.map(x=>`<p class="d-hand">${esc(x.t)}</p>`).join("")}${nx?`<p class="note">${got.length?`The next piece turns up at ${nx.at} secrets.`:"Find one secret and the first piece of the letter turns up."}</p>`:""}<p class="note">${esc(O.note)}</p></div></section>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
-  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">Someone has written riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
-  <ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
+  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">The book’s last owner pencilled riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
+  ${ownerHTML(n)}<ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
   <p class="note" style="margin-top:14px">Also hidden: seven small hands (the manicule hunt) and a sealed secret on every poem’s “Did you know?” panel.</p>`}
 
 /* ---------- secrets you type: kiss, swans, priceless ---------- */

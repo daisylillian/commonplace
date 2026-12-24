@@ -509,6 +509,13 @@ function openUnit(pid,id){
   openExplode({key:pid+"."+u.id,q:u.q,lines:lab,where:hide?"Unseen poem":"‘"+p.title+"’ · "+p.poet,lens:u.lens,p:pid,para:u.para||"",note:u.note,unseen:un||coldish,
     nav:{pid,i,n:seq.length,prev:seq[i-1]?seq[i-1].id:"",next:seq[i+1]?seq[i+1].id:""},ln:u.span,u});
 }
+/* a reader's pencil on the quotation: the word to look at is ringed, with a note in the margin. The pencil helps less as the
+   help fades: Guided gives the note, Icons only asks about the word, Alone leaves the page clean. */
+function exRing(o,lvl){const q=esc(o.q),k=o.u&&o.u.k?esc(o.u.k):"",br=s=>s.replace(/ \/ /g,"<br>");const i=k&&lvl!=="alone"?q.indexOf(k):-1;
+  if(i<0||k.includes(" / "))return br(q);
+  return br(q.slice(0,i))+`<span class="ex-ring">${k}<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M12 9C34 -1 82 0 95 15C104 30 70 39 42 38C14 37 -2 28 4 16C9 7 30 3 58 4"/></svg></span>`+br(q.slice(i+k.length))}
+function exPencil(o,lvl){const u=o.u;if(!u||!u.k||lvl==="alone")return "";
+  return `<p class="ex-pencil">${lvl==="guided"&&u.ann&&!u.ann.startsWith((u.methods||[])[0]||" ")?esc(u.ann):`why ‘${esc(u.k)}’, and not another word?`}</p>`}
 function openExplode(o){
   const lvl=exLevel(),key=o.key,d=$("#dlg");
   const lensBox=([k,name,q,st])=>{const model=o.lens&&o.lens[k];const qq=(k==="l"&&o.unseen)?"How does it connect to the rest of the poem? (No context in Section C.)":q;
@@ -520,7 +527,7 @@ function openExplode(o){
   d.innerHTML=`<div class="dlg-top"><div><p class="kick">Explode the quotation</p><h2>Five ways in</h2><p class="note">${esc(o.where||"")}</p></div>
     <div class="row">${nav}<span class="seg" role="group" aria-label="How much help">${segBtns("exLvl",lvl,[["guided","Guided"],["icons","Icons"],["alone","Alone"]])}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
    <div class="explode" data-lvl="${lvl}"><svg class="threads" aria-hidden="true"></svg>
-     <div class="ex-q"><blockquote>${esc(o.q).replace(/ \/ /g,"<br>")}</blockquote><span class="mono">${esc(o.lines||"")}</span>${hearBtn(sayQ,"Hear the quotation")}</div>
+     <div class="ex-q"><blockquote>${exRing(o,lvl)}</blockquote>${exPencil(o,lvl)}<span class="mono">${esc(o.lines||"")}</span>${hearBtn(sayQ,"Hear the quotation")}</div>
      ${LENS.map(lensBox).join("")}
      <div class="solo" style="grid-area:s">${ta("ex."+key+".solo","Explode it your own way: meaning, imagery, feeling, aims, link.",6,"Your explosion")}
        ${o.lens?`<button type="button" class="showm" data-act="showModel" data-lab="Show the five model notes" style="--lc:var(--navy)">Show the five model notes</button><div class="lmodel" style="--lc:var(--navy)" hidden>${LENS.map(([k,n])=>o.lens[k]?`<p><b>${n}.</b> ${esc(o.lens[k])}</p>`:"").join("")}</div>`:""}</div>
@@ -595,7 +602,8 @@ ACT.explode=b=>{
   if(id&&unitById(pid,id)){openUnit(pid,id);return}
   if(b.dataset.a!==undefined&&unitById(pid,"a"+b.dataset.a)){openUnit(pid,"a"+b.dataset.a);return}
   const l=+b.dataset.l;if(l){const u=unitFor(pid,l);if(u){openUnit(pid,u.id);return}}
-  const p=ANY(pid);openExplode({key:pid+".L"+(b.dataset.l||"x"),q:b.dataset.q||"",lines:b.dataset.l?"Line "+b.dataset.l:"",where:p?"‘"+p.title+"’":"",unseen:!!UN(pid)});
+  const p=ANY(pid),st=p&&((p.text&&p.text.stanzas)||p.stanzas),ln=l&&Array.isArray(st)?st.flat()[l-1]:"";
+  openExplode({key:pid+".L"+(b.dataset.l||"x"),q:b.dataset.q||ln||"",lines:b.dataset.l?"Line "+b.dataset.l:"",where:p?"‘"+p.title+"’":"",unseen:!!UN(pid)});
 };
 
 ACT.stepsBtn=stepsGo;

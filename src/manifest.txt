@@ -16,6 +16,7 @@ src/styles/10-year.css
 src/styles/11-threads.css
 src/styles/12-emblems.css
 src/styles/13-reach.css
+src/styles/14-hand.css
 > </style>
 src/markup/01-body.html
 > <script>
@@ -50,8 +51,10 @@ src/content/unseen/11-s11.js
 src/content/method.js
 src/content/exam.js
 src/content/phrases.js
+src/content/index-heads.js
 src/content/models-c.js
 src/content/compare.js
+src/content/weave.js
 src/content/clinic.js
 src/content/dyk.js
 src/content/glossary.js
@@ -69,6 +72,7 @@ src/views/04-poetry.js
 src/views/05-exam-teach.js
 src/features/delight.js
 src/features/shelf.js
+src/features/weave.js
 src/features/firstread.js
 src/features/testsoon.js
 src/features/almanac.js

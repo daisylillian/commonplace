@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 40 | 24 Dec 2026 | Weave a comparison, a new game for all ten strong pairs; an index of first lines; index entries with links beside every page name; a pencilled note on the word to look at in an explosion; kept lines taped into the notebook; the last owner’s letter on the flyleaf; an empty explosion on some lines fixed. | 1798132672-385c, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 39 | 23 Dec 2026 | The Poems page has a button to the timeline, which was hard to find; on a phone the Unseen and Exam room tabs keep to one line that slides. | 1798025887-c931, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 38 | 23 Dec 2026 | A crayon emblem for each of the 22 unseen poems; drawings for the Scrapbook, every game and Step by step; Search finds pages, themes and games; a clearer timeline; calmer poem cards; Pairs, Themes, Toolkit, Write, Resources and the planner laid out again; the Christmas lights fixed on phones; the quotation stays in view in Look closer; faint text darkened. | 1798023986-6c25, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 37 | 22 Dec 2026 | Coloured emblems, six redrawn; new Section B door; Menu, Search and Top always in reach; Next step on the main pages; one-line trail on phones. | 1797908173-00c1, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |

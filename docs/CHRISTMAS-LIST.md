@@ -7,13 +7,13 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [x] Poem page: thumb-index tabs, one job at a time beside the poem; on a phone, a button swaps poem and notes
 - [x] Key moments: a list, one open at a time
 - [x] Poems page: short cards; Toolkit, Past questions, Examiners say, 28.1, 28.2, Exam room, Method: lists and steps, not scrolls
-- [ ] Fifteen crayon plates; Read it slowly (a stanza at a time, the picture drawing itself)
-- [ ] Keepsakes tucked into the endpaper as poems are studied
+- [x] Fifteen crayon plates; Read it slowly (a stanza at a time, the picture drawing itself)
+- [x] Keepsakes tucked into the endpaper as poems are studied
 - [ ] Index of images across the fifteen; Sorting the slips (daily puzzle)
 - [ ] Facing pages: two poems side by side with threads
 - [ ] Upgrade a sentence; Write back
 - [ ] Class words; tug of thread; a teacher's note for each poem
-- [ ] Three for today; poets' birthdays; new secrets
+- [ ] (Three for today done) poets' birthdays; new secrets
 
 ## Accuracy, all the way through (Daisy, 25 Dec)
 - [x] Existing content read again, claim by claim: line numbers, methods named correctly, rhyme and form, biography and dates, quiz answers, model paragraphs (every quotation is already checked by machine; what is said about it is not)

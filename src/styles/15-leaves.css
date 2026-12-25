@@ -1,0 +1,105 @@
+/* ---------- the leaves of a poem page: thumb-index tabs (src/features/leaves.js, 25 Dec 2026) ---------- */
+.lf-tabs{display:flex;flex-wrap:nowrap;gap:0;position:sticky;top:var(--stick,0px);z-index:6;margin-bottom:20px;border-bottom:1px solid var(--ink);background:var(--paper);padding-top:4px;overflow-x:auto;scrollbar-width:none}
+.lf-tabs::-webkit-scrollbar{display:none}
+.lf-tabs [role=tab]{flex:1 1 auto;text-align:center;white-space:nowrap;font-family:var(--f-display);font-size:1.02rem;line-height:1.2;color:var(--ink-2);padding:8px 7px 7px;border:1px solid var(--rule);border-bottom:0;border-left-width:0;border-radius:0 7px 0 0;background:var(--leaf-2);min-height:36px}
+.lf-tabs [role=tab]:first-child{border-left-width:1px;border-top-left-radius:7px}
+.lf-tabs [role=tab]:hover{color:var(--rose)}
+.lf-tabs [role=tab][aria-selected=true]{background:var(--leaf);color:var(--rose);border-color:var(--ink);border-left-width:1px;box-shadow:inset 0 3px 0 var(--rose);font-weight:500}
+.lf-tabs [role=tab]:focus-visible{outline-offset:-3px}
+.lf>.panel:last-of-type{border-bottom:0}
+.lf>.panel:first-child{padding-top:0}
+.lf:not([hidden]){animation:arrive .2s ease-out}
+.lf-long .lf{padding-top:22px;border-top:2px solid var(--ink)}
+.lf-long .lf-next,.lf-long .lf-tabs{display:none}
+.lf-next{padding-top:12px;border-top:1px solid var(--rule-2);font-style:italic;color:var(--ink-3)}
+.lf-next .link{font-style:normal;font-family:var(--f-display);font-size:1.1rem}
+.lf-all{margin-top:14px;font-size:.92rem;text-align:right}
+/* key lines: a list, with one open */
+.lf-pg .mom{padding:0;gap:0;display:block}
+.lf-pg .mom-h{display:flex;align-items:baseline;gap:14px;padding:11px 0;cursor:pointer}
+.lf-pg .mom-h blockquote{flex:1;font-size:1.22rem;transition:color .15s}
+.lf-pg .mom.on .mom-h blockquote{font-size:1.5rem}
+.lf-pg .mom-h:hover blockquote{color:var(--rose)}
+.lf-pg .mom:has([data-act=keep][aria-pressed=true]) .mom-h blockquote{text-decoration:underline;text-decoration-color:var(--mark-bg);text-decoration-thickness:.42em;text-underline-offset:-.12em;text-decoration-skip-ink:none}
+.lf-pg .mom-t{flex:none;display:flex;align-items:center;gap:10px;min-height:28px;color:var(--ink-3);font-style:italic}
+.lf-pg .mom-t i{width:9px;height:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+.lf-pg .mom.on .mom-t i{transform:translateY(2px) rotate(225deg)}
+.lf-pg .mom-b:not([hidden]){display:grid;gap:9px;padding:0 0 16px}
+.lf-pg .mom-m{font-family:var(--f-display);font-style:italic;color:var(--ink-2);font-size:1.04rem}
+.lf-pg .mom-m span{color:var(--rose)}
+/* poem or notes, where there is room for one */
+.lf-side,.lf-flip{display:none}
+@media (max-width:1020px){
+ .lf-side{display:flex;margin:14px 0 -6px}.lf-side button{flex:1;text-align:center}
+ :is(.lf-pg,.lf-two)[data-side=poem]>.panels,:is(.lf-pg,.lf-two)[data-side=notes]>.pcol{display:none}
+ .pg .pcol{position:static;max-height:none}.pg .pcol::after{display:none}
+ .lf-flip.off{visibility:hidden}
+ .lf-flip{display:inline-flex;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--navy-fill);color:var(--on-navy);border-color:var(--navy-fill);box-shadow:0 0 0 3px var(--paper)}
+ .lf-tabs{top:calc(45px + env(safe-area-inset-top,0px));margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
+ .lf-tabs [role=tab]{flex:none;padding-inline:11px;min-height:40px}
+}
+@media print{.lf-tabs,.lf-next,.lf-all,.lf-side,.lf-flip{display:none!important}.lf-pg .lf[hidden]:not(.x){display:block!important}.pg>.pcol:not(.x),.pg>.panels:not(.x){display:block!important}.mom-b[hidden]:not(.x){display:grid!important}}
+[data-board] .lf-flip{display:none}
+
+/* ---------- lists that open one line at a time ---------- */
+/* a small mark at the end of a row: down when shut, up when open */
+.x-pqb>i,.slipd>summary::after,.term>summary::after,.sf>summary::after,.c-more>summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .18s;color:var(--ink-3)}
+.x-pq.on .x-pqb>i,.slipd[open]>summary::after,.term[open]>summary::after,.sf[open]>summary::after,.c-more[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.x-pqs{display:block;border-top:1px solid var(--rule)}
+.x-pq{border:0;border-bottom:1px solid var(--rule);background:none;padding:0;display:block;box-shadow:none;margin:0}
+.x-pqb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 4px;min-height:52px}
+.x-pqb .emb{width:40px;height:40px;flex:none}
+.x-pqf{flex:1;display:grid;gap:1px}
+.x-pqf b{font-family:var(--f-display);font-weight:500;font-size:1.2rem;line-height:1.25}
+.x-pqf span{color:var(--ink-3);font-style:italic;font-size:.95rem}
+.x-pqb:hover b{color:var(--rose)}
+.x-pq.on{background:var(--leaf);padding-inline:14px;border:1px solid var(--ink)}
+.x-pqx{display:grid;gap:12px;padding:4px 0 18px}
+.slipl{border-top:1px solid var(--rule);margin-top:16px;max-width:900px}
+.slipd{border-bottom:1px solid var(--rule)}
+.slipd>summary,.sf>summary{display:flex;align-items:center;gap:14px;list-style:none;cursor:pointer;padding:12px 4px;min-height:44px}
+.slipd>summary::-webkit-details-marker,.sf>summary::-webkit-details-marker,.term>summary::-webkit-details-marker,.c-more>summary::-webkit-details-marker{display:none}
+.slipd .x2{flex:1;font-family:var(--f-display);font-size:1.12rem;line-height:1.35;color:var(--ink)}
+.slipd>summary:hover .x2{color:var(--rose)}
+.slipd .ok2{padding:0 4px 10px 22px;font-size:1.05rem;color:var(--moss,var(--ink))}
+.slipd .note,.slipd .x-me{margin:0 0 14px 22px}
+.slip-me{color:var(--rose);font-style:italic}
+.term{display:block;border:0;border-bottom:1px solid var(--rule);background:none;padding:0}
+.tk:has(.term){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 34px;align-items:start}
+.term>summary{display:flex;align-items:baseline;gap:12px;list-style:none;cursor:pointer;padding:9px 2px;min-height:40px}
+.term>summary b{flex:0 0 8.2em;font-family:var(--f-display);font-weight:500;font-size:1.12rem;line-height:1.25}
+.term>summary span{flex:1;color:var(--ink-2);font-size:.98rem;line-height:1.35}
+.term>summary:hover b{color:var(--rose)}
+.term[open]{padding-bottom:14px}.term[open]>*:not(summary){margin-top:6px}
+.sf{border-bottom:1px solid var(--rule);margin-top:0!important;padding-top:0!important}
+.sf>summary{font-family:var(--f-display);font-size:1.35rem;justify-content:space-between;padding-block:14px}
+.sf>summary:hover{color:var(--rose)}
+.sf[open]{padding-bottom:22px}
+/* poem cards */
+.card{align-content:start}
+.c-more{border-top:1px solid var(--rule-2);margin-top:2px}
+.c-more>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;min-height:34px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.c-more>summary:hover{color:var(--rose)}
+.c-more[open]>*:not(summary){margin-bottom:10px}
+.u2-ab{display:flex;margin-bottom:22px}.u2-ab button{flex:1}
+.coldban p span{color:var(--ink-3)}
+@media (max-width:1020px){.coldban p span{display:none}}
+/* a phone's first screen: the wordmark and Menu share one line, and the page begins sooner */
+@media (max-width:640px){
+ .bar-in{grid-template-columns:auto minmax(0,1fr) auto!important;gap:8px!important;padding-block:8px!important}
+ .bar-in .menu-btn{grid-column:auto!important;width:auto!important;padding:8px 12px!important;gap:8px!important}
+ .bar-in .menu-btn .mb-now{display:none!important}
+ .tools,.tools.open{padding:9px 16px!important}
+ .ph{grid-template-columns:auto minmax(0,1fr);align-items:start}.ph .num{align-self:start}
+ .ph .acts{gap:6px}
+ .coldban{padding:10px 12px;gap:8px}.coldban p{flex:1 1 100%}
+ .card{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 14px 10px 26px}
+ .term>summary{display:grid;grid-template-columns:1fr auto;gap:0 10px}.term>summary span{grid-row:2}
+ .c-open{display:none}
+}
+/* The Method, Learn: six headings, one open */
+.msl .ms{padding:10px 0;align-items:start}
+.msl .ms h3 button{text-align:left;font:inherit;color:inherit;min-height:28px}
+.msl .ms h3 button:hover{color:var(--rose)}
+.msl .ms:not(.on) .n{font-size:1.7rem;color:var(--ink-3)}
+.msl-b:not([hidden]){display:grid;gap:8px;margin:8px 0 10px}

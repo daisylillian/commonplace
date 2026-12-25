@@ -75,8 +75,8 @@ function allLines(p){const t=textOf(p);return t?t.stanzas.flat():[]}
 const rightsBadge=p=>p.rights==="pending"?'<span class="badge pend">Permission pending</span>':p.rights==="pd"?'<span class="badge">Public domain</span>':"";
 const hds=(arr,on)=>arr.map(k=>`<span class="hd${on?" on":""}" data-k="${k}" title="${esc(HEAD(k).name+" "+HEAD(k).sub)}">${k}</span>`).join("");
 const pname=id=>{const p=ANY(id);return p?"‘"+p.title+"’":""};
-/* at Must know everything on show is must-know, so the tag would only repeat itself */
-const lvlChip=d=>d===1&&S.show===1?"":`<span class="lvl">${SHOWNAME[d]}</span>`;
+/* the core layer needs no tag: only Useful and Stretch extras are marked */
+const lvlChip=d=>d===1?"":`<span class="lvl">${SHOWNAME[d]}</span>`;
 
 /* ---------- speech ---------- */
 let VOICE=null;
@@ -245,7 +245,7 @@ const VIEWS={},AFTER={};
 const SECTION={exam:"exam",pastq:"exam",models:"exam",routes:"exam",feedback:"exam",ko:"anth",teachers:"",resources:"",play:"anth",home:"",poems:"anth",poem:"anth",pairs:"anth",themes:"anth",quotes:"anth",recall:"anth",write:"anth",ao:"anth",unseen:"uns",cold:"uns",u271:"uns",u272:"uns",toolkit:"uns",hedging:"uns",pitfalls:"uns",mock:"uns",umodels:"uns",method:"meth",steps:"step",book:"book",classroom:"cls",help:""};
 const SUB={
  exam:[["exam","Exam room"],["pastq","Past questions"],["models","Model answers"],["routes","Grade routes"],["feedback","Examiners say"]],
- uns:[["unseen","The bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
+ uns:[["unseen","The bank"],["cold","Read cold"],["u271","28.1: one poem"],["u272","28.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
 };
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
 let LASTKEY="",ROUTE={v:"home",a:"",b:""};
@@ -271,12 +271,13 @@ function render(keep){
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;
   {const pl=$("#sbpill");if(pl)pl.hidden=!(r.v!=="steps"&&V.sbFrom)}
   syncTabs(r);closeMenu();
-  try{foldPanels(r)}catch(e){console.error(e)}
+  try{foldPanels(r);foldSecs(r);flipWatch()}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{crumbs(r)}catch(e){console.error(e)}
   try{pageNext(r)}catch(e){console.error(e)}
   setStick();
   if(keep||same)window.scrollTo(0,y);
+  else if(r.v==="poem"&&r.b&&leafGo(r.b,true))window.scrollTo(0,0);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
@@ -382,7 +383,7 @@ ACT.word=b=>{const k=b.dataset.w;const pc=b.closest(".pcard")||document;const pe
   const ln=b.closest(".ln");if(ln)ln.insertAdjacentHTML("beforeend",`<span class="wpop" role="note"><b>${w}</b> ${m} ${add}</span>`);
   if(d)d.innerHTML=`<b>${w}</b> — ${m}${ln?"":` <span style="margin-left:6px">${add}</span>`}`};
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m,h:""});save();toast("Added to your word list")}else toast("Already in your word list")};
-ACT.showLines=b=>{const id=b.dataset.p;V.hit[id]=b.dataset.ln.split(",").map(Number);const st=ptState(id);st.focus=false;rerender();const el=document.getElementById(`L-${id}-${V.hit[id][0]}`);if(el)el.scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})};
+ACT.showLines=b=>{const id=b.dataset.p;V.side[id]="poem";V.hit[id]=b.dataset.ln.split(",").map(Number);const st=ptState(id);st.focus=false;rerender();const el=document.getElementById(`L-${id}-${V.hit[id][0]}`);if(el)el.scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})};
 
 /* ---------- turn diagram ---------- */
 function turnSVG(p){

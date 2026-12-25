@@ -113,8 +113,8 @@ const SB_READ={
 const SB_VERBS=[["presents","shows someone or something in a certain way","Byron presents the speaker as heartbroken."],["suggests","hints at a meaning","The word ‘knell’ suggests death."],["shows","makes something clear","The last line shows that nothing has changed."],["implies","suggests without saying it directly","‘Colder thy kiss’ implies that her love has gone."],["emphasises","makes something stand out","The repetition emphasises how much he misses her."],["contrasts","shows a difference","Sheers contrasts the storm with the calm swans."]];
 const SB_SHAPE=[
  {n:"Section B",m:EXAM.B.mins,b:[["Plan",4,"Underline the focus. Choose poem B. Pick two or three lines from each poem."],["Poem A",12,"Two paragraphs, four jobs each."],["Poem B",12,"Two paragraphs. Start with ‘Similarly,’ or ‘In contrast,’."],["Both",11,"One paragraph: one way they are similar, one way they differ."],["Check",3,"Focus words? Both poems? ‘Because’?"]]},
- {n:"27.1",m:EXAM.C1.mins,b:[["Plan",7,"Read it three times: what happens, how it feels, three lines."],["Opening",9,"Your first sentence answers the question. Then the opening lines."],["The change",9,"Where the feeling changes, and why."],["Ending",8,"How it ends, and what that shows."],["Check",2,"Question? Evidence? Explained?"]]},
- {n:"27.2",m:EXAM.C2.mins,b:[["Read B",3,"Read the 27.2 question first. What is poem B’s attitude?"],["Compare",7,"One or two comparisons. Both poems in each, one method each."]]}
+ {n:"28.1",m:EXAM.C1.mins,b:[["Plan",7,"Read it three times: what happens, how it feels, three lines."],["Opening",9,"Your first sentence answers the question. Then the opening lines."],["The change",9,"Where the feeling changes, and why."],["Ending",8,"How it ends, and what that shows."],["Check",2,"Question? Evidence? Explained?"]]},
+ {n:"28.2",m:EXAM.C2.mins,b:[["Read B",3,"Read the 28.2 question first. What is poem B’s attitude?"],["Compare",7,"One or two comparisons. Both poems in each, one method each."]]}
 ];
 const SB_STUCK=[
  ["I don’t understand the unseen poem.","Title + speaker + one feeling. Then write about the parts you do understand."],
@@ -122,7 +122,7 @@ const SB_STUCK=[
  ["I can’t name the technique.","Write ‘the word…’, ‘the image of…’ or ‘the ending…’. Then say what it suggests."],
  ["I’ve lost the question.","Write: ‘The poet presents [the focus] as…’ and carry on."],
  ["I can’t choose a poem for Section B.","Choose the one where you know two or three lines that fit the focus, not just your favourite."],
- ["I’m running out of time on 27.2.","One comparison is enough to start: both poems, one method each, one comparison word."]
+ ["I’m running out of time on 28.2.","One comparison is enough to start: both poems, one method each, one comparison word."]
 ];
 const SB_CMP={
  nt:"Both Byron and Hardy present a break-up that still hurts years later, but Byron’s speaker is still grieving in ‘silence’, whereas Hardy’s has decided that ‘love deceives’.",
@@ -146,13 +146,13 @@ const SB_PAGES=[
   short:["You don’t need lots of quotations.","Three short lines, known well, are enough.","Then explain one word."],
   shortU:["In the exam, the poem is in front of you.","Pick three short lines: near the start, the change and the end.","Then explain one word."],
   chk:["I can say one line from memory.","I can say what it means in plain English.","I can explain one word with ‘suggests’."],chk5:"I can explain why that word, and not another."},
- {id:"write",n:4,t:"Write",h:"Write one paragraph",hu:"Write for 27.1",ao:["AO1","AO2"],goal:"You can write one paragraph that does four jobs.",
+ {id:"write",n:4,t:"Write",h:"Write one paragraph",hu:"Write for 28.1",ao:["AO1","AO2"],goal:"You can write one paragraph that does four jobs.",
   short:["A good paragraph does four jobs.","Point, evidence, explain, link.","Your sentences from Steps 2 and 3 are already half of it."],
-  shortU:["27.1 asks about one unseen poem, for 24 marks.","Each paragraph does four jobs: point, evidence, explain, link.","Your sentences from Steps 2 and 3 are already half of it."],
+  shortU:["28.1 asks about one unseen poem, for 24 marks.","Each paragraph does four jobs: point, evidence, explain, link.","Your sentences from Steps 2 and 3 are already half of it."],
   chk:["I can write a point that answers the question.","I can explain a quotation with ‘which suggests’ or ‘because’.","I can link to another part of the poem."],chk5:"I can add a sentence that says why it matters."},
- {id:"pair",n:5,t:"Compare",h:"Compare two poems",hu:"Compare for 27.2",ao:["AO1","AO2","AO3"],goal:"You can write one sentence about both poems, with a comparison word.",
+ {id:"pair",n:5,t:"Compare",h:"Compare two poems",hu:"Compare for 28.2",ao:["AO1","AO2","AO3"],goal:"You can write one sentence about both poems, with a comparison word.",
   short:["Section B: this poem, and one more from memory.","Choose a partner that fits the question.","Write about both, with ‘whereas’ or ‘similarly’."],
-  shortU:["27.2 compares the two unseen poems, for 8 marks.","Talk about methods: what each poet does.","One or two good comparisons are enough."],
+  shortU:["28.2 compares the two unseen poems, for 8 marks.","Talk about methods: what each poet does.","One or two good comparisons are enough."],
   chk:["I can name a partner poem and say why it fits.","I can write one sentence about both poems.","I can use a comparison word: ‘whereas’, ‘similarly’ or ‘however’."],chk5:"I can compare the poets’ methods, not just the stories."}
 ];
 const SB_IDS=SB_PAGES.map(P=>P.id);
@@ -172,7 +172,7 @@ const SB_TN={
  feel:"The feeling line is a picture of the poem’s tone, one point per stanza. Ask pupils to read the turn line aloud in two voices, before and after. ‘At the start…, but by the end…’ is the sentence most pupils need for a 4.",
  lines:"Three lines per poem is enough for a 4. Drill recognition first (the gap check), then recall (cover and say). Accept ‘describe the moment’ in class so pupils have practised it before the exam.",
  write:"The boxes keep what pupils wrote in Steps 2 and 3, so the paragraph builds itself. Let pupils say each sentence before they write it. ‘Join it up’ shows the paragraph whole: good for a visualiser.",
- pair:"Practise choosing the partner before writing anything: which poem fits the focus, and which lines? One sentence with ‘whereas’ is a good exit ticket. On the unseen route, set 27.2 as a ten-minute task to protect 27.1 time."
+ pair:"Practise choosing the partner before writing anything: which poem fits the focus, and which lines? One sentence with ‘whereas’ is a good exit ticket. On the unseen route, set 28.2 as a ten-minute task to protect 28.1 time."
 };
 const SB_DIAG=[
  ["Retells the poem line by line","Ask for the poem in one sentence: who, what, how it ends","Step 1: Meet it","meet"],
@@ -201,7 +201,7 @@ const SB_SEND=[
  "Three ticks per step make progress small and visible, poem by poem.",
  "The four jobs can be done aloud, scribed, or typed before they are handwritten."
 ];
-const SB_SESS=[["1","Steps 1 and 2","One poem: plain English, read it once, then the feeling line."],["2","Step 3","Three lines from the same poem: the gap check, then cover and say."],["3","Step 4","Build the paragraph from the Step 2 and 3 sentences; join it up."],["4","Step 5","Choose a partner; one sentence with ‘whereas’."],["5","Unseen, Steps 1 to 3","A new pair: read once, track the feeling, pick three lines."],["6","Unseen, Steps 4 and 5","A 27.1 paragraph, then a ten-minute 27.2."]];
+const SB_SESS=[["1","Steps 1 and 2","One poem: plain English, read it once, then the feeling line."],["2","Step 3","Three lines from the same poem: the gap check, then cover and say."],["3","Step 4","Build the paragraph from the Step 2 and 3 sentences; join it up."],["4","Step 5","Choose a partner; one sentence with ‘whereas’."],["5","Unseen, Steps 1 to 3","A new pair: read once, track the feeling, pick three lines."],["6","Unseen, Steps 4 and 5","A 28.1 paragraph, then a ten-minute 28.2."]];
 
 /* ---------- state and helpers ---------- */
 V.sb={open:{},mc:{},ord:{},det:{},join:{},ww:{},plain:true,pw:{}};
@@ -294,7 +294,7 @@ SBA.pair=p=>{const ps=(p.pairs||[]).filter(x=>POEM(x.w));const w=V.sb.pw[p.id]&&
     sbFold("u","pair-shape","The shape of your answer",sbShape(0)),
     sbFold("u","pair-stuck","If you get stuck",`<ul class="sbstuck">${SB_STUCK.map(s=>`<li><p class="no">${esc(s[0])}</p><p class="yes">${esc(s[1])}</p></li>`).join("")}</ul>`)]}};
 
-/* unseen: A is the 27.1 poem, B the second poem for 27.2 */
+/* unseen: A is the 28.1 poem, B the second poem for 28.2 */
 SBU.meet=(S0,A)=>{const f=A.first||[],s2=(f[1]||{}).ans||"",R=SB_READ[A.id],o=sbUOthers(A.id,u=>u.first&&u.first[1]);
   return {read:`<p class="sbdo">Read it once, all the way through. Don’t stop at words you don’t know.</p>${sbPoem(A)}${R?sbFold("u","meet-plain-"+A.id,"Plain English, stanza by stanza",`<ol class="sbstz">${R.stz.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`):""}`,
    check:sbMC("umeet."+A.id,"What seems to happen?",[s2,...o.map(u=>u.first[1].ans)],0,"That is the situation. You can now write about the rest.","That one is about another poem. Look at the title and the first lines again."),
@@ -312,14 +312,14 @@ SBU.lines=(S0,A)=>{const E=(A.explode||[]).slice(0,3);if(!E.length)return {read:
    build:{st:["The word ‘___’ suggests ___ because ___."],ph:"The word ‘…’ suggests …",model:E[0].i||E[0].m,lab:"Show one reading"},
    more:[sbFold("u","u-ldone","Where to look",`<p>Pick one line near the start, one at the change and one at the end. Short is fine: two or three words are enough.</p>`)]}};
 SBU.write=(S0,A)=>{const m4=(A.model1||[]).find(x=>x.g==="4");
-  return {q:A.q1||"",qn:"27.1 · 24 marks · about 30 minutes. No marks for context in Section C.",check:"",
+  return {q:A.q1||"",qn:"28.1 · 24 marks · about 30 minutes. No marks for context in Section C.",check:"",
    more:[(A.plan||[]).length?sbFold("u","u-plan","A plan for this poem",`<ol class="sbhab">${A.plan.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`):"",
     m4?sbFold("u","u-m4","A grade 4 model",`<p>${esc(m4.t)}</p>`):"",
     (A.pits||[]).length?sbFold("x","u-pits","Traps in this poem",`<ul class="sbtl">${A.pits.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`):"",
     sbFold("u","u-shape","The shape of your answer",sbShape(1))]}};
-SBU.pair=(S0,A,B)=>{if(!B)return {read:`<p class="note">This poem does not have a partner yet, so there is no 27.2 here. Try another pair from the start page.</p>`,check:"",build:null,more:[]};
+SBU.pair=(S0,A,B)=>{if(!B)return {read:`<p class="note">This poem does not have a partner yet, so there is no 28.2 here. Try another pair from the start page.</p>`,check:"",build:null,more:[]};
   const G=(S0.grid||[]).filter(r=>r&&r[0]);const g=G[0];
-  return {read:`<div class="qbox"><span class="mono">27.2 · 8 marks · about 15 minutes</span>${esc(S0.q2||"")}</div>${sbFold("m","pair-b-"+B.id,"Read the second poem: ‘"+B.title+"’",sbPoem(B))}`,
+  return {read:`<div class="qbox"><span class="mono">28.2 · 8 marks · about 15 minutes</span>${esc(S0.q2||"")}</div>${sbFold("m","pair-b-"+B.id,"Read the second poem: ‘"+B.title+"’",sbPoem(B))}`,
    check:g&&G.length>2?sbMC("upair."+S0.id,`In ‘${A.title}’: ${g[1]}. In ‘${B.title}’: ${g[2]}. Which method is this?`,G.slice(0,3).map(r=>r[0]),0,"Both poems use it, in different ways. That is a comparison.","Read both halves again. What are both poets doing?"):"",
    build:{st:["Both poets use ___, but ___ whereas ___."],ph:"Both poets use …",path:`sbs.p.${S0.id}.cmp`,model:S0.model2||"",conn:true,lab:"Show the model answer"},
    more:[G.length?sbFold("u","u-grid","Methods side by side",`<div class="scrollx"><table class="t"><thead><tr><th>Method</th><th>‘${esc(A.title)}’</th><th>‘${esc(B.title)}’</th></tr></thead><tbody>${G.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`):"",
@@ -382,7 +382,7 @@ function sbStart(){const k=sbKey(),nx=sbNextStep(k);
    <ol class="sbfive">${SB_PAGES.map(P=>`<li><span class="n">${P.n}</span><b>${P.t}</b><span>${P.h}</span></li>`).join("")}</ol>
    <section class="sbsec plain" id="pn-anth"><header class="sbsh"><h2>The fifteen poems</h2><p class="sbsub">Section B. The dots show which steps you have kept.</p></header>
     <ol class="sbgrid15">${POEMS.map(p=>card(p.id,esc(p.title),esc(p.poet),emb(p.id,"sbpe"),p.id)).join("")}</ol></section>
-   <section class="sbsec plain" id="pn-uns"><header class="sbsh"><h2>Unseen pairs</h2><p class="sbsub">Section C: read a poem you have never seen (27.1), then compare it with a second (27.2).</p></header>
+   <section class="sbsec plain" id="pn-uns"><header class="sbsh"><h2>Unseen pairs</h2><p class="sbsub">Section C: read a poem you have never seen (28.1), then compare it with a second (28.2).</p></header>
     <ol class="sbgrid15 u">${sbSets().map((s,i)=>card(s.id,esc(UN(s.a).title)+(s.b&&UN(s.b)?" + "+esc(UN(s.b).title):""),(n=>(n?"Pair "+n:"Sample pair"))(s.id.replace(/^s0?/,"").replace(/^0$/,""))+(UN(s.a).difficulty?" · "+esc(UN(s.a).difficulty.toLowerCase()):""),`<span class="sbuo">${emb(s.a,"sbpe")}${s.b?emb(s.b,"sbpe"):""}</span>`,s.id)).join("")}</ol></section>
    ${sbFold("u","start-help","Make it easier to read",`<div class="row"><button type="button" class="tog" data-act="sbSet" data-k="clear" aria-pressed="${S.clear}">Clear reading</button><button type="button" class="tog" data-act="sbSet" data-k="size" data-v="${S.size==="l"?"m":"l"}" aria-pressed="${S.size==="l"||S.size==="xl"}">Bigger text</button><button type="button" class="tog" data-act="sbSet" data-k="ruler" aria-pressed="${S.ruler}">Reading ruler</button><button type="button" class="tog" data-act="sbSet" data-k="calm" aria-pressed="${S.calm}">Calmer motion</button></div><p class="lab" id="sb-ov">Colour overlay</p><span class="ov-sw" role="group" aria-labelledby="sb-ov">${Object.keys(OVC).map(c=>`<button type="button" data-act="sbSet" data-k="ov" data-v="${c}" aria-pressed="${S.ov===c}" aria-label="${c} overlay" title="${c}" style="--sw:${OVC[c]}"></button>`).join("")}</span>`)}
    ${sbFold("u","start-ao","What the examiner wants",`<ul class="sbaol">${Object.keys(SB_AOT).map(a=>`<li><span class="sbao">${a}</span><span>${esc(SB_AOT[a].replace(/^AO\d: /,""))}</span></li>`).join("")}</ul><p class="note">Section C has no marks for context: AO3 is for Section B only.</p>`)}
@@ -443,7 +443,7 @@ ACT.sbPillX=()=>{V.sbFrom=null;$("#sbpill").hidden=true};
 let INDEX=[];
 function buildIndex(){
   /* every page a pupil might ask for, with the words they are likely to type */
-  const pages=[["home","Title page",""],["poems","Poems: all fifteen","The anthology, Love and Relationships"],["pairs","Pairs: which poems to compare","Compare, comparison, second poem"],["themes","The poems by theme","Which poems suit which question"],["quotes","Quotations to learn","Quotes and key lines from every poem"],["quotes.weigh","Weigh the evidence","Which line argues against the claim?"],["quotes.clinic","Interpretation clinic","Rewrite a sentence that says too much"],["recall","Games to learn the poems","Test yourself, revise, recall"],["play","Scrapbook","Blackout poems, ransom notes and other small games"],["write","Plan and write a comparison","Essay planner for Section B"],["ko","Knowledge organisers","One page to print for each poem"],["timeline","When the poems were written","Timeline: dates, poets’ lives and events for context"],["ao","AO guide and levels","Mark scheme in plain words: what AO1, AO2 and AO3 reward"],["exam","The exam: Paper 2","Times, marks and what you have to do"],["planner","Exam plan","Revision planner: a timetable for the weeks you have"],["pastq","Past questions","Every Section B and Section C question so far"],["models","Model answers","Whole essays at different grades"],["routes","Grade routes","How to move up from grade 4 to 9"],["feedback","Examiners say","What helped, and what did not"],["method","The Method","Six steps for any poem you have not seen before"],["unseen","Unseen poems to practise","Section C, in pairs"],["cold","Read a poem cold","A first meeting, with no notes"],["u271","27.1: one unseen poem","24 marks"],["u272","27.2: compare two unseen poems","8 marks"],["toolkit","Methods toolkit","Terms and what they do: techniques, devices"],["hedging","Hedging bank","Ways to say perhaps"],["pitfalls","Pitfalls and how to fix them","The mistakes that cost marks"],["mock","Unseen mock exam","45 minutes, both questions"],["umodels","Unseen model answers","Grades 3, 5, 7 and 9"],["book","My commonplace book","Lines, words and notes you have kept"],["resources","Resources: videos and links","Watch, listen, read and practise"],["classroom","Classroom","Boards for lessons"],["help","How to use this guide",""]].filter(([v])=>VIEWS[v.split(".")[0]]||v==="help");
+  const pages=[["home","Title page",""],["poems","Poems: all fifteen","The anthology, Love and Relationships"],["pairs","Pairs: which poems to compare","Compare, comparison, second poem"],["themes","The poems by theme","Which poems suit which question"],["quotes","Quotations to learn","Quotes and key lines from every poem"],["quotes.weigh","Weigh the evidence","Which line argues against the claim?"],["quotes.clinic","Interpretation clinic","Rewrite a sentence that says too much"],["recall","Games to learn the poems","Test yourself, revise, recall"],["play","Scrapbook","Blackout poems, ransom notes and other small games"],["write","Plan and write a comparison","Essay planner for Section B"],["ko","Knowledge organisers","One page to print for each poem"],["timeline","When the poems were written","Timeline: dates, poets’ lives and events for context"],["ao","AO guide and levels","Mark scheme in plain words: what AO1, AO2 and AO3 reward"],["exam","The exam: Paper 2","Times, marks and what you have to do"],["planner","Exam plan","Revision planner: a timetable for the weeks you have"],["pastq","Past questions","Every Section B and Section C question so far"],["models","Model answers","Whole essays at different grades"],["routes","Grade routes","How to move up from grade 4 to 9"],["feedback","Examiners say","What helped, and what did not"],["method","The Method","Six steps for any poem you have not seen before"],["unseen","Unseen poems to practise","Section C, in pairs"],["cold","Read a poem cold","A first meeting, with no notes"],["u271","28.1: one unseen poem","24 marks"],["u272","28.2: compare two unseen poems","8 marks"],["toolkit","Methods toolkit","Terms and what they do: techniques, devices"],["hedging","Hedging bank","Ways to say perhaps"],["pitfalls","Pitfalls and how to fix them","The mistakes that cost marks"],["mock","Unseen mock exam","45 minutes, both questions"],["umodels","Unseen model answers","Grades 3, 5, 7 and 9"],["book","My commonplace book","Lines, words and notes you have kept"],["resources","Resources: videos and links","Watch, listen, read and practise"],["classroom","Classroom","Boards for lessons"],["help","How to use this guide",""]].filter(([v])=>VIEWS[v.split(".")[0]]||v==="help");
   pages.forEach(([v,t,s])=>INDEX.push({k:"Page",t,s,go:v}));
   INDEX.push({k:"Page",t:"Step by step",s:"A calmer route: one job at a time, with plain English and sentence starters",go:"steps"});
   SB_PAGES.forEach(P=>INDEX.push({k:"Page",t:"Step by step · "+P.n+" "+P.h,s:P.goal,go:"steps."+P.id}));

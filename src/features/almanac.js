@@ -381,8 +381,8 @@ function alPlan(){const R0=alRp(),today=alDay(new Date());let end=R0.date?alDay(
     days[d].push(["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
     days[Math.min(N-1,d+gap)].push(["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
   STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));days[Math.max(0,d)].push(["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"write.drc"])});
-  for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (27.1), 30 minutes","cold"]);
-  days[N-1].push(["mock","A timed mock: plan Section B, then 27.1 and 27.2","mock"]);
+  for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (28.1), 30 minutes","cold"]);
+  days[N-1].push(["mock","A timed mock: plan Section B, then 28.1 and 28.2","mock"]);
   return {today,end,N,days}}
 VIEWS.planner=()=>{const R0=alRp(),P=alPlan(),done=R0.done;const all=P.days.flat(),n=all.filter(t=>done[t[0]]).length;
   const dl=d=>{const x=new Date(P.today);x.setDate(x.getDate()+d);return x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};

@@ -57,7 +57,7 @@ function soonBody(Z){const s=Z.step;
       :`<button type="button" class="cover d-soon-cover" data-act="soonRev" data-i="${i}">Say it, then tap to check</button>`}</div></li>`}).join("")}</ul>`;
   if(s===3){const M=Z.model;if(!M)return `<p class="d-soon-sub">No model is ready for this one yet.</p>`;
     if(M.u){const u=UN(M.u);return `<p class="d-soon-sub">Read it once, slowly. Notice where the writer puts the idea: first, before any quotation.</p>
-      <p class="d-soon-mq"><b>27.1</b> ${esc(M.q)}</p><div class="d-soon-model"><p class="mono">‘${esc(u.title)}’ · ${esc(u.poet)} · ${esc(M.m.level)}${M.m.word?" · "+esc(M.m.word):""}</p><p>${esc(M.m.text)}</p></div>
+      <p class="d-soon-mq"><b>28.1</b> ${esc(M.q)}</p><div class="d-soon-model"><p class="mono">‘${esc(u.title)}’ · ${esc(u.poet)} · ${esc(M.m.level)}${M.m.word?" · "+esc(M.m.word):""}</p><p>${esc(M.m.text)}</p></div>
       <p class="note">It is one model, not the only way: you could write a different, equally good answer.</p>`}
     const P=POEM(M.pid),m=M.m,ss=m.parts.flatMap(x=>x.s);
     return `<p class="d-soon-sub">Read it once, slowly. The notes in the margin say what each sentence is doing; that is the part to copy, not the words.</p>

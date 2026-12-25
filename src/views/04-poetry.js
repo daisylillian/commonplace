@@ -47,13 +47,14 @@ ACT.secret=b=>{const id=b.dataset.p;const k="s."+id;const box=b.closest(".secret
   box.classList.add("open");b.setAttribute("aria-expanded","true");b.querySelector("span:last-child").textContent="A secret you found";box.querySelector(".secret-x").hidden=false};
 
 /* Fold long pages: on any view with four or more panels, each panel becomes a <details> that opens on its heading,
-   so a pupil sees the shape of the page before the detail. The first two stay open (on a poem page, the whole poem and the key moments); what you open is remembered
+   so a pupil sees the shape of the page before the detail. The first two stay open; a poem page has leaves instead (src/features/leaves.js); what you open is remembered
    for this visit (V.fold). Jump chips open their panel. */
 V.fold=V.fold||{};
-const FOLD_OPEN={poem:["whole","moments"]};
+const FOLD_OPEN={};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<4)return;
+  if(r.v==="poem"&&$("#main .lf-pg")){leafPage();return}
   const key=r.v+"."+(r.a||""),st=V.fold[key]||(V.fold[key]={});
   ps.forEach((s,i)=>{
     const d=document.createElement("details");for(const a of s.attributes)d.setAttribute(a.name,a.value);

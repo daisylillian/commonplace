@@ -26,15 +26,19 @@ async function fresh(width = 1280, ctx0) {
   return { ctx, page, errors };
 }
 
+/* a poem page shows one leaf at a time: open one by its tab (leaves.js) */
+const leaf = (page, k) => page.click(`.lf-tabs [data-v="${k}"]`);
+
 const JOURNEYS = {
   async "title page to a poem and an explosion"() {
     const { ctx, page, errors } = await fresh();
     await page.click('.door[data-go="poems"]');
     ok(await until(page, () => location.hash === "#poems"), "the Love and Relationships door opens the poems");
-    await page.click('[data-go="poem.fol"]');
+    await page.click('.card h3 [data-go="poem.fol"]');
     ok(await until(page, () => location.hash === "#poem.fol"), "a poem card opens Follower");
     const cold = await page.$('[data-act="markStudied"]'); if (cold) await cold.click();
-    await page.click('.mom [data-act="explode"]');
+    await leaf(page, "moments");
+    await page.click('.mom.on [data-act="explode"]');
     ok(await until(page, () => document.querySelector("#dlg").open), "✳ Explode opens the five lenses");
     ok(await page.$$eval("#dlg .lens", l => l.length) === 5, "five lenses show");
     await page.click('#dlg [data-act="allLens"]');
@@ -47,15 +51,16 @@ const JOURNEYS = {
   async "keep a line and find it in the book"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "poem.wwtp"; }); await page.waitForTimeout(200);
-    const q = await page.getAttribute('.mom [data-act="keep"]', "data-q");
-    await page.click('.mom [data-act="keep"]');
-    ok(await page.getAttribute('.mom [data-act="keep"]', "aria-pressed") === "true", "☞ Keep presses");
+    await leaf(page, "moments");
+    const q = await page.getAttribute('.mom.on [data-act="keep"]', "data-q");
+    await page.click('.mom.on [data-act="keep"]');
+    ok(await page.getAttribute('.mom.on [data-act="keep"]', "aria-pressed") === "true", "☞ Keep presses");
     await page.waitForTimeout(400);
     ok((await store(page, "cp-u-saved") || "").includes(q.split(" / ")[0]), "the kept line is saved under cp-u-saved");
     await page.evaluate(() => { location.hash = "book"; }); await page.waitForTimeout(200);
     ok((await page.textContent("#main")).includes(q.split(" / ")[0]), "the book shows the kept line");
     await page.evaluate(() => { location.hash = "poem.wwtp"; }); await page.waitForTimeout(200);
-    await page.click('.mom [data-act="keep"][aria-pressed="true"]');
+    await page.click('.mom.on [data-act="keep"][aria-pressed="true"]');
     ok(await until(page, () => !document.querySelector("#toast").hidden && !!document.querySelector('#toast [data-act="undoKeep"]')), "removing a line offers Undo");
     await page.click('#toast [data-act="undoKeep"]'); await page.waitForTimeout(400);
     ok((await store(page, "cp-u-saved") || "").includes(q.split(" / ")[0]), "Undo puts the line back");
@@ -66,11 +71,12 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "poem.mad"; }); await page.waitForTimeout(200);
     const cold = await page.$('[data-act="markStudied"]'); if (cold) await cold.click();
-    const ta = page.locator("#main textarea").first();
+    const box = async () => { for (const t of await page.$$eval(".lf-tabs [role=tab]", l => l.map(x => x.dataset.v))) { await leaf(page, t); const l = page.locator("#main textarea:visible"); if (await l.count()) return l.first(); } };
+    const ta = await box();
     await ta.fill("A tape measure is a metaphor for growing up.");
     await page.waitForTimeout(600);
     await page.reload(); await page.waitForTimeout(300);
-    ok((await page.locator("#main textarea").first().inputValue()).includes("tape measure"), "the note is still there after a reload");
+    ok((await (await box()).inputValue()).includes("tape measure"), "the note is still there after a reload");
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
@@ -78,8 +84,10 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "poem.nt"; }); await page.waitForTimeout(200);
     const vis = () => page.$$eval('#main [data-d="3"]', l => l.filter(x => x.offsetParent).length);
+    await leaf(page, "aos");
     ok(await vis() === 0, "Must know hides the Stretch layer");
     await page.click('#tools [data-act="setShow"][data-v="3"]');
+    await leaf(page, "readings");
     ok(await until(page, () => [...document.querySelectorAll('#main [data-d="3"]')].some(x => x.offsetParent)), "+ Stretch shows it");
     await page.click("#t-recall");
     ok(await until(page, () => !!document.querySelector("#main .recall-ban")), "Recall puts up its banner");
@@ -93,12 +101,30 @@ const JOURNEYS = {
     ok(!!(await page.$("#main .cnote")), "Porphyria’s Lover has a content note");
     await page.click('[data-act="cnFold"]');
     ok(!(await page.$("#main .cnote")), "the note folds away");
-    await page.evaluate(() => { const d = document.getElementById("pn-facts")?.closest("details"); if (d) d.open = true; });
+    await leaf(page, "context");
     const seal = await page.$('[data-act="secret"]');
     ok(!!seal, "the poem has a sealed secret");
     if (seal) { await seal.click(); await page.waitForTimeout(400);
       ok(await page.$eval(".secret-x", e => !e.hidden), "the seal opens");
       ok((await store(page, "cp-u-eggs") || "").includes("s.porph"), "the find is saved"); }
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
+  async "the leaves of a poem page, on a laptop and a phone"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "poem.fol.context"; }); await page.waitForTimeout(200);
+    ok(await page.isVisible("#lf-context") && !(await page.isVisible("#lf-whole")), "a link to a section opens its leaf");
+    await page.focus("#lf-t-context"); await page.keyboard.press("ArrowRight");
+    ok(await page.isVisible("#lf-pairs"), "the right arrow turns to the next leaf");
+    await leaf(page, "moments"); await page.click(".mom:not(.on) .mom-h >> nth=1");
+    ok(await page.$$eval(".mom.on", l => l.length) === 1, "opening one key line closes the last");
+    await page.setViewportSize({ width: 390, height: 844 });
+    ok(!(await page.isVisible(".pcard")), "on a phone the notes stand alone");
+    await page.click('.mom.on [data-act="showLines"]');
+    ok(await until(page, () => !!document.querySelector(".pcard")?.offsetParent), "Show on the poem turns to the poem");
+    await page.evaluate(() => scrollTo(0, 900)); await page.waitForTimeout(200);
+    await page.click(".lf-flip");
+    ok(await page.isVisible("#lf-moments"), "the button in the corner turns back to the notes");
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
@@ -148,7 +174,7 @@ const JOURNEYS = {
     await page.evaluate(() => { location.hash = "cold"; }); await page.waitForTimeout(200);
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Read cold fits a phone");
     await page.evaluate(() => { location.hash = "u272"; }); await page.waitForTimeout(200);
-    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "27.2 fits a phone");
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "28.2 fits a phone");
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },

@@ -17,8 +17,8 @@
 
 /* modes strip on Quotes and Write */
 .al-modes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
-.al-modes .chip{font-family:var(--f-body);font-size:1.02rem;text-transform:none;letter-spacing:0;padding:5px 14px;border-radius:999px}
-.al-modes .chip[aria-pressed="true"]{font-style:italic}
+.al-modes .chip{font-family:var(--f-display);font-variant-caps:normal;font-size:1.2rem;letter-spacing:0;padding:5px 2px;margin-right:18px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink-2)}
+.al-modes .chip[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--rose);background:none}
 
 /* weigh the evidence and the clinic */
 .al-claim,.al-patient{position:relative;margin-top:16px;padding:20px 22px;border:1.5px solid var(--ink);background:var(--leaf);display:grid;gap:12px}

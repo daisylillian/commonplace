@@ -3,23 +3,23 @@ const EXAM = {
   B:{name:"Section B", marks:30, aos:"AO1 12 · AO2 12 · AO3 6", mins:42, split:[["Plan",4],["Write",35],["Check",3]],
      stem:"Compare how poets present … in ‘[named poem]’ and in one other poem from ‘Love and relationships’.",
      real:{q:"Compare how poets present powerful feelings about love in ‘Neutral Tones’ and in one other poem from ‘Love and relationships’.", src:"AQA, June 2024, Paper 2"}},
-  C1:{name:"27.1", marks:24, aos:"AO1 12 · AO2 12", mins:35, stem:"In ‘[title]’, how does the poet present [the speaker’s feelings about …]?"},
-  C2:{name:"27.2", marks:8, aos:"AO2 only", mins:10, stem:"In both poems the speakers describe [a shared idea]. What are the similarities and/or differences between the methods the poets use to present these feelings?"},
+  C1:{name:"28.1", marks:24, aos:"AO1 12 · AO2 12", mins:35, stem:"In ‘[title]’, how does the poet present [the speaker’s feelings about …]?"},
+  C2:{name:"28.2", marks:8, aos:"AO2 only", mins:10, stem:"In both poems the speakers describe [a shared idea]. What are the similarities and/or differences between the methods the poets use to present these feelings?"},
   check:[
     "Have I answered the question on the paper, every part of it, with its exact focus?",
     "In Section B, have I compared, and given the second poem real analysis, not a quick mention?",
     "Have I made an argument, and supported it with short, exact references?",
     "Have I explained how the poets’ choices shape the meaning, not just named the methods?",
-    "In 27.2, have I compared methods in both poems, and kept it short?",
+    "In 28.2, have I compared methods in both poems, and kept it short?",
     "Have I left time for every question? Section A, the modern text, is on the same paper and needs about 45 minutes."],
-  C:{mins:45, split:[["Plan",7],["27.1 write",26],["Check",2],["Read poem B",3],["27.2",7]]},
-  numbering:"Since June 2025, when a third anthology cluster joined the paper, the unseen questions have been numbered 28.1 and 28.2. This guide keeps the older numbers, 27.1 and 27.2: the tasks and marks are the same."
+  C:{mins:45, split:[["Plan",7],["28.1 write",26],["Check",2],["Read poem B",3],["28.2",7]]},
+  numbering:"Papers before June 2025 number these two questions 27.1 and 27.2. The number moved up by one when AQA added a third anthology cluster; the tasks and the marks are the same."
 };
 
 /* ---------- AO guide ---------- */
 const AOS = [
-  {k:"AO1", w:"12 in Section B · 12 in 27.1", h:"Argue", x:"A focused interpretation that answers the exact question, supported by relevant references. A short phrase or an accurate paraphrase can work."},
-  {k:"AO2", w:"12 · 12 · all 8 of 27.2", h:"Analyse", x:"How choices of language, form, structure and voice create meaning. Use terminology when it explains; naming a method without its effect earns little."},
+  {k:"AO1", w:"12 in Section B · 12 in 28.1", h:"Argue", x:"A focused interpretation that answers the exact question, supported by relevant references. A short phrase or an accurate paraphrase can work."},
+  {k:"AO2", w:"12 · 12 · all 8 of 28.2", h:"Analyse", x:"How choices of language, form, structure and voice create meaning. Use terminology when it explains; naming a method without its effect earns little."},
   {k:"AO3", w:"6 in Section B only", h:"Connect", x:"Ideas, perspectives and contexts that change the reading. Biography and detached facts add little. Never in Section C."},
   {k:"AO4", w:"none in poetry", h:"Not scored here", x:"No separate spelling and grammar marks in Sections B and C. Clear writing still helps your argument land."}
 ];
@@ -154,7 +154,7 @@ const MODELS_B = [
 
 Later the speaker says “I was a nuisance, tripping, falling”. This shows that when he was a child he got in the way and was clumsy. It makes him sound a bit embarrassed. [AO1] Then the poem changes with “But today”. Now it is the father “stumbling / Behind me”. This shows the roles have changed, because the dad is older and the son is the one in front. [AO1] Heaney grew up on a farm so he knew all about ploughing. [AO3]
 
-In ‘Mother, any distance’ the poet also writes about growing up. The speaker is moving into a new house and their mum comes to help measure it. He says “Anchor. Kite.” which are two metaphors. An anchor keeps a boat in one place and a kite flies up high, so the mum is keeping him safe but he wants to fly away. [AO2] At the end the speaker says “to fall or fly”. This shows he is nervous about leaving home because he does not know if it will go well. [AO1]
+In ‘Mother, any distance’ the poet also writes about growing up. The speaker is moving into a new house and their mum comes to help measure it. The speaker says “Anchor. Kite.” which are two metaphors. An anchor keeps a boat in one place and a kite flies up high, so the mum is keeping him safe but the speaker wants to fly away. [AO2] At the end the speaker says “to fall or fly”. This shows he is nervous about leaving home because he does not know if it will go well. [AO1]
 
 Both poems are about growing up and both are about a parent and a child. [CMP] Both poets use metaphors and similes to show how they feel. [CMP] A difference is that in ‘Follower’ the speaker is looking back at when he was a child, but in ‘Mother, any distance’ the speaker is grown up and is leaving home now. [CMP] Another difference is that in ‘Follower’ the father ends up behind the speaker, but in ‘Mother, any distance’ the mum is still helping him. [CMP]
 

@@ -77,15 +77,14 @@ VIEWS.pastq=()=>{
   const showC=!f.poem&&!f.theme&&(f.kind==="all"||f.kind==="c");
   const P=(f.kind==="all"||f.kind==="past")?past.filter(fits):[],H=(f.kind==="all"||f.kind==="hyp")?hyp.filter(fits):[];
   const item=it=>{const p=POEM(it.poem),open=V.xOpen[it.id];
-    return `<article class="x-pq" style="--pc:${esc(p.colour||"var(--navy)")}"><div class="x-pqh">${emb(it.poem,"x-emb")}<div><p class="mono">${esc(it.tag)} · ${esc(p.title)} <span class="x-hds">${hds(p.heads)}</span></p><p class="x-qt">${esc(it.q)}</p></div></div>
-     <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${it.id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button><button type="button" class="btn sm" data-go="poem.${it.poem}">Open ${esc(p.title)}</button></div>
-     ${open?xScaffold(it):""}</article>`};
+    return `<article class="x-pq${open?" on":""}"><button type="button" class="x-pqb" data-act="xPlanQ" data-id="${it.id}" aria-expanded="${!!open}">${emb(it.poem,"x-emb")}<span class="x-pqf"><b>${esc(qTopic(it.q))}</b><span>‘${esc(p.title)}’ · ${esc(it.tag)}</span></span><i aria-hidden="true"></i></button>
+     ${open?`<div class="x-pqx"><p class="x-qt">${esc(it.q)}</p>${xScaffold(it)}<p><button type="button" class="link" data-go="poem.${it.poem}">Open ‘${esc(p.title)}’</button></p></div>`:""}</article>`};
   /* reported but unconfirmed papers sit in their own fold, so they are never read as AQA's wording */
   const unv=(L,html)=>L.length?`<details class="x-unv"><summary><span>Not yet confirmed</span><small>${L.length} reported paper${L.length===1?"":"s"}: the topic as reported after the exam, not AQA’s printed wording</small></summary><div class="x-pqs">${html}</div></details>`:"";
   const cqi=(q,i)=>{const id="c"+q.y+"-"+i,open=V.xOpen[id];
-    return `<article class="x-pq x-c"><div class="x-pqh"><div><p class="mono">${esc(q.series)} · 24 + 8 marks</p><p class="x-qt">${esc(q.q)}</p><p class="note">Poems: ${q.poems.map(esc).join(" and ")}. 8-mark focus: ${esc(q.focus2)}.</p></div></div>
-     <div class="row"><button type="button" class="btn sm${open?" pri":""}" data-act="xPlanQ" data-id="${id}" aria-expanded="${!!open}">${open?"Close plan":"Plan this"}</button></div>
-     ${open?`<div class="x-scaf"><p class="mono">Plan for 27.1</p><div class="grid2">${[["read","What happens, and who is speaking?"],["claim","My one-sentence answer to the question"],["pts","Three points, each with a short quotation and a method"]].map(r=>`<label>${esc(r[1])}${ta("notes.pq."+id+"."+r[0],"",3,r[1])}</label>`).join("")}</div></div>`:""}</article>`};
+    return `<article class="x-pq${open?" on":""}"><button type="button" class="x-pqb" data-act="xPlanQ" data-id="${id}" aria-expanded="${!!open}"><span class="x-pqf"><b>${esc(qTopic(q.q))}</b><span>${q.poems.map(esc).join(" and ")} · ${esc(q.series)}</span></span><i aria-hidden="true"></i></button>
+     ${open?`<div class="x-pqx"><p class="x-qt">${esc(q.q)}</p><p class="note">24 + 8 marks. 8-mark focus: ${esc(q.focus2)}.</p>`:""}
+     ${open?`<div class="x-scaf"><p class="mono">Plan for 28.1</p><div class="grid2">${[["read","What happens, and who is speaking?"],["claim","My one-sentence answer to the question"],["pts","Three points, each with a short quotation and a method"]].map(r=>`<label>${esc(r[1])}${ta("notes.pq."+id+"."+r[0],"",3,r[1])}</label>`).join("")}</div></div></div>`:""}</article>`};
   const cAll=PASTQ_C.map((q,i)=>[q,i]),cq=cAll.filter(([q])=>q.note!=="unverified").map(([q,i])=>cqi(q,i)).join("")+unv(cAll.filter(([q])=>q.note==="unverified"),cAll.filter(([q])=>q.note==="unverified").map(([q,i])=>cqi(q,i)).join(""));
   return xHead("Section B and C","Past questions","The shape of the question stays the same; only the poem and the focus change. Plan one a week and your first move gets quicker.")+
   `<div class="filters">
@@ -99,6 +98,8 @@ VIEWS.pastq=()=>{
    ${showC?`<section class="home-sec"><p class="kick">Past papers · Section C</p><p class="note">${esc(PASTQ_C_NOTE)}</p><div class="x-pqs">${cq}</div></section>`:""}
    ${(!P.length&&!H.length&&!showC)?`<div class="empty"><b>Nothing here</b>No question matches that poem and theme together. Try “Any” for one of them.</div>`:""}`;
 };
+/* the few words that change from question to question: what the poets present */
+function qTopic(q){const m=String(q).match(/(?:present(?:ed|s)?|about|explores?|describes?|expresses?)\s+(.+?)(?:\s+in\s+(?:‘|this poem|the poem|one)|[?.](?:\s|$)|$)/i);const t=(m?m[1]:q).replace(/^the (?:poet|speaker)’s (feelings|attitudes?|thoughts)/,"$1");return t[0].toUpperCase()+t.slice(1)}
 function xScaffold(it){
   const nm=xPoemName(it.poem),pk=getPath("notes.pq."+it.id+".pw")||"";
   const rows=[["focus","The focus, in my own words","What is this question really asking about?"],["a","Poem 1: ‘"+nm+"’","Two short quotations and what each does"],["b","Poem 2: my partner","Two short quotations and what each does"],["claim","My one-sentence answer","Both poems present … but …"]];
@@ -111,7 +112,7 @@ function xScaffold(it){
 ACT.xKind=b=>{V.xq.kind=b.dataset.v;rerender()};
 CH.xPoem=t=>{V.xq.poem=t.value;rerender()};
 ACT.xTheme=b=>{V.xq.theme=b.dataset.v;rerender()};
-ACT.xPlanQ=b=>{V.xOpen[b.dataset.id]=!V.xOpen[b.dataset.id];rerender()};
+ACT.xPlanQ=b=>{const was=V.xOpen[b.dataset.id];V.xOpen={[b.dataset.id]:!was};rerender()};
 ACT.xPartner=b=>{const p="notes.pq."+b.dataset.id+".pw";setPath(p,getPath(p)===b.dataset.v?"":b.dataset.v);save();rerender()};
 
 /* ---------- model answers ---------- */
@@ -146,21 +147,21 @@ VIEWS.models=()=>{
 };
 ACT.xGrade=b=>{V.xGrade=b.dataset.v;rerender()};
 
-/* ---------- Section C model answers (MODELS_C, content/models-c.js): 27.1 and 27.2 at four grades ---------- */
+/* ---------- Section C model answers (MODELS_C, content/models-c.js): 28.1 and 28.2 at four grades ---------- */
 VIEWS.umodels=()=>{
   if(!MODELS_C.length)return xHead("Section C","Unseen model answers","Coming soon.");
   const m=MODELS_C.find(x=>x.g===V.ucGrade)||MODELS_C[0],i=MODELS_C.indexOf(m),nx=MODELS_C[i+1],k=V.ucQ==="2"?"2":"1";
   const A=UN(m.a),B=UN(m.b),set=UNSEEN_SETS.find(s=>(s.a===m.a&&s.b===m.b)||(s.a===m.b&&s.b===m.a))||{};
   const text=k==="1"?m.t1:m.t2,a=xAnnotate(text),words=text.replace(/\[[A-Z0-9]+\]/g,"").split(/\s+/).filter(Boolean).length;
   const tags=k==="1"?["AO1","AO2"]:["AO2","CMP"];
-  return xHead("Section C · two questions, four answers","Unseen model answers","The same unseen pair answered at grades 3, 5, 7 and 9: first 27.1 on one poem, then 27.2 comparing the two. Switch on the tags to see where each mark comes from.")+
+  return xHead("Section C · two questions, four answers","Unseen model answers","The same unseen pair answered at grades 3, 5, 7 and 9: first 28.1 on one poem, then 28.2 comparing the two. Switch on the tags to see where each mark comes from.")+
   `<div class="filters x-mctl">
-    <div class="frow"><span class="lab">Question</span><span class="seg" role="group" aria-label="Choose a question">${segBtns("ucQ",k,[["1","27.1 · 24 marks"],["2","27.2 · 8 marks"]])}</span></div>
+    <div class="frow"><span class="lab">Question</span><span class="seg" role="group" aria-label="Choose a question">${segBtns("ucQ",k,[["1","28.1 · 24 marks"],["2","28.2 · 8 marks"]])}</span></div>
     <div class="frow"><span class="lab">Grade</span><span class="seg" role="group" aria-label="Choose a grade">${segBtns("ucGrade",m.g,MODELS_C.map(x=>[x.g,"Grade "+x.g]))}</span></div>
     <div class="frow"><span class="lab">Highlight</span><span class="row">${tags.map(t=>`<button type="button" class="tog x-tg" data-t="${t}" data-act="xAo" data-k="${t}" aria-pressed="${!!V.xAo[t]}">${X_AO_NAME[t]}${a.counts[t]?` <b>${a.counts[t]}</b>`:""}</button>`).join("")}</span></div>
    </div>
-   <div class="qbox"><span class="mono">${k==="1"?"27.1 · AO1 12 · AO2 12":"27.2 · AO2 only"}</span>${esc(k==="1"?(A.q271||""):(set.q272||""))}</div>
-   <div class="row" style="margin:12px 0 14px">${A?`<button type="button" class="btn sm" data-act="u271Pick" data-u="${A.id}">Read ‘${esc(A.title)}’</button>`:""}${k==="2"&&B?`<button type="button" class="btn sm" data-go="u272">Read both on 27.2</button>`:""}</div>
+   <div class="qbox"><span class="mono">${k==="1"?"28.1 · AO1 12 · AO2 12":"28.2 · AO2 only"}</span>${esc(k==="1"?(A.q271||""):(set.q272||""))}</div>
+   <div class="row" style="margin:12px 0 14px">${A?`<button type="button" class="btn sm" data-act="u271Pick" data-u="${A.id}">Read ‘${esc(A.title)}’</button>`:""}${k==="2"&&B?`<button type="button" class="btn sm" data-go="u272">Read both on 28.2</button>`:""}</div>
    <div class="x-two"><article class="model x-model" aria-label="Grade ${m.g} model"><div class="mh"><b>Grade ${m.g}</b><span class="chip">${words} words</span><span class="chip">${esc(A?A.title:"")}${k==="2"&&B?" + "+esc(B.title):""}</span></div>${a.html}</article>
    <aside class="x-lift">${xTape(nx?"What lifts it":"The ceiling",-2)}<p>${esc(m.lift)}</p>${nx?`<button type="button" class="btn sm pri" data-act="ucGrade" data-v="${nx.g}">See grade ${nx.g}</button>`:""}</aside></div>
    <p class="note x-n">Teacher-written models, not AQA exemplars. Grade labels describe the quality of writing, not a guaranteed mark. Section C rewards AO1 and AO2 only: no context. Tags: [AO1] interpretation and evidence · [AO2] language, form and structure · [CMP] comparison.</p>`;
@@ -184,11 +185,11 @@ CH.xTick=t=>{U.self[t.dataset.k]=t.checked?1:0;save();rerender()};
 
 /* ---------- examiners say ---------- */
 VIEWS.feedback=()=>{
-  const row=(f,i)=>`<article class="x-fb" data-d="${f.d}"><div class="x-fbx"><p class="mono">What goes wrong ${f.d>1?lvlChip(f.d):""}</p><p>${esc(f.x)}</p></div><div class="x-fbf"><p class="mono">The fix</p><p>${esc(f.fix)}</p></div><label class="x-me"><input type="checkbox" data-ch="xTick" data-k="fb.${i}"${U.self["fb."+i]?" checked":""}><span>I have done this</span></label></article>`;
+  const row=(f,i)=>`<details class="slipd" data-d="${f.d}"><summary><span class="x2">✗ ${esc(f.x)}</span>${U.self["fb."+i]?'<span class="slip-me">mine</span>':""}</summary><p class="ok2">✓ ${esc(f.fix)}</p><label class="x-me"><input type="checkbox" data-ch="xTick" data-k="fb.${i}"${U.self["fb."+i]?" checked":""}><span>I have done this</span></label></details>`;
   const mine=FEEDBACK.filter((_,i)=>U.self["fb."+i]).length;
-  return xHead("What the markers keep writing","Examiners say","Sixteen common slips. Find the ones you make, and fix those first.")+
+  return xHead("What the markers keep writing","Examiners say","Sixteen common slips. Say the fix, then open the row to check. Mark the ones you make, and fix those first.")+
   `<p class="note x-n">The Show switch at the top sets how many appear. Ticked so far: ${mine}.</p>
-   <div class="x-fbs">${FEEDBACK.map(row).join("")}</div>
+   <div class="slipl">${FEEDBACK.map(row).join("")}</div>
    <section class="home-sec" data-d="2"><p class="kick">Stretch: moves that mark you out</p>
     <div class="x-str">${STRETCH.map((s,i)=>`<div class="x-st" style="--r:${(i%3)-1}deg"><span class="x-tape" aria-hidden="true"></span><h4>${esc(s.t)}</h4><p>${esc(s.how)}</p></div>`).join("")}</div></section>
    <section class="home-sec">${xLinks("feedback")}</section>`;

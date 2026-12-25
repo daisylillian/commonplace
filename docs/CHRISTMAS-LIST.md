@@ -3,10 +3,10 @@
 Daisy: “they can do even more on all fronts”. Work through this in rounds. After each round, look at the site afresh on a laptop and a phone before starting the next. Tick what is live. Rules in `CLAUDE.md` still hold. Patterns shared with the sister sites: poem beside task, one thing at a time, folds that say what is in them, today's puzzle, Three for today, class word, no typewriter labels.
 
 ## Round one: shape, pictures, comparison
-- [ ] Labels in the book's own small capitals, not typewriter capitals (buttons and toolbar keep theirs: Daisy, 2 Dec)
-- [ ] Poem page: thumb-index tabs, one job at a time beside the poem; on a phone, a button swaps poem and notes
-- [ ] Key moments: a list, one open at a time
-- [ ] Poems page: short cards; Toolkit, Past questions, Examiners say, 27.1, 27.2, Exam room, Method: lists and steps, not scrolls
+- [x] Labels in the book's own small capitals, not typewriter capitals (buttons and toolbar keep theirs: Daisy, 2 Dec)
+- [x] Poem page: thumb-index tabs, one job at a time beside the poem; on a phone, a button swaps poem and notes
+- [x] Key moments: a list, one open at a time
+- [x] Poems page: short cards; Toolkit, Past questions, Examiners say, 28.1, 28.2, Exam room, Method: lists and steps, not scrolls
 - [ ] Fifteen crayon plates; Read it slowly (a stanza at a time, the picture drawing itself)
 - [ ] Keepsakes tucked into the endpaper as poems are studied
 - [ ] Index of images across the fifteen; Sorting the slips (daily puzzle)
@@ -16,9 +16,11 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [ ] Three for today; poets' birthdays; new secrets
 
 ## Accuracy, all the way through (Daisy, 25 Dec)
-- [ ] Existing content read again, claim by claim: line numbers, methods named correctly, rhyme and form, biography and dates, quiz answers, model paragraphs (every quotation is already checked by machine; what is said about it is not)
-- [ ] Unseen poems: dates, poets, what the notes claim
-- [ ] AOs, marks, question wording and timings against AQA's own documents
+- [x] Existing content read again, claim by claim: line numbers, methods named correctly, rhyme and form, biography and dates, quiz answers, model paragraphs (every quotation is already checked by machine; what is said about it is not)
+- [x] Unseen poems: dates, poets, what the notes claim
+- [x] AOs, marks, question wording and timings against AQA's own documents
+- [x] The unseen questions are 28.1 and 28.2 (Daisy's yes, 25 Dec 2026); papers before June 2025 say 27.1 and 27.2, and Exam room and the AO guide explain it. Route names stay `u271` and `u272`, because saved work uses them.
+- Four facts have Daisy's own notes as their source, so don't query them again (Daisy, 25 Dec 2026): Dooley's 2016 interview (‘Letters from Yorkshire’), Nagra's interview remarks (‘Singh Song!’), ‘Eden Rock’ nearly being a book title, and the ‘How should we greet thee?’ manuscript (‘When We Two Parted’).
 - [ ] New content checked the same way, by a second reader
 
 ## Round two: the exam, taught properly
@@ -27,7 +29,7 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [ ] Thesis bench: three opening sentences, ranked and explained, then write your own
 - [ ] Paragraph builder: drag a sentence order (idea, evidence, method, effect, comparison) for a real model paragraph
 - [ ] Context that counts: is this fact doing any work? Sort bolted-on from built-in
-- [ ] 27.2 in ten minutes: a guided sprint with only methods allowed
+- [ ] 28.2 in ten minutes: a guided sprint with only methods allowed
 - [ ] Mark it yourself: a full answer, the level descriptors beside it, a pupil decides and is told what an examiner would weigh
 - [ ] Memory kit: the smallest set of quotations that covers every theme (four per poem), with a printable card
 - [ ] Exam-day page: the last evening and the last five minutes, for Year 11

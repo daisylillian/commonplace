@@ -459,7 +459,7 @@ function depthSVG(){
     ${METHOD.map((m,i)=>{const [x,y]=P[i];return st(m,x,y,x,y<90?y-24:y+32,"middle")}).join("")}
   </svg><figcaption class="note">Read downwards. Name a method only when you reach the bottom: meaning first.</figcaption></figure>`;
 }
-ACT.jumpStep=b=>{const el=document.getElementById("ms-"+b.dataset.n);if(el){el.scrollIntoView({behavior:S.calm?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400)}};
+ACT.jumpStep=b=>{if($("#main .msl")){ACT.mStep({dataset:{v:b.dataset.n},closest:()=>null});return}const el=document.getElementById("ms-"+b.dataset.n);if(el){el.scrollIntoView({behavior:S.calm?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400)}};
 
 /* ---------- two threads: the shape of a comparison ---------- */
 function threadsSVG(){

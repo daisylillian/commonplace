@@ -3057,7 +3057,7 @@ body{transition:filter 1.2s}
 /* one emblem per poem page: the header's on a wide screen, the taped one on a phone */
 @media (min-width:761px){#v-poem .ph + .coldban ~ .pg .pc-emb,#v-poem .ph ~ .pg .pc-emb{display:none}}
 /* the shape strip on Write: whole words on a phone */
-@media (max-width:640px){.timebar{flex-wrap:wrap}.timebar span{flex:1 1 40%;white-space:normal;box-shadow:0 1px 0 var(--ink)}}
+@media (max-width:640px){.timebar{flex-wrap:wrap}.timebar span{min-width:max-content;box-shadow:0 1px 0 var(--ink)}}
 /* ---------- always in reach: the phone strip, the pinned tabs, Top (src/features/reach.js, 22 Dec 2026) ---------- */
 .reach[hidden]{display:none!important}
 .reach button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3791,6 +3791,7 @@ body{transition:filter 1.2s}
 .opt.right::before,.qz .opts .opt.right.right::before{content:"✓";color:inherit;font-style:normal;margin-right:10px}
 .opt.wrong::before,.qz .opts .opt.wrong.wrong::before{content:"✗";color:inherit;font-style:normal;margin-right:10px;display:inline-block}
 .dots i.no{background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}
+.pl-kept{margin:6px 0 10px}.pl-kept .link{min-height:26px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}.pl-kept .link:hover{color:var(--navy);text-decoration-color:currentColor}
 /* by heart */
 .ht{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:20px clamp(26px,4vw,56px);margin-top:16px;align-items:start}
 .ht-s .inp{width:100%}.ht-s ul{list-style:none;margin:10px 0 0;padding:0}.ht-s li{border-top:1px solid var(--rule)}.ht-s li button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:8px 2px;min-height:40px;font-family:var(--f-display);font-size:1.04rem;line-height:1.3;color:var(--ink-2)}
@@ -12273,7 +12274,7 @@ VIEWS.write=()=>{
    <div class="timebar">${EXAM.B.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div><p class="note" style="margin-top:4px">${EXAM.B.mins} minutes is advice, not an AQA rule.</p>
    <div class="plan">
     <div class="pbox"><p class="kick">1 · Focus</p><h3>The question</h3>
-      <label class="lab" for="pl-named">Named poem</label><select class="inp" id="pl-named" data-ch="plNamed">${POEMS.map(p=>`<option value="${p.id}"${p.id===named?" selected":""}>P${p.n} ${esc(p.title)}</option>`).join("")}</select>
+      <label class="lab" for="pl-named">Named poem</label><select class="inp" id="pl-named" data-ch="plNamed">${POEMS.map(p=>`<option value="${p.id}"${p.id===named?" selected":""}>P${p.n} ${esc(p.title)}</option>`).join("")}</select>${planKept(named)}
       <label class="lab" for="${fid("plan.focus")}">Focus: underline the exact idea</label><input class="inp" id="${fid("plan.focus")}" data-store="plan.focus" value="${esc(P.focus||"")}" placeholder="e.g. powerful feelings about love">
       <span class="lab">Nearest theme</span><span class="seg" role="group" aria-label="Nearest theme">${segBtns("plHead",head,[["","Any"]].concat(HEADS.map(x=>[x.k,x.name])))}</span></div>
     <div class="pbox"><p class="kick">2 · Choose</p><h3>The comparator</h3>
@@ -12297,9 +12298,15 @@ VIEWS.write=()=>{
 /* PLAN_EACH moves a pupil's existing plan into U.notes.plans when they change poem, so it waits for a yes on the test
    link. Until then changing the poem keeps the same boxes, as it always has. */
 const PLAN_EACH=false;
+/* anything worth keeping in a plan: words typed or a box ticked, not only the poems chosen */
+const planWrote=P=>Object.keys(P||{}).some(k=>!["named","partner","head","qi"].includes(k)&&JSON.stringify(P[k]||"").replace(/"[a-z]+":|[{}[\]",:]|null|false/g,"").trim());
+const planPoem=P=>P&&P.named&&POEM(P.named)?P.named:"wwtp";
+function planKept(cur){if(!PLAN_EACH)return "";const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:{},L=POEMS.filter(p=>p.id!==cur&&planWrote(all[p.id]));
+  return `<p class="note pl-kept">Each poem keeps its own plan.${L.length?` You have also started: ${L.map(p=>`<button type="button" class="link" data-act="plOpen" data-p="${p.id}">${esc(p.title)}</button>`).join(", ")}.`:""}</p>`}
+ACT.plOpen=b=>{planFor(b.dataset.p);rerender()};
 function planFor(id,partner){if(!PLAN_EACH){if(!U.plan||typeof U.plan!=="object")U.plan={};if(id&&id!==U.plan.named)U.plan.partner="";if(id)U.plan.named=id;if(partner)U.plan.partner=partner;save();return}
-  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={}),old=P.named||"wwtp";
-  if(id&&id!==old){const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:(U.notes.plans={});all[old]=Object.assign({},P,{named:old});U.plan=Object.assign({},all[id]||{},{named:id});delete all[id]}
+  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={}),old=planPoem(P);
+  if(id&&id!==old){const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:(U.notes.plans={});if(planWrote(P))all[old]=Object.assign({},P,{named:old});U.plan=Object.assign({},all[id]||{},{named:id});delete all[id]}
   if(partner)U.plan.partner=partner;save()}
 /* past papers first, then practice questions, for one poem */
 const planQs=p=>{const x=xBItems();return x.past.filter(q=>q.poem===p.id&&!q.unv).map(q=>[q.q,"AQA, "+q.tag]).concat(x.hyp.filter(q=>q.poem===p.id).map(q=>[q.q,"Practice question"]),p.page.write.q?[[p.page.write.q,"Practice question, with models on the poem’s Write page"]]:[])};
@@ -16001,6 +16008,17 @@ function swErr(r){switch(r.err){
  case "nothing":return "This file has no saved work from Commonplace in it.";
  default:return "This doesn’t look like saved work from Commonplace. If you copied it, make sure you copied all of it, from the first { to the last }."}}
 const SW_PASTEHINT=" If you can, choose the saved file instead.";
+/* each poem keeps its own plan, and U.plan is the one in hand. Two devices can have different poems in hand, so line the file up with
+   this device first: the file's plan for the poem in hand here goes in cp-u-plan, its others in cp-u-notes.plans. Then like meets like. */
+function swLinePlans(F){if(!PLAN_EACH)return F;swFlush();const here=swObj(lsGet("cp-u-plan")||""),theirs=swObj(F["cp-u-plan"]||"");if(!here)return F;
+ const a=planPoem(here),b=theirs?planPoem(theirs):"";if(a===b)return F;
+ const N=swObj(F["cp-u-notes"]||"{}");if(!N||(N.plans!==undefined&&!swIsO(N.plans)))return F;
+ const all=Object.assign({},N.plans||{}),mine=all[a],R=Object.assign({},F);delete all[a];
+ if(theirs&&planWrote(theirs))all[b]=Object.assign({},theirs,{named:b});
+ if(swIsO(mine))R["cp-u-plan"]=JSON.stringify(Object.assign({},mine,{named:a}));else delete R["cp-u-plan"];
+ if(Object.keys(all).length)N.plans=all;else delete N.plans;
+ if(Object.keys(N).length)R["cp-u-notes"]=JSON.stringify(N);else delete R["cp-u-notes"];
+ return R}
 /* what an import would do. picks: {category: "here"|"file"} for values that differ. differ: [{k, path}] one per clashing item */
 function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here",f=F[k];
@@ -16020,7 +16038,7 @@ function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things
  P.total=Object.keys(P.writes).length;return P}
 function swRead(text,pasted){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true);return}
  const r=swParse(text);if(r.err){swSay("in",swErr(r)+(pasted&&r.err==="notjson"?SW_PASTEHINT:""),true);return}
- SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
+ r.F=swLinePlans(r.F);SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
 function swReadFile(file){if(file.size>SW_MAXFILE){swSay("in",swErr({err:"big"}),true);return}swSay("in","Reading the file…");
  (file.text?file.text():new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsText(file)}))
   .then(swRead,()=>swSay("in","That file couldn’t be opened. Try saving it again.",true))}

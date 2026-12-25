@@ -242,7 +242,8 @@ const JOURNEYS = {
     await page.fill(th, "The son leads."); await page.waitForTimeout(400);
     await page.selectOption("#pl-named", "wwtp"); await page.waitForTimeout(200); await page.reload(); await page.waitForTimeout(300);
     ok(await page.inputValue(th) === "Both grieve in silence." && await page.inputValue('[data-store="plan.m1.idea"]') === "Silence", "the first plan comes back, and survives a reload");
-    await page.selectOption("#pl-named", "fol"); await page.waitForTimeout(200); ok(await page.inputValue(th) === "The son leads.", "and so does the second");
+    await page.selectOption("#pl-named", "fol"); await page.waitForTimeout(200); ok(await page.inputValue(th) === "The son leads.", "and so does the second"); ok(await page.locator(".pl-kept .link").count() === 1, "the other plan is listed"); await page.click(".pl-kept .link"); ok(await page.inputValue(th) === "Both grieve in silence.", "and opens from the list");
+    await page.selectOption("#pl-named", "er"); await page.waitForTimeout(150); await page.selectOption("#pl-named", "fol"); await page.waitForTimeout(150); ok(await page.evaluate(() => !(JSON.parse(localStorage.getItem("cp-u-notes")).plans || {}).er), "a poem looked at and left empty is not kept");
     }
     await page.evaluate(() => { location.hash = "steps.lines.fol"; }); await page.waitForTimeout(300);
     ok(/But .*______|______/.test(await page.textContent(".sbgq")) && /two words flip/.test(await page.textContent(".sb3l .key")) && /But today/.test(await page.textContent(".sb3l .key")), "step 3 has the right line, its meaning and a real gap");

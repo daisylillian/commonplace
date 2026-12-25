@@ -14,4 +14,4 @@
 /* one emblem per poem page: the header's on a wide screen, the taped one on a phone */
 @media (min-width:761px){#v-poem .ph + .coldban ~ .pg .pc-emb,#v-poem .ph ~ .pg .pc-emb{display:none}}
 /* the shape strip on Write: whole words on a phone */
-@media (max-width:640px){.timebar{flex-wrap:wrap}.timebar span{flex:1 1 40%;white-space:normal;box-shadow:0 1px 0 var(--ink)}}
+@media (max-width:640px){.timebar{flex-wrap:wrap}.timebar span{min-width:max-content;box-shadow:0 1px 0 var(--ink)}}

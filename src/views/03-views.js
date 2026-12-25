@@ -570,7 +570,7 @@ VIEWS.write=()=>{
    <div class="timebar">${EXAM.B.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div><p class="note" style="margin-top:4px">${EXAM.B.mins} minutes is advice, not an AQA rule.</p>
    <div class="plan">
     <div class="pbox"><p class="kick">1 · Focus</p><h3>The question</h3>
-      <label class="lab" for="pl-named">Named poem</label><select class="inp" id="pl-named" data-ch="plNamed">${POEMS.map(p=>`<option value="${p.id}"${p.id===named?" selected":""}>P${p.n} ${esc(p.title)}</option>`).join("")}</select>
+      <label class="lab" for="pl-named">Named poem</label><select class="inp" id="pl-named" data-ch="plNamed">${POEMS.map(p=>`<option value="${p.id}"${p.id===named?" selected":""}>P${p.n} ${esc(p.title)}</option>`).join("")}</select>${planKept(named)}
       <label class="lab" for="${fid("plan.focus")}">Focus: underline the exact idea</label><input class="inp" id="${fid("plan.focus")}" data-store="plan.focus" value="${esc(P.focus||"")}" placeholder="e.g. powerful feelings about love">
       <span class="lab">Nearest theme</span><span class="seg" role="group" aria-label="Nearest theme">${segBtns("plHead",head,[["","Any"]].concat(HEADS.map(x=>[x.k,x.name])))}</span></div>
     <div class="pbox"><p class="kick">2 · Choose</p><h3>The comparator</h3>
@@ -594,9 +594,15 @@ VIEWS.write=()=>{
 /* PLAN_EACH moves a pupil's existing plan into U.notes.plans when they change poem, so it waits for a yes on the test
    link. Until then changing the poem keeps the same boxes, as it always has. */
 const PLAN_EACH=false;
+/* anything worth keeping in a plan: words typed or a box ticked, not only the poems chosen */
+const planWrote=P=>Object.keys(P||{}).some(k=>!["named","partner","head","qi"].includes(k)&&JSON.stringify(P[k]||"").replace(/"[a-z]+":|[{}[\]",:]|null|false/g,"").trim());
+const planPoem=P=>P&&P.named&&POEM(P.named)?P.named:"wwtp";
+function planKept(cur){if(!PLAN_EACH)return "";const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:{},L=POEMS.filter(p=>p.id!==cur&&planWrote(all[p.id]));
+  return `<p class="note pl-kept">Each poem keeps its own plan.${L.length?` You have also started: ${L.map(p=>`<button type="button" class="link" data-act="plOpen" data-p="${p.id}">${esc(p.title)}</button>`).join(", ")}.`:""}</p>`}
+ACT.plOpen=b=>{planFor(b.dataset.p);rerender()};
 function planFor(id,partner){if(!PLAN_EACH){if(!U.plan||typeof U.plan!=="object")U.plan={};if(id&&id!==U.plan.named)U.plan.partner="";if(id)U.plan.named=id;if(partner)U.plan.partner=partner;save();return}
-  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={}),old=P.named||"wwtp";
-  if(id&&id!==old){const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:(U.notes.plans={});all[old]=Object.assign({},P,{named:old});U.plan=Object.assign({},all[id]||{},{named:id});delete all[id]}
+  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={}),old=planPoem(P);
+  if(id&&id!==old){const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:(U.notes.plans={});if(planWrote(P))all[old]=Object.assign({},P,{named:old});U.plan=Object.assign({},all[id]||{},{named:id});delete all[id]}
   if(partner)U.plan.partner=partner;save()}
 /* past papers first, then practice questions, for one poem */
 const planQs=p=>{const x=xBItems();return x.past.filter(q=>q.poem===p.id&&!q.unv).map(q=>[q.q,"AQA, "+q.tag]).concat(x.hyp.filter(q=>q.poem===p.id).map(q=>[q.q,"Practice question"]),p.page.write.q?[[p.page.write.q,"Practice question, with models on the poem’s Write page"]]:[])};

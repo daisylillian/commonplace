@@ -17,7 +17,7 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [x] Three for today; poets' birthdays (new secrets move to round two, with Winifred Page)
 
 ## Waiting for the test link at the end (Daisy's yes)
-- [ ] A plan kept for each named poem on Write: built and tested, switched off by `PLAN_EACH` in `src/views/03-views.js`. It moves what a pupil has already written into `U.notes.plans` when the poem changes. Turn it on in the test-link build only, then ask.
+- [ ] A plan kept for each named poem on Write: built and tested, switched off by `PLAN_EACH` in `src/views/03-views.js`. It moves what a pupil has already written into `U.notes.plans` when the poem changes. Turn it on in the test-link build only, then ask. On the test link since 25 Dec 2026, waiting for a yes.
 
 ## The games already here (Daisy, 25 Dec: after round one, order otherwise unchanged)
 Play every existing game through, start to finish, on a laptop and a phone. For each: is the first screen clear, is a wrong answer explained, is there somewhere harder to go, does it end with something worth keeping, is there a reason to come back? Then fix what is flat.

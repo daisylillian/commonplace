@@ -11,3 +11,4 @@
 .opt.right::before,.qz .opts .opt.right.right::before{content:"✓";color:inherit;font-style:normal;margin-right:10px}
 .opt.wrong::before,.qz .opts .opt.wrong.wrong::before{content:"✗";color:inherit;font-style:normal;margin-right:10px;display:inline-block}
 .dots i.no{background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}
+.pl-kept{margin:6px 0 10px}.pl-kept .link{min-height:26px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}.pl-kept .link:hover{color:var(--navy);text-decoration-color:currentColor}

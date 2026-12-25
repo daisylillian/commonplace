@@ -171,6 +171,25 @@ console.log("6. Wording, entry points and the storage warning");
   await b.page.click('#sw-warn [data-sw="hide"]'); ok(!(await b.page.isVisible("#sw-warn")), "the warning can be hidden");
   await done(b, "blocked storage"); }
 
+if (/const PLAN_EACH=true/.test(html)) { console.log("7. A plan for each poem: two devices with different poems in hand");
+  const Fo = { named: "fol", partner: "er", thesis: "The son leads." }, Nt = { named: "nt", thesis: "Ponds.", essay: "A long essay.", checks: [true] };
+  const names = o => Object.keys(o || {}).sort().join();
+  { const t = await fresh(); await seed(t.page, str({ "cp-u-plan": Fo, "cp-u-notes": { fol: { x: "note" } } })); const before = await snap(t.page);
+    await openSW(t.page); await pasteImport(t.page, doc(str({ "cp-u-plan": Nt, "cp-u-notes": { plans: { ws: { named: "ws", thesis: "Swans." } } } })));
+    ok(!(await t.page.$("#sw-imp input[type=radio]")), "different poems are not a clash"); await apply(t.page);
+    const p = await get(t.page, "cp-u-plan"), n = await get(t.page, "cp-u-notes");
+    ok(J(p) === J(Fo), "the plan in hand is untouched, with nothing mixed in"); ok(names(n.plans) === "nt,ws" && n.plans.nt.essay === Nt.essay && n.plans.nt.checks[0] === true && n.fol.x === "note", "the file's plans arrive whole beside it");
+    await openSW(t.page); await t.page.click('[data-sw="undo"]');
+    await Promise.all([t.page.waitForEvent("load"), t.page.click('[data-sw="undo"]')]); await t.page.waitForTimeout(700);
+    const back = await snap(t.page); ok(back["cp-u-plan"] === before["cp-u-plan"] && back["cp-u-notes"] === before["cp-u-notes"], "undo puts both back"); await done(t, "plans, different poems"); }
+  { const t = await fresh(); await seed(t.page, str({ "cp-u-plan": Fo, "cp-u-notes": { plans: { nt: { named: "nt", thesis: "Mine." } } } }));
+    await openSW(t.page); await pasteImport(t.page, doc(str({ "cp-u-plan": Nt, "cp-u-notes": { plans: { fol: { named: "fol", thesis: "Theirs.", focus: "fathers" } } } })));
+    ok(await t.page.$("#sw-imp input[type=radio]"), "the same poem planned twice is a clash, and the pupil chooses"); await apply(t.page);
+    const p = await get(t.page, "cp-u-plan"), n = await get(t.page, "cp-u-notes");
+    ok(p.thesis === Fo.thesis && p.focus === "fathers", "this device's words stay and its empty box is filled from the same poem"); ok(names(n.plans) === "nt" && n.plans.nt.thesis === "Mine." && n.plans.nt.essay === Nt.essay, "and the same for the plan not in hand"); await done(t, "plans, same poems"); }
+  { const t = await fresh(); await openSW(t.page); await pasteImport(t.page, doc(str({ "cp-u-plan": Nt }))); await apply(t.page);
+    const p = await get(t.page, "cp-u-plan"), n = await get(t.page, "cp-u-notes"); ok(p.thesis === "Ponds." || n.plans.nt.thesis === "Ponds.", "an older file brings its one plan into an empty browser"); await done(t, "plans, older file"); } }
+
 await browser.close();
 console.log(failures ? "\n" + failures + " check(s) FAILED" : "\nAll saved-work checks passed");
 process.exit(failures ? 1 : 0);

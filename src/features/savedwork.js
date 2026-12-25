@@ -139,6 +139,17 @@ function swErr(r){switch(r.err){
  case "nothing":return "This file has no saved work from Commonplace in it.";
  default:return "This doesn’t look like saved work from Commonplace. If you copied it, make sure you copied all of it, from the first { to the last }."}}
 const SW_PASTEHINT=" If you can, choose the saved file instead.";
+/* each poem keeps its own plan, and U.plan is the one in hand. Two devices can have different poems in hand, so line the file up with
+   this device first: the file's plan for the poem in hand here goes in cp-u-plan, its others in cp-u-notes.plans. Then like meets like. */
+function swLinePlans(F){if(!PLAN_EACH)return F;swFlush();const here=swObj(lsGet("cp-u-plan")||""),theirs=swObj(F["cp-u-plan"]||"");if(!here)return F;
+ const a=planPoem(here),b=theirs?planPoem(theirs):"";if(a===b)return F;
+ const N=swObj(F["cp-u-notes"]||"{}");if(!N||(N.plans!==undefined&&!swIsO(N.plans)))return F;
+ const all=Object.assign({},N.plans||{}),mine=all[a],R=Object.assign({},F);delete all[a];
+ if(theirs&&planWrote(theirs))all[b]=Object.assign({},theirs,{named:b});
+ if(swIsO(mine))R["cp-u-plan"]=JSON.stringify(Object.assign({},mine,{named:a}));else delete R["cp-u-plan"];
+ if(Object.keys(all).length)N.plans=all;else delete N.plans;
+ if(Object.keys(N).length)R["cp-u-notes"]=JSON.stringify(N);else delete R["cp-u-notes"];
+ return R}
 /* what an import would do. picks: {category: "here"|"file"} for values that differ. differ: [{k, path}] one per clashing item */
 function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here",f=F[k];
@@ -158,7 +169,7 @@ function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things
  P.total=Object.keys(P.writes).length;return P}
 function swRead(text,pasted){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true);return}
  const r=swParse(text);if(r.err){swSay("in",swErr(r)+(pasted&&r.err==="notjson"?SW_PASTEHINT:""),true);return}
- SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
+ r.F=swLinePlans(r.F);SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
 function swReadFile(file){if(file.size>SW_MAXFILE){swSay("in",swErr({err:"big"}),true);return}swSay("in","Reading the file…");
  (file.text?file.text():new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsText(file)}))
   .then(swRead,()=>swSay("in","That file couldn’t be opened. Try saving it again.",true))}

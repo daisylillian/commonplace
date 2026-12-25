@@ -1,7 +1,7 @@
 /* any page printed from the browser: the work, without the controls (sheets, boards, letters and the pupil's poem have rules of their own) */
 @media print{
  html,body{background:#fff!important}
- :is(.bar,.subnav,.colophon,.d-rib-w,.overlay,.ruler,.speaking,.toast,.nextstep,.recall-ban,#reach,#sbpill,.al-ul,.garland,.no-print),#main :is(.btn,.d-back,.opt-k,.bt-ps,.coldban,.ptools,.ln .exl,.ln .keep,.pc-hint,.dr-ck,.seg){display:none!important}
+ :is(.bar,.subnav,.colophon,.d-rib-w,.overlay,.ruler,.speaking,.toast,.nextstep,.recall-ban,#reach,#sbpill,.al-ul),#main :is(.btn,.d-back,.opt-k,.bt-ps,.coldban,.ptools,.ln .exl,.ln .keep,.dr-ck,.seg){display:none!important}
  main{max-width:none!important;padding:0!important;margin:0!important}
  .view{padding:0!important;min-height:0!important}
  .head{margin-top:0!important}

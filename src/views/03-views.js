@@ -905,10 +905,15 @@ const HELP=[
   ["Reading tools","sit above each poem: Plain English, Words (dotted words have meanings), Notes in the margin, Patterns (a set of words traced through the poem), Rhyme, Time and Stresses.","poems"],
   ["First reading","opens a poem you haven’t studied as a cold read: title, poet and notes hidden, so you meet it as you would an unseen poem.","cold"],
   ["Beyond the lenses","sits under every explosion: what the line helps prove, the lines before and after it connects to, the method named, and an Into writing model. At Stretch it adds two readings and a question to argue.","poems"],
+  ["Set it moving","plays each poem’s picture once, and says which line it is acting out.","poem.er"],
+  ["Margins","shows two made-up earlier readers arguing about a line. Take a side and give a reason.","play.margins"],
+  ["Who is speaking to whom?","puts the speaker and the other person on a small stage, and shows the words that prove where they stand.","play.stage"],
+  ["Tap the beat","lets you tap the strong syllables of a few lines, hear them, and see what the rhythm does.","play.beat"],
   ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
-  ["Games","has every game in the guide: some to learn the lines, some to know the poems and some to judge the writing. Lines you miss come back in Review today after 1, 3, 7 and 14 days.","recall"],
+  ["Games","has every game in the guide: some to learn the lines, some to know the poems and some to judge the writing. Lines you miss come back in Review today after 1, 3, 7 and 14 days, and are listed under their poems at the bottom of the page.","recall"],
+  ["By heart","takes one quotation and rubs out a few more words each time, until you can write it from memory.","play.heart"],
   ["Facing pages","puts any two poems side by side and draws a thread between the lines that answer each other.","face"],
   ["Images","gathers lines from different poems under sixteen headings (water, birds, hands …), so you can compare what each poet does with the same picture.","images"],
   ["Sorting the slips","is a new puzzle every day: sixteen lines, four hidden headings, the same for everybody.","play.slips"],
@@ -922,7 +927,7 @@ const HELP=[
   ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
   ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
   ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
-  ["Practise","is a set of short exercises for Section B: a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden.","drills"],
+  ["Practise","is a set of short exercises for Section B: a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden. There is one for Section C too: 28.2 in ten minutes.","drills"],
   ["The patchwork","has a patch for each poem. Choose its partner, write two quotations from memory, and it is sewn in. After two weeks the stitches loosen, so you know when to go back.","ready"],
   ["The day itself","has the evening before, the morning, your own finishing times and what to do if your mind goes blank. It prints.","examday"],
   ["Unseen","has practice pairs for Section C: question 28.1, then 28.2, and a timed mock.","unseen"],
@@ -930,9 +935,15 @@ const HELP=[
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
  ["My notebook and Scrapbook",[
   ["My notebook","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
+  ["Your own poem","is number sixteen: borrow a move from one of the poets, write a few lines, draw the picture and print it.","sixteen"],
+  ["Your bookplate","has your name and a drawing you choose. It is inside the cover, on the flyleaf.","play.flyleaf"],
   ["Scrapbook","is for making things: a blackout poem, a letter back to the poet, postcards. What you make is pasted in, and the secrets of the book are here too.","play"]]],
  ["For teachers",[
   ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
+  ["A whole lesson","runs fifty minutes in six steps on any poem or pair, with the right board, the clock and one instruction each time. The plan prints.","classroom.lesson"],
+  ["Sheets to print","makes gap-fills, strips to cut up, a four-box page, a comparison page, cards and bingo for any poem.","sheets"],
+  ["Class words","are three words that carry a poem and a set of tasks. Pupils type them on the title page to open the same work.","classroom.words"],
+  ["Printing","works on any page from the browser: the toolbar and buttons are left out.",""],
   ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
   ["For teachers","is in Step by step: a note for each step, then practical lesson moves for the whole guide.","steps.teachers"]]],
  ["Comfort and access",[
@@ -943,7 +954,7 @@ const HELP=[
  ["Your work",[
   ["Saving","Everything you keep, write or tick stays in this browser, on this device and at this web address.",""],
   ["Moving it","Settings › Save or move my work saves it all to one file. Open the site on another computer and bring the file in there.",""]]]];
-const HELP_KEYS=[["/","Search everything"],["Esc","Close a box, or leave board mode"],["← →","Move between explosions"],["?","Open this guide"]];
+const HELP_KEYS=[["/","Search everything"],["Esc","Close a box, or leave board mode"],["← →","Move between explosions"],["1 to 4","Choose an answer in a quiz"],["Enter","Go on to the next question"],["?","Open this guide"]];
 /* How to use opens over the page you are on (as Hereafter's does), from the header, the Menu, Search or the ? key; old #help links open it too */
 const helpHTML=()=>`<div class="dlg-top"><div><p class="kick">A short guide</p><h2 id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
   <ol class="hp-quick"><li><b>Choose your year and how much to show.</b> Year 10 or 11, then Must know, + Useful or + Stretch: on the title page, or in the bar at the top.</li><li><b>Pick a way in.</b> Each card on the title page opens one part; the Menu lists every page.</li><li><b>Make it comfortable.</b> Settings has quick set-ups, text size, a colour overlay and calmer motion.</li></ol>

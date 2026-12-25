@@ -4,24 +4,15 @@
 :root[data-theme="dark"]{--d-marker:#04060C;--d-thread:#F06A5E;--d-paper2:#232B43;--d-kraft:#2C2A2A}
 
 .d-hand{font-family:var(--f-hand);font-size:1.45rem;line-height:1.15;color:var(--ink)}
-.d-hand.d-sm{font-size:1.2rem;color:var(--ink-2)}
+
 .d-back{margin-bottom:12px}
 .d-tape{position:absolute;top:-9px;left:50%;width:78px;height:20px;background:var(--tape-a);transform:translateX(-50%) rotate(-3deg);opacity:.95;
   -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);pointer-events:none}
 .d-tape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 5px,var(--tape-b) 5px 7px)}
 
 /* the shelf */
-.d-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 26px;margin-top:34px;padding:6px 4px 10px}
-.d-piece{position:relative;display:grid;align-content:start;gap:8px;padding:22px 18px 18px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);text-align:left;transform:rotate(var(--r,0deg));transition:transform .25s}
-.d-p1{--r:-1.2deg} .d-p2{--r:.9deg;background:var(--d-paper2)} .d-p3{--r:-.6deg} .d-p4{--r:1.4deg;background:var(--d-kraft)}
-.d-p2 .d-tape{left:24%;transform:translateX(-50%) rotate(4deg)} .d-p4 .d-tape{left:72%}
-button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
-.d-piece p{color:var(--ink-2)} .d-piece b{color:var(--ink)}
-.d-art{display:block;height:112px;margin:-2px 0 6px}
-.d-art .spot{height:100%;width:auto;max-width:100%;overflow:visible}
+
 .d-thr{fill:none;stroke:var(--d-thread);stroke-width:2.2;stroke-linecap:round}
-.d-pin{fill:var(--rose)}
-.d-riddle .mono{color:var(--navy)}
 
 /* blackout */
 .d-pick{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
@@ -133,8 +124,6 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
   animation:d-twinkle 2.4s ease-in-out infinite alternate}
 @keyframes d-twinkle{from{opacity:.35}to{opacity:1}}
 
-.d-more{margin-top:10px}
-
 /* the ribbon bookmark: red silk hanging from the top of the page */
 .d-rib-w{position:relative;max-width:var(--page);margin:0 auto;height:0;z-index:5}
 .d-ribbon{position:absolute;top:0;right:clamp(4px,2vw,22px);width:16px;height:70px;padding:0;border:0;cursor:pointer;
@@ -151,7 +140,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-rib-tag.on{opacity:1;transform:rotate(-2deg)}
 [data-board] .d-rib-w{display:none}
 @media (max-width:640px){.d-ribbon{width:12px;height:50px;right:2px}.d-ribbon:hover{height:56px}.d-ribbon[aria-pressed="true"]{height:72px}.d-rib-w.home .d-ribbon{height:36px}.d-rib-tag{right:22px}}
-@media print{.d-rib-w,.d-wax,.d-flower{display:none!important}}
+@media print{.d-rib-w,.d-flower{display:none!important}}
 
 /* the emblem draws itself (the animation runs from hidden to drawn, so with motion off it is simply drawn) */
 .emb.d-ink path,.emb.d-ink circle{stroke-dasharray:1;animation:d-inkdraw 1.1s cubic-bezier(.5,.1,.3,1) both;animation-delay:calc(.15s + var(--k,0) * .22s)}
@@ -173,11 +162,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 /* the sixteenth poem */
 
 /* the wax seal on the knot, and the history it opens */
-.d-wax{display:grid;place-items:center;width:38px;height:38px;position:absolute;left:50%;top:50%;margin:-19px 0 0 -19px;border-radius:47% 53% 50% 48%;color:#F6E6D8;font-size:1.05rem;
-  background:radial-gradient(circle at 38% 32%,#D24A43 0 18%,#A61E25 46%,#7C1218 100%);box-shadow:0 0 0 3px #A61E25 inset,1px 2px 0 var(--shadow);transition:transform .25s}
-.d-wax:hover,.d-wax:focus-visible{transform:rotate(-12deg) scale(1.08)}
-.d-wax.broken{clip-path:polygon(0 0,46% 0,54% 40%,44% 62%,52% 100%,0 100%,0 0,100% 0,100% 100%,56% 100%,48% 64%,58% 40%,50% 0)}
-.d-wax.broken[aria-expanded="true"]{transform:rotate(8deg)}
+
 .d-hist{max-width:56ch;text-align:left;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);padding:16px 18px;display:grid;gap:8px;color:var(--ink-2);margin:4px 0 14px;animation:rise .4s ease both}
 .d-hist .d-hand{color:var(--rose)} .d-hist b{color:var(--ink)}
 .d-copy{font:inherit;font-style:italic;color:inherit;padding:0;border:0;background:none;cursor:pointer}

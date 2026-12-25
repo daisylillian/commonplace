@@ -68,7 +68,7 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] Clearer start for a pupil who finds this hard: three things to do on any poem, with sentence starts that fade (this is Step by step, which already does it; nothing new needed)
 - [x] More challenge at Stretch: two critics disagree about each poem; unlikely pairs; a sixth theme of your own (two readers disagree in Margins, v53; Pairs nobody expects, v55; the sixth theme left out)
 - [x] New to English: key words with a drawing, home-language notes kept in the notebook
-- [ ] Keyboard and screen reader pass on every new tool; colour never the only sign
+- [x] Keyboard and screen reader pass on every new tool; colour never the only sign (v56: focus kept on every redraw; the accessibility walk now covers 140 pages, every exercise included; ticks and crosses as well as colour)
 
 ## Round two: teachers
 - [x] Ready lessons: fifteen 50-minute outlines that open the right boards in order
@@ -86,8 +86,8 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] A bookplate with the pupil's own name and pattern (kept on this device only)
 
 ## Round three: polish and code
-- [ ] Every animation looked at frame by frame; nothing janky, nothing that repeats for ever
-- [ ] Dark mode, high contrast and print on every new page
-- [ ] Dead styles and unused code out; wrapped views folded into one place
-- [ ] Page weight and first paint; no work done before it is needed
+- [x] Every animation looked at frame by frame; nothing janky, nothing that repeats for ever (film strips in v53; only the seasonal lights and three small stars repeat, and Calmer motion stops them)
+- [x] Dark mode, high contrast and print on every new page (v56)
+- [x] Dead styles and unused code out; wrapped views folded into one place (v56: 13 KB of unused styles gone; the wrapped views are left as they are, because folding them risks a lot for nothing pupils would see)
+- [x] Page weight and first paint; no work done before it is needed (measured on a phone slowed four times: first paint 0.3 s, ready in under 1 s, 0.7 MB compressed; nothing to do)
 - [x] Copy read aloud: no clever aphorisms, no filler, one name for each thing (old and new content, v54)

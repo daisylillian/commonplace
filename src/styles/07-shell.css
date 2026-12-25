@@ -76,8 +76,7 @@ details.panel>summary:hover h3{color:var(--navy)}
 details.panel>summary:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
 details.panel:not([open]){padding-bottom:14px}
 details.panel:not([open])>summary .ph3{margin-bottom:0}
-.pn-peek{font-family:var(--f-body);font-style:italic;color:var(--ink-3);font-size:.95rem;font-weight:400;margin-left:auto;padding-left:10px}
-details.panel[open] .pn-peek{display:none}
+
 .pn-all{display:flex;justify-content:flex-end;margin:-6px 0 10px}
 .facts dt{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none;font-variant-caps:normal;color:var(--ink-3)}
 @media (max-width:1320px){.tabs{gap:2px 14px}.ntab{font-size:1.05rem}.tsep{margin-inline:-2px}}
@@ -126,10 +125,7 @@ details.panel[open] .pn-peek{display:none}
 .qf-t span{font-style:italic;color:var(--ink-3);font-size:.92rem}
 .qfold .qcards{padding:4px 14px 16px;margin-top:0}
 .ufold .ucards{padding:6px 14px 16px}
-.tk-g{font-style:italic;color:var(--rose);font-size:.92rem;margin:0}
-.tk-more{margin-top:6px}
-.tk-more>summary{cursor:pointer;font-style:italic;color:var(--navy);font-size:.95rem}
-.tk-more[open]>summary{margin-bottom:6px}
+
 .wk-more>summary{cursor:pointer;font-style:italic;color:var(--navy);font-size:.98rem;padding:2px 0}
 .wk-more[open]>summary{margin-bottom:6px}
 .wk-more{display:grid;gap:6px}

@@ -7,3 +7,7 @@
 .shk-l .emb{width:76px;height:auto}.shk-l h4{margin:0;font-family:var(--f-display);font-weight:500;font-size:1.2rem}.shk-l p{margin:2px 0 0}.shk-l p i{color:var(--ink-2)}
 .shk-l summary{cursor:pointer;min-height:26px;color:var(--ink-3);font-style:italic}.shk-l ul{margin:4px 0 0;padding-left:18px;font-family:var(--f-display)}
 @media screen and (max-width:480px){.shk-l>section{grid-template-columns:56px 1fr}.shk-l .emb{width:56px}.shk-l>section>.btn{grid-column:2;justify-self:start}}
+/* right and wrong are never told by colour alone */
+.opt.right::before,.qz .opts .opt.right.right::before{content:"✓";color:inherit;font-style:normal;margin-right:10px}
+.opt.wrong::before,.qz .opts .opt.wrong.wrong::before{content:"✗";color:inherit;font-style:normal;margin-right:10px;display:inline-block}
+.dots i.no{background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}

@@ -1,0 +1,10 @@
+/* Windows high contrast: the system replaces our colours, so what is chosen, right, wrong or hidden has to be drawn another way */
+@media (forced-colors:active){
+ [aria-pressed="true"],[aria-current]:not([aria-current="false"]),[aria-selected="true"]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+ [aria-pressed="true"] *,[aria-current]:not([aria-current="false"]) :not(path,g,svg,circle){color:HighlightText!important}
+ .opt.right,.ok:not(i){outline:3px solid Highlight;outline-offset:2px}.opt.wrong,.bad:not(i){outline:2px dashed CanvasText;outline-offset:2px}
+ .dots i{forced-color-adjust:none;border-color:CanvasText}.dots i.ok{background:Highlight}.dots i.no{background:linear-gradient(45deg,transparent 40%,CanvasText 40% 60%,transparent 60%)}
+ .ht-g{border-bottom:2px solid CanvasText!important}.ht-g i{visibility:hidden}
+ .bt-s{border-bottom-color:Canvas}.bt-ps button,.sg-ps button{border-bottom-color:Canvas}.bt-s.st::before{forced-color-adjust:none;background:CanvasText;border-color:CanvasText}
+ .bt-s.now{outline:2px solid Highlight}
+}

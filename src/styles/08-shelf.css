@@ -1,5 +1,5 @@
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
-.d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
+  
 .sh-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 14px;margin-top:12px}
 .sh-col{display:grid;gap:10px;align-content:start}
 .sh-e,.sh-t{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px 10px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);color:var(--ink);font:inherit;cursor:pointer;min-width:0}

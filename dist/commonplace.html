@@ -12413,9 +12413,9 @@ VIEWS.write=()=>{
     ${models.length?`<div class="models">${models.map(m=>modelHTML(m,V.showAllModels.w)).join("")}</div><p class="note">Practice question: ${esc(A.page.write.q)}</p>`:`<div class="empty"><b>Models to come</b>Levelled models arrive with each poem’s full page. </div>`}</section>`;
 };
 /* one plan for each named poem: the one in hand is U.plan, the rest wait in U.notes.plans */
-/* PLAN_EACH moves a pupil's existing plan into U.notes.plans when they change poem, so it waits for a yes on the test
-   link. Until then changing the poem keeps the same boxes, as it always has. */
-const PLAN_EACH=false;
+/* PLAN_EACH moves a pupil's existing plan into U.notes.plans when they change poem (Daisy's yes, 25 Dec 2026). Do not switch it
+   off again: the plans waiting there would be hidden from the pupils who wrote them. */
+const PLAN_EACH=true;
 /* anything worth keeping in a plan: words typed or a box ticked, not only the poems chosen */
 const planWrote=P=>Object.keys(P||{}).some(k=>!["named","partner","head","qi"].includes(k)&&JSON.stringify(P[k]||"").replace(/"[a-z]+":|[{}[\]",:]|null|false/g,"").trim());
 const planPoem=P=>P&&P.named&&POEM(P.named)?P.named:"wwtp";
@@ -12754,7 +12754,7 @@ const HELP=[
   ["The timeline","puts the fifteen poets’ lives and the poems’ dates side by side, with the context that changes how a line reads.","timeline"]]],
  ["Writing and the exam",[
   ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
-  ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
+  ["Write","has a practice question and a separate saved plan for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
   ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
   ["Practise","is a set of short exercises for Section B: the poems to know best, a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden. There is one for Section C too: 28.2 in ten minutes.","drills"],
   ["The poems to know best","shows which few poems to learn by heart, so that whichever poem is printed you have a partner for it.","drills.few"],

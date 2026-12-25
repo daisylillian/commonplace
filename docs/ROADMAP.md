@@ -99,9 +99,9 @@ From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv
 - ✓ Set E, AQA (live 11 Dec 2026): Before you finish in the exam room.
 - ☑ Set B: page shape and proportions (live 11 Dec 2026). ☑ Set C: shared tools (live 12 Dec 2026). ☑ Set D: Classroom and teachers (live 12 Dec 2026). ☑ Set F: small faults (live 11 Dec 2026). ☑ Kit check `check:a11y` (16 Dec 2026, kit 1.1.0): every page at 390px, controls named and at least 24px, nothing moving under reduced motion. ☑ More its own (24 Dec 2026, version 40).
 
-## The Christmas round (Daisy, 25 Dec 2026) · versions 42 to 57
+## The Christmas round (Daisy, 25 Dec 2026) · versions 42 to 58
 - [x] Everything in `docs/CHRISTMAS-LIST.md`, in PR #36: shorter pages, fifteen crayon plates, Section B and C practice, better games, reading closely, lessons and sheets, Margins, By heart, the poems to know best, word help, keyboard focus, printing.
-- [ ] A saved plan for each poem on Write: on the test link, waiting for Daisy's yes. To turn it on, set `PLAN_EACH` to `true` in `src/views/03-views.js`, build, run `check:savedwork`, publish.
+- [x] A saved plan for each poem on Write: live as version 58, after Daisy's yes on the test link.
 
 ### Next up
 - [ ] Daisy to look at the verdicts in Which partner? and Context that counts (`src/content/drills.js`), which are judgements and not facts.

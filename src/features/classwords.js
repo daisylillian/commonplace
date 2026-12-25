@@ -94,7 +94,7 @@ function tugBoard(){const G=V.tug||(V.tug={at:0,q:tugQ(),a:false,n:1,last:0}),wi
 ACT.tug=b=>{const G=V.tug,v=+b.dataset.v;G.at+=v;G.last=v;G.n++;G.a=false;G.q=tugQ();rerender();G.last=0};ACT.tugA=()=>{V.tug.a=!V.tug.a;V.tug.last=0;rerender()};ACT.tugNew=()=>{V.tug=null;rerender()};
 
 /* the board timer: a red thread that runs out */
-setInterval(()=>{const e=$(".tm-th");if(e&&T&&T.id==="cls")e.style.setProperty("--p",T.left/((V.clsMin||10)*60))},500);
+setInterval(()=>{const e=$(".tm-th");if(e&&T&&T.id===(e.dataset.c||"cls"))e.style.setProperty("--p",T.left/((+e.dataset.m||V.clsMin||10)*60))},500);
 
 const CW_BOARD={words:cwBoard,name:nameBoard,tug:tugBoard};
 const tnote=p=>{const N=TNOTE[p.id];return N?`<dl class="tn"><dt>The usual muddle</dt><dd>${esc(N.muddle)}</dd><dt>Ask</dt><dd>${esc(N.ask)}</dd><dt>Then complicate it</dt><dd>${esc(N.push)}</dd></dl>`:""};

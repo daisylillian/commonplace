@@ -11,7 +11,7 @@ V.xAo=V.xAo||{AO1:true,AO2:true,AO3:true,CMP:false};
 V.xTest=V.xTest||"off";
 
 const xHead=(kick,title,lede)=>`<header class="head"><p class="kick">${kick}</p><h2 class="h2">${title}</h2><p class="lede">${lede}</p></header>`;
-const X_EXAM_LINKS=[["exam","Exam room","Marks, timings, the three questions"],["pastq","Past questions","Real and practice questions, with a plan scaffold"],["models","Model answers","One question, four grades"],["routes","Grade routes","Concrete moves, one grade at a time"],["feedback","Examiners say","What goes wrong and the fix"],["ko","Organisers","One page per poem"]];
+const X_EXAM_LINKS=[["exam","Exam room","Marks, timings, the three questions"],["drills","Practise","Short exercises for the comparison"],["ready","The patchwork","A partner ready for every poem"],["examday","The day itself","The evening before, and your timings"],["pastq","Past questions","Real and practice questions, with a plan scaffold"],["models","Model answers","One question, four grades"],["routes","Grade routes","Concrete moves, one grade at a time"],["feedback","Examiners say","What goes wrong and the fix"],["ko","Organisers","One page per poem"]];
 const xLinks=cur=>`<nav class="x-links" aria-label="More in the exam room">${X_EXAM_LINKS.filter(l=>l[0]!==cur).map(l=>`<button type="button" class="x-link" data-go="${l[0]}"><b>${l[1]}</b><span>${l[2]}</span></button>`).join("")}</nav>`;
 const xTape=(txt,tilt)=>`<span class="x-slip" style="--r:${tilt||-2}deg">${txt}</span>`;
 const xPoemName=id=>{const p=POEM(id);return p?p.title:id};

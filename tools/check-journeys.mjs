@@ -191,6 +191,42 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "the patchwork, the exercises for Section B and the day itself"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "ready.fol"; }); await page.waitForTimeout(300);
+    await page.selectOption('[data-ch="rdPick"]', "mad");
+    const q = i => page.locator('[data-in="rdQ"]').nth(i);
+    await q(0).fill("a second pair of hand"); await q(1).fill("My mother said"); await page.click('[data-act="rdSew"]');
+    ok(/Nearly\. Line 2 says/.test(await page.textContent(".dr-qs")) && /That is not in/.test(await page.textContent(".dr-qs")), "a slip is shown beside the poem's own words, and an invented line is turned away");
+    await q(0).fill("Anchor kite"); await q(1).fill("anchor. kite."); await page.click('[data-act="rdSew"]');
+    ok(/same place/.test(await page.textContent(".dr-qs")), "the same quotation does not count twice");
+    await q(1).fill("TO FALL OR FLY"); await q(1).press("Enter"); await page.waitForTimeout(200);
+    ok(await page.isVisible('.rd-p.on.cur') && /‘Anchor\. Kite’/.test(await page.textContent(".rd-qs")), "two right quotations sew the patch in, in the poem's own words");
+    await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(300);
+    ok(await page.locator(".rd-p.on").count() === 1, "the patch is still there after a reload");
+    await page.evaluate(() => { const n = JSON.parse(localStorage.getItem("cp-u-notes")); n.ready.fol.t -= 15 * 864e5; localStorage.setItem("cp-u-notes", JSON.stringify(n)); }); await page.reload(); await page.waitForTimeout(300);
+    ok(await page.locator(".rd-p.loose").count() === 1 && /working loose/.test(await page.textContent(".rd-n")), "after two weeks its stitches loosen");
+    await page.evaluate(() => { location.hash = "drills.plan"; }); await page.waitForTimeout(200);
+    await page.selectOption('[data-ch="dpPick"]', { index: 1 }); await page.fill('[data-in="dpS"]', "In this essay I will compare them."); await page.click('[data-act="dpCheck"]');
+    ok(await page.locator(".dr-say li").count() >= 3, "a thin sentence gets questions, not a mark");
+    await page.evaluate(() => { location.hash = "drills.partner"; }); await page.waitForTimeout(200);
+    for (let i = 0; i < 6; i++) { await page.click(".pt-o >> nth=0"); await page.click('[data-act="ptNext"]'); }
+    ok(/strong choices/.test(await page.textContent(".d-win")), "six partners lead to a result");
+    await page.evaluate(() => { location.hash = "drills.thesis"; }); await page.waitForTimeout(200);
+    await page.click(".th-s >> nth=0"); await page.click(".th-s:not(.got) >> nth=0");
+    ok(await page.locator(".th-y").count() === 3 && await page.isVisible(".th-own textarea"), "each first sentence is explained, then the pupil writes one");
+    await page.evaluate(() => { location.hash = "drills.build"; }); await page.waitForTimeout(200);
+    while (await page.locator(".bd-s").count()) await page.click(".bd-s >> nth=0");
+    ok(await page.isVisible(".bd-r"), "a paragraph can be built to the end");
+    await page.evaluate(() => { location.hash = "drills.context"; }); await page.waitForTimeout(200);
+    for (let i = 0; i < 8; i++) { await page.click('[data-act="cxPick"] >> nth=0'); await page.click('[data-act="cxNext"]'); }
+    ok(/4 of 8/.test(await page.textContent(".d-win")), "half of the context sentences earn their place");
+    await page.evaluate(() => { location.hash = "examday"; }); await page.waitForTimeout(200);
+    await page.fill('[data-ch="edAt"]', "09:00"); await page.click('[data-act="edEx"]');
+    ok(/9\.00 to 9\.56/.test(await page.textContent(".ed-b")) && /until 11\.49/.test(await page.textContent(".ed-b")), "the times move with the start and the extra time");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a plan kept for each poem, a question that fits it, and a game that ends in view"() {
     const { ctx, page, errors } = await fresh();
     await page.setViewportSize({ width: 1520, height: 650 });

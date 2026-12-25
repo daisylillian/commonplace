@@ -6,6 +6,7 @@ const PHRASES={
   "Fifteen poems":"The fifteen poems in the anthology.",
   "Pairs":"Two poems to compare.",
   "Themes":"The poems sorted by theme.",
+  "Images":"Images the poems share.",
   "Quotes":"Quotations to learn.",
   "Games":"Games to learn the quotations.",
   "Unseen":"How to answer on a poem you haven’t seen.",

@@ -148,6 +148,30 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "the daily puzzle and the index of images"() {
+    const { ctx, page, errors } = await fresh();
+    /* the same page with the dealer in reach, so that the journey can know the answer */
+    const F2 = join(dir, "slips.html"); writeFileSync(F2, readFileSync(FILE, "utf8").replace("\nboot();", "\nwindow.__deal=slDeal;window.__day=slDay;boot();"));
+    await page.goto("file://" + F2 + "#play.slips"); await page.waitForTimeout(300);
+    const G = await page.evaluate(() => { const D = window.__deal(window.__day()); return D.S.map(s => [s.h, s.q]); });
+    ok(await page.evaluate(() => { for (let d = 20812; d < 21177; d++) if (!window.__deal(d)) return false; return true; }), "a puzzle can be dealt on every day of a year");
+    const pick = async qs => { for (const q of qs) await page.locator(".pslip", { hasText: q }).filter({ hasText: new RegExp("^\\s*" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*$") }).first().click(); };
+    const of = h => G.filter(g => g[0] === h).map(g => g[1]);
+    await pick([...of(0).slice(0, 3), of(1)[0]]); await page.click('[data-act="slTry"]');
+    ok(/Three of those/.test(await page.textContent("#sh-msg")), "three right and one stranger gets a hint");
+    await page.click('[data-act="slClear"]');
+    for (const h of [0, 1]) { await pick(of(h)); await page.click('[data-act="slTry"]'); }
+    ok(await page.$$eval(".sl-row", l => l.length) === 2, "two headings are filed");
+    await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(300);
+    ok(await page.$$eval(".sl-row", l => l.length) === 2, "and are still filed after a reload");
+    await pick(of(2)); await page.click('[data-act="slTry"]');
+    ok(await page.isVisible("#sl-share") && await page.$$eval(".sl-row", l => l.length) === 4, "the last heading files itself, and there is a line to copy");
+    await page.evaluate(() => { location.hash = "images.birds"; }); await page.waitForTimeout(200);
+    await page.click('.im-ls li:first-child [data-v="t"]');
+    ok(/One reading: apart/.test(await page.textContent(".im-ls li:first-child .im-a")), "a line gives its reading once the pupil has decided");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "weigh the evidence, the timeline and a secret"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "quotes.weigh"; }); await page.waitForTimeout(200);

@@ -5,6 +5,7 @@ const INDEX_HEADS={
   "Fifteen poems":{of:"Of love",see:[["themes","Themes"],["timeline","Dates"]]},
   "Pairs":{of:"Of likeness, and unlikeness",see:[["play.weave","Weaving"],["write","Writing"]]},
   "Themes":{of:"Of headings",see:[["poems","Poems"],["pairs","Pairs"]]},
+  "Images":{of:"Of likenesses",see:[["themes","Themes"],["play.slips","Sorting the slips"]]},
   "Quotes":{of:"Of words worth keeping",see:[["recall","Memory"],["book","My notebook"]]},
   "Games":{of:"Of memory",see:[["quotes","Quotations"],["play","Scrapbook"]]},
   "Unseen":{of:"Of strangers",see:[["method","The Method"],["cold","Reading cold"]]},

@@ -214,7 +214,7 @@ function fullPanels(p){
       <p><b>Similar:</b> ${esc(x.sim)}</p><p><b>Different:</b> ${esc(x.diff)}</p>${x.frame?`<p class="frame">${esc(x.frame)}</p>`:""}${ta("notes."+id+".pair"+x.id,"Complete the comparison sentence",2,"Comparison sentence")}
       ${id==="wwtp"&&SB_CMP[x.id]?sbModel("mdl-pr-"+x.id,SB_CMP[x.id],"Compare with a model sentence"):""}
       <div class="row"><button type="button" class="btn sm" data-go="poem.${B.id}">Open P${B.n}</button><button type="button" class="btn sm" data-act="drill" data-a="${id}" data-b="${B.id}">Run as a 28.2 drill</button></div></div>`}).join("")}</div>
-    <p style="margin-top:10px"><button type="button" class="btn sm" data-go="pairs">More partners in Pairs</button></p></section>
+    <p style="margin-top:10px"><button type="button" class="btn sm" data-go="pairs">More partners in Pairs</button></p>${imgOf(p.id)}</section>
   ${(p.facts||[]).length||p.secret?`<section class="panel">${panelHead("facts","Did you know?",1)}${factsHTML(p)}</section>`:""}
   <section class="panel">${panelHead("check","Check yourself",1)}${mcqHTML(MCQ["chk."+id],"chk."+id)}<p class="note" style="margin-top:8px">Answers feed your review queue in Games.</p></section>
   <section class="panel">${panelHead("write","Write",1)}
@@ -418,6 +418,7 @@ VIEWS.themes=()=>{
   const pairs=STRONG_PAIRS.concat(ROUTES).filter(e=>POEM(e.a).mx[h.k]>0&&POEM(e.b).mx[h.k]>0);
   const cell=v=>v===2?'<span class="dotf" title="strong route"></span><span class="sr">strong</span>':v===1?'<span class="doto" title="usable, partial"></span><span class="sr">partial</span>':"";
   return `<header class="head"><p class="kick">Five heads, as a commonplace book was indexed</p><h2 class="h2">Themes</h2><p class="lede">${esc(BIG_QUESTION)}</p></header>
+   <p class="im-of" style="border:0;padding:0;margin:14px 0 0"><button type="button" class="btn" data-go="images">The index of images</button></p>
    <div class="thumbs" role="group" aria-label="Choose a theme">${HEADS.map(x=>`<button type="button" class="thumb" data-act="themeHead" data-v="${x.k}" aria-pressed="${x.k===h.k}"><b>${x.k} · ${x.name}</b><i>${x.sub} · ${x.latin}</i></button>`).join("")}</div>
    <div class="grid2" style="margin-top:18px;align-items:start">
      <div><p class="kick">The strongest poems for this theme</p><div class="mlist" style="margin-top:6px">${strong.map(p=>`<div class="mom th-p">${emb(p.id)}<p><button type="button" data-go="poem.${p.id}" class="h3" style="font-size:1.3rem">${esc(p.title)}</button></p><p class="muted">${esc(p.idea)}</p></div>`).join("")}</div>
@@ -866,6 +867,8 @@ const HELP=[
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
   ["Games","has quick recall games with Review today first (lines you miss come back after 1, 3, 7 and 14 days), then things to make and games that think like an examiner.","recall"],
+  ["Images","gathers lines from different poems under sixteen headings (water, birds, hands …), so you can compare what each poet does with the same picture.","images"],
+  ["Sorting the slips","is a new puzzle every day: sixteen lines, four hidden headings, the same for everybody.","play.slips"],
   ["Quotes","is the quotation bank, with Weigh the evidence (which line argues back?) and the Interpretation clinic (rewrite a sentence that says too much).","quotes"],
   ["Organisers","give one printable page per poem, or test yourself with the quotations hidden.","ko"],
   ["I have a test soon","is fifteen minutes: a Do Now, cover and recall, one model and one next step.","soon"],

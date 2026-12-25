@@ -9,7 +9,8 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [x] Poems page: short cards; Toolkit, Past questions, Examiners say, 28.1, 28.2, Exam room, Method: lists and steps, not scrolls
 - [x] Fifteen crayon plates; Read it slowly (a stanza at a time, the picture drawing itself)
 - [x] Keepsakes tucked into the endpaper as poems are studied
-- [ ] Index of images across the fifteen; Sorting the slips (daily puzzle)
+- [x] Index of images across the fifteen; Sorting the slips (daily puzzle)
+- [x] The scale on a computer: smaller type, the same page width, introductions beside headings (Daisy, 25 Dec; `src/styles/18-scale.css`)
 - [ ] Facing pages: two poems side by side with threads
 - [ ] Upgrade a sentence; Write back
 - [ ] Class words; tug of thread; a teacher's note for each poem

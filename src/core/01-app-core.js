@@ -190,7 +190,7 @@ function fitPanel(){const p=$("#disp-panel");if(!p)return;p.style.left=p.style.r
 addEventListener("resize",()=>{fitHint();fitPanel()},{passive:true});
 try{document.fonts&&document.fonts.ready.then(()=>{fitHint();fitPanel()})}catch(e){}
 /* the tabs: one row, grouped like Hereafter's (the poems · the unseen · writing and the exam · your book and the classroom) */
-const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads: Intimacy, Distance, Power, Family, Memory"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
+const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads, and an index of shared images"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
  [["unseen","Unseen","Section C: the practice poems in pairs"],["cold","Read cold","Meet a poem with nothing but the words"]],
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
  [["book","My notebook","The lines and words you have kept"],["play","Scrapbook","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];

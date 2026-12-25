@@ -172,6 +172,25 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "facing pages, write back and spot the upgrade"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "face.nt.ws"; }); await page.waitForTimeout(300);
+    await page.click('[data-k="i-birds"]'); await page.waitForTimeout(100);
+    ok(/ominous bird/.test(await page.textContent(".fc-p.a .on")) && /pair of wings/.test(await page.textContent(".fc-p.b .on")), "a thread marks the two lines that answer each other");
+    ok(await page.$eval(".fa", e => e.getAttribute("d").length > 5), "and the thread is drawn");
+    await page.selectOption("#fc-b", "fol"); ok(await until(page, () => location.hash === "#face.nt.fol"), "a new right-hand poem opens that pair");
+    await page.click('[data-act="faceSwap"]'); ok(await until(page, () => location.hash === "#face.fol.nt"), "Swap turns the pair round");
+    await page.evaluate(() => { location.hash = "reply.fb"; }); await page.waitForTimeout(200);
+    await page.click('[data-act="replyStart"]'); await page.click(".rp-u >> nth=0");
+    ok(/Nobody has asked me anything\. like a mouse/.test(await page.inputValue(".rp-paper textarea")), "a first line and a borrowed phrase go into the letter");
+    await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(300);
+    ok(/like a mouse/.test(await page.inputValue(".rp-paper textarea")), "the letter is saved");
+    await page.evaluate(() => { location.hash = "play.upgrade"; }); await page.waitForTimeout(200);
+    for (let i = 0; i < 7; i++) { await page.click('[data-act="upPick"][data-v="s"]'); await page.click('[data-act="upWhy"] >> nth=0'); await page.click('[data-act="upNext"]'); }
+    ok(await page.isVisible(".up-own textarea"), "seven pairs lead to a sentence of the pupil's own");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "weigh the evidence, the timeline and a secret"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "quotes.weigh"; }); await page.waitForTimeout(200);

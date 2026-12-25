@@ -7,6 +7,7 @@ const PHRASES={
   "Pairs":"Two poems to compare.",
   "Themes":"The poems sorted by theme.",
   "Images":"Images the poems share.",
+  "Facing pages":"Two poems side by side.",
   "Quotes":"Quotations to learn.",
   "Games":"Games to learn the quotations.",
   "Unseen":"How to answer on a poem you haven’t seen.",

@@ -20,6 +20,7 @@ src/styles/14-hand.css
 src/styles/15-leaves.css
 src/styles/16-plates.css
 src/styles/17-images.css
+src/styles/19-facing.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html
@@ -60,6 +61,7 @@ src/content/models-c.js
 src/content/compare.js
 src/content/weave.js
 src/content/images.js
+src/content/voices.js
 src/content/clinic.js
 src/content/dyk.js
 src/content/glossary.js
@@ -82,6 +84,7 @@ src/features/weave.js
 src/features/leaves.js
 src/features/slow.js
 src/features/images.js
+src/features/facing.js
 src/features/firstread.js
 src/features/testsoon.js
 src/features/almanac.js

@@ -15,10 +15,11 @@ const bad = m => { failures++; console.log("  ✗ " + m); };
 /* ---------- 1. quotations ---------- */
 console.log("Quotations");
 const content = ["src/content/poems", "src/content/unseen"].flatMap(d => readdirSync(ROOT + d).filter(f => f.endsWith(".js")).sort().map(f => d + "/" + f))
-  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/weave.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js"]);
+  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/weave.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js", "src/content/images.js", "src/content/voices.js"]);
+for (const f of readdirSync(ROOT + "src/content").filter(f => f.endsWith(".js"))) if (!["method", "phrases", "index-heads", "dyk", "teachers", "resources", "90-portrait"].includes(f.slice(0, -3)) && !content.includes("src/content/" + f)) bad(`${f} is new content that nothing checks: add it to the list above`);
 const code = content.map(f => readFileSync(ROOT + f, "utf8")).join("\n;\n");
 const POEMS = [], UNSEEN = [], SETS = [];
-const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[],PAIRS:typeof PAIRS!=='undefined'?PAIRS:[],IMAGES:typeof IMAGES!=='undefined'?IMAGES:[],SLIP_WAYS:typeof SLIP_WAYS!=='undefined'?SLIP_WAYS:[],WEAVE:typeof WEAVE!=='undefined'?WEAVE:{}};")(POEMS, UNSEEN, SETS);
+const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[],PAIRS:typeof PAIRS!=='undefined'?PAIRS:[],REPLY:typeof REPLY!=='undefined'?REPLY:{},UPGRADES:typeof UPGRADES!=='undefined'?UPGRADES:[],IMAGES:typeof IMAGES!=='undefined'?IMAGES:[],SLIP_WAYS:typeof SLIP_WAYS!=='undefined'?SLIP_WAYS:[],WEAVE:typeof WEAVE!=='undefined'?WEAVE:{}};")(POEMS, UNSEEN, SETS);
 const norm = s => String(s).replace(/\s+/g, " ").replace(/^[“"‘']+|[”"’']+$/g, "").trim();
 const textOf = p => p.stanzas.flat().join(" / ");
 const has = (txt, q) => String(q).split(/\s*…\s*/).every(part => { part = norm(part).replace(/[.,;:!?]+$/, ""); return !part || txt.includes(part); });
@@ -61,13 +62,17 @@ C.MODELS_C.forEach(m => { const a = BY[m.a], b = BY[m.b]; if (!a || !b) { bad(`m
   [m.t1, m.t2].forEach(t => quotesIn(String(t || "").replace(/“/g, "‘").replace(/”/g, "’"), q => want(a, q, "models-c grade " + m.g, [b]), ttl)); });
 C.TERMS.forEach(t => { if (t.ex && t.p && BY[t.p]) want(BY[t.p], t.ex, "glossary " + t.t); });
 // Weave a comparison: every strong pair has six claims, each proved by exact words from the poem it is about
+/* Write back: every borrowed phrase is in its poem. Spot the upgrade: every quotation is in one of its poems */
+for (const p of POEMS) { const r = C.REPLY[p.id]; if (!r) { bad("reply: nothing for " + p.id); continue; } r.use.forEach(q => want(p, q, "reply")); }
+const TITLES = new Set(POEMS.map(p => p.title));
+C.UPGRADES.forEach((u, i) => ["w", "s"].forEach(k => { for (const [, q] of u[k].matchAll(/‘([^’]+)’/g)) { n++; if (!TITLES.has(q) && !u.p.some(id => has(textOf(BY[id]), q))) bad(`upgrade ${i + 1}: “${q}” is not in ${u.p.join(" or ")}`); } }));
 /* the index of images: each quotation in its own line, each line under words its heading knows, no line listed twice */
 for (const X of C.IMAGES.concat(C.SLIP_WAYS)) { const seen = new Set();
-  for (const [id, n, q, w] of X.l) { const line = (BY[id] ? BY[id].stanzas || BY[id].text.stanzas : []).flat()[n - 1] || "";
-    if (!line.includes(q)) bad(`images ${X.k}: “${q}” is not in line ${n} of ${id}`);
+  for (const [id, ln, q, w] of X.l) { n++; const line = (BY[id] ? BY[id].stanzas : []).flat()[ln - 1] || "";
+    if (!line.includes(q)) bad(`images ${X.k}: “${q}” is not in line ${ln} of ${id}`);
     if (X.n && !["first", "last", "spoken"].includes(X.k) && !X.has.test(q)) bad(`images ${X.k}: “${q}” does not match its own words`);
     if (w && !"ta".includes(w)) bad(`images ${X.k}: “${q}” needs t or a`);
-    if (seen.has(id + n)) bad(`images ${X.k}: line ${n} of ${id} twice`); seen.add(id + n); }
+    if (seen.has(id + "." + ln)) bad(`images ${X.k}: line ${ln} of ${id} twice`); seen.add(id + "." + ln); }
   if (X.cmp) for (const id of X.cmp.slice(0, 2)) if (!X.l.some(l => l[0] === id)) bad(`images ${X.k}: the model compares ${id}, which is not listed`); }
 for (const pr of C.PAIRS) { const k = pr.a + "-" + pr.b, w = C.WEAVE[k]; if (!w) { bad("weave: no claims for " + k); continue; }
   if (w.c.length !== 6) bad(`weave ${k}: ${w.c.length} claims, not 6`);
@@ -96,7 +101,7 @@ else {
   const dir = mkdtempSync(join(tmpdir(), "commonplace-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.weave", "play.weave.wwtp-nt", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "play.who", "play.card", "play.grade", "slow.fol", "slow.porph", "images", "images.birds", "images.hands", "play.slips", "play.slips.3", "planner", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources", "umodels"];
+  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.weave", "play.weave.wwtp-nt", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "play.who", "play.card", "play.grade", "slow.fol", "slow.porph", "face", "face.nt.ws", "face.porph.ss", "reply.fb", "reply.ss", "play.upgrade", "images", "images.birds", "images.hands", "play.slips", "play.slips.3", "planner", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources", "umodels"];
   const routes = fixed.concat(POEMS.map(p => "poem." + p.id), POEMS.map(p => "ko." + p.id));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   for (const w of [1280, 390]) {

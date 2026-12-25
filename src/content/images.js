@@ -48,7 +48,7 @@ const IMAGES=[
   ["ss",31,"she hav a red crew cut","t","She has cut and coloured it to please herself, and he delights in that."],
   ["cmg",22,"to his thick hair (soft and white","t","His grandfather’s hair is the snow on the summit: age makes him grand, not weak."]],
  cmp:["porph","fb","Both men stare at a woman’s hair, but Browning’s speaker uses it to possess her completely, whereas Mew’s farmer can only repeat ‘her hair, her hair!’ from the wrong side of the stair."]},
-{k:"walking",n:"Walking and following",says:"Who is in front, who is behind, and who is walking away?",see:["earth","time"],has:/walk|follow|stumbl|chased|\bwake\b|pavement|drifting away|path\b|space-walk|slow-stepping|skirted|runned/i,
+{k:"walking",n:"Walking and following",says:"Who is in front, who is behind, and who is walking away?",see:["earth","time"],has:/walk|follow|stumbl|chased|\bwake\b|pavement|drifting away|path\b|space-walk|slow-stepping|skirted|runned|the steps|way home/i,
  l:[["wa",7,"You walking away from me towards the school","a","‘Away from’ and ‘towards’ sit in one line: every step to somewhere is a step from someone."],
   ["fol",19,"All I ever did was follow","t","As a boy he could only copy. The plain words sound half ashamed, half fond."],
   ["fol",23,"It is my father who keeps stumbling","a","The two have changed places, and the word that belonged to the child is now the father’s."],

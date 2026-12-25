@@ -214,12 +214,12 @@ function fullPanels(p){
       <p><b>Similar:</b> ${esc(x.sim)}</p><p><b>Different:</b> ${esc(x.diff)}</p>${x.frame?`<p class="frame">${esc(x.frame)}</p>`:""}${ta("notes."+id+".pair"+x.id,"Complete the comparison sentence",2,"Comparison sentence")}
       ${id==="wwtp"&&SB_CMP[x.id]?sbModel("mdl-pr-"+x.id,SB_CMP[x.id],"Compare with a model sentence"):""}
       <div class="row"><button type="button" class="btn sm" data-go="poem.${B.id}">Open P${B.n}</button><button type="button" class="btn sm" data-act="drill" data-a="${id}" data-b="${B.id}">Run as a 28.2 drill</button></div></div>`}).join("")}</div>
-    <p style="margin-top:10px"><button type="button" class="btn sm" data-go="pairs">More partners in Pairs</button></p>${imgOf(p.id)}</section>
+    <p style="margin-top:10px"><button type="button" class="btn sm" data-go="face.${p.id}">See two poems on facing pages</button> <button type="button" class="btn sm" data-go="pairs">More partners in Pairs</button></p>${imgOf(p.id)}</section>
   ${(p.facts||[]).length||p.secret?`<section class="panel">${panelHead("facts","Did you know?",1)}${factsHTML(p)}</section>`:""}
   <section class="panel">${panelHead("check","Check yourself",1)}${mcqHTML(MCQ["chk."+id],"chk."+id)}<p class="note" style="margin-top:8px">Answers feed your review queue in Games.</p></section>
   <section class="panel">${panelHead("write","Write",1)}
     ${P.write.q?`<div class="qbox" style="margin-top:0"><span class="mono">Section B practice · 30 marks · ${EXAM.B.mins} minutes</span>${esc(P.write.q)}</div><p class="note" style="margin-top:6px">${esc(P.write.note)}</p>`:""}
-    <div class="row" style="margin:12px 0"><button type="button" class="btn pri" data-act="planFrom" data-p="${id}">Plan it in Write</button>${models.length>1?`<button type="button" class="tog" data-act="allModels" data-p="${id}" aria-pressed="${!!V.showAllModels[id]}">Show every model</button>`:""}</div>
+    <div class="row" style="margin:12px 0"><button type="button" class="btn pri" data-act="planFrom" data-p="${id}">Plan it in Write</button><button type="button" class="btn" data-go="reply.${id}">Write back to the speaker</button>${models.length>1?`<button type="button" class="tog" data-act="allModels" data-p="${id}" aria-pressed="${!!V.showAllModels[id]}">Show every model</button>`:""}</div>
     <div class="models">${models.map(m=>modelHTML(m,V.showAllModels[id],id)).join("")}</div>
     ${P.write.fix?`<p class="why" style="margin-top:10px"><span class="mono" style="color:var(--navy)">What lifts it</span> ${esc(P.write.fix)}</p>`:""}
     ${models.length&&POEM(P.write.partner)?`<p class="note" style="margin-top:8px">Models compare with ‘${esc(POEM(P.write.partner).title)}’. Grades are a guide to the quality of one paragraph, not a mark for a whole answer.</p>`:""}</section>${nextStepHTML(p)}`;
@@ -402,7 +402,7 @@ VIEWS.pairs=()=>{
    <div class="rank rank2">${ranks.map((r,i)=>{const info=r.sp||r.rt;return `<div class="rk"><span class="r">${i+1}</span><div><h4>${esc(r.p.title)}</h4><p class="muted" style="font-size:.95rem">${esc(r.p.poet)} ${hds(r.p.heads)}</p>
       ${info?`<p style="margin-top:6px"><b>Shared idea:</b> ${esc(info.idea)}<br><b>Productive difference:</b> ${esc(info.diff)}</p>`:`<div class="side" style="margin-top:6px"><div><span class="mono">${esc(A.title)}</span>${esc(A.idea)}</div><div><span class="mono">${esc(r.p.title)}</span>${esc(r.p.idea)}</div></div>`}
       <p class="note" style="margin-top:4px">Why: ${esc(r.why.join("; ")||"shares a theme")}${r.meth.length?" · compare by method: "+esc(r.meth.join(", ")):""}</p></div>
-      <div class="row rk-go"><button type="button" class="btn sm" data-go="poem.${r.p.id}">Open</button><button type="button" class="btn sm" data-act="planPair" data-a="${a}" data-b="${r.p.id}">Plan</button></div></div>`}).join("")}
+      <div class="row rk-go"><button type="button" class="btn sm" data-go="face.${a}.${r.p.id}">Side by side</button><button type="button" class="btn sm" data-act="planPair" data-a="${a}" data-b="${r.p.id}">Plan</button></div></div>`}).join("")}
       <div class="rk-try"><p class="kick">Try it · June 2024</p><p style="margin-top:6px">The question named ‘Neutral Tones’ and asked about powerful feelings about love. Three poems to test: ‘When We Two Parted’ (grief, not a bitter lesson), ‘Winter Swans’ (repair, not decay) and ‘Porphyria’s Lover’ (passion turned into possession).</p><button type="button" class="btn sm" style="margin-top:8px" data-act="try2024">Load it</button></div></div>
       <div class="box" data-d="2" style="margin-top:20px"><p class="kick">Compare by method</p><p class="note">When theme recall stalls.</p><table class="t" style="margin-top:6px"><tbody>${BY_METHOD.map(r=>`<tr><th scope="row">${esc(r.m)}</th><td>${r.items.map(([id,n])=>`<b>${esc(POEM(id).title)}</b>: ${esc(n)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`;
 };
@@ -459,8 +459,8 @@ const GAMES=[
 ];
 /* the hub on the sister sites' layout (Set C part 2, 12 Dec 2026): three named groups, each game with one line saying what it trains, Review today first */
 const GHUB=()=>[["Remember it","Quick recall: name the poem, finish the line, put it in order.",["queue","which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return g&&{k,t:g[1],d:g[2]}}).filter(Boolean)],
- ["Make something","Black it out, pin it together, write it on a card.",[{go:"play.blackout."+(S.lastPoem||"fol"),t:"Blackout poem",d:"Black out words until a smaller poem is left."},{go:"play.thread",t:"The red thread",d:"Pin two poems together that share an idea."},{go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: name the poem it came from."},{go:"play.card",t:"Revision postcards",d:"A quotation on the front, your note on the back."},{go:"play.who",t:"Which poem are you?",d:"Six light-hearted questions, then a poem to read."}]],
- ["Think like an examiner","Judge the writing and argue with the reading.",[{go:"play.grade",t:"Guess the grade",d:"Read a model paragraph and decide its grade."},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."}]]];
+ ["Make something","Black it out, pin it together, write it on a card.",[{go:"play.blackout."+(S.lastPoem||"fol"),t:"Blackout poem",d:"Black out words until a smaller poem is left."},{go:"reply."+(S.lastPoem||"fol"),t:"Write back",d:"Answer a poem as the person it speaks to."},{go:"play.thread",t:"The red thread",d:"Pin two poems together that share an idea."},{go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: name the poem it came from."},{go:"play.card",t:"Revision postcards",d:"A quotation on the front, your note on the back."},{go:"play.who",t:"Which poem are you?",d:"Six light-hearted questions, then a poem to read."}]],
+ ["Think like an examiner","Judge the writing and argue with the reading.",[{go:"play.upgrade",t:"Spot the upgrade",d:"Two sentences, one point: which does more, and why?"},{go:"play.grade",t:"Guess the grade",d:"Read a model paragraph and decide its grade."},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."}]]];
 function newGame(type){
   let list=[];const must=S.show===1;
   if(type==="which")list=shuffle(Object.values(ITEMS).filter(i=>i.type==="which"&&(!must||i.must))).slice(0,8);
@@ -867,6 +867,7 @@ const HELP=[
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
   ["Games","has quick recall games with Review today first (lines you miss come back after 1, 3, 7 and 14 days), then things to make and games that think like an examiner.","recall"],
+  ["Facing pages","puts any two poems side by side and draws a thread between the lines that answer each other.","face"],
   ["Images","gathers lines from different poems under sixteen headings (water, birds, hands …), so you can compare what each poet does with the same picture.","images"],
   ["Sorting the slips","is a new puzzle every day: sixteen lines, four hidden headings, the same for everybody.","play.slips"],
   ["Quotes","is the quotation bank, with Weigh the evidence (which line argues back?) and the Interpretation clinic (rewrite a sentence that says too much).","quotes"],

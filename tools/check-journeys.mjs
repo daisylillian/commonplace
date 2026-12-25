@@ -378,6 +378,23 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "reading closely: the missing word, four shades, the turn, the endings and the word list"() {
+    const { ctx, page, errors } = await fresh(); const to = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(200); };
+    await to("play.word"); let k = 0;
+    for (; k < 30 && !(await page.$(".d-win")); k++) { await page.click(".wd-w >> nth=0"); ok(await page.isVisible(".wd-why"), "the word is explained"); await page.click('[data-act="wdOneNext"]'); }
+    ok(k >= 8 && k < 30 && /of 8 first time/.test(await page.textContent(".d-hand")), "eight lines, and the missed ones again");
+    await to("play.shades");
+    for (let i = 0; i < 30 && !(await page.$(".wd-fit")); i++) await page.click(".wd-bank .wd-w >> nth=0");
+    ok(await page.locator(".wd-s.on").count() === 4, "four words end up in order, with help after three tries"); await page.click(".wd-s >> nth=0"); ok(await page.isVisible('[data-act="wdShNext"]'), "and one is fitted to a line");
+    await to("play.turn.fol"); await page.click('.wd-l[data-n="22"]'); ok(/hears it too/.test(await page.textContent("#sh-msg")), "the guide's own turn is recognised");
+    await page.fill(".wd-ta textarea", "At first he follows, but from line 22 his father does."); await page.waitForTimeout(700);
+    await to("play.turn.er"); await page.click('.wd-l[data-n="3"]'); ok(/somewhere else/.test(await page.textContent("#sh-msg")) && await page.locator(".wd-l.tn").count() === 1, "another answer is compared, and kept if it can be argued");
+    await to("play.ends"); await page.click(".wd-e >> nth=1"); ok(await page.isVisible('[data-act="wdEndsNext"]'), "an ending is chosen"); await to("play.ends.all"); ok(await page.locator(".wd-ar").count() === 15, "all fifteen, side by side");
+    await to("words.fb"); await page.fill(".wd-r textarea >> nth=0", "panna"); await page.waitForTimeout(700); await page.reload(); await page.waitForTimeout(300);
+    ok(await page.inputValue(".wd-r textarea >> nth=0") === "panna", "a pupil's own version of a word is kept"); await to("play.turn.fol"); await page.click('.wd-l[data-n="22"]'); ok(/his father does/.test(await page.inputValue(".wd-ta textarea")), "and so is the sentence about the turn");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

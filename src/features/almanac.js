@@ -435,6 +435,7 @@ function crumbs(r){
   else if(r.v==="steps"){n.hidden=true;n.innerHTML="";return}
   else if(at>=0)TRAIL.length=at+1;
   else if(cur&&r.v==="classroom"&&cur.key.startsWith("classroom"))cur.key=r.key;
+  else if(cur&&cur.t===dPlace())cur.key=r.key;   /* the same tool on another poem is still one place */
   else{TRAIL.push({key:r.key,t:dPlace(),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;

@@ -5,6 +5,7 @@ const INDEX_HEADS={
   "Fifteen poems":{of:"Of love",see:[["themes","Themes"],["timeline","Dates"]]},
   "Pairs":{of:"Of likeness, and unlikeness",see:[["play.weave","Weaving"],["write","Writing"]]},
   "Themes":{of:"Of headings",see:[["poems","Poems"],["pairs","Pairs"]]},
+  "Words to know":{of:"Of hard words",see:[["play.word","The poet’s word"],["play.shades","Four shades"]]},
   "Practise":{of:"Of readiness",see:[["ready","The patchwork"],["pastq","Past questions"]]},
   "The patchwork":{of:"Of needle and thread",see:[["pairs","Pairs"],["quotes","Quotations"]]},
   "The day itself":{of:"Of keeping calm",see:[["exam","Exam room"],["ready","The patchwork"]]},

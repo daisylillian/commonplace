@@ -51,23 +51,23 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] Exam-day page: the last evening and the last five minutes, for Year 11
 - [x] Plan from memory: two minutes to write the partner poem's quotations, then checked word for word
 - [x] Partner grid: fifteen poems, and whether a partner and two quotations are ready for each
-- [ ] Change one word: a word in a line is swapped; what is lost? (could be the puzzle on alternate days)
+- [x] Change one word: a word in a line is swapped; what is lost? (could be the puzzle on alternate days)
 - [x] Check every AO, mark and timing on the site against AQA's specification again
 
 ## Round two: reading and learning
 - [ ] By heart: a line loses its words a few at a time
 - [ ] Hear the shape: rhyme and beat shown on the line, tapped out
-- [ ] The turn, felt: choose where the poem turns before being told
+- [x] The turn, felt: choose where the poem turns before being told
 - [ ] Who is speaking to whom: a small stage for each poem (speaker, listener, missing person)
-- [ ] First and last: opening and closing lines of all fifteen side by side
-- [ ] Words worth knowing: tone words sorted by strength (fond, devoted, obsessed)
+- [x] First and last: opening and closing lines of all fifteen side by side
+- [x] Words worth knowing: tone words sorted by strength (fond, devoted, obsessed)
 - [ ] Spaced review that names what is shaky, by poem and by theme
 - [ ] Poem in plain English beside the line, with a check that it was understood
 
 ## Round two: different readers
 - [ ] Clearer start for a pupil who finds this hard: three things to do on any poem, with sentence starts that fade
 - [ ] More challenge at Stretch: two critics disagree about each poem; unlikely pairs; a sixth theme of your own
-- [ ] New to English: key words with a drawing, home-language notes kept in the notebook
+- [x] New to English: key words with a drawing, home-language notes kept in the notebook
 - [ ] Keyboard and screen reader pass on every new tool; colour never the only sign
 
 ## Round two: teachers

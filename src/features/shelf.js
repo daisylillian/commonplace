@@ -8,7 +8,9 @@ const shQ=s=>String(s).replace(/ \/ /g," ");
 const shHead=(kick,h,lede)=>`${dBack}<header class="head"><p class="kick">${kick}</p><h2 class="h2">${h}</h2>${lede?`<p class="lede">${lede}</p>`:""}</header>`;
 function shBest(k,n){const b=+dPlay()[k]||0;return b?` <b>Best: ${b} of ${n}.</b>`:""}
 function shSave(k,score){const P=dPlay();if(score>(+P[k]||0)){P[k]=score;save()}}
-function shFocus(){const m=$("#sh-msg");m&&m.focus()}
+/* the answer takes the focus; the page moves only if some of the answer would be out of sight, and only as far as it needs to */
+function shFocus(){const m=$("#sh-msg");if(!m)return;m.focus({preventScroll:true});const a=m.closest(".wd-why,.up-why")||m,r=a.getBoundingClientRect(),low=Math.max(r.bottom,...$$(".row",a.parentNode).map(x=>x.getBoundingClientRect().bottom));
+  if(low>innerHeight-14)window.scrollBy({top:Math.min(low-innerHeight+18,r.top-150),behavior:dQuiet()?"auto":"smooth"});else if(r.top<120)window.scrollBy(0,r.top-150)}
 
 function shelfView(a,b){
   if(a==="match")return shMatchView();

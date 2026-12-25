@@ -174,3 +174,10 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Weave a comparison** (`src/features/weave.js`, content in `src/content/weave.js`, routes `play.weave` and `play.weave.<a>-<b>`): the ten strong pairs in `PAIRS`, six claims each, sorted into one poem, the other or both. Each answer weaves a band of cloth. The best score is `dPlay().weave_<a>_<b>` and the sentence is `U.notes.weave.<a>_<b>`, both under the existing notes rules. `check:views` checks every proof against the poems.
 - **Faults found**: a line with no notes of its own opened an explosion with an empty quotation; it shows the line now. Your trail listed Step by step pages by their icon (“☞Read”); it uses the step and the poem (`dPlace()`).
 - **Settings panel** (`fitPanel()` in `src/core/01-app-core.js`): kept inside the window at the left edge, and never taller than the space below it.
+
+## The Christmas round (25 Dec 2026)
+The list being worked through is `docs/CHRISTMAS-LIST.md`: read it first when picking this up again.
+- **Leaves** (`features/leaves.js`, `styles/15-leaves.css`): the notes on a poem page are leaves behind tabs (`LEAVES` says which panels are on which). `#poem.fol.context` and `ACT.jump` open a leaf. Every leaf stays in the page, so print and "one long page" show them all. Nothing is saved (`V.leaf`, `V.mom`, `V.side`).
+- **Poem or notes on a phone**: `sideBar(id,label)` before a `.pg.lf-two` (or `.lf-pg`) with `data-side` gives any page that sets a poem beside a task a switch, and a corner button once the switch has scrolled away.
+- **Sections that fold**: `FOLD_SECS` in `leaves.js` lists the views whose `section.home-sec` blocks fold under their own headings, and how many stay open.
+- Labels inside the page are EB Garamond small capitals; buttons and the toolbar keep the typewriter capitals (Daisy, 2 Dec).

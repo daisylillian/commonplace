@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 42 | 25 Dec 2026 | A poem page turns by index tabs, with the poem beside the notes (on a phone, a button swaps them); Poems, Toolkit, Past questions, Examiners say, Pitfalls, the Method and Exam room open one thing at a time; a shorter phone header; labels in the book's own lettering; the unseen questions renumbered 28.1 and 28.2; about 110 corrections to notes on the poems. | 1798158547-e4db, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 41 | 25 Dec 2026 | Settings never runs past the bottom of the window. | 1798157057-a99b, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 40 | 24 Dec 2026 | Weave a comparison, a new game for all ten strong pairs; an index of first lines; index entries with links beside every page name; a pencilled note on the word to look at in an explosion; kept lines taped into the notebook; the last owner’s letter on the flyleaf; an empty explosion on some lines fixed. | 1798132672-385c, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 39 | 23 Dec 2026 | The Poems page has a button to the timeline, which was hard to find; on a phone the Unseen and Exam room tabs keep to one line that slides. | 1798025887-c931, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |

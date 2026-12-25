@@ -18,6 +18,7 @@ src/styles/12-emblems.css
 src/styles/13-reach.css
 src/styles/14-hand.css
 src/styles/15-leaves.css
+src/styles/16-plates.css
 > </style>
 src/markup/01-body.html
 > <script>
@@ -67,6 +68,7 @@ src/features/savedwork-version.js
 src/core/05-adapter.js
 src/core/01-app-core.js
 src/core/02-third-edition.js
+src/core/02-plates.js
 src/core/02-unseen-emblems.js
 src/views/03-views.js
 src/views/04-poetry.js
@@ -75,6 +77,7 @@ src/features/delight.js
 src/features/shelf.js
 src/features/weave.js
 src/features/leaves.js
+src/features/slow.js
 src/features/firstread.js
 src/features/testsoon.js
 src/features/almanac.js

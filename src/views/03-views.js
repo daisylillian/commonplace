@@ -40,6 +40,7 @@ VIEWS.home=()=>{
   return `<section class="tp">
     <div class="tp-board">
       <div class="tp-spine" aria-hidden="true"><span>Commonplace</span><i></i><span>Book</span></div>
+      ${keepsakes()}
       <div class="who bookplate${S.chosen?"":" fresh"}">
         <svg class="bp-glyph" viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M3 21c5-1 9-1 13-1h21c2 0 3 1 3 2.4S39 25 37 25H26m11 0c1.7 0 2.7 1 2.7 2.3S38.7 30 37 30H26m10 0c1.5 0 2.4.9 2.4 2.1S37.5 34.3 36 34.3H24c-6 0-10-2.4-13-5.2-2.2-2-4.6-2.6-8-2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20c2-3 5-6 9-7.4 2-.7 3.6.8 2.6 2.8L25 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="bp-star" d="M39 4v8M35 8h8M36.2 5.2l5.6 5.6M41.8 5.2l-5.6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <p class="exl">Ex libris</p>
@@ -60,6 +61,7 @@ VIEWS.home=()=>{
         <blockquote class="slips" aria-label="${esc(L.q.replace(/ \/ /g," "))}">${slipsHTML(L.q.split(" / "))}${STAR}</blockquote>
         <figcaption class="src">‘${esc(LP.title)}’ · ${esc(LP.poet)} · line${/[–-]/.test(L.l)?"s":""} ${esc(L.l)}${L.fresh?` · <button type="button" class="lotd-new" data-go="poem.${L.p}" title="You haven’t opened this poem yet">new to you</button>`:""}</figcaption>
         <div class="row" style="margin-top:12px"><button type="button" class="btn sm pri" data-act="explode" data-p="${L.p}"${L.m?` data-u="${L.m}"`:` data-l="${parseInt(L.l)}"`}>${IC.burst} Explode it</button>${keepBtn(L.p,L.q,L.l)}<button type="button" class="btn sm" data-act="lotdNext">Another line</button></div></figure>
+      ${threeToday()}
       ${fifteenHTML()}
     </div>
   </section>
@@ -85,7 +87,6 @@ VIEWS.home=()=>{
   <div class="strip"><p class="k">Meeting a poem for the first time? Read it downwards.</p>
     <div class="steps6">${METHOD.map(m=>`<span><b>${m.n}</b>${esc(m.t)}</span>`).join("")}</div>
     <button type="button" class="btn pri" data-go="method">The Method</button></div>
-  <section class="home-sec specstrip" aria-label="The fifteen poems">${POEMS.map(p=>`<button type="button" class="ss" data-go="poem.${p.id}" title="P${p.n} ${esc(p.title)}">${emb(p.id)}<span class="mono">P${p.n}</span></button>`).join("")}</section>
   ${S.year==="11"?`<section class="home-sec"><div class="queue"><span class="big tabular">${due}</span><div><p class="h3">${due===1?"line":"lines"} due for review</p><p class="muted">${ny?`${ny} in <em>what I don’t know yet</em>. `:""}Games add lines to your queue; each comes back just before you would forget it. Switch on <em>Recall</em> in the bar to hide key words anywhere on the site.</p></div><div class="row"><button type="button" class="btn pri" data-act="startGame" data-g="queue">Review now</button><button type="button" class="btn" data-go="method">Timed Method</button><button type="button" class="btn" data-go="mock">Mock</button></div></div></section>`:
   `<section class="home-sec"><p class="lede">Year 10 starts with the Method at <em>Learn</em> speed, then meets the poems one at a time: read each one cold first, then explode it.</p></section>`}
   <section class="home-sec whynote"><span class="hand" aria-hidden="true">☞</span><div><p class="kick">Why ‘Commonplace’?</p><p>A <i>locus communis</i>, a common place, was a heading under which a reader gathered lines worth reusing. Erasmus told schoolboys to keep such a book; John Locke published his method for indexing one in 1706. This one is indexed under five heads, Intimacy, Distance, Power, Family and Memory, and it fills with whatever you keep.</p></div></section>
@@ -112,8 +113,8 @@ function cardHTML(p){
   </article>`;
 }
 function specimens(){
-  return `<div class="spec">${POEMS.map(p=>`<button type="button" class="sp-t${U.studied[p.id]?" done":""}" data-go="poem.${p.id}" style="--hc:var(--th-${p.heads[0].toLowerCase()})">${U.studied[p.id]?`<span class="gstar">${STAR}</span>`:""}<span class="sp-n mono">P${p.n}</span>${emb(p.id)}<span class="sp-l"><b>${esc(p.title)}</b><i>${esc(p.poet.split(" ").pop())} · ${p.pub}</i><span class="row" style="gap:3px;justify-content:center">${hds(p.heads)}</span></span></button>`).join("")}</div>
-   <p class="note" style="margin-top:10px">Fifteen specimens, pinned in anthology order. A gold star marks a poem you have studied.</p>`;
+  return `<div class="spec">${POEMS.map(p=>`<button type="button" class="sp-t${U.studied[p.id]?" done":""}" data-go="poem.${p.id}" style="--hc:var(--th-${p.heads[0].toLowerCase()})">${U.studied[p.id]?`<span class="gstar">${STAR}</span>`:""}${plate(p.id,{cls:"one"})}<span class="sp-l"><b>${esc(p.title)}</b><i>${esc(p.poet.split(" ").pop())} · ${p.pub}</i><span class="row" style="gap:3px;justify-content:center">${hds(p.heads)}</span></span></button>`).join("")}</div>
+   <p class="note" style="margin-top:10px">One picture for each poem, in anthology order. Say what is happening in it before you open the poem. A gold star marks a poem you have studied.</p>`;
 }
 /* index of first lines, as at the back of an old anthology: alphabetical, under letters. The poem and poet can be covered, so
    it doubles as a quick test: whose first line is this? */
@@ -136,7 +137,7 @@ VIEWS.poems=()=>{
   else if(grp==="era")body=ERAS.map(e=>`<div class="gh"><h3>${e.k}</h3><span class="mono muted">${esc(e.name)}${e.note?" · "+esc(e.note):""}</span></div><div class="cards">${e.ids.map(id=>cardHTML(POEM(id))).join("")}</div>`).join("");
   else body=`<div class="cards">${POEMS.map(cardHTML).join("")}</div>`;
   return `<header class="head"><p class="kick">Section B · Love and Relationships</p><h2 class="h2">Fifteen poems</h2><p class="lede">${esc(BIG_QUESTION)}</p></header>
-   <div class="filters"><div class="frow"><span class="lab">Show as</span><span class="seg" role="group" aria-label="Show as">${segBtns("setPV",vw,[["cards","Cards"],["spec","Specimens"],["map","Constellation"],["first","First lines"]])}</span>
+   <div class="filters"><div class="frow"><span class="lab">Show as</span><span class="seg" role="group" aria-label="Show as">${segBtns("setPV",vw,[["cards","Cards"],["spec","Pictures"],["map","Constellation"],["first","First lines"]])}</span>
    ${vw==="cards"?`<span class="lab lab-2">Group by</span><span class="seg" role="group" aria-label="Group by">${segBtns("setPG",grp,[["order","Anthology order"],["head","Theme"],["era","Era"]])}</span>`:""}<button type="button" class="btn sm frow-go" data-go="timeline">Open the timeline</button></div>
    <p class="note"${vw==="first"?" hidden":""}>Each card has the poem’s main idea; its key lines are folded underneath. ${IC.burst} explodes a line, with model notes.</p><p class="note thkey"${vw==="first"?" hidden":""}><span>The tags show its strongest themes:</span>${HEADS.map(h=>`<span>${hds([h.k])} ${h.name.toLowerCase()}</span>`).join("")}</p></div>
    <div style="margin-top:14px">${body}</div>`;
@@ -151,7 +152,7 @@ VIEWS.poem=(a)=>{
   const head=`<header class="ph"><span class="num">${p.n}</span><div><h2>${esc(p.title)}${p.sub?`<small>${esc(p.sub)}</small>`:""}</h2>
     <p class="meta"><span>${esc(p.poet)} · ${esc(p.life)} · published ${p.pub}</span><span class="row" style="gap:3px">${hds(p.heads)}</span>${p.text?rightsBadge(p):""}</p></div>
     <span class="ph-emb">${emb(p.id)}</span>
-    <div class="acts">${p.text&&U.studied[id]?`<button type="button" class="tog" data-act="cold" data-p="${id}">Cold read</button>`:""}<button type="button" class="tog" data-act="markStudied" data-p="${id}" aria-pressed="${!!U.studied[id]}">${U.studied[id]?"Studied ✓":"Mark as studied"}</button>${nav}</div></header>`;
+    <div class="acts">${p.text?`<button type="button" class="tog" data-go="slow.${id}">Read it slowly</button>`:""}${p.text&&U.studied[id]?`<button type="button" class="tog" data-act="cold" data-p="${id}">Cold read</button>`:""}<button type="button" class="tog" data-act="markStudied" data-p="${id}" aria-pressed="${!!U.studied[id]}">${U.studied[id]?"Studied ✓":"Mark as studied"}</button>${nav}</div></header>`;
   if(!p.page)return head+cardPage(p);
   const ban=(!U.studied[id]&&visible(p))?`<div class="coldban"><p><b>First time here?</b> Read it cold: no title, no poet, no notes. <span>Every anthology poem gets to be an unseen once.</span></p><button type="button" class="btn pri" data-act="cold" data-p="${id}">Read it cold</button><button type="button" class="btn sm" data-act="markStudied" data-p="${id}">Skip</button></div>`:"";
   return head+ban+`${sideBar(id)}<div class="pg lf-pg" data-side="${V.side[id]||"poem"}"><div class="pcol">${poemCard(p)}</div><div class="panels">${fullPanels(p)}</div></div>`;
@@ -172,6 +173,7 @@ function fullPanels(p){
   const why=[["4",1],["56",2],["7",3],["89",3]].filter(([k])=>P.form.why[k]);
   return `
   <section class="panel">${panelHead("whole","The whole poem first",1)}
+    ${plateFig(p)}
     <p class="note" style="margin-bottom:8px">Before any quotation: what happens, who speaks, how it feels, and the big idea. <span class="aotag">AO1</span></p>
     <dl class="facts wholefacts"><dt>What happens</dt><dd>${cover(esc(W.happens||""),"Say it, then tap to check")}</dd><dt>Voice</dt><dd>${esc(W.voice||"")}</dd><dt>Tone</dt><dd>${esc(W.tone||"")}</dd><dt>Big idea</dt><dd><b>${cover(esc(W.idea||""),"The big idea: tap to reveal")}</b></dd></dl>
     ${voiceSVG(id)}
@@ -855,6 +857,7 @@ const HELP=[
   ["Your trail","runs along the top of each page once you have opened two: the places you have just been. Tap one to go back to the same place on the page; Clear starts again.",""]]],
  ["Reading a poem",[
   ["Explode any line.","Tap ${IC.burst} beside a line, or on any quotation, to open the five lenses (meaning, imagery, feeling, the writer’s aims, links) with a model note for each. The arrows move through the poem without closing the box.","poems"],
+  ["Read it slowly","gives you one stanza at a time beside the poem’s crayon picture, which is drawn as you read. The arrow keys turn the page. Tap a line to keep it.","slow.fol"],
   ["Keep a line.","Tap the hand ☞ beside a line, or Keep on a quotation, and it goes into My notebook with room for your own note.","book"],
   ["Reading tools","sit above each poem: Plain English, Words (dotted words have meanings), Notes in the margin, Patterns (a set of words traced through the poem), Rhyme, Time and Stresses.","poems"],
   ["First reading","opens a poem you haven’t studied as a cold read: title, poet and notes hidden, so you meet it as you would an unseen poem.","cold"],

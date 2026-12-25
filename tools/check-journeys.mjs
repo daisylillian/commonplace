@@ -128,6 +128,26 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "read a poem slowly, keep a line, then find the keepsake"() {
+    const { ctx, page, errors } = await fresh();
+    ok(await page.$$eval(".t3 li", l => l.length) === 3, "the title page offers three things for today");
+    await page.evaluate(() => { location.hash = "slow.fol"; }); await page.waitForTimeout(200);
+    const off = () => page.$$eval(".sl .pl[data-off]", l => l.length);
+    const before = await off();
+    await page.click(".sl-l >> nth=1");
+    ok(await page.getAttribute(".sl-l >> nth=1", "aria-pressed") === "true", "tapping a line keeps it");
+    await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight");
+    ok(await off() < before, "the picture grows as the stanzas pass");
+    while (await page.$(".sl-go .pri")) await page.click(".sl-go .pri");
+    await page.fill(".sl-end textarea", "The drawing shows the plough, but not the shame.");
+    await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(300);
+    while (await page.$(".sl-go .pri")) await page.click(".sl-go .pri");
+    ok(/not the shame/.test(await page.inputValue(".sl-end textarea")), "the last answer is saved");
+    await page.evaluate(() => { location.hash = "poem.fol"; }); await page.waitForTimeout(200);
+    ok(await page.isVisible(".pl-fig .plate"), "the poem page opens with its picture");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "weigh the evidence, the timeline and a secret"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "quotes.weigh"; }); await page.waitForTimeout(200);

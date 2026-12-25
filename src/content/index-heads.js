@@ -24,7 +24,7 @@ const INDEX_HEADS={
   "Examiners say":{of:"Of good advice",see:[["pitfalls","Pitfalls"],["routes","Grade routes"]]},
   "Knowledge organisers":{of:"Of brevity",see:[["poems","Poems"],["recall","Memory"]]},
   "My commonplace book":{of:"Of my own",see:[["quotes","Quotations"],["play","Scrapbook"]]},
-  "Scrapbook":{of:"Of play",see:[["recall","Memory"],["play.flyleaf","Secrets"]]},
+  "Scrapbook":{of:"Of play",see:[["recall","Games"],["book","My notebook"]]},
   "Toolkit":{of:"Of methods",see:[["hedging","Hedging"],["method","The Method"]]},
   "Hedging bank":{of:"Of perhaps",see:[["toolkit","Toolkit"],["umodels","Models"]]},
   "Pitfalls":{of:"Of mistakes",see:[["feedback","Examiners"],["mock","Mock"]]},

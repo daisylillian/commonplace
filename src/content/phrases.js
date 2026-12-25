@@ -26,7 +26,7 @@ const PHRASES={
   "Examiners say":"What examiners’ reports say.",
   "Knowledge organisers":"Each poem on one page.",
   "My commonplace book":"Everything you have kept.",
-  "Scrapbook":"Games and extras.",
+  "Scrapbook":"Things you make and find.",
   "Classroom":"Tools for the front of the room.",
   "Resources":"Ways to watch, read, listen and practise.",
   "Weigh the evidence":"Check a claim against the poem.",

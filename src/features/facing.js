@@ -59,7 +59,7 @@ ACT.replyPrint=()=>{const e=$("#main .rp-paper textarea");if(!e.value.trim()){to
 /* ---------- Spot the upgrade ---------- */
 function upNew(){V.up={L:shuffle(UPGRADES.map((_,i)=>i)).slice(0,7).map(i=>({i,flip:Math.random()<.5})),n:0,pick:null,why:null,score:0}}
 function upView(){if(!V.up)upNew();const G=V.up,N=G.L.length;
-  if(G.n>=N){shSave("upgrade",G.score);return `${shHead("Scrapbook · sentences","Spot the upgrade",`${G.score} of ${N} with the right reason. Now do it to one of your own.`)}
+  if(G.n>=N){shSave("upgrade",G.score);return `${shHead("Games · sentences","Spot the upgrade",`${G.score} of ${N} with the right reason. Now do it to one of your own.`)}
     <div class="up-own"><p>Take a sentence from your last essay. Write it out, then write it again and give it one of these:</p><ul>${Object.values(UP_WHY).map(w=>`<li>${esc(w.replace(/^It /,"").replace(/^./,c=>c.toUpperCase()))}.</li>`).join("")}</ul>${ta("notes.upgrade.before","The sentence as it was",2,"The sentence as it was")}${ta("notes.upgrade.after","The upgrade",3,"The upgraded sentence")}
     <div class="row"><button type="button" class="btn pri" data-act="upNew">Seven more</button><button type="button" class="btn" data-go="play.grade">Guess the grade</button><button type="button" class="btn" data-go="write.drc">Draft, revise, compare</button></div></div>`}
   const {i,flip}=G.L[G.n],U0=UPGRADES[i],opts=flip?["s","w"]:["w","s"],titles=U0.p.map(x=>"‘"+POEM(x).title+"’").join(" and ");

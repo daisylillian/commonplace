@@ -22,6 +22,7 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 ## The games already here (Daisy, 25 Dec: after round one, order otherwise unchanged)
 Play every existing game through, start to finish, on a laptop and a phone. For each: is the first screen clear, is a wrong answer explained, is there somewhere harder to go, does it end with something worth keeping, is there a reason to come back? Then fix what is flat.
 From the fresh read (25 Dec), to do in that pass:
+(All live in version 50.)
 - Games and Scrapbook overlap: one shelf for quizzes, one for making things, nothing listed twice
 - Blackout: keep, copy or print the found poem; ask what was cut and what that changed
 - Red thread: two decoy poems, and a sentence on the last pair; Matchmaker: why this partner? credit a defensible second choice
@@ -39,19 +40,19 @@ From the fresh read (25 Dec), to do in that pass:
 - [ ] New content checked the same way, by a second reader
 
 ## Round two: the exam, taught properly
-- [ ] Five-minute plan: a named poem and a focus dealt at random, a clock, then how strong your partner poem was
-- [ ] Which partner? The question's focus changes and so does the best second poem (a decision pupils rarely practise)
-- [ ] Thesis bench: three opening sentences, ranked and explained, then write your own
-- [ ] Paragraph builder: drag a sentence order (idea, evidence, method, effect, comparison) for a real model paragraph
-- [ ] Context that counts: is this fact doing any work? Sort bolted-on from built-in
+- [x] Five-minute plan: a named poem and a focus dealt at random, a clock, then how strong your partner poem was
+- [x] Which partner? The question's focus changes and so does the best second poem (a decision pupils rarely practise)
+- [x] Thesis bench: three opening sentences, ranked and explained, then write your own
+- [x] Paragraph builder: drag a sentence order (idea, evidence, method, effect, comparison) for a real model paragraph
+- [x] Context that counts: is this fact doing any work? Sort bolted-on from built-in
 - [ ] 28.2 in ten minutes: a guided sprint with only methods allowed
-- [ ] Mark it yourself: a full answer, the level descriptors beside it, a pupil decides and is told what an examiner would weigh
-- [ ] Memory kit: the smallest set of quotations that covers every theme (four per poem), with a printable card
-- [ ] Exam-day page: the last evening and the last five minutes, for Year 11
-- [ ] Plan from memory: two minutes to write the partner poem's quotations, then checked word for word
-- [ ] Partner grid: fifteen poems, and whether a partner and two quotations are ready for each
+- [x] Mark it yourself: a full answer, the level descriptors beside it, a pupil decides and is told what an examiner would weigh
+- [x] (the patchwork’s printed list) Memory kit: the smallest set of quotations that covers every theme (four per poem), with a printable card
+- [x] Exam-day page: the last evening and the last five minutes, for Year 11
+- [x] Plan from memory: two minutes to write the partner poem's quotations, then checked word for word
+- [x] Partner grid: fifteen poems, and whether a partner and two quotations are ready for each
 - [ ] Change one word: a word in a line is swapped; what is lost? (could be the puzzle on alternate days)
-- [ ] Check every AO, mark and timing on the site against AQA's specification again
+- [x] Check every AO, mark and timing on the site against AQA's specification again
 
 ## Round two: reading and learning
 - [ ] By heart: a line loses its words a few at a time

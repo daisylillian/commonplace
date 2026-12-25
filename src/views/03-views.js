@@ -458,9 +458,10 @@ const GAMES=[
  ["queue","Review today","Questions that are due, from every game."]
 ];
 /* the hub on the sister sites' layout (Set C part 2, 12 Dec 2026): three named groups, each game with one line saying what it trains, Review today first */
-const GHUB=()=>[["Remember it","Quick recall: name the poem, finish the line, put it in order.",["queue","which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return g&&{k,t:g[1],d:g[2]}}).filter(Boolean)],
- ["Make something","Black it out, pin it together, write it on a card.",[{go:"play.blackout."+(S.lastPoem||"fol"),t:"Blackout poem",d:"Black out words until a smaller poem is left."},{go:"reply."+(S.lastPoem||"fol"),t:"Write back",d:"Answer a poem as the person it speaks to."},{go:"play.thread",t:"The red thread",d:"Pin two poems together that share an idea."},{go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: name the poem it came from."},{go:"play.card",t:"Revision postcards",d:"A quotation on the front, your note on the back."},{go:"play.who",t:"Which poem are you?",d:"Six light-hearted questions, then a poem to read."}]],
- ["Think like an examiner","Judge the writing and argue with the reading.",[{go:"play.upgrade",t:"Spot the upgrade",d:"Two sentences, one point: which does more, and why?"},{go:"play.grade",t:"Guess the grade",d:"Read a model paragraph and decide its grade."},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."}]]];
+/* every game, once: [heading, what it is for, [{k: a recall game} or {go, s: its spot picture}]]. Review today and today's puzzle stand above them; things to make are in the Scrapbook */
+const GHUB=()=>[["Learn the lines","So that the second poem is in your head on the day.",["which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return {k,t:g[1],d:g[2]}}).concat({go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: whose is it?"})],
+ ["Know the poems","Who speaks in each one, and which belong together.",[{go:"play.match",t:"Emblem match",d:"Six crayon drawings, six titles."},{go:"play.odd",t:"Odd one out",d:"Four lines, and one is from another poem."},{go:"play.thread",t:"The red thread",d:"Pin the pairs, and spot the two poems that do not belong."},{go:"play.mm",t:"Matchmaker",d:"Find a partner, then say what they share."},{go:"play.weave",t:"Weave a comparison",d:"Six claims make a piece of cloth."}]],
+ ["Judge the writing","Mark it, mend it, argue with it.",[{go:"play.upgrade",t:"Spot the upgrade",d:"Two sentences, one point. Which does more, and why?"},{go:"play.grade",t:"Guess the grade",d:"A model paragraph. Is it a 4, a 6 or an 8?"},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."},{go:"drills",s:"signpost",t:"Practise for Section B",d:"Plans, partners and first sentences."}]]];
 function newGame(type){
   let list=[];const must=S.show===1;
   if(type==="which")list=shuffle(Object.values(ITEMS).filter(i=>i.type==="which"&&(!must||i.must))).slice(0,8);
@@ -470,9 +471,13 @@ function newGame(type){
   if(type==="first")list=GP.text.stanzas.map((s,i)=>ITEMS["fls."+GP.id+"."+i]).slice(0,6);
   if(type==="order")list=[{id:"order."+GP.id,type:"order",p:GP.id}];
   if(type==="queue")list=shuffle(dueItems()).slice(0,12);
-  V.game={type,list,i:0,res:[],done:false,opts:null,order:[],ans:null};
+  V.game={type,list,base:list.length,again:[],i:0,res:[],done:false,opts:null,order:[],ans:null};
 }
-ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else{rerender();/* the game opens under the hub: bring it into view */const q=$("#main .qz");if(q&&q.getBoundingClientRect().top>innerHeight*.7)q.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches||S.calm?"auto":"smooth"})}};
+/* these three are played on one poem at a time, so they say which */
+const G_POEM=["finish","first","order"];
+CH.gamePoem=t=>{V.gp=t.value;newGame(V.game.type);rerender()};
+ACT.gameEnd=()=>{V.game=null;rerender();window.scrollTo(0,0)};
+ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else{window.scrollTo(0,0);rerender();}};
 function qOptions(it){
   if(it.type==="which"){const others=shuffle(POEMS.filter(p=>p.id!==it.ans)).slice(0,3).map(p=>p.id);return shuffle([it.ans,...others]).map(id=>({v:id,t:POEM(id).title}))}
   if(it.type==="finish"){const L=allLines(POEM(it.p));const others=shuffle(L.filter(l=>l!==it.ans&&l!==it.q)).slice(0,3);return shuffle([it.ans,...others]).map(t=>({v:t,t}))}
@@ -483,11 +488,11 @@ function gameHTML(){
   const g=V.game;if(!g)return"";
   if(!g.list.length)return `<div class="qz"><p class="ask">Nothing is due right now.</p><p class="muted">Play any game and the lines you meet join your queue. Each comes back after 1, 3, 7 and 14 days while you keep getting it right.</p></div>`;
   const dots=`<div class="dots">${g.list.map((x,i)=>`<i class="${i<g.res.length?(g.res[i]?"ok":"no"):(i===g.i?"cur":"")}"></i>`).join("")}</div>`;
-  if(g.done){const n=g.res.filter(Boolean).length;return `<div class="qz">${dots}<p class="ask">${n} of ${g.list.length}</p><p class="muted">${n===g.list.length?"Every one. These come back later to check they’ve stuck.":"The ones you missed come back in Review today and in what I don’t know yet."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="startGame" data-g="${g.type}">Play again</button><button type="button" class="btn" data-act="startGame" data-g="queue">Review today</button></div>${useItHTML(g.type)}</div>`}
+  if(g.done){const n=g.res.slice(0,g.base).filter(Boolean).length;return `<div class="qz">${dots}<p class="ask">${n} of ${g.base} first time</p><p class="muted">${n===g.base?"Every one. They will come back in a few days, to check that they have stuck.":"The ones you missed will be waiting in Review today."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="startGame" data-g="${g.type}">Play again</button><button type="button" class="btn" data-act="startGame" data-g="queue">Review today</button></div>${useItHTML(g.type)}</div>`}
   const it=g.list[g.i];const answered=g.ans!==null;
   if(!g.opts)g.opts=qOptions(it);
   let inner="";
-  if(it.type==="which"){inner=`<p class="mono">Which poem?</p><p class="qq">“${esc(it.q)}”</p><p class="note">Line ${esc(it.l)}</p>`+optsHTML(g,it.ans)}
+  if(it.type==="which"){inner=`<p class="mono">Which poem?</p><p class="qq">“${esc(it.q)}”</p><p class="note">Line ${esc(it.l)}</p>`+optsHTML(g,it.ans)+(answered&&dMeans(POEM(it.ans),it.q,it.l)?`<p class="fb">${esc(dMeans(POEM(it.ans),it.q,it.l))}</p>`:"")}
   else if(it.type==="finish"){inner=`<p class="mono">Finish the line · ‘${esc(POEM(it.p).title)}’, line ${it.n}</p><p class="qq">${esc(it.q)}</p><p class="ask" style="font-size:1.1rem">What comes next?</p>`+optsHTML(g,it.ans)}
   else if(it.type==="mcq"){inner=`<p class="mono">Check yourself</p><p class="ask">${esc(it.q)}</p>`+optsHTML(g,String(it.a))+(answered?`<p class="fb">${esc(it.why)}</p>`:"")}
   else if(it.type==="gap"){const blank=it.q.replace(new RegExp("\\b"+it.word+"\\b"),"§");const [pre,post]=blank.split("§");
@@ -501,7 +506,8 @@ function gameHTML(){
   return `<div class="qz">${dots}<div style="margin-top:12px">${inner}</div>${answered?`<div class="row" style="margin-top:14px"><button type="button" class="btn pri" data-act="gNext">${g.i===g.list.length-1?"Finish":"Next"}</button></div>`:""}</div>`;
 }
 function optsHTML(g,right){const answered=g.ans!==null;return `<div class="opts" style="margin-top:10px">${g.opts.map(o=>`<button type="button" class="opt${answered&&o.v===right?" right":""}${answered&&o.v===g.ans&&o.v!==right?" wrong":""}" data-act="gPick" data-v="${esc(o.v)}" ${answered?"disabled":""}>${esc(o.t)}</button>`).join("")}</div>`}
-function gAnswer(ok){const g=V.game;const it=g.list[g.i];g.res[g.i]=ok;mark(it.id,ok);rerender()}
+/* a line you miss comes back once at the end of the round; the score is for first tries */
+function gAnswer(ok){const g=V.game;const it=g.list[g.i];g.res[g.i]=ok;if(!ok&&g.base>1&&!g.again.includes(it.id)){g.again.push(it.id);g.list.push(it)}mark(it.id,ok);rerender()}
 ACT.gPick=b=>{const g=V.game;const it=g.list[g.i];g.ans=b.dataset.v;const right=it.type==="mcq"?String(it.a):it.ans;gAnswer(g.ans===right)};
 ACT.gapCheck=()=>{const g=V.game;const it=g.list[g.i];const v=($("#gap-in").value||"").trim().toLowerCase().replace(/[^a-z’']/g,"");g.typed=$("#gap-in").value;g.ans=v;gAnswer(v===it.word.toLowerCase())};
 ACT.gapHint=()=>{const it=V.game.list[V.game.i];const i=$("#gap-in");i.placeholder=it.word[0]+"…";i.focus()};
@@ -513,9 +519,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gap-i
 VIEWS.recall=(a)=>{
   if(a==="queue"&&(!V.game||V.game.type!=="queue"))newGame("queue");
   const due=dueItems().length,ny=notYet();
-  return `<header class="head"><p class="kick">The second poem is recalled, not read</p><h2 class="h2">Games</h2><p class="lede">Section B asks you to bring a poem from memory. Short, frequent retrieval keeps all fifteen ready; for a quieter test, switch on <em>Recall</em> in the bar and key words vanish from every page.${S.show===1?" Must know: games focus on the must-know quotations.":""}</p></header>
-   <div class="ghub">${GHUB().map(([h,d,L],gi)=>`<section class="ghub-g" aria-labelledby="gh-${gi}"><h3 class="ghub-h" id="gh-${gi}">${esc(h)}</h3><p class="ghub-d">${esc(d)}</p><div class="ghub-l">${L.map(g=>g.k?`<button type="button" class="game gstub${g.k==="queue"&&due?" due":""}" data-act="startGame" data-g="${g.k}" aria-pressed="${!!(V.game&&V.game.type===g.k)}">${spot(g.k)}<b>${esc(g.t)}</b><span>${esc(g.d)}</span>${g.k==="queue"?`<i class="gs-n">${due?due+" due":"Nothing due"}</i>`:""}</button>`:`<button type="button" class="game gstub" data-go="${g.go}">${spot(g.go.split(".")[1])}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join("")}</div></section>`).join("")}</div>
-   ${gameHTML()}
+  /* a game in play has the page to itself */
+  if(V.game){const g=GAMES.find(x=>x[0]===V.game.type)||["queue","Review today"],n=V.game.list.length,cur=POEM(V.gp)?V.gp:POEM(S.lastPoem)?S.lastPoem:POEMS[0].id;
+    return `<p class="d-back"><button type="button" class="btn sm" data-act="gameEnd">← All the games</button></p>
+    <header class="head"><p class="kick">Games · ${V.game.list[V.game.i]&&V.game.i>=V.game.base?"one you missed":n?`${V.game.i+1} of ${V.game.base}`:"nothing due"}</p><h2 class="h2" data-place="${g[1]}">${g[1]}</h2></header>
+    <div class="gm">${gameHTML()}<aside class="gm-a">${spot(g[0])}${G_POEM.includes(V.game.type)?`<label>Play it on<select class="inp" data-ch="gamePoem">${POEMS.map(p=>`<option value="${p.id}"${p.id===cur?" selected":""}>${esc(p.title)}</option>`).join("")}</select></label>`:""}</aside></div>`}
+  return `<header class="head"><p class="kick">The second poem is recalled, not read</p><h2 class="h2">Games</h2><p class="lede">In Section B the second poem has to come from memory. Ten minutes on three different days will help more than half an hour on one.${S.show===1?" At Must know, the games use only the most important quotations.":""}</p></header>
+   <div class="gtop"><button type="button" class="sl-td rv-td${due?" due":""}" data-act="startGame" data-g="queue" aria-pressed="${!!(V.game&&V.game.type==="queue")}">${spot("queue")}<span><i>${due?`${due} waiting`:"Nothing waiting"}</i><b>Review today</b><span>${due?"Lines you have met before, back for another look.":"Lines you play come back here after 1, 3, 7 and 14 days."}</span></span></button></div>
+   <div class="ghub">${GHUB().map(([h,d,L],gi)=>`<section class="ghub-g" aria-labelledby="gh-${gi}"><h3 class="ghub-h" id="gh-${gi}">${esc(h)}</h3><p class="ghub-d">${esc(d)}</p><div class="ghub-l">${L.map(g=>`<button type="button" class="game gstub" ${g.k?`data-act="startGame" data-g="${g.k}" aria-pressed="${!!(V.game&&V.game.type===g.k)}"`:`data-go="${g.go}"`}>${spot(g.k||g.s||g.go.split(".")[1])}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join("")}</div></section>`).join("")}</div>
    <section class="home-sec"><p class="kick">What I don’t know yet · ${ny.length}</p>${ny.length?`<div class="qcards">${ny.slice(0,24).map(it=>`<div class="qc"><blockquote style="font-size:1.1rem">${esc(it.q||("Stanza "+((it.s||0)+1)+" from memory"))}</blockquote><p class="src">${esc({which:"Which poem?",finish:"Finish the line",gap:"Fill the gap",mcq:"Check yourself",first:"First letters"}[it.type]||"")}${it.ans&&POEM(it.ans)?" · "+esc(POEM(it.ans).title):""}</p></div>`).join("")}</div>`:`<p class="note">Nothing yet. Lines you miss land here until you get them right twice.</p>`}</section>`;
 };
 
@@ -877,7 +888,7 @@ const HELP=[
   ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
-  ["Games","has quick recall games with Review today first (lines you miss come back after 1, 3, 7 and 14 days), then things to make and games that think like an examiner.","recall"],
+  ["Games","has every game in the guide: some to learn the lines, some to know the poems and some to judge the writing. Lines you miss come back in Review today after 1, 3, 7 and 14 days.","recall"],
   ["Facing pages","puts any two poems side by side and draws a thread between the lines that answer each other.","face"],
   ["Images","gathers lines from different poems under sixteen headings (water, birds, hands …), so you can compare what each poet does with the same picture.","images"],
   ["Sorting the slips","is a new puzzle every day: sixteen lines, four hidden headings, the same for everybody.","play.slips"],
@@ -899,7 +910,7 @@ const HELP=[
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
  ["My notebook and Scrapbook",[
   ["My notebook","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
-  ["Scrapbook","is a shelf of games: blackout poems, the red thread, ransom notes, Emblem match, Odd one out, Matchmaker, Guess the grade, Which poem are you?, revision postcards and the flyleaf.","play"]]],
+  ["Scrapbook","is for making things: a blackout poem, a letter back to the poet, postcards. What you make is pasted in, and the secrets of the book are here too.","play"]]],
  ["For teachers",[
   ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
   ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],

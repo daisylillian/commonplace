@@ -247,7 +247,7 @@ const JOURNEYS = {
     await page.evaluate(() => { location.hash = "steps.lines.fol"; }); await page.waitForTimeout(300);
     ok(/But .*______|______/.test(await page.textContent(".sbgq")) && /two words flip/.test(await page.textContent(".sb3l .key")) && /But today/.test(await page.textContent(".sb3l .key")), "step 3 has the right line, its meaning and a real gap");
     await page.evaluate(() => { location.hash = "play.odd"; }); await page.waitForTimeout(300);
-    for (let i = 0; i < 8; i++) { await page.click(".sh-q >> nth=0"); await page.click('[data-act="shOddNext"]'); }
+    for (let i = 0; i < 24 && await page.$(".sh-q"); i++) { await page.click(".sh-q >> nth=0"); await page.click('[data-act="shOddNext"]'); }
     ok(await page.$eval(".d-win", e => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom <= innerHeight; }), "the stars at the end of a game are on the screen");
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
@@ -358,11 +358,32 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "what a pupil makes is pasted into the Scrapbook, and missed lines come round again"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "play"; }); await page.waitForTimeout(200);
+    ok(await page.locator(".sc-l.none .sc-i").count() === 4, "an empty Scrapbook shows what could go in it");
+    await page.evaluate(() => { location.hash = "play.blackout.nt"; }); await page.waitForTimeout(200);
+    await page.click('[data-act="dBoAll"]'); for (const i of [3, 9, 20]) await page.click(`.d-w[data-i="${i}"]`);
+    ok(!(await page.isVisible("#d-bo-q")), "the question waits until the poem has been read"); await page.click('[data-act="dBoRead"]');
+    await page.fill("#d-bo-q textarea", "Without the quarrel it is only weather."); await page.waitForTimeout(700);
+    await page.evaluate(() => { location.hash = "play"; }); await page.waitForTimeout(200);
+    ok(await page.locator(".sc-i.bo").count() === 1 && /Neutral Tones/.test(await page.textContent(".sc-i.bo")), "a blackout poem is pasted in");
+    await page.evaluate(() => { location.hash = "recall"; }); await page.waitForTimeout(200);
+    const seen = await page.$$eval(".ghub .gstub", b => b.map(x => x.querySelector("b").textContent)), art = await page.$$eval(".ghub .gstub", b => b.every(x => x.querySelector("svg.spot")));
+    ok(new Set(seen).size === seen.length && art, "every game is listed once, with its drawing");
+    await page.click('[data-g="which"]'); ok(!(await page.$(".ghub")), "a game has the page to itself");
+    let rounds = 0; for (; rounds < 20 && !(await page.$(".useit")); rounds++) { await page.click(".opt >> nth=0"); await page.click('[data-act="gNext"]'); }
+    ok(rounds > 8 && /of 8 first time/.test(await page.textContent(".qz")), "missed lines come round again, and the score is for first tries");
+    await page.click('[data-act="gameEnd"]'); ok(await page.isVisible(".ghub"), "and back to all the games");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);
     for (let i = 0; i < 8; i++) {
       await page.click('.d-opt[data-act="shMmPick"]');
+      ok(!(await page.$('[data-act="shMmNext"]')), "a partner needs a reason"); await page.click('[data-act="shMmWhy"]');
       await page.click('[data-act="shMmNext"]');
     }
     ok(await page.$$eval(".d-win .d-st", s => s.length) === 8, "a result with eight star slots appears");

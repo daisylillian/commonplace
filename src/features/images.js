@@ -87,5 +87,5 @@ ACT.slCopy=()=>{const t=slShare(slG()),ok=()=>toast("Copied"),no=()=>{const e=$(
 {const _v=shelfView;shelfView=(a,b)=>a==="slips"?slView(b):_v(a,b)}
 /* the Games page and the title page open with today's */
 function slToday(){const G=slState(slDay()),n=G.done.length;return `<button type="button" class="sl-td" data-go="play.slips"><span class="sl-fan" aria-hidden="true"><i></i><i></i><i></i></span><span><i>Today’s puzzle, no. ${slNo(G.day)}</i><b>Sorting the slips</b><span>${n===4?"Done. Yesterday’s is still open.":n?`${n} of 4 headings found. Carry on.`:"Sixteen lines have fallen out of the book. Four headings, four slips to each."}</span></span></button>`}
-{const _r=VIEWS.recall;VIEWS.recall=(a,b)=>_r(a,b).replace('<div class="ghub">',slToday()+'<div class="ghub">')}
+{const _r=VIEWS.recall;VIEWS.recall=(a,b)=>_r(a,b).replace('<div class="gtop">','<div class="gtop">'+slToday())}
 todayQuick=()=>["play.slips","Today’s puzzle","Sorting the slips: sixteen lines, four headings"];

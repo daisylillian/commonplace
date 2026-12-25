@@ -3713,6 +3713,37 @@ body{transition:filter 1.2s}
 @media (max-width:480px){.dr-list button{grid-template-columns:70px 1fr auto;column-gap:12px}.dr-list .emb{width:70px}}
 @media print{.print-kit body>*:not(main){display:none!important}.print-kit main .view>*:not(.rd-kit),.print-kit .rd-kit button{display:none!important}
  #v-examday .ed-c .tog,#v-examday>.row{display:none!important}#v-examday .ed{columns:2}#v-examday .ed-b{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* THE GAMES PAGE'S TOP ROW, THE SCRAPBOOK, and what the games ask at the end */
+.gtop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:16px}.gtop .sl-td{margin:0;max-width:none;width:100%}.rv-td .spot{width:74px;flex:none}.rv-td.due{border-color:var(--rose)}
+/* things to make */
+.sc-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 30px;margin:18px 0 26px}.sc-m.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+.sc-b{display:grid;grid-template-columns:92px 1fr;gap:14px;text-align:left;align-items:center}.sc-b .spot{width:92px;height:auto;transition:transform .3s}.sc-b>span{display:grid;gap:2px;justify-items:start}.sc-b b{font-family:var(--f-display);font-weight:500;font-size:1.34rem;line-height:1.15}.sc-b span span{color:var(--ink-2)}button.sc-b:hover b{color:var(--rose)}button.sc-b:hover .spot{transform:rotate(-4deg)}
+@media (max-width:1240px){.sc-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the wall */
+.sc-w{border-top:1px solid var(--ink);padding-top:10px}.sc-l{columns:5 210px;column-gap:26px;padding:16px 4px 6px}
+.sc-i{position:relative;display:grid;gap:3px;break-inside:avoid;width:100%;margin:0 0 30px;padding:20px 16px 12px;text-align:left;background:var(--leaf);border:1px solid var(--rule);transform:rotate(var(--r));transition:transform .25s}.sc-i:is(button):hover{transform:rotate(0);border-color:var(--ink);z-index:2}
+.sc-i .d-tape{left:var(--t)}.sc-i i{color:var(--ink-3);font-size:1rem;line-height:1.25;margin-top:5px}.sc-i em{font-style:italic}
+.sc-i.bo{background:var(--slip);color:var(--slip-ink);font-family:var(--f-display);font-size:1.16rem;line-height:1.35;border-color:rgba(20,26,48,.3)}.sc-i.bo i,.sc-i.pc i{color:inherit;opacity:.78}
+.sc-i.let,.sc-i.six{font-family:var(--f-hand);font-size:1.2rem;line-height:1.36}.sc-i.let i,.sc-i.six i{font-family:var(--f-display)}
+.sc-i.pc{background:var(--d-paper2,var(--slip));color:var(--ink);grid-template-columns:1fr 54px;align-items:start}.sc-i.pc .emb{grid-column:2;grid-row:1;width:54px;height:auto;border:1px dashed currentColor;padding:3px}.sc-i.pc>span:not(.d-tape){grid-column:1;grid-row:1}.sc-i.pc i{grid-column:1/-1}
+.sc-i.wv{padding:14px 12px 10px}.sc-i.wv .wv-cloth{width:100%;height:auto}.sc-i.ct{text-align:center;justify-items:center}.sc-i.ct>span:not(.d-tape){font-size:3rem;color:var(--rose);line-height:1}
+.rd-mini u{aspect-ratio:1;text-decoration:none}.rd-mini u:not(.on){background:color-mix(in srgb,var(--c) 17%,var(--paper))}
+.sc-l.none{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.none .sc-i{background:none;border:1.5px dashed var(--rule);min-height:104px;margin:0;align-content:center;justify-items:center;text-align:center;color:var(--ink-3);padding:14px}.none .sc-i i{color:var(--ink-3);opacity:1;margin:0;grid-column:1/-1;font-family:var(--f-body);font-size:1rem}
+.sc-s{border-top:1px solid var(--ink);padding-top:10px;margin-top:24px}
+/* games: what comes after an answer */
+.mm-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}.d-pc.spare{opacity:.55}.d-pc.spare .d-pinhead{visibility:hidden}
+@media (min-width:900px){#d-board{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.d-one{display:grid;gap:8px;text-align:left;width:100%}.d-one p{margin:0}.d-win:has(.d-one,.d-lost){max-width:760px}.d-lost{width:100%;text-align:left}.d-lost p{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:7px 0;border-bottom:1px solid var(--rule)}.d-lost i{display:block;color:var(--ink-3)}
+.d-bo-q{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:8px}.d-bo-q[hidden]{display:none}.d-bo-q p{margin:0}
+.who-f{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}.who-l{font-family:var(--f-display);font-size:1.3rem;margin:0 0 2px}.who-f p{margin:0 0 4px}
+.fly-w summary{color:var(--ink-3);font-style:italic;cursor:pointer;min-height:26px}.fly-w p{margin:0}
+@media (max-width:820px){.gtop,.sc-m,.sc-m.two{grid-template-columns:minmax(0,1fr)}.sc-l{columns:2 140px;column-gap:18px}.sc-l.none{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-why{grid-template-columns:minmax(0,1fr)}.sc-b{grid-template-columns:78px 1fr}.sc-b .spot{width:78px}}
+/* a game in play has the page to itself */
+.gm{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px 44px;align-items:start}.gm .qz{margin-top:14px;max-width:none}.gm-a{padding-top:20px;display:grid;gap:16px;justify-items:center}.gm-a .spot{width:200px;height:auto}.gm-a label{display:grid;gap:4px;width:100%;color:var(--ink-2);font-style:italic}
+@media (max-width:820px){.gm{grid-template-columns:minmax(0,1fr)}.gm-a{grid-template-columns:auto 1fr;order:-1;padding:0}.gm-a .spot{width:84px}.gm .qz{margin-top:0}.gm-a:not(:has(label)){display:none}}
+/* poem titles on buttons read as titles, not as commands */
+.d-opt{font-family:var(--f-display);font-size:1.2rem;letter-spacing:0;text-transform:none;line-height:1.2}.d-opt .emb{width:70px;height:52px;margin:-4px 0}
+@media (min-width:821px){.sh-cols{grid-template-columns:1fr 1fr;gap:26px}.sh-col{grid-template-columns:repeat(3,minmax(0,1fr))}.sh-col+.sh-col{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-e{min-height:132px}.sh-e .emb{width:min(130px,100%)}.sh-t{min-height:84px}}
 /* ---------- the scale on a computer (Daisy, 25 Dec 2026: at 100% the page looked zoomed in) ----------
    From 1101px up: smaller type on a page that is no narrower, a shorter header, and the introduction beside its heading, so
    that a page begins on the first screen of a 1520 by 650 window. The same numbers as the sister sites. Phones, small laptop
@@ -8905,7 +8936,7 @@ const PHRASES={
   "Examiners say":"What examiners’ reports say.",
   "Knowledge organisers":"Each poem on one page.",
   "My commonplace book":"Everything you have kept.",
-  "Scrapbook":"Games and extras.",
+  "Scrapbook":"Things you make and find.",
   "Classroom":"Tools for the front of the room.",
   "Resources":"Ways to watch, read, listen and practise.",
   "Weigh the evidence":"Check a claim against the poem.",
@@ -8946,7 +8977,7 @@ const INDEX_HEADS={
   "Examiners say":{of:"Of good advice",see:[["pitfalls","Pitfalls"],["routes","Grade routes"]]},
   "Knowledge organisers":{of:"Of brevity",see:[["poems","Poems"],["recall","Memory"]]},
   "My commonplace book":{of:"Of my own",see:[["quotes","Quotations"],["play","Scrapbook"]]},
-  "Scrapbook":{of:"Of play",see:[["recall","Memory"],["play.flyleaf","Secrets"]]},
+  "Scrapbook":{of:"Of play",see:[["recall","Games"],["book","My notebook"]]},
   "Toolkit":{of:"Of methods",see:[["hedging","Hedging"],["method","The Method"]]},
   "Hedging bank":{of:"Of perhaps",see:[["toolkit","Toolkit"],["umodels","Models"]]},
   "Pitfalls":{of:"Of mistakes",see:[["feedback","Examiners"],["mock","Mock"]]},
@@ -9533,6 +9564,54 @@ const EXAM_DAY=[
     "Is there a ‘but’ or a ‘whereas’ that says something exact?",
     "Is there a ‘this shows’ you can swap for ‘this suggests’ and finish properly?"]}
 ];
+/* =====================================================================
+   NOTES FOR THE GAMES
+   EMB_WHY   what each poem's small crayon drawing shows, and the words it came from (Emblem match).
+   WHO_FAIR  [a line, a question] for the poem a reader is told they “are” (Which poem are you?).
+   FLY_WARM  a second, plainer clue for each secret on the flyleaf: where to look, but not what happens.
+   Quotations are checked against the poem they are filed under.
+   ===================================================================== */
+const EMB_WHY={
+ wwtp:"Two people facing away from each other. All they still have in common is ‘silence and tears’, and one of them is crying.",
+ lp:"Two streams that turn into one. ‘The fountains mingle with the river’ is the speaker’s first piece of evidence.",
+ porph:"A lock of hair wound round three times, with the rain from the start of the poem falling behind it.",
+ s29:"A vine climbing a tree: ‘as wild vines, about a tree’. Look how little of the trunk you can still see.",
+ nt:"A pond, a pale sun and a few leaves. It is the whole first stanza, and nobody in it is touching.",
+ lfy:"A letter on its way to a window. The dotted line is the only thing that joins the two lives.",
+ fb:"A hare running over a fence: ‘flying like a hare’. The farmer is behind her, just out of the picture.",
+ wa:"A planet with something small breaking away from it, and a winged seed. The poem uses both for the same boy.",
+ er:"Two people waving from across the water, and three tin cups. The third cup is for the speaker.",
+ fol:"A big man at the plough and a small boy behind him. By the end of the poem they have changed places.",
+ mad:"A tape measure at one end and a kite at the other: ‘Anchor. Kite.’",
+ bywm:"A girl in a ‘polka-dot dress’, dancing in one frame of a film. Her daughter was not there to see it.",
+ ws:"Two swans, close enough for their necks to make a heart, although the poem never says the word.",
+ ss:"A shop that ought to be open, and the moon that nobody can price.",
+ cmg:"A grandfather as big as a hill, with a small climber on his way up to the heart."
+};
+const WHO_FAIR={
+ wwtp:["In secret we met –","Keeping quiet can protect somebody, or punish them. Which is it here?"],
+ lp:["Nothing in the world is single;","Is he right, or is he only good with words?"],
+ s29:["I will not have my thoughts instead of thee","Would he like being thought about this much?"],
+ nt:["Since then, keen lessons that love deceives,","One bad day at a pond: is that enough to decide what love is?"],
+ lfy:["Is your life more real because you dig and sow?","What would you say back?"],
+ fb:["But what to me?","He tells the story, and you are only described in it. What would you like to add?"],
+ wa:["love is proved in the letting go","Does the boy in the poem know that he was being watched?"],
+ er:["Crossing is not as hard as you might think.","Is that a comfort, or does it worry you a little?"],
+ fol:["It is my father who keeps stumbling","Is it fair to say that? He did let you follow him."],
+ mad:["to fall or fly.","Which one do you expect? Which word came last?"],
+ bywm:["my loud, possessive yell","Is she being hard on herself?"],
+ ws:["silent and apart","Would you have spoken first?"],
+ ss:["Is priceless baby –","And who is looking after the shop?"],
+ cmg:["the slow pulse of his good heart.","You climbed all that way. Did you tell him?"]
+};
+const FLY_WARM={
+ "x.flower":"Mark five poems as studied, then look in the margin of the Poems page.","x.seal":"The two threads at the very bottom of every page.","x.p16":"The bottom of the Poems page, after number fifteen.","x.copy":"My notebook, in the small print beside its name.",
+ "x.night":"The book’s name is on the cover.","x.kiss":"‘Love’s Philosophy’, last line. Four letters.","x.swans":"The birds in Owen Sheers’s poem.","x.knell":"The ‘When We Two Parted’ page: tap a drawing three times.","x.tape":"The ‘Mother, any distance’ page: tap the drawing at the top.","x.moon":"The last line of ‘Singh Song!’. The long word.",
+ "x.star":"Beside the hand at the top of the page.","x.blot":"My notebook: look for spilt ink.","x.bday":"The timeline page.","x.fifteen":"Visit every poem once. The Poems page shows which you have missed.","x.close":"Weigh the evidence, in Quotations.","x.volta":"The four arrow keys, then two letters. You need a keyboard.",
+ "x.iamb":"One soft beat and one strong one. It has four letters.","x.enjamb":"On a poem page, select a few words from the end of one line to the start of the next.","x.love":"The cluster is called ‘… and Relationships’.","x.leaf":"The title page. Watch for something falling, and tap it.","x.grey":"The surname of the man who wrote ‘Neutral Tones’.","x.rove":"Open this guide between midnight and four. (Better still, sleep.)",
+ "x.kite":"‘Mother, any distance’, line 8: the second word of the two.","x.orbit":"‘Walking Away’, line 5: what the satellite is wrenched from.","x.vines":"‘Sonnet 29’, line 2: the wild things.","x.movie":"‘Before You Were Mine’: ‘the fizzy, … tomorrows’.","x.pulse":"The ‘Climbing My Grandfather’ page: tap the drawing at the top.","x.morse":"The ‘Letters from Yorkshire’ page: tap the drawing at the top.",
+ "x.furrow":"The ‘Follower’ page: tap the drawing at the top.","x.hare":"‘The Farmer’s Bride’: she is ‘shy as’ one of these.","x.suns":"‘Eden Rock’, line 13: ‘as if lit by three …’."
+};
 /* Write back (#reply.<id>): answer the poem as the person it speaks to, or about. as = who writes; to = whom the letter is
    for; start = a first line to borrow; use = words from the poem to work in (checked); ask = what to think about first.
    Imaginative work with one purpose: the pupil has to decide what the speaker left out, which is what a good reading does. */
@@ -9844,7 +9923,7 @@ const PUPIL_RES = [
         {t:"Past questions", d:"Every Section B and C question since 2017, each with a plan to fill in.", go:"pastq"},
         {t:"The unseen mock", d:"Section C against the clock, with any of the unseen pairs.", go:"mock"},
         {t:"The revision planner", d:"Tell it your exam date; it spaces out all fifteen poems and the unseen practice.", go:"planner"},
-        {t:"The Scrapbook", d:"Blackout poems, the red thread, Guess the grade and more.", go:"play"}]}
+        {t:"Games", d:"Emblem match, the red thread, Guess the grade and more.", go:"recall"}]}
 ];
 /* The Byron portrait on the ‘When We Two Parted’ page (its caption, with the NPG credit, is set in core/05-adapter.js). */
 const BYRON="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";
@@ -10155,11 +10234,13 @@ try{document.fonts&&document.fonts.ready.then(()=>{fitHint();fitPanel()})}catch(
 const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads, and an index of shared images"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
  [["unseen","Unseen","Section C: the practice poems in pairs"],["cold","Read cold","Meet a poem with nothing but the words"]],
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
- [["book","My notebook","The lines and words you have kept"],["play","Scrapbook","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
+ [["book","My notebook","The lines and words you have kept"],["play","Scrapbook","Things to make, and things hidden"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",umodels:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["steps.teachers","For teachers","Teacher notes, lesson ideas and the boards"],["resources","Resources","Videos and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
-function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
+/* the games have #play.… addresses but live on the Games page; these few belong to the Scrapbook */
+const SCRAPS=["blackout","card","cert","flyleaf","who"];
+function syncTabs(r){const cur=r.v==="play"&&r.a&&!SCRAPS.includes(r.a)?"recall":TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 /* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
 const MENU_GROUPS=["Learn the poems","The unseen","Writing and the exam","Yours"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`;
@@ -11159,7 +11240,12 @@ const SPOT={
  hands:`<path class="b" d="M34 34H66C74 34 74 24 66 22H60C54 22 52 26 46 28L34 30M66 34H106C114 34 114 46 106 46H72M72 46C80 47 80 57 71 57M70 57C77 59 75 67 67 66.6M66 67C70 71 66 76 60 75H46C41 75 38 72 34 71"/><path class="r" d="M34 24V78H12V24ZM18 34h.1M18 50h.1M18 66h.1"/>`,
  flyleaf:`<path class="b" d="M10 12C26 6 46 8 58 16V82C46 74 26 72 10 78ZM58 16C70 8 92 6 110 12V78C92 72 70 74 58 82Z"/><path class="r" d="M22 26H46V56H22ZM34 50C27 45 26 38 30 36.6C32.4 36 34 38 34 40C34 38 35.6 36 38 36.6C42 38 41 45 34 50Z"/><path class="r" d="M84 22C74 32 74 40 84 48C94 40 94 32 84 22ZM84 30V60"/>`
 };
+Object.assign(SPOT,{
+ upgrade:`<path class="b" d="M8 22H52M8 34H44M8 46H50"/><path class="r" d="M66 22H112M66 34H104M66 46H114M66 58H98"/><path class="r" d="M89 88V70M80 79L89 69L98 79"/><path class="b" d="M20 62L40 80M40 62L20 80"/>`,
+ reply:`<path class="b" d="M10 26H82V78H10ZM10 26L46 56L82 26"/><path class="r" d="M108 60C112 36 100 18 74 14M84 5L73 14L83 24"/><path class="r" d="M46 74C38 68 38 61 42.6 60C45 59.6 46 61 46 63C46 61 47 59.6 49.4 60C54 61 54 68 46 74Z"/>`
+});
 const SPOT_WASH={
+ upgrade:`<path class="wr" d="M64 14H118V66H64Z"/>`,reply:`<path class="wb" d="M12 28H84V80H12Z"/>`,
  sb1:`<path class="wy" d="M62 24C48 12 28 10 10 15V79C28 74 48 76 62 87C76 76 96 74 114 79V15C96 10 76 12 62 24Z"/>`,
  sb2:`<path class="wr" d="M62 84C34 65 17 49 17 31C17 16 29 9 41 9C51 9 58 14 62 23C66 14 73 9 83 9C95 9 107 16 107 31C107 49 90 65 62 84Z"/>`,
  sb3:`<path class="wy" d="M6 9H80V25H6ZM6 38H66V54H6ZM6 67H86V83H6Z"/>`,
@@ -11673,9 +11759,10 @@ const GAMES=[
  ["queue","Review today","Questions that are due, from every game."]
 ];
 /* the hub on the sister sites' layout (Set C part 2, 12 Dec 2026): three named groups, each game with one line saying what it trains, Review today first */
-const GHUB=()=>[["Remember it","Quick recall: name the poem, finish the line, put it in order.",["queue","which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return g&&{k,t:g[1],d:g[2]}}).filter(Boolean)],
- ["Make something","Black it out, pin it together, write it on a card.",[{go:"play.blackout."+(S.lastPoem||"fol"),t:"Blackout poem",d:"Black out words until a smaller poem is left."},{go:"reply."+(S.lastPoem||"fol"),t:"Write back",d:"Answer a poem as the person it speaks to."},{go:"play.thread",t:"The red thread",d:"Pin two poems together that share an idea."},{go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: name the poem it came from."},{go:"play.card",t:"Revision postcards",d:"A quotation on the front, your note on the back."},{go:"play.who",t:"Which poem are you?",d:"Six light-hearted questions, then a poem to read."}]],
- ["Think like an examiner","Judge the writing and argue with the reading.",[{go:"play.upgrade",t:"Spot the upgrade",d:"Two sentences, one point: which does more, and why?"},{go:"play.grade",t:"Guess the grade",d:"Read a model paragraph and decide its grade."},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."}]]];
+/* every game, once: [heading, what it is for, [{k: a recall game} or {go, s: its spot picture}]]. Review today and today's puzzle stand above them; things to make are in the Scrapbook */
+const GHUB=()=>[["Learn the lines","So that the second poem is in your head on the day.",["which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return {k,t:g[1],d:g[2]}}).concat({go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: whose is it?"})],
+ ["Know the poems","Who speaks in each one, and which belong together.",[{go:"play.match",t:"Emblem match",d:"Six crayon drawings, six titles."},{go:"play.odd",t:"Odd one out",d:"Four lines, and one is from another poem."},{go:"play.thread",t:"The red thread",d:"Pin the pairs, and spot the two poems that do not belong."},{go:"play.mm",t:"Matchmaker",d:"Find a partner, then say what they share."},{go:"play.weave",t:"Weave a comparison",d:"Six claims make a piece of cloth."}]],
+ ["Judge the writing","Mark it, mend it, argue with it.",[{go:"play.upgrade",t:"Spot the upgrade",d:"Two sentences, one point. Which does more, and why?"},{go:"play.grade",t:"Guess the grade",d:"A model paragraph. Is it a 4, a 6 or an 8?"},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."},{go:"drills",s:"signpost",t:"Practise for Section B",d:"Plans, partners and first sentences."}]]];
 function newGame(type){
   let list=[];const must=S.show===1;
   if(type==="which")list=shuffle(Object.values(ITEMS).filter(i=>i.type==="which"&&(!must||i.must))).slice(0,8);
@@ -11685,9 +11772,13 @@ function newGame(type){
   if(type==="first")list=GP.text.stanzas.map((s,i)=>ITEMS["fls."+GP.id+"."+i]).slice(0,6);
   if(type==="order")list=[{id:"order."+GP.id,type:"order",p:GP.id}];
   if(type==="queue")list=shuffle(dueItems()).slice(0,12);
-  V.game={type,list,i:0,res:[],done:false,opts:null,order:[],ans:null};
+  V.game={type,list,base:list.length,again:[],i:0,res:[],done:false,opts:null,order:[],ans:null};
 }
-ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else{rerender();/* the game opens under the hub: bring it into view */const q=$("#main .qz");if(q&&q.getBoundingClientRect().top>innerHeight*.7)q.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches||S.calm?"auto":"smooth"})}};
+/* these three are played on one poem at a time, so they say which */
+const G_POEM=["finish","first","order"];
+CH.gamePoem=t=>{V.gp=t.value;newGame(V.game.type);rerender()};
+ACT.gameEnd=()=>{V.game=null;rerender();window.scrollTo(0,0)};
+ACT.startGame=b=>{newGame(b.dataset.g);if(ROUTE.v!=="recall")go("recall");else{window.scrollTo(0,0);rerender();}};
 function qOptions(it){
   if(it.type==="which"){const others=shuffle(POEMS.filter(p=>p.id!==it.ans)).slice(0,3).map(p=>p.id);return shuffle([it.ans,...others]).map(id=>({v:id,t:POEM(id).title}))}
   if(it.type==="finish"){const L=allLines(POEM(it.p));const others=shuffle(L.filter(l=>l!==it.ans&&l!==it.q)).slice(0,3);return shuffle([it.ans,...others]).map(t=>({v:t,t}))}
@@ -11698,11 +11789,11 @@ function gameHTML(){
   const g=V.game;if(!g)return"";
   if(!g.list.length)return `<div class="qz"><p class="ask">Nothing is due right now.</p><p class="muted">Play any game and the lines you meet join your queue. Each comes back after 1, 3, 7 and 14 days while you keep getting it right.</p></div>`;
   const dots=`<div class="dots">${g.list.map((x,i)=>`<i class="${i<g.res.length?(g.res[i]?"ok":"no"):(i===g.i?"cur":"")}"></i>`).join("")}</div>`;
-  if(g.done){const n=g.res.filter(Boolean).length;return `<div class="qz">${dots}<p class="ask">${n} of ${g.list.length}</p><p class="muted">${n===g.list.length?"Every one. These come back later to check they’ve stuck.":"The ones you missed come back in Review today and in what I don’t know yet."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="startGame" data-g="${g.type}">Play again</button><button type="button" class="btn" data-act="startGame" data-g="queue">Review today</button></div>${useItHTML(g.type)}</div>`}
+  if(g.done){const n=g.res.slice(0,g.base).filter(Boolean).length;return `<div class="qz">${dots}<p class="ask">${n} of ${g.base} first time</p><p class="muted">${n===g.base?"Every one. They will come back in a few days, to check that they have stuck.":"The ones you missed will be waiting in Review today."}</p><div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-act="startGame" data-g="${g.type}">Play again</button><button type="button" class="btn" data-act="startGame" data-g="queue">Review today</button></div>${useItHTML(g.type)}</div>`}
   const it=g.list[g.i];const answered=g.ans!==null;
   if(!g.opts)g.opts=qOptions(it);
   let inner="";
-  if(it.type==="which"){inner=`<p class="mono">Which poem?</p><p class="qq">“${esc(it.q)}”</p><p class="note">Line ${esc(it.l)}</p>`+optsHTML(g,it.ans)}
+  if(it.type==="which"){inner=`<p class="mono">Which poem?</p><p class="qq">“${esc(it.q)}”</p><p class="note">Line ${esc(it.l)}</p>`+optsHTML(g,it.ans)+(answered&&dMeans(POEM(it.ans),it.q,it.l)?`<p class="fb">${esc(dMeans(POEM(it.ans),it.q,it.l))}</p>`:"")}
   else if(it.type==="finish"){inner=`<p class="mono">Finish the line · ‘${esc(POEM(it.p).title)}’, line ${it.n}</p><p class="qq">${esc(it.q)}</p><p class="ask" style="font-size:1.1rem">What comes next?</p>`+optsHTML(g,it.ans)}
   else if(it.type==="mcq"){inner=`<p class="mono">Check yourself</p><p class="ask">${esc(it.q)}</p>`+optsHTML(g,String(it.a))+(answered?`<p class="fb">${esc(it.why)}</p>`:"")}
   else if(it.type==="gap"){const blank=it.q.replace(new RegExp("\\b"+it.word+"\\b"),"§");const [pre,post]=blank.split("§");
@@ -11716,7 +11807,8 @@ function gameHTML(){
   return `<div class="qz">${dots}<div style="margin-top:12px">${inner}</div>${answered?`<div class="row" style="margin-top:14px"><button type="button" class="btn pri" data-act="gNext">${g.i===g.list.length-1?"Finish":"Next"}</button></div>`:""}</div>`;
 }
 function optsHTML(g,right){const answered=g.ans!==null;return `<div class="opts" style="margin-top:10px">${g.opts.map(o=>`<button type="button" class="opt${answered&&o.v===right?" right":""}${answered&&o.v===g.ans&&o.v!==right?" wrong":""}" data-act="gPick" data-v="${esc(o.v)}" ${answered?"disabled":""}>${esc(o.t)}</button>`).join("")}</div>`}
-function gAnswer(ok){const g=V.game;const it=g.list[g.i];g.res[g.i]=ok;mark(it.id,ok);rerender()}
+/* a line you miss comes back once at the end of the round; the score is for first tries */
+function gAnswer(ok){const g=V.game;const it=g.list[g.i];g.res[g.i]=ok;if(!ok&&g.base>1&&!g.again.includes(it.id)){g.again.push(it.id);g.list.push(it)}mark(it.id,ok);rerender()}
 ACT.gPick=b=>{const g=V.game;const it=g.list[g.i];g.ans=b.dataset.v;const right=it.type==="mcq"?String(it.a):it.ans;gAnswer(g.ans===right)};
 ACT.gapCheck=()=>{const g=V.game;const it=g.list[g.i];const v=($("#gap-in").value||"").trim().toLowerCase().replace(/[^a-z’']/g,"");g.typed=$("#gap-in").value;g.ans=v;gAnswer(v===it.word.toLowerCase())};
 ACT.gapHint=()=>{const it=V.game.list[V.game.i];const i=$("#gap-in");i.placeholder=it.word[0]+"…";i.focus()};
@@ -11728,9 +11820,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gap-i
 VIEWS.recall=(a)=>{
   if(a==="queue"&&(!V.game||V.game.type!=="queue"))newGame("queue");
   const due=dueItems().length,ny=notYet();
-  return `<header class="head"><p class="kick">The second poem is recalled, not read</p><h2 class="h2">Games</h2><p class="lede">Section B asks you to bring a poem from memory. Short, frequent retrieval keeps all fifteen ready; for a quieter test, switch on <em>Recall</em> in the bar and key words vanish from every page.${S.show===1?" Must know: games focus on the must-know quotations.":""}</p></header>
-   <div class="ghub">${GHUB().map(([h,d,L],gi)=>`<section class="ghub-g" aria-labelledby="gh-${gi}"><h3 class="ghub-h" id="gh-${gi}">${esc(h)}</h3><p class="ghub-d">${esc(d)}</p><div class="ghub-l">${L.map(g=>g.k?`<button type="button" class="game gstub${g.k==="queue"&&due?" due":""}" data-act="startGame" data-g="${g.k}" aria-pressed="${!!(V.game&&V.game.type===g.k)}">${spot(g.k)}<b>${esc(g.t)}</b><span>${esc(g.d)}</span>${g.k==="queue"?`<i class="gs-n">${due?due+" due":"Nothing due"}</i>`:""}</button>`:`<button type="button" class="game gstub" data-go="${g.go}">${spot(g.go.split(".")[1])}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join("")}</div></section>`).join("")}</div>
-   ${gameHTML()}
+  /* a game in play has the page to itself */
+  if(V.game){const g=GAMES.find(x=>x[0]===V.game.type)||["queue","Review today"],n=V.game.list.length,cur=POEM(V.gp)?V.gp:POEM(S.lastPoem)?S.lastPoem:POEMS[0].id;
+    return `<p class="d-back"><button type="button" class="btn sm" data-act="gameEnd">← All the games</button></p>
+    <header class="head"><p class="kick">Games · ${V.game.list[V.game.i]&&V.game.i>=V.game.base?"one you missed":n?`${V.game.i+1} of ${V.game.base}`:"nothing due"}</p><h2 class="h2" data-place="${g[1]}">${g[1]}</h2></header>
+    <div class="gm">${gameHTML()}<aside class="gm-a">${spot(g[0])}${G_POEM.includes(V.game.type)?`<label>Play it on<select class="inp" data-ch="gamePoem">${POEMS.map(p=>`<option value="${p.id}"${p.id===cur?" selected":""}>${esc(p.title)}</option>`).join("")}</select></label>`:""}</aside></div>`}
+  return `<header class="head"><p class="kick">The second poem is recalled, not read</p><h2 class="h2">Games</h2><p class="lede">In Section B the second poem has to come from memory. Ten minutes on three different days will help more than half an hour on one.${S.show===1?" At Must know, the games use only the most important quotations.":""}</p></header>
+   <div class="gtop"><button type="button" class="sl-td rv-td${due?" due":""}" data-act="startGame" data-g="queue" aria-pressed="${!!(V.game&&V.game.type==="queue")}">${spot("queue")}<span><i>${due?`${due} waiting`:"Nothing waiting"}</i><b>Review today</b><span>${due?"Lines you have met before, back for another look.":"Lines you play come back here after 1, 3, 7 and 14 days."}</span></span></button></div>
+   <div class="ghub">${GHUB().map(([h,d,L],gi)=>`<section class="ghub-g" aria-labelledby="gh-${gi}"><h3 class="ghub-h" id="gh-${gi}">${esc(h)}</h3><p class="ghub-d">${esc(d)}</p><div class="ghub-l">${L.map(g=>`<button type="button" class="game gstub" ${g.k?`data-act="startGame" data-g="${g.k}" aria-pressed="${!!(V.game&&V.game.type===g.k)}"`:`data-go="${g.go}"`}>${spot(g.k||g.s||g.go.split(".")[1])}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join("")}</div></section>`).join("")}</div>
    <section class="home-sec"><p class="kick">What I don’t know yet · ${ny.length}</p>${ny.length?`<div class="qcards">${ny.slice(0,24).map(it=>`<div class="qc"><blockquote style="font-size:1.1rem">${esc(it.q||("Stanza "+((it.s||0)+1)+" from memory"))}</blockquote><p class="src">${esc({which:"Which poem?",finish:"Finish the line",gap:"Fill the gap",mcq:"Check yourself",first:"First letters"}[it.type]||"")}${it.ans&&POEM(it.ans)?" · "+esc(POEM(it.ans).title):""}</p></div>`).join("")}</div>`:`<p class="note">Nothing yet. Lines you miss land here until you get them right twice.</p>`}</section>`;
 };
 
@@ -12092,7 +12189,7 @@ const HELP=[
   ["Readings","are labelled as readings. Under each key quotation, a second reading argues with the first: decide which has more evidence.","quotes"]]],
  ["Revising",[
   ["Recall","hides key words in quotations and covers answers on every page. Say it first, then tap to check.",""],
-  ["Games","has quick recall games with Review today first (lines you miss come back after 1, 3, 7 and 14 days), then things to make and games that think like an examiner.","recall"],
+  ["Games","has every game in the guide: some to learn the lines, some to know the poems and some to judge the writing. Lines you miss come back in Review today after 1, 3, 7 and 14 days.","recall"],
   ["Facing pages","puts any two poems side by side and draws a thread between the lines that answer each other.","face"],
   ["Images","gathers lines from different poems under sixteen headings (water, birds, hands …), so you can compare what each poet does with the same picture.","images"],
   ["Sorting the slips","is a new puzzle every day: sixteen lines, four hidden headings, the same for everybody.","play.slips"],
@@ -12114,7 +12211,7 @@ const HELP=[
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
  ["My notebook and Scrapbook",[
   ["My notebook","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
-  ["Scrapbook","is a shelf of games: blackout poems, the red thread, ransom notes, Emblem match, Odd one out, Matchmaker, Guess the grade, Which poem are you?, revision postcards and the flyleaf.","play"]]],
+  ["Scrapbook","is for making things: a blackout poem, a letter back to the poet, postcards. What you make is pasted in, and the secrets of the book are here too.","play"]]],
  ["For teachers",[
   ["Classroom","puts a board on the screen, sized for the back row: Do Now, Cold call, a big quotation, the explosion board, the turn, the Method, a pair, model paragraphs, model essays, an unseen poem, hinge questions, a debate line, an exit ticket, Method bingo and a timer. Choose a poem once and every board follows it.","classroom"],
   ["Board mode","hides everything except the board. Press Escape to leave it.","classroom"],
@@ -12506,7 +12603,13 @@ const dRnd=(n,s)=>{let x=Math.sin(n*12.9898+(s||0)*78.233)*43758.5453;return x-M
 function dPlay(){if(!U.notes.play||typeof U.notes.play!=="object")U.notes.play={};return U.notes.play}
 function dBump(k){const P=dPlay();P[k]=(+P[k]||0)+1;save()}
 const dStars=(on,total)=>`<span class="d-stars" role="img" aria-label="${on} gold star${on===1?"":"s"}${total?" out of "+total:""}">${Array.from({length:total||on},(_,i)=>`<span class="d-st${i<on?" on":""}">${D_STAR}</span>`).join("")}</span>`;
-const dBack=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
+const dBack=`<p class="d-back"><button type="button" class="btn sm" data-go="recall">← All the games</button></p>`;
+const dBackS=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
+/* a missed question comes back at the end of the round until it is right (twice at most); only first tries score */
+const dAgain=(Z,Q)=>{const n=(Q.again||0)+1;if(n<=2)Z.qs.push(Object.assign({},Q,{again:n}))};
+const dCount=(Z,word)=>Z.qs[Z.n].again?`one you missed`:`${word} ${Z.n+1} of ${Z.base}`;
+/* what the guide says a line means, if it is one of the poem's key moments */
+const dMeans=(p,q,l)=>{const m=p.page.moments.find(m=>m.q===q||String(m.l)===String(l));return m?m.lens.m:""};
 
 /* ---------- the shelf ---------- */
 const D_HANDS=[[1,"home",".tp-begun"],[2,"poems",".head .lede"],[3,"poem",".meta"],[4,"quotes",".head .lede"],[5,"pairs",".head .lede"],[6,"method",".head .lede"],[7,"book",".head .lede"]];
@@ -12519,32 +12622,7 @@ VIEWS.play=(a,b)=>{
   if(a==="cert")return dCertView();
   if(typeof shelfView==="function"){const h=shelfView(a,b);if(h)return h}
   if(typeof flyleafView==="function"&&a==="flyleaf")return flyleafView();
-  const P=dPlay(),f=dFound(),kept=Object.keys(U.notes.blackout||{}).filter(k=>POEM(k)&&U.notes.blackout[k]).length;
-  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Scrapbook</h2><p class="lede">Short games. Each one makes you look closely at the words of the poems.</p></header>
-  <div class="d-shelf">
-    <button type="button" class="d-piece d-p1" data-go="play.blackout.${esc(S.lastPoem||"fol")}">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("blackout")}</span>
-      <h3 class="h3">Blackout poem</h3><p>Take one of the fifteen poems and black out words with a marker until a new, smaller poem is left.${kept?` <b>${kept} on the go.</b>`:""}</p></button>
-    <button type="button" class="d-piece d-p2" data-go="play.thread">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("thread")}</span>
-      <h3 class="h3">The red thread</h3><p>Pin two poems together that share an idea. Tie all four threads to finish a board.${+P.thread?` <b>Boards finished: ${+P.thread}.</b>`:""}</p></button>
-    <button type="button" class="d-piece d-p3" data-go="play.ransom">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("ransom")}</span>
-      <h3 class="h3">Ransom note</h3><p>A must-know quotation, cut from magazines. Name the poem it was stolen from. Eight notes, eight gold stars.${+P.ransom?` <b>Best: ${+P.ransom} of 8.</b>`:""}</p></button>
-    <div class="d-piece d-p4 d-riddle">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("hands")}</span>
-      <p class="d-hand">Seven small hands point from the margins of this book.</p>
-      <p class="d-hand d-sm">One waits where the book was begun. One sits beside a poet’s dates. Others hide in the quiet sentences under big headings. Look small.</p>
-      <p class="mono" style="margin-top:8px">${f?`${f} of 7`:"☞ ? of 7"}</p>
-      ${f===7?`<button type="button" class="btn sm pri" data-go="play.cert">Your certificate</button>`:""}
-    </div>
-    ${typeof flyleafPiece==="function"?flyleafPiece():""}
-    ${typeof shelfPieces==="function"?shelfPieces():""}
-  </div>`;
+  return scrapView()
 };
 
 /* ---------- blackout poem ---------- */
@@ -12555,7 +12633,7 @@ function dBoWords(p){let n=0;return p.text.stanzas.map(st=>st.map(l=>l.split(" "
 function dBoFound(p,set){return p.text.stanzas.length?dBoWords(p).map(st=>st.map(l=>l.filter(x=>!set.has(x.i)).map(x=>x.w).join(" ")).filter(Boolean)).filter(st=>st.length):[]}
 function dBlackoutView(pid){
   const p=POEM(pid)||POEM(S.lastPoem)||POEMS[0];const set=dBoGet(p.id);
-  return `${dBack}<header class="head"><p class="kick">Scrapbook · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. The words you leave make a found poem. Your marker strokes keep themselves.</p></header>
+  return `${dBackS}<header class="head"><p class="kick">Scrapbook · found poetry</p><h2 class="h2">Blackout poem</h2><p class="lede">Tap a word to black it out; tap again to bring it back. The words you leave make a found poem. Your marker strokes keep themselves.</p></header>
   <div class="d-pick" role="group" aria-label="Choose a poem">${POEMS.map(q=>`<button type="button" class="chip" data-go="play.blackout.${q.id}" aria-pressed="${q.id===p.id}">${esc(q.title)}</button>`).join("")}</div>
   <div class="d-bo">
     <div class="d-bo-leaf" id="d-bo" data-p="${p.id}">
@@ -12566,8 +12644,10 @@ function dBlackoutView(pid){
     <aside class="d-bo-side">
       <div class="row"><button type="button" class="btn pri" data-act="dBoRead">Read what’s left</button><button type="button" class="btn sm" data-act="dBoHear">${IC.hear} Hear it</button></div>
       <div class="row"><button type="button" class="btn sm" data-act="dBoAll">Black out everything</button><button type="button" class="btn sm" data-act="dBoClear">Clear the page</button></div>
-      <p class="note">A good trick: black out everything, then tap to rescue only the words you want. Read your found poem aloud. What does it say that the original poem does not?</p>
+      <p class="note">A good way in: black out everything, then tap to rescue only the words you want.</p>
       <div class="d-found" id="d-found" aria-live="polite"></div>
+      <div class="d-bo-q" id="d-bo-q" hidden><div class="row"><button type="button" class="btn sm" data-act="dBoCopy">Copy it</button><button type="button" class="btn sm" data-go="play">See it in the Scrapbook</button></div>
+       <p><b>What did you leave out, and what did that change?</b> That is also a way of asking what the poet put in.</p>${ta("notes.boWhy."+p.id,"Without the … , the poem sounds …",3,"What you left out, and what that changed")}</div>
     </aside>
   </div>`;
 }
@@ -12580,32 +12660,36 @@ ACT.dBoClear=()=>{const s=dBoSet();if(!s.set.size){toast("The page is already cl
 ACT.undoBo=()=>{const u=V.undoBo;if(!u)return;V.undoBo=null;dBoPut(u.pid,u.set);$("#toast").hidden=true;toast("Marker strokes put back");if(ROUTE.v==="play")rerender()};
 ACT.dBoRead=()=>{const s=dBoSet();const p=POEM(s.pid);const st=dBoFound(p,s.set);const all=s.set.size===0;
   $("#d-found").innerHTML=all?`<p class="note">Nothing blacked out yet: this is still all ${esc(p.poet)}’s poem.</p>`:!st.length?`<p class="note">Every word is blacked out. Tap a few to rescue them.</p>`:
-  `<div class="d-found-slip"><p class="mono">Found in ‘${esc(p.title)}’</p>${st.map(x=>`<p>${x.map(esc).join("<br>")}</p>`).join("")}<p class="d-hand d-sign">— you, and ${esc(p.poet)}</p></div>`};
+  `<div class="d-found-slip"><p class="mono">Found in ‘${esc(p.title)}’</p>${st.map(x=>`<p>${x.map(esc).join("<br>")}</p>`).join("")}<p class="d-hand d-sign">you, and ${esc(p.poet)}</p></div>`;
+  $("#d-bo-q").hidden=all||!st.length};
+ACT.dBoCopy=()=>{const s=dBoSet(),t=dBoFound(POEM(s.pid),s.set).map(x=>x.join("\n")).join("\n\n")+`\n\nfound in ‘${POEM(s.pid).title}’`;try{navigator.clipboard.writeText(t).then(()=>toast("Copied"),()=>toast("Select the poem and copy it"))}catch(e){toast("Select the poem and copy it")}};
 ACT.dBoHear=()=>{const s=dBoSet();const st=dBoFound(POEM(s.pid),s.set);speak(st.map(x=>x.join("\n")).join("\n\n")||"Nothing left to read.")};
 
 /* ---------- the red thread ---------- */
 function dThreadNew(){const pick=[],used=new Set();shuffle(PAIRS).forEach(x=>{if(pick.length<4&&!used.has(x.a)&&!used.has(x.b)){pick.push(x);used.add(x.a);used.add(x.b)}});
-  V.dT={pairs:pick,cards:shuffle([...used]),done:[],sel:null,miss:0,msg:"",fresh:-1,counted:false}}
+  const spare=shuffle(POEMS.filter(p=>!used.has(p.id))).slice(0,2).map(p=>p.id);
+  V.dT={pairs:pick,spare,cards:shuffle([...used,...spare]),done:[],sel:null,miss:0,msg:"",fresh:-1,counted:false}}
 const dTpair=(a,b)=>V.dT.pairs.findIndex(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));
 const dTof=id=>V.dT.done.find(i=>V.dT.pairs[i].a===id||V.dT.pairs[i].b===id);
 function dThreadView(){
   if(!V.dT)dThreadNew();const T=V.dT,win=T.done.length===T.pairs.length;
   if(win&&!T.counted){T.counted=true;dBump("thread")}
-  return `${dBack}<header class="head"><p class="kick">Scrapbook · comparison</p><h2 class="h2">The red thread</h2><p class="lede">Eight poems are pinned to the board. Tap one, then tap the poem it pairs with best. A right pair is tied with red thread, and you see the idea they share.</p></header>
+  return `${dBack}<header class="head"><p class="kick">Games · comparison</p><h2 class="h2">The red thread</h2><p class="lede">Ten poems are pinned to the board. Eight of them make four pairs, and two are there to mislead you. Tap a poem, then the one it pairs with best.</p></header>
   <div class="d-board" id="d-board"><svg class="d-threads" id="d-threads" aria-hidden="true"></svg>
    ${T.cards.map((id,k)=>{const p=POEM(id),d=dTof(id);const lab=`‘${p.title}’ by ${p.poet}`+(d!==undefined?", tied to ‘"+POEM(V.dT.pairs[d].a===id?V.dT.pairs[d].b:V.dT.pairs[d].a).title+"’":"");
-     return `<button type="button" class="d-pc${d!==undefined?" tied":""}" style="--r:${((dRnd(k,3)-.5)*5).toFixed(2)}deg" data-act="dTh" data-id="${id}" aria-pressed="${T.sel===id}" aria-label="${esc(lab)}"${d!==undefined?' aria-disabled="true"':""}><span class="d-pinhead" aria-hidden="true"></span>${emb(id)}<b>${esc(p.title)}</b><span class="mono">${esc(p.poet)}</span></button>`}).join("")}
+     return `<button type="button" class="d-pc${d!==undefined?" tied":""}${win&&T.spare.includes(id)?" spare":""}" style="--r:${((dRnd(k,3)-.5)*5).toFixed(2)}deg" data-act="dTh" data-id="${id}" aria-pressed="${T.sel===id}" aria-label="${esc(lab)}"${d!==undefined?' aria-disabled="true"':""}><span class="d-pinhead" aria-hidden="true"></span>${emb(id)}<b>${esc(p.title)}</b><span class="mono">${esc(p.poet)}</span></button>`}).join("")}
   </div>
   <p class="d-msg" id="d-msg" aria-live="polite">${T.msg}</p>
   ${T.done.length?`<div class="d-tied"><p class="kick">Threads tied · ${T.done.length} of ${T.pairs.length}</p>${T.done.map(i=>{const x=T.pairs[i];return `<div class="d-tie"><b>‘${esc(POEM(x.a).title)}’ ~ ‘${esc(POEM(x.b).title)}’</b><span>${esc(x.idea)}</span><span class="note">${esc(x.diff)}</span></div>`}).join("")}</div>`:""}
-  ${win?`<div class="d-win">${dStars(Math.max(1,4-T.miss),4)}<p class="d-hand">Board finished${T.miss?"":" without a single wrong pin"}.</p><button type="button" class="btn pri" data-act="dThNew">A new board</button></div>`:`<div class="row" style="margin-top:12px"><button type="button" class="btn sm" data-act="dThNew">Shuffle a new board</button></div>`}`;
+  ${win?`<div class="d-win">${dStars(Math.max(1,4-T.miss),4)}<p class="d-hand">Board finished${T.miss?"":" without a single wrong pin"}.</p><p>‘${T.spare.map(x=>esc(POEM(x).title)).join("’ and ‘")}’ were the two left over.</p>
+   ${(()=>{const x=T.pairs[T.done[T.done.length-1]];return `<div class="d-one"><p><b>One sentence before you go.</b> ‘${esc(POEM(x.a).title)}’ and ‘${esc(POEM(x.b).title)}’ share ${esc(x.idea)}. Where do they part?</p>${ta("notes.weave."+x.a+"_"+x.b,"Both … , but …",2,"One sentence with both poems in it")}</div>`})()}<button type="button" class="btn pri" data-act="dThNew">A new board</button></div>`:`<div class="row" style="margin-top:12px"><button type="button" class="btn sm" data-act="dThNew">Shuffle a new board</button></div>`}`;
 }
 ACT.dTh=b=>{const T=V.dT,id=b.dataset.id;if(dTof(id)!==undefined)return;
   if(!T.sel||T.sel===id){T.sel=T.sel===id?null:id;T.msg=T.sel?`Pinned ‘${esc(POEM(id).title)}’. Now tap its partner.`:"";T.fresh=-1}
   else{const i=dTpair(T.sel,id);const A=POEM(T.sel),B=POEM(id);
     if(i>=0){T.done.push(i);T.fresh=i;T.msg=`Tied. ‘${esc(A.title)}’ and ‘${esc(B.title)}’ share <b>${esc(T.pairs[i].idea)}</b>.`}
     else{const r=PAIRS.concat(ROUTES).find(x=>(x.a===T.sel&&x.b===id)||(x.a===id&&x.b===T.sel));T.miss++;T.fresh=-1;
-      T.msg=r?`A real link (${esc(r.idea)}), but each of these has a closer partner on this board.`:`Not this pair. Think about who is loved, and what gets in the way.`}
+      T.msg=r?`A real link (${esc(r.idea)}), but each of these has a closer partner on this board.`:T.spare.includes(id)||T.spare.includes(T.sel)?`No. One of those two may not have a partner on this board at all.`:`Not this pair. Who is loved in each one, and what gets in the way?`}
     T.sel=null}
   rerender();const nb=$(`.d-pc[data-id="${id}"]`);nb&&nb.focus()};
 ACT.dThNew=()=>{dThreadNew();rerender()};
@@ -12617,25 +12701,28 @@ function dDrawThreads(){const bd=$("#d-board"),sv=$("#d-threads");if(!bd||!sv||!
     return `<path class="d-thr${i===V.dT.fresh?" fresh":""}" pathLength="1" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`}).join("")}
 window.addEventListener("resize",()=>{if(ROUTE.v==="play"&&ROUTE.a==="thread"){if(V.dT)V.dT.fresh=-1;dDrawThreads()}});
 
+/* other poems to choose from: any at Must know, ones that share a theme from Useful up */
+const dNear=(p,n)=>{const R=shuffle(POEMS.filter(x=>x.id!==p.id));return (S.show>1?R.filter(x=>x.heads.some(h=>p.heads.includes(h))).concat(R):R).filter((x,i,a)=>a.indexOf(x)===i).slice(0,n).map(x=>x.id)};
+
 /* ---------- ransom note ---------- */
 function dRansom(text,seed){let k=0;return text.split(" / ").map(line=>line.split(" ").map(w=>`<span class="d-rw">${[...w].map(c=>{k++;const v=Math.floor(dRnd(k,seed)*6);const r=((dRnd(k,seed+1)-.5)*14).toFixed(1);const y=((dRnd(k,seed+2)-.5)*.18).toFixed(2);
   return `<span class="d-rl d-l${v}" style="--r:${r}deg;--y:${y}em">${esc(c)}</span>`}).join("")}</span>`).join(" ")).join("<br>")}
-function dRansomNew(){V.dR={n:0,score:0,res:[],qs:shuffle(POEMS).slice(0,8).map(p=>{const ai=Math.floor(Math.random()*p.anchors.length);return {p:p.id,ai,opts:shuffle([p.id].concat(shuffle(POEMS.filter(x=>x.id!==p.id)).slice(0,3).map(x=>x.id))),seed:Math.floor(Math.random()*90)+5}}),pick:null}}
+function dRansomNew(){V.dR={n:0,score:0,res:[],base:8,qs:shuffle(POEMS).slice(0,8).map(p=>{const ai=Math.floor(Math.random()*p.anchors.length);return {p:p.id,ai,opts:shuffle([p.id].concat(dNear(p,3))),seed:Math.floor(Math.random()*90)+5}}),pick:null}}
 function dRansomView(){
-  if(!V.dR)dRansomNew();const Z=V.dR,N=Z.qs.length;
-  if(Z.n>=N){const P=dPlay();const best=+P.ransom||0;
-    return `${dBack}<header class="head"><p class="kick">Scrapbook · quotation memory</p><h2 class="h2">Ransom note</h2></header>
+  if(!V.dR)dRansomNew();const Z=V.dR,N=Z.base;
+  if(Z.n>=Z.qs.length){const P=dPlay();const best=+P.ransom||0;
+    return `${dBack}<header class="head"><p class="kick">Games · quotations</p><h2 class="h2">Ransom note</h2></header>
     <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" Every note returned to its owner.":Z.score>=best&&Z.score?" Your best yet.":""}</p>
-    <p class="note">The ones that got away: ${Z.qs.filter((q,i)=>!Z.res[i]).map(q=>`‘${esc(POEM(q.p).anchors[q.ai][0])}’ (${esc(POEM(q.p).title)})`).join("; ")||"none at all"}.</p>
+    ${(()=>{const M=Z.qs.filter((q,i)=>i<N&&!Z.res[i]);return M.length?`<div class="d-lost"><p>The ones that got away the first time. Keep any you want to learn.</p>${M.map(q=>{const a=POEM(q.p).anchors[q.ai];return `<p><span>‘${esc(a[0])}’ <i>${esc(POEM(q.p).title)}</i></span>${keepBtn(q.p,a[0],a[1])}</p>`}).join("")}</div>`:""})()}
     <div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-act="dRNew">Eight more notes</button><button type="button" class="btn sm" data-go="quotes">The quotation bank</button></div></div>`}
   const Q=Z.qs[Z.n],p=POEM(Q.p),a=p.anchors[Q.ai];
-  return `${dBack}<header class="head"><p class="kick">Scrapbook · quotation memory · note ${Z.n+1} of ${N}</p><h2 class="h2">Ransom note</h2><p class="lede">Someone has cut a must-know line out of the anthology and stuck it back together. Which poem was it taken from?</p></header>
+  return `${dBack}<header class="head"><p class="kick">Games · quotations · ${dCount(Z,"note")}</p><h2 class="h2">Ransom note</h2><p class="lede">Someone has cut a must-know line out of the anthology and stuck it back together. Which poem was it taken from?</p></header>
   <div class="d-rbar">${dStars(Z.score,N)}</div>
   <figure class="d-note"><span class="d-tape" aria-hidden="true"></span><blockquote><span class="sr">${esc(a[0].replace(/ \/ /g," "))}</span><span aria-hidden="true">${dRansom(a[0],Q.seed)}</span></blockquote></figure>
   <div class="d-opts" role="group" aria-label="Which poem?">${Q.opts.map(id=>{const c=Z.pick?(id===Q.p?" ok":id===Z.pick?" bad":""):"";return `<button type="button" class="btn d-opt${c}" data-act="dR" data-id="${id}"${Z.pick?' aria-disabled="true"':""}>${emb(id)}<span>‘${esc(POEM(id).title)}’</span></button>`}).join("")}</div>
-  ${Z.pick?`<p class="d-msg" id="d-msg" tabindex="-1">${Z.pick===Q.p?"<b>Yes.</b> A gold star.":`<b>Not this time.</b> It is from ‘${esc(p.title)}’.`} Line ${esc(a[1])}: “${esc(a[0])}”</p><div class="row"><button type="button" class="btn pri" data-act="dRNext">${Z.n===N-1?"See your stars":"Next note"}</button></div>`:""}`;
+  ${Z.pick?`<p class="d-msg" id="d-msg" tabindex="-1">${Z.pick===Q.p?"<b>Yes.</b>":`<b>Not this time.</b> It is from ‘${esc(p.title)}’.`} Line ${esc(a[1])}: “${esc(a[0])}” ${esc(dMeans(p,a[0],a[1]))}${Z.pick===Q.p||(Q.again||0)>1?"":" It will come round again."}</p><div class="row"><button type="button" class="btn pri" data-act="dRNext">${Z.n===Z.qs.length-1?"See your stars":"Next note"}</button></div>`:""}`;
 }
-ACT.dR=b=>{const Z=V.dR;if(Z.pick)return;const Q=Z.qs[Z.n];Z.pick=b.dataset.id;const ok=Z.pick===Q.p;Z.res[Z.n]=ok;if(ok)Z.score++;rerender();const m=$("#d-msg");m&&m.focus()};
+ACT.dR=b=>{const Z=V.dR;if(Z.pick)return;const Q=Z.qs[Z.n];Z.pick=b.dataset.id;const ok=Z.pick===Q.p;Z.res[Z.n]=ok;if(ok&&!Q.again)Z.score++;if(!ok)dAgain(Z,Q);rerender();const m=$("#d-msg");m&&m.focus()};
 ACT.dRNext=()=>{const Z=V.dR;Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){const P=dPlay();if(Z.score>(+P.ransom||0)){P.ransom=Z.score;save()}}rerender()};
 ACT.dRNew=()=>{dRansomNew();rerender()};
 
@@ -12650,9 +12737,9 @@ ACT.dMani=b=>{const k="h."+b.dataset.n;if(!Array.isArray(U.eggs))U.eggs=[];
 
 function dCertView(){
   const f=dFound();
-  if(f<7)return `${dBack}<div class="d-locked"><p class="d-hand">This page is still blank.</p><p>${f} of 7 small hands found. ${f?"Keep looking in the margins.":"They point from the margins, if you look small."}</p></div>`;
+  if(f<7)return `${dBackS}<div class="d-locked"><p class="d-hand">This page is still blank.</p><p>${f} of 7 small hands found. ${f?"Keep looking in the margins.":"They point from the margins, if you look small."}</p></div>`;
   const nm=dPlay().name||"";const d=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
-  return `<div class="d-cert-tools row">${dBack.replace(/<\/?p[^>]*>/g,"")}<button type="button" class="btn sm pri" data-act="dPrint">Print it</button></div>
+  return `<div class="d-cert-tools row">${dBackS.replace(/<\/?p[^>]*>/g,"")}<button type="button" class="btn sm pri" data-act="dPrint">Print it</button></div>
   <article class="d-cert">
     <span class="d-tape d-t1" aria-hidden="true"></span><span class="d-tape d-t2" aria-hidden="true"></span>
     <p class="mono">Commonplace · a certificate of noticing</p>
@@ -12817,21 +12904,6 @@ function shBest(k,n){const b=+dPlay()[k]||0;return b?` <b>Best: ${b} of ${n}.</b
 function shSave(k,score){const P=dPlay();if(score>(+P[k]||0)){P[k]=score;save()}}
 function shFocus(){const m=$("#sh-msg");m&&m.focus()}
 
-function shelfPieces(){
-  return `<button type="button" class="d-piece d-p5" data-go="play.match">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("match")}</span>
-      <h3 class="h3">Emblem match</h3><p>Six little crayon drawings, six poem titles. Join each drawing to its poem.${shBest("match",6)}</p></button>
-    <button type="button" class="d-piece d-p6" data-go="play.odd">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("odd")}</span>
-      <h3 class="h3">Odd one out</h3><p>Three quotations share a poem. One is a stranger. Spot it. Eight rounds.${shBest("odd",8)}</p></button>
-    <button type="button" class="d-piece d-p7" data-go="play.mm">
-      <span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("mm")}</span>
-      <h3 class="h3">Matchmaker</h3><p>Here is one poem. Which of four others is its best partner for a comparison? Eight rounds.${shBest("mm",8)}</p></button>`;
-}
-
 function shelfView(a,b){
   if(a==="match")return shMatchView();
   if(a==="odd")return shOddView();
@@ -12847,11 +12919,11 @@ function shMatchView(){
   if(won&&!M.saved){M.saved=true;shSave("match",sc)}
   const btnE=id=>{const d=M.done.includes(id);return `<button type="button" class="sh-e${M.sel===id?" sel":""}${d?" done":""}" data-act="shMatchPick" data-side="e" data-id="${id}" aria-pressed="${M.sel===id}" aria-label="Drawing for ‘${esc(POEM(id).title)}’${d?", matched":""}"${d?' aria-disabled="true"':""}>${emb(id)}${d?SH_TICK:""}</button>`};
   const btnT=id=>{const d=M.done.includes(id);return `<button type="button" class="sh-t${d?" done":""}${M.shake===id&&!dQuiet()?" shake":""}" data-act="shMatchPick" data-side="t" data-id="${id}"${d?' aria-disabled="true"':""}><b>${esc(POEM(id).title)}</b><span class="mono">${esc(POEM(id).poet)}</span>${d?SH_TICK:""}</button>`};
-  return `${shHead("Scrapbook · motifs","Emblem match","Each poem has a small crayon drawing in this book. Can you tell whose is whose? Tap a drawing, then the title it belongs to.")}
+  return `${shHead("Games · the fifteen","Emblem match","Each poem has a small crayon drawing in this book. Can you tell whose is whose? Tap a drawing, then the title it belongs to.")}
   <div class="d-rbar">${dStars(sc,6)}<span class="mono">${M.done.length} of 6 matched</span></div>
   <div class="sh-cols"><div class="sh-col" role="group" aria-label="Drawings">${M.left.map(btnE).join("")}</div><div class="sh-col" role="group" aria-label="Titles">${M.right.map(btnT).join("")}</div></div>
   <p class="d-msg" id="sh-msg" tabindex="-1" aria-live="polite">${won?"":esc(M.msg)}</p>
-  ${M.done.length?`<div class="d-tied"><p class="kick">Why the motif fits</p>${M.done.map(id=>{const p=POEM(id);return `<div class="d-tie"><b>‘${esc(p.title)}’ · ${esc(p.emblem||"")}</b><span>${esc(shShort(p.idea))}</span></div>`}).join("")}</div>`:""}
+  ${M.done.length?`<div class="d-tied"><p class="kick">What the drawings show</p>${M.done.map(id=>{const p=POEM(id);return `<div class="d-tie"><b>${esc(p.title)}</b><span>${esc(EMB_WHY[p.id])}</span></div>`}).join("")}</div>`:""}
   ${won?`<div class="d-win">${dStars(sc,6)}<p class="d-hand">${sc} of 6 first time.${sc===6?" Not one wrong tap.":""}</p><button type="button" class="btn pri" data-act="shMatchNew">New six</button></div>`:`<div class="row" style="margin-top:12px"><button type="button" class="btn sm" data-act="shMatchNew">New six</button></div>`}`;
 }
 ACT.shMatchPick=b=>{const M=V.sh.m,id=b.dataset.id,side=b.dataset.side;if(M.done.includes(id))return;M.shake=null;
@@ -12866,44 +12938,49 @@ ACT.shMatchNew=()=>{shMatchNew();rerender()};
 /* ---------- odd one out ---------- */
 function shOddNew(){const pool=POEMS.filter(p=>p.anchors.length>=3);
   const qs=shuffle(pool).slice(0,8).map(p=>{const own=shuffle(p.anchors).slice(0,3).map(a=>({p:p.id,q:a[0],l:a[1]}));
-    const o=shuffle(POEMS.filter(x=>x.id!==p.id&&x.anchors.length))[0],oa=shuffle(o.anchors)[0];
+    const o=POEM(dNear(p,1)[0]),oa=shuffle(o.anchors)[0];
     const odd={p:o.id,q:oa[0],l:oa[1],odd:true};return {items:shuffle(own.concat([odd])),home:p.id,odd:o.id}});
-  V.sh=Object.assign(V.sh||{},{o:{n:0,score:0,res:[],qs,pick:null}})}
+  V.sh=Object.assign(V.sh||{},{o:{n:0,score:0,res:[],qs,base:qs.length,pick:null}})}
 function shOddView(){
-  if(!V.sh||!V.sh.o)shOddNew();const Z=V.sh.o,N=Z.qs.length;
-  if(Z.n>=N){return `${shHead("Scrapbook · quotation memory","Odd one out")}
+  if(!V.sh||!V.sh.o)shOddNew();const Z=V.sh.o,N=Z.base;
+  if(Z.n>=Z.qs.length){return `${shHead("Games · quotations","Odd one out")}
     <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" A keen eye for a voice.":""}</p>
     <div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-act="shOddNew">Eight more rounds</button><button type="button" class="btn sm" data-go="quotes">The quotation bank</button></div></div>`}
   const Q=Z.qs[Z.n];
-  return `${shHead(`Scrapbook · quotation memory · round ${Z.n+1} of ${N}`,"Odd one out","Three of these four lines come from the same poem. One has wandered in from another. Tap the stranger.")}
+  return `${shHead(`Games · quotations · ${dCount(Z,"round")}`,"Odd one out","Three of these four lines come from the same poem. One has wandered in from another. Tap the stranger.")}
   <div class="d-rbar">${dStars(Z.score,N)}</div>
   <div class="sh-quotes" role="group" aria-label="Four quotations">${Q.items.map((it,i)=>{const c=Z.pick!==null?(it.odd?" ok":i===Z.pick?" bad":""):"";
     return `<button type="button" class="sh-q${c}" data-act="shOddPick" data-i="${i}"${Z.pick!==null?' aria-disabled="true"':""}><span>“${esc(shQ(it.q))}”</span>${Z.pick!==null?`<span class="mono sh-src">‘${esc(POEM(it.p).title)}’ · line ${esc(it.l)}</span>`:""}</button>`}).join("")}</div>
-  ${Z.pick!==null?`<p class="d-msg" id="sh-msg" tabindex="-1">${Q.items[Z.pick].odd?"<b>Yes.</b> A gold star.":"<b>Not this time.</b>"} Three are from ‘${esc(POEM(Q.home).title)}’; the stranger is from ‘${esc(POEM(Q.odd).title)}’.</p><div class="row"><button type="button" class="btn pri" data-act="shOddNext">${Z.n===N-1?"See your stars":"Next round"}</button></div>`:""}`;
+  ${Z.pick!==null?`<p class="d-msg" id="sh-msg" tabindex="-1">${Q.items[Z.pick].odd?"<b>Yes.</b>":"<b>Not this time.</b>"} Three are from ‘${esc(POEM(Q.home).title)}’; the stranger is from ‘${esc(POEM(Q.odd).title)}’. ${(()=>{const it=Q.items.find(x=>x.odd);return esc(dMeans(POEM(Q.odd),it.q,it.l))})()}</p><div class="row"><button type="button" class="btn pri" data-act="shOddNext">${Z.n===Z.qs.length-1?"See your stars":"Next round"}</button></div>`:""}`;
 }
-ACT.shOddPick=b=>{const Z=V.sh.o;if(Z.pick!==null)return;const Q=Z.qs[Z.n];Z.pick=+b.dataset.i;const ok=!!Q.items[Z.pick].odd;Z.res[Z.n]=ok;if(ok)Z.score++;rerender();shFocus()};
+ACT.shOddPick=b=>{const Z=V.sh.o;if(Z.pick!==null)return;const Q=Z.qs[Z.n];Z.pick=+b.dataset.i;const ok=!!Q.items[Z.pick].odd;Z.res[Z.n]=ok;if(ok&&!Q.again)Z.score++;if(!ok)dAgain(Z,Object.assign({},Q,{items:shuffle(Q.items)}));rerender();shFocus()};
 ACT.shOddNext=()=>{const Z=V.sh.o;Z.n++;Z.pick=null;if(Z.n>=Z.qs.length)shSave("odd",Z.score);rerender()};
 ACT.shOddNew=()=>{shOddNew();rerender()};
 
 /* ---------- matchmaker ---------- */
 function shMmNew(){const qs=shuffle(POEMS.filter(p=>(p.pairs||[]).length&&p.pairs.some(x=>POEM(x.w)))).slice(0,8).map(p=>{
-    const good=shuffle(p.pairs.filter(x=>POEM(x.w)))[0],bad=shuffle(POEMS.filter(x=>x.id!==p.id&&!p.pairs.some(y=>y.w===x.id))).slice(0,3).map(x=>x.id);
-    return {p:p.id,ans:good.w,opts:shuffle([good.w].concat(bad)),pair:good}});
-  V.sh=Object.assign(V.sh||{},{x:{n:0,score:0,res:[],qs,pick:null}})}
+    const good=shuffle(p.pairs.filter(x=>POEM(x.w)))[0],bad=shuffle(POEMS.filter(x=>x.id!==p.id&&!p.pairs.some(y=>y.w===x.id)&&!(x.pairs||[]).some(y=>y.w===p.id))).slice(0,3).map(x=>x.id);
+    /* the second question: what do they share? two ideas from pairs that have neither poem in them */
+    const why=shuffle([good.idea].concat(shuffle(POEMS.filter(x=>x.id!==p.id&&x.id!==good.w).flatMap(x=>(x.pairs||[]).filter(y=>y.w!==p.id&&y.w!==good.w).map(y=>y.idea)).filter((t,i,a)=>t!==good.idea&&a.indexOf(t)===i)).slice(0,2)));
+    return {p:p.id,why,ans:good.w,opts:shuffle([good.w].concat(bad)),pair:good}});
+  V.sh=Object.assign(V.sh||{},{x:{n:0,score:0,res:[],qs,pick:null,why:null,rs:0}})}
 function shMmView(){
   if(!V.sh||!V.sh.x)shMmNew();const Z=V.sh.x,N=Z.qs.length;
-  if(Z.n>=N){return `${shHead("Scrapbook · comparison","Matchmaker")}
-    <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" Every poem found its partner.":""}</p>
+  if(Z.n>=N){return `${shHead("Games · comparison","Matchmaker")}
+    <div class="d-win">${dStars(Z.score,N)}<p class="d-hand">${Z.score} of ${N}.${Z.score===N?" Every poem found its partner.":""}</p><p>You gave the right reason ${Z.rs} ${Z.rs===1?"time":"times"}. In the exam it is the reason that earns the marks.</p>
     <div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-act="shMmNew">Eight more matches</button><button type="button" class="btn sm" data-go="pairs">Pairs in the book</button></div></div>`}
   const Q=Z.qs[Z.n],p=POEM(Q.p),pr=Q.pair;
-  return `${shHead(`Scrapbook · comparison · match ${Z.n+1} of ${N}`,"Matchmaker","Here is one poem. Which of these four would you pair it with in a comparison? Think about what they share.")}
+  return `${shHead(`Games · comparison · match ${Z.n+1} of ${N}`,"Matchmaker","Here is one poem. Which of these four would you pair it with in a comparison? Think about what they share.")}
   <div class="d-rbar">${dStars(Z.score,N)}</div>
   <div class="sh-lone">${emb(p.id)}<div><b>‘${esc(p.title)}’</b><span class="mono">${esc(p.poet)}</span></div></div>
   <div class="d-opts" role="group" aria-label="Which poem pairs best?">${Q.opts.map(id=>{const c=Z.pick?(id===Q.ans?" ok":id===Z.pick?" bad":""):"";return `<button type="button" class="btn d-opt${c}" data-act="shMmPick" data-id="${id}"${Z.pick?' aria-disabled="true"':""}>${emb(id)}<span>‘${esc(POEM(id).title)}’</span></button>`}).join("")}</div>
-  ${Z.pick?`<div class="d-msg" id="sh-msg" tabindex="-1"><p>${Z.pick===Q.ans?"<b>Yes.</b> A gold star.":`<b>Not this time.</b> A better partner is ‘${esc(POEM(Q.ans).title)}’.`} They share <b>${esc(pr.idea)}</b>.</p>${pr.sim?`<p class="note"><b>In common:</b> ${esc(pr.sim)}</p>`:""}${pr.diff?`<p class="note"><b>Difference:</b> ${esc(pr.diff)}</p>`:""}</div><div class="row"><button type="button" class="btn pri" data-act="shMmNext">${Z.n===N-1?"See your stars":"Next match"}</button></div>`:""}`;
+  ${Z.pick?`<div class="d-msg" id="sh-msg" tabindex="-1"><p>${Z.pick===Q.ans?"<b>Yes.</b>":`<b>There is a better one:</b> ‘${esc(POEM(Q.ans).title)}’. ${(()=>{const h=p.heads.filter(k=>POEM(Z.pick).heads.includes(k));return h.length?`You could argue for yours, because both belong under ${esc(HEAD(h[0]).name.toLowerCase())}, but you would have less to say.`:"Yours shares no theme with it in this guide."})()}`} What do the two poems share?</p></div>
+   <div class="mm-why" role="group" aria-label="What do they share?">${Q.why.map((t,k)=>`<button type="button" class="up-o${Z.why!==null?(t===pr.idea?" ok":k===Z.why?" bad":""):""}" data-act="shMmWhy" data-v="${k}"${Z.why!==null?' aria-disabled="true"':""}>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</button>`).join("")}</div>
+   ${Z.why!==null?`${pr.sim?`<p><b>Alike:</b> ${esc(pr.sim)}</p>`:""}${pr.diff?`<p><b>Different:</b> ${esc(pr.diff)}</p>`:""}<div class="row"><button type="button" class="btn pri" data-act="shMmNext">${Z.n===N-1?"See your stars":"Next match"}</button></div>`:""}`:""}`;
 }
 ACT.shMmPick=b=>{const Z=V.sh.x;if(Z.pick)return;const Q=Z.qs[Z.n];Z.pick=b.dataset.id;const ok=Z.pick===Q.ans;Z.res[Z.n]=ok;if(ok)Z.score++;rerender();shFocus()};
-ACT.shMmNext=()=>{const Z=V.sh.x;Z.n++;Z.pick=null;if(Z.n>=Z.qs.length)shSave("mm",Z.score);rerender()};
+ACT.shMmWhy=b=>{const Z=V.sh.x;if(Z.why!==null)return;const Q=Z.qs[Z.n];Z.why=+b.dataset.v;if(Q.why[Z.why]===Q.pair.idea)Z.rs++;rerender();const n=$("#main [data-act=shMmNext]");n&&n.focus({preventScroll:true})};
+ACT.shMmNext=()=>{const Z=V.sh.x;Z.n++;Z.pick=Z.why=null;if(Z.n>=Z.qs.length)shSave("mm",Z.score);rerender()};
 ACT.shMmNew=()=>{shMmNew();rerender()};
 /* =====================================================================
    WEAVE A COMPARISON (#play.weave, #play.weave.<a>-<b>): six true claims about two poems. Is each one true of the first, the
@@ -12925,7 +13002,7 @@ function wvCloth(rows,o){o=o||{};const C=20,X=9,Y=6,W=C*X,H=rows.length*Y*4;
 const wvLoom=(k,o)=>wvCloth(WEAVE[k].c.map(c=>o?{s:c.s}:null));
 function wvStart(k){V.wv={k,n:0,score:0,pick:null,order:shuffle(WEAVE[k].c.map((_,i)=>i)),res:[]}}
 function wvList(){const P=dPlay(),L=wvPairs(),done=L.filter(p=>+P[wvKey(p.k)]).length;
-  return `${shHead("Scrapbook · comparison","Weave a comparison","Choose two poems. Sort six claims: true of one poem, of the other, or of both? Each answer weaves a band of cloth, and the bands where both colours meet are where your comparison begins.")}
+  return `${shHead("Games · comparison","Weave a comparison","Choose two poems. Sort six claims: true of one poem, of the other, or of both? Each answer weaves a band of cloth, and the bands where both colours meet are where your comparison begins.")}
   <p class="note" style="margin-top:12px">${done?`${done} of ${L.length} cloths woven. Come back to any pair to weave it again without a knot.`:"Ten pairs, ten patterns. No two cloths come out the same."}</p>
   <div class="wv-grid">${L.map(p=>{const A=POEM(p.a),B=POEM(p.b),b=+P[wvKey(p.k)]||0;return `<button type="button" class="wv-sw${b?" done":""}" data-go="play.weave.${p.k}">${wvLoom(p.k,b)}<span class="wv-n"><b>${esc(A.title)}</b><i>with</i><b>${esc(B.title)}</b><span class="mono">${b?`Best: ${b} of 6`:esc(p.idea)}</span></span></button>`}).join("")}</div>`}
 function wvView(k){
@@ -12935,7 +13012,7 @@ function wvView(k){
   const loom=`<div class="wv-loom">${wvCloth(rows,{fresh:G.pick&&!over?G.n:-1})}<p class="wv-key"><span class="a">${emb(A.id)}<span>${esc(A.title)}</span></span><span class="b">${emb(B.id)}<span>${esc(B.title)}</span></span></p></div>`;
   const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play.weave">← All ten pairs</button></p>`;
   if(over){const both=W.c.filter(c=>c.s==="ab"),j=G.join||"whereas",J=WV_JOINS.find(x=>x[0]===j)||WV_JOINS[2];
-    return `${back}<header class="head"><p class="kick">Scrapbook · comparison</p><h2 class="h2">Weave a comparison</h2><p class="lede">${G.score===N?"Not one knot in it.":`${G.score} of ${N} first time. ${G.score<N-2?"The knots show you which lines to look at again.":"A good, honest cloth."}`} Now join the poems in a sentence.</p></header>
+    return `${back}<header class="head"><p class="kick">Games · comparison</p><h2 class="h2">Weave a comparison</h2><p class="lede">${G.score===N?"Not one knot in it.":`${G.score} of ${N} first time. ${G.score<N-2?"The knots show you which lines to look at again.":"A good, honest cloth."}`} Now join the poems in a sentence.</p></header>
     <div class="wv-play">${loom}<div class="wv-side">
       <div class="wv-threads"><div class="ab"><p class="lab">What they share</p><ul>${both.map(c=>`<li>${esc(c.t)}</li>`).join("")}</ul></div>
         <div class="a"><p class="lab">Only ‘${esc(A.title)}’</p><ul>${W.c.filter(c=>c.s==="a").map(c=>`<li>${esc(c.t)}</li>`).join("")}</ul></div>
@@ -12948,7 +13025,7 @@ function wvView(k){
       <div class="row" style="margin-top:14px"><button type="button" class="btn pri" data-act="planPair" data-a="${A.id}" data-b="${B.id}">Plan an essay on this pair</button><button type="button" class="btn sm" data-act="wvAgain">Weave it again</button></div></div></div>`}
   const c=W.c[G.order[G.n]],p=G.pick,name={a:"‘"+A.title+"’",b:"‘"+B.title+"’",ab:"Both poems"};
   const opt=(s,html)=>`<button type="button" class="wv-o ${s}${p?(s===c.s?" ok":s===p?" bad":""):""}" data-act="wvPick" data-s="${s}"${p?' aria-disabled="true"':""}>${html}</button>`;
-  return `${back}<header class="head"><p class="kick">Scrapbook · comparison · thread ${G.n+1} of ${N}</p><h2 class="h2">Weave a comparison</h2><p class="lede">This claim is true. Which poem is it true of?</p></header>
+  return `${back}<header class="head"><p class="kick">Games · comparison · thread ${G.n+1} of ${N}</p><h2 class="h2">Weave a comparison</h2><p class="lede">This claim is true. Which poem is it true of?</p></header>
   <div class="wv-play">${loom}<div class="wv-side"><p class="wv-claim">${esc(c.t)}</p>
     <div class="wv-opts" role="group" aria-label="Which poem is the claim true of?">${opt("a",`${emb(A.id)}<span>${esc(A.title)}</span>`)}${opt("ab","<span>Both</span>")}${opt("b",`${emb(B.id)}<span>${esc(B.title)}</span>`)}</div>
     ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"Not this one."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
@@ -12957,11 +13034,7 @@ ACT.wvPick=b=>{const G=V.wv;if(!G||G.pick)return;const c=WEAVE[G.k].c[G.order[G.
 ACT.wvNext=()=>{const G=V.wv;G.n++;G.pick=null;if(G.n>=WEAVE[G.k].c.length)shSave(wvKey(G.k),Math.max(1,G.score));rerender();window.scrollTo(0,0)};
 ACT.wvAgain=()=>{wvStart(V.wv.k);rerender()};
 ACT.wvJoin=b=>{V.wv.join=b.dataset.v;rerender()};
-{const _v=shelfView,_p=shelfPieces;
- shelfView=(a,b)=>a==="weave"?wvView(b):_v(a,b);
- shelfPieces=()=>{const n=wvPairs().filter(p=>+dPlay()[wvKey(p.k)]).length;return `<button type="button" class="d-piece d-p6" data-go="play.weave"><span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("weave")}</span>
-      <h3 class="h3">Weave a comparison</h3><p>Two poems, six claims, one piece of cloth. Then write the sentence that ties them together.${n?` <b>${n} of 10 woven.</b>`:""}</p></button>`+_p()}}
+{const _v=shelfView;shelfView=(a,b)=>a==="weave"?wvView(b):_v(a,b)}
 /* ================= THE LEAVES OF A POEM PAGE (25 Dec 2026) =================
    The poem stays on the left; on the right the notes are leaves behind thumb-index tabs, one job at a time, instead of one
    long scroll. On a phone there is room for one side only, so a switch turns between The poem and The notes, and a small
@@ -13172,7 +13245,7 @@ ACT.slCopy=()=>{const t=slShare(slG()),ok=()=>toast("Copied"),no=()=>{const e=$(
 {const _v=shelfView;shelfView=(a,b)=>a==="slips"?slView(b):_v(a,b)}
 /* the Games page and the title page open with today's */
 function slToday(){const G=slState(slDay()),n=G.done.length;return `<button type="button" class="sl-td" data-go="play.slips"><span class="sl-fan" aria-hidden="true"><i></i><i></i><i></i></span><span><i>Today’s puzzle, no. ${slNo(G.day)}</i><b>Sorting the slips</b><span>${n===4?"Done. Yesterday’s is still open.":n?`${n} of 4 headings found. Carry on.`:"Sixteen lines have fallen out of the book. Four headings, four slips to each."}</span></span></button>`}
-{const _r=VIEWS.recall;VIEWS.recall=(a,b)=>_r(a,b).replace('<div class="ghub">',slToday()+'<div class="ghub">')}
+{const _r=VIEWS.recall;VIEWS.recall=(a,b)=>_r(a,b).replace('<div class="gtop">','<div class="gtop">'+slToday())}
 todayQuick=()=>["play.slips","Today’s puzzle","Sorting the slips: sixteen lines, four headings"];
 /* =====================================================================
    FACING PAGES (#face.<a>.<b>): any two of the fifteen side by side, with a thread drawn between the lines that answer each
@@ -13235,7 +13308,7 @@ ACT.replyPrint=()=>{const e=$("#main .rp-paper textarea");if(!e.value.trim()){to
 /* ---------- Spot the upgrade ---------- */
 function upNew(){V.up={L:shuffle(UPGRADES.map((_,i)=>i)).slice(0,7).map(i=>({i,flip:Math.random()<.5})),n:0,pick:null,why:null,score:0}}
 function upView(){if(!V.up)upNew();const G=V.up,N=G.L.length;
-  if(G.n>=N){shSave("upgrade",G.score);return `${shHead("Scrapbook · sentences","Spot the upgrade",`${G.score} of ${N} with the right reason. Now do it to one of your own.`)}
+  if(G.n>=N){shSave("upgrade",G.score);return `${shHead("Games · sentences","Spot the upgrade",`${G.score} of ${N} with the right reason. Now do it to one of your own.`)}
     <div class="up-own"><p>Take a sentence from your last essay. Write it out, then write it again and give it one of these:</p><ul>${Object.values(UP_WHY).map(w=>`<li>${esc(w.replace(/^It /,"").replace(/^./,c=>c.toUpperCase()))}.</li>`).join("")}</ul>${ta("notes.upgrade.before","The sentence as it was",2,"The sentence as it was")}${ta("notes.upgrade.after","The upgrade",3,"The upgraded sentence")}
     <div class="row"><button type="button" class="btn pri" data-act="upNew">Seven more</button><button type="button" class="btn" data-go="play.grade">Guess the grade</button><button type="button" class="btn" data-go="write.drc">Draft, revise, compare</button></div></div>`}
   const {i,flip}=G.L[G.n],U0=UPGRADES[i],opts=flip?["s","w"]:["w","s"],titles=U0.p.map(x=>"‘"+POEM(x).title+"’").join(" and ");
@@ -13416,17 +13489,13 @@ const AL_PETAL='<svg viewBox="0 0 20 20"><path d="M10 2C16 6 16 14 10 18C4 14 4 
 function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()*96)+"vw",animationDelay:(Math.random()*1.6)+"s",transform:`rotate(${Math.random()*360}deg)`,width:(10+Math.random()*10)+"px"}))}
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
-function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return whoPiece()+cardPiece()+gradePiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
-    <span class="d-art" aria-hidden="true">${spot("flyleaf")}</span>
-    <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 /* the bookplate, and as much of the last owner's letter as the secrets found so far have brought out (OWNER) */
 function ownerHTML(n){const O=typeof OWNER!=="undefined"?OWNER:null;if(!O)return "";const got=O.letter.filter(x=>n>=x.at),nx=O.letter.find(x=>n<x.at);
   return `<section class="own"><div class="own-plate"><p class="mono">${esc(O.plate[0])}</p><p class="own-name">${esc(O.plate[1])}</p><p>${esc(O.plate[2])}</p></div>
     <div class="own-letter"><p class="lab">A letter, in pieces</p>${got.map(x=>`<p class="d-hand">${esc(x.t)}</p>`).join("")}${nx?`<p class="note">${got.length?`The next piece turns up at ${nx.at} secrets.`:"Find one secret and the first piece of the letter turns up."}</p>`:""}<p class="note">${esc(O.note)}</p></div></section>`}
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
-  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">The book’s last owner pencilled riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
-  ${ownerHTML(n)}<ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
+  return `${dBackS}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">The book’s last owner pencilled riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
+  ${ownerHTML(n)}<ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p>${got.has(k)?"":`<details class="fly-w"><summary>A plainer clue</summary><p>${esc(FLY_WARM[k])}</p></details>`}</div></li>`).join("")}</ol>
   <p class="note" style="margin-top:14px">Also hidden: seven small hands (the manicule hunt) and a sealed secret on every poem’s “Did you know?” panel.</p>`}
 
 /* ---------- secrets you type: kiss, swans, priceless ---------- */
@@ -13670,35 +13739,38 @@ function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-ba
   if(!W.r){const best=Math.max(...POEMS.map(p=>W.sc[p.id]||0));const top=POEMS.filter(p=>(W.sc[p.id]||0)===best);W.r=top[Math.floor(Math.random()*top.length)].id}
   const p=POEM(W.r);
   return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2></header>
-   <div class="who-card" style="--pc:${esc(p.colour||"var(--rose)")}"><span class="d-tape" aria-hidden="true"></span><span class="who-emb">${emb(p.id)}</span><p class="al-c-k">You are…</p><h3>‘${esc(p.title)}’</h3><p class="who-by">${esc(p.poet)}, ${esc(String(p.pub))}</p><p class="who-a">${esc(AL_WHO_A[p.id]||"")}</p>
+   <div class="who-card" style="--pc:${esc(p.colour||"var(--rose)")}"><span class="d-tape" aria-hidden="true"></span><span class="who-emb">${emb(p.id)}</span><p class="al-c-k">You are…</p><h3>‘${esc(p.title)}’</h3><p class="who-by">${esc(p.poet)}, ${esc(String(p.pub))}</p><p class="who-a">${esc(AL_WHO_A[p.id]||"")}</p>${WHO_FAIR[p.id]?`<div class="who-f"><p class="who-l">‘${esc(WHO_FAIR[p.id][0].replace(/[,.;:]$/,""))}’</p><p>${esc(WHO_FAIR[p.id][1])}</p></div>`:""}
     <div class="row"><button type="button" class="btn pri" data-go="poem.${p.id}">Read your poem</button><button type="button" class="btn" data-act="whoAgain">Ask again</button></div></div>`}
 ACT.whoPick=b=>{const W=V.who;const [,os]=AL_WHO_Q[W.i];os[+b.dataset.j][1].forEach(id=>{W.sc[id]=(W.sc[id]||0)+1});W.i++;rerender()};
 ACT.whoAgain=()=>{V.who=null;rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="who"?whoView():_p(a,b)}
-function whoPiece(){return `<button type="button" class="d-piece d-p6 who-piece" data-go="play.who"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true">${spot("who")}</span>
-  <h3 class="h3">Which poem are you?</h3><p>Six light-hearted questions, then a poem to go and read.</p></button>`}
 
 /* ---------- the seals of the book: small things done, shown as wax seals in My book ---------- */
 function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).length),seen=POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length,st=POEMS.filter(p=>U.studied[p.id]).length,
   cl=Object.values(U.notes.clinic||{}).filter(v=>String(v).trim().length>15).length,drc=Object.values(U.notes.drc||{}).some(o=>o&&["d","r","c"].every(k=>String(o[k]||"").trim())),
   fly=D_X.filter(x=>(U.eggs||[]).includes(x)).length,pl=Object.values(dPlay()).some(v=>+v>0);
   return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
-   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Scrapbook game",pl]]}
+   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any game",pl]]}
 function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">One seal for each of these, once you have done it.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
 
 /* ---------- revision postcards (Play): a quotation on the front, your note on the back ---------- */
-function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
+/* today's five: chosen by the date from every poem's anchors, the ones with nothing on the back first */
+const pcKey=(p,l)=>"c_"+p+"_"+String(l).replace(/[^\w]/g,"_");
+function pcFive(){const d=new Date(),day=d.toDateString();if(V.pcDay===day&&V.pc5)return V.pc5;V.pcDay=day;const N=U.notes.cards||{},seed=d.getFullYear()*372+d.getMonth()*31+d.getDate(),blank=c=>String(N[pcKey(c.p,c.l)]||"").trim()?1:0;
+  const L=POEMS.flatMap(p=>p.anchors.map(a=>({p:p.id,q:a[0],l:String(a[1])}))).map((c,i)=>[blank(c),dRnd(i+1,seed%997),c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  const out=[];L.forEach(c=>{if(out.length<5&&!out.some(x=>x.p===c.p))out.push(c)});return V.pc5=out}
+const pcSrc=()=>V.pcSrc==="kept"&&U.saved.length?"kept":V.pcSrc==="poem"?"poem":"five";
+function alCards(){if(pcSrc()==="five")return pcFive();const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
   const P=POEM(V.pcP)||POEM(S.lastPoem)||POEMS[0];const anch=P.anchors.map(a=>({p:P.id,q:a[0],l:String(a[1])}));
   return V.pcSrc==="kept"&&kept.length?kept:anch}
-function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key="c_"+c.p+"_"+String(c.l).replace(/[^\w]/g,"_");const kept=U.saved.length;
+function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key=pcKey(c.p,c.l);const kept=U.saved.length;
   return `<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>
-  <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">A quotation on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself; print the ones worth keeping.</p></header>
-  <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"poem",[["poem","A poem’s anchors"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
-   ${V.pcSrc==="kept"&&kept?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
+  <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">On the back, tell yourself what the line shows and which one word to zoom in on. Five cards a day, and the ones you have not written come first.</p></header>
+  <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",pcSrc(),[["five","Today’s five"],["poem","One poem"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
+   ${pcSrc()!=="poem"?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
   <div class="pc-wrap"><div class="pc${V.pcFlip?" flip":""}" style="--pc:${esc(p.colour||"var(--rose)")}">
    <div class="pc-face pc-front"><span class="pc-stamp">${emb(p.id)}<i>P${p.n}</i></span><span class="pc-mark" aria-hidden="true"><b>${esc(p.title)}</b><i>line ${esc(c.l)}</i></span>
     <p class="pc-q">${esc(c.q).replace(/ \/ /g,"<br>")}</p><p class="pc-by">‘${esc(p.title)}’ · ${esc(p.poet)}</p></div>
@@ -13711,9 +13783,6 @@ CH.pcP=t=>{V.pcP=t.value;V.pcI=0;V.pcFlip=false;rerender();const s=$("#pc-p");s&
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip){const t=$(".pc-back textarea");t&&setTimeout(()=>t.focus({preventScroll:true}),500)}}};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="card"?cardView():_p(a,b)}
-function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true">${spot("card")}</span>
-  <h3 class="h3">Revision postcards</h3><p>A quotation on the front and your own note on the back. Turn it over to test yourself, and print the ones you want.</p></button>`}
 
 /* ---------- the season on the title page: a few things drift down (leaves, snow, blossom or seeds); catch one ---------- */
 function alSeason(){const m=new Date().getMonth();return m>=8&&m<=10?"leaf":m===11||m<=1?"snow":m<=4?"blossom":"seed"}
@@ -13781,28 +13850,25 @@ const AL_GG_N=8;
 /* plain-English tells: teaching heuristics drawn from these models, not AQA descriptors */
 const AL_GG_TELL={"4":"One point at a time, a quotation, and what it ‘shows’.","6":"Zooms in on a word and explores its effect, with the poems linked.","8":"An argument about the whole poem, weighing what a choice might mean."};
 function ggDeal(){const ps=shuffle(POEMS.filter(p=>(p.page.write.models||[]).length>1)).slice(0,AL_GG_N);
-  return {r:ps.map(p=>{const M=p.page.write.models,j=Math.floor(Math.random()*M.length);return {p:p.id,j}}),i:0,pick:null,sc:0,ann:false}}
-function ggView(){const G=V.gg||(V.gg=ggDeal());const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
+  return {r:ps.map(p=>{const M=p.page.write.models,j=Math.floor(Math.random()*M.length);return {p:p.id,j}}),i:0,pick:null,sc:0,ann:false,log:[]}}
+function ggView(){const G=V.gg||(V.gg=ggDeal());const back=dBack;
   const head=`<header class="head"><p class="kick">Be the examiner</p><h2 class="h2">Guess the grade</h2><p class="lede">${AL_GG_N} model paragraphs from across the anthology, each written at grade 4, 6 or 8. Read one, decide, then see what gave it away.</p></header>`;
   if(G.i>=G.r.length){const P=dPlay(),best=+P.grade||0;if(G.sc>best){P.grade=G.sc;save()}
-    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" Full marks.":G.sc>=5?" A sharp marker.":" Try again: look for what each sentence does."}</p><div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
+    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" Full marks.":""}</p>${(()=>{const hi=G.log.filter(x=>x[1]>x[0]).length,lo=G.log.filter(x=>x[1]<x[0]).length;return hi+lo?`<p>${[hi?`You were generous to ${hi}`:"",lo?`${hi?"":"You were "}hard on ${lo}`:""].filter(Boolean).join(" and ")}. ${hi>=lo?"A long word or a neat quotation can hide a point that is never explained. Look for what is said about the quotation.":"Plain writing can still carry a strong idea. Look for the argument before the style."}</p>`:""})()}<div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
   const R=G.r[G.i],p=POEM(R.p),M=p.page.write.models,x=M[R.j],g=String(x.level).replace(/\D/g,""),gs=M.map(m=>String(m.level).replace(/\D/g,""));
   const done=G.pick!=null,ann=done&&G.ann;
   return back+head+`<div class="al-claim gg"><span class="qc-emb" aria-hidden="true">${emb(p.id)}</span><p class="al-c-k">Paragraph ${G.i+1} of ${G.r.length} · ‘${esc(p.title)}’ · score ${G.sc}</p>
     <p class="gg-q">${esc(p.page.write.q)}</p>
     <div class="gg-para model${ann?" ann":""}">${x.parts.map(pt=>`<p>${pt.s.map(z=>`<span class="sn">${esc(z[0])}${z[1]?`<span class="tag">${esc(z[1])}</span>`:""}</span>`).join(" ")}</p>`).join("")}</div>
     <div class="gg-opts">${gs.map(v=>`<button type="button" class="al-opt${done&&v===g?" right":done&&v===G.pick?" wrong":""}" data-act="ggPick" data-v="${v}"${done?" disabled":""}><b>Grade ${v}</b></button>`).join("")}</div>
-    ${done?`<div class="al-why"><p><b>${G.pick===g?"Yes":"Not quite"}: grade ${g}${x.word?", "+esc(x.word):""}.</b> ${esc(AL_GG_TELL[g]||"")}</p>
+    ${done?`<div class="al-why"><p><b>${G.pick===g?"Yes":"Not quite"}: grade ${g}${x.word?", "+esc(x.word):""}.</b> ${esc(AL_GG_TELL[g]||"")}</p>${g!=="8"&&p.page.write.fix?`<p>${esc(p.page.write.fix)}</p>`:""}
       <div class="row"><button type="button" class="btn sm" data-act="ggAnn">${G.ann?"Hide the labels":"Show what each sentence does"}</button><button type="button" class="btn sm pri" data-act="ggNext">${G.i+1<G.r.length?"Next paragraph":"See your score"}</button></div></div>`:`<p class="note">Read it as an examiner would: what does each sentence do?</p>`}
   </div><p class="note">The grade labels describe the quality of writing in these teacher-written models, not a guaranteed mark. The tells are rules of thumb.</p>`}
-ACT.ggPick=b=>{const G=V.gg;if(G.pick!=null)return;const R=G.r[G.i],x=POEM(R.p).page.write.models[R.j];G.pick=b.dataset.v;if(G.pick===String(x.level).replace(/\D/g,""))G.sc++;rerender()};
+ACT.ggPick=b=>{const G=V.gg;if(G.pick!=null)return;const R=G.r[G.i],x=POEM(R.p).page.write.models[R.j];G.pick=b.dataset.v;G.log.push([+String(x.level).replace(/\D/g,""),+G.pick]);if(G.pick===String(x.level).replace(/\D/g,""))G.sc++;rerender()};
 ACT.ggAnn=()=>{V.gg.ann=!V.gg.ann;rerender()};
 ACT.ggNext=()=>{const G=V.gg;G.i++;G.pick=null;G.ann=false;rerender()};
 ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="grade"?ggView():_p(a,b)}
-function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true">${spot("grade")}</span>
-  <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
 
 /* typed secrets on a phone: type the word into Search and press Enter (search still opens its top result as usual) */
 const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie","leveret","suns"];
@@ -14352,6 +14418,8 @@ function buildIndex(){
   INDEX.push({k:"Page",t:"Step by step · teacher notes",s:"Diagnose, EAL, SEND, access arrangements, six sessions",go:"steps.teachers"});
   POEMS.forEach(p=>INDEX.push({k:"Poem",t:p.title,s:p.poet+" · "+p.idea,go:"poem."+p.id}));
   HEADS.forEach(h=>INDEX.push({k:"Theme",t:h.name+" "+h.sub,s:"Strongest in "+POEMS.filter(p=>p.mx[h.k]===2).map(p=>p.title).join(", "),go:"themes",th:h.k}));
+  INDEX.push({k:"Game",t:"Review today",s:"Lines you have met before, back for another look",go:"recall",g:"queue"});
+  MAKES().forEach(m=>INDEX.push({k:"Page",t:m.t,s:m.d,go:m.go}));
   GHUB().forEach(([,,L])=>L.forEach(g=>INDEX.push({k:"Game",t:g.t,s:g.d,go:g.go||"recall",g:g.k})));
   POEMS.forEach(p=>Object.entries((p.text&&p.text.glossary)||p.glossary||{}).forEach(([w,m])=>INDEX.push({k:"Word",t:w,s:(Array.isArray(m)?m[0]:m)+" · "+p.title,go:"poem."+p.id})));
   POEMS.forEach(p=>["must","useful","stretch"].forEach(l=>(((p.page||{}).context||{})[l]||[]).forEach(c=>INDEX.push({k:"Context",t:c.t,s:p.title+" · "+c.x,go:"poem."+p.id+".context"}))));
@@ -14745,6 +14813,36 @@ VIEWS.examday=()=>{const at=V.dr.at||"13:30",x=V.dr.ex?1.25:1,P=[["Section A","t
 CH.edAt=t=>{if(/^\d\d:\d\d$/.test(t.value)){V.dr.at=t.value;rerender()}};
 ACT.edEx=()=>{V.dr.ex=!V.dr.ex;rerender();const b=$("#main [data-act=edEx]");b&&b.focus()};
 ACT.edPrint=()=>{try{window.print()}catch(x){toast("Use your browser’s print button")}};
+/* =====================================================================
+   THE SCRAPBOOK (#play): three things to make and a quiz, then a wall where everything the pupil has made is pasted in
+   (blackout poems, letters, postcards, woven cloths, their own sixteenth poem, the patchwork, the certificate), then what the
+   book hides. The wall saves nothing of its own: it reads what each tool has already saved under U.notes.
+   ===================================================================== */
+const MAKES=()=>[{go:"play.blackout."+(S.lastPoem||"fol"),s:"blackout",t:"Blackout poem",d:"Black out the words of a poem until a smaller one is left."},
+ {go:"reply."+(S.lastPoem||"fol"),s:"reply",t:"Write back",d:"Answer a poem as the person it speaks to."},
+ {go:"play.card",s:"card",t:"Revision postcards",d:"A quotation on the front, and a note to yourself on the back."},
+ {go:"play.who",s:"who",t:"Which poem are you?",d:"Six silly questions, and one answer to argue with."}];
+/* everything made so far: {k:kind, go, h:html}. Text is cut to a few lines; the tool holds the whole of it */
+function scrapItems(){const N=U.notes||{},out=[],obj=o=>o&&typeof o==="object"?o:{},cut=(t,n)=>{t=String(t).trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+" …":t};
+  Object.keys(obj(N.blackout)).forEach(id=>{const p=POEM(id);if(!p||!N.blackout[id])return;const f=dBoFound(p,dBoGet(id)),L=f.flat();if(!L.length)return;
+    const words=L.join(" ").split(/\s+/).length,all=p.text.stanzas.flat().join(" ").split(/\s+/).length;if(words>all*.6)return;
+    out.push({k:"bo",go:"play.blackout."+id,h:`${L.slice(0,7).map(l=>`<span>${esc(l)}</span>`).join("")}${L.length>7?"<span>…</span>":""}<i>found in ‘${esc(p.title)}’</i>`})});
+  Object.keys(obj(N.reply)).forEach(id=>{const p=POEM(id),t=String(N.reply[id]||"").trim();if(p&&t&&REPLY[id])out.push({k:"let",go:"reply."+id,h:`<em>To ${esc(REPLY[id].to)}</em><span>${esc(cut(t,170))}</span><i>from ${esc(REPLY[id].as)}</i>`})});
+  Object.keys(obj(N.cards)).forEach(k=>{const m=k.match(/^c_([a-z0-9]+)_/),p=m&&POEM(m[1]),t=String(N.cards[k]||"").trim();if(p&&t)out.push({k:"pc",go:"play.card",h:`${emb(p.id)}<span>${esc(cut(t,120))}</span><i>${esc(p.title)}</i>`})});
+  wvPairs().forEach(x=>{if(+dPlay()[wvKey(x.k)])out.push({k:"wv",go:"play.weave."+x.k,h:`${wvLoom(x.k,true)}<i>${esc(POEM(x.a).title)} with ${esc(POEM(x.b).title)}</i>`})});
+  if(String(N.p16||"").trim())out.push({k:"six",go:"poems",h:`<span>${esc(cut(N.p16,220)).replace(/\n/g,"<br>")}</span><i>number sixteen, by you</i>`});
+  const sewn=POEMS.filter(p=>rdState(p.id)).length;if(sewn)out.push({k:"qu",go:"ready",h:`<span class="rd-mini">${POEMS.map(p=>`<u class="fab f${p.n%5}${rdState(p.id)?" on":""}" style="--c:${p.colour}"></u>`).join("")}</span><i>the patchwork, ${sewn} of 15</i>`});
+  if(dFound()===7)out.push({k:"ct",go:"play.cert",h:`<span>☞</span><i>a certificate for noticing</i>`});
+  return out}
+function scrapView(){const L=scrapItems(),f=dFound(),n=dXFound();
+  return `<header class="head"><p class="kick">The margins of the book</p><h2 class="h2">Scrapbook</h2><p class="lede">Make something out of a poem and it is pasted in here for you to find later.</p></header>
+  <section class="sc-m" aria-label="Things to make">${MAKES().map(m=>`<button type="button" class="sc-b" data-go="${m.go}">${spot(m.s)}<span><b>${m.t}</b><span>${m.d}</span></span></button>`).join("")}</section>
+  <section class="sc-w" aria-labelledby="sc-h"><h3 class="h3" id="sc-h">Pasted in</h3>
+   ${L.length?`<div class="sc-l">${L.map((x,i)=>`<button type="button" class="sc-i ${x.k}" style="--r:${((dRnd(i,7)-.5)*4.4).toFixed(2)}deg;--t:${(20+dRnd(i,3)*52).toFixed(0)}%" data-go="${x.go}"><span class="d-tape" aria-hidden="true"></span>${x.h}</button>`).join("")}</div>`
+   :`<div class="sc-l none">${[["bo","your first blackout poem"],["let","a letter to somebody in a poem"],["wv","a cloth from Weave a comparison"],["pc","a postcard to yourself"]].map(([k,t],i)=>`<span class="sc-i ${k}" style="--r:${[-1.4,1,-.6,1.6][i]}deg"><i>${t}</i></span>`).join("")}</div>`}</section>
+  <section class="sc-s" aria-labelledby="sc-s"><h3 class="h3" id="sc-s">Hidden in the book</h3><div class="sc-m two">
+   <button type="button" class="sc-b" data-go="play.flyleaf">${spot("flyleaf")}<span><b>The flyleaf</b><span>${D_X.length} secrets, with a riddle for each. ${n?`You have found ${n}.`:"None found yet."}</span></span></button>
+   <div class="sc-b">${spot("hands")}<span><b>Seven small hands</b><span>One waits where the book was begun, and one sits beside a poet’s dates. The rest are in the quiet sentences under the big headings. ${f?`You have found ${f}.`:""}</span>${f===7?`<button type="button" class="btn sm" data-go="play.cert">Your certificate</button>`:""}</span></div></div></section>`}
 /* ================= THE QUOTATION STAYS IN SIGHT =================
    In the Explode pop-up the five boxes run past the bottom of the screen, so by the third one the quotation has scrolled away.
    Once it has, a slim copy sits along the top edge of the pop-up; tapping it goes back up. Nothing is stored. */

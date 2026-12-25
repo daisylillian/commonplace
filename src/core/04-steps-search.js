@@ -452,6 +452,8 @@ function buildIndex(){
   INDEX.push({k:"Page",t:"Step by step · teacher notes",s:"Diagnose, EAL, SEND, access arrangements, six sessions",go:"steps.teachers"});
   POEMS.forEach(p=>INDEX.push({k:"Poem",t:p.title,s:p.poet+" · "+p.idea,go:"poem."+p.id}));
   HEADS.forEach(h=>INDEX.push({k:"Theme",t:h.name+" "+h.sub,s:"Strongest in "+POEMS.filter(p=>p.mx[h.k]===2).map(p=>p.title).join(", "),go:"themes",th:h.k}));
+  INDEX.push({k:"Game",t:"Review today",s:"Lines you have met before, back for another look",go:"recall",g:"queue"});
+  MAKES().forEach(m=>INDEX.push({k:"Page",t:m.t,s:m.d,go:m.go}));
   GHUB().forEach(([,,L])=>L.forEach(g=>INDEX.push({k:"Game",t:g.t,s:g.d,go:g.go||"recall",g:g.k})));
   POEMS.forEach(p=>Object.entries((p.text&&p.text.glossary)||p.glossary||{}).forEach(([w,m])=>INDEX.push({k:"Word",t:w,s:(Array.isArray(m)?m[0]:m)+" · "+p.title,go:"poem."+p.id})));
   POEMS.forEach(p=>["must","useful","stretch"].forEach(l=>(((p.page||{}).context||{})[l]||[]).forEach(c=>INDEX.push({k:"Context",t:c.t,s:p.title+" · "+c.x,go:"poem."+p.id+".context"}))));

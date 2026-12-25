@@ -883,7 +883,7 @@ ACT.clsB=b=>{V.cls=b.dataset.v;rerender()};
 CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsPair=t=>{V.clsPair=+t.value;rerender()};
 ACT.dnA=()=>{V.dnA=!V.dnA;rerender()};
 ACT.clsMin=b=>{V.clsMin=+b.dataset.v;T={id:"cls",left:V.clsMin*60,running:false};rerender()};
-ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}};
+ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}const e=document.activeElement;if(!e||!e.getClientRects().length){const x=$$("#main .bd-c button,#main .cls-board button,#main button").find(b=>b.getClientRects().length);x&&x.focus({preventScroll:true})}};
 ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
 ACT.clsPrint=()=>{R.classList.add("print-board");setTimeout(()=>{try{window.print()}catch(e){toast("Printing isn’t available here: use your browser’s print option")}setTimeout(()=>R.classList.remove("print-board"),400)},60)};
 ACT.fullscreen=()=>{const el=$("#board");try{const p=el.requestFullscreen?el.requestFullscreen():null;if(p&&p.catch)p.catch(()=>toast("Full screen isn’t available here: try Board mode"))}catch(e){toast("Full screen isn’t available here: try Board mode")}};

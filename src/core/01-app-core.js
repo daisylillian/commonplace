@@ -250,7 +250,7 @@ const SUB={
  uns:[["unseen","The bank"],["cold","Read cold"],["u271","28.1: one poem"],["u272","28.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
 };
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
-let LASTKEY="",ROUTE={v:"home",a:"",b:""};
+let LASTVIEW=false,LASTKEY="",ROUTE={v:"home",a:"",b:""};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:h}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 /* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
@@ -260,6 +260,15 @@ function ixEntry(t){const X=typeof INDEX_HEADS!=="undefined"?INDEX_HEADS[t]:null
 function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
   return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
     const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${ixEntry(t.trim())}${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
+/* a redraw replaces the page's HTML, which would drop the keyboard back to the top: remember the control that was in use, and return to it
+   (or to its neighbour of the same kind, or to the page's heading) unless the action has already moved the focus somewhere better */
+const fAttrs=el=>[...el.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
+function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===document.body||!m||!m.contains(e))return null;const t=e.tagName.toLowerCase(),d=fAttrs(e),act=e.dataset.act?`${t}[data-act="${CSS.escape(e.dataset.act)}"]`:"",of=s=>[...m.querySelectorAll(s)].indexOf(e);
+  let c=null;try{c=/^(textarea|input)$/.test(t)?[e.selectionStart,e.selectionEnd]:null}catch(x){}
+  return {id:e.id,sel:d?t+d:"",at:d?of(t+d):0,act,actAt:act?of(act):0,c}}
+function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
+  const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
+  const h=ok($("#main #sh-msg"))||ok($("#main h2"))||m;if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true})}}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
@@ -271,6 +280,7 @@ function render(keep){
   html=html.replace(/<p class="d-back[^"]*">(<button[^]*?<\/button>)<\/p>\s*<header class="head"><p class="kick">/,'<header class="head has-back"><p class="kick">$1 ');
   html=html.replace(/‘Sonnet 29 – ‘I think of thee!’’/g,"‘Sonnet 29 – “I think of thee!”’");
   if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
+  const fw=keep||same?focusWas():null,moved=!fw&&LASTVIEW&&!!focusWas();LASTVIEW=true;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;
@@ -286,6 +296,9 @@ function render(keep){
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
+  focusBack(fw);
+  /* a new page opened from a control on the old one: start at its heading, as a fresh page would, so a screen reader reads the title */
+  if(moved&&(!document.activeElement||document.activeElement===document.body)){const h=$("#main h2,#main h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 }
 const rerender=()=>render(true);
 function subnav(r){

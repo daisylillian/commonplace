@@ -34,6 +34,7 @@ src/styles/29-games.css
 src/styles/30-heart.css
 src/styles/31-stage.css
 src/styles/32-odd-pairs.css
+src/styles/33-print.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html

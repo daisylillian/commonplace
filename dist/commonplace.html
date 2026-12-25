@@ -3215,6 +3215,8 @@ body{transition:filter 1.2s}
 .frow-go{margin-left:auto}
 @media (max-width:900px){.frow-go{margin-left:94px}}
 @media (max-width:640px){.lab-2{margin-left:0}}
+/* headings and messages take the focus after a page or an answer changes: no ring, because they are not controls */
+#main:focus,#main :is(h1,h2,#sh-msg)[tabindex="-1"]:focus{outline:none}
 /* ---------- index entries beside the page names ---------- */
 .ix-of{font-family:var(--f-display);font-size:1.06rem;line-height:1.3;color:var(--ink-2);margin-top:-3px}
 .ix-of i{color:var(--rose)}
@@ -3884,6 +3886,7 @@ body{transition:filter 1.2s}
 .bt-gap{margin:8px 0 0 28px;color:var(--ink-3)}.bt-go{margin-top:20px}
 .bt-r{display:grid;gap:12px}.bt-r p,.bt-r h3{margin:0}.bt-r:focus{outline:none}.bt-r .spot{width:150px;height:auto}.bt-say{border-top:1px solid var(--rule);padding-top:10px}.bt-say i{color:var(--rose)}
 @media screen and (max-width:820px){.bt{grid-template-columns:minmax(0,1fr)}.bt-ps{display:flex;overflow-x:auto;gap:6px}.bt-ps button{flex:0 0 96px}.bt-ps .emb{width:56px}.bt-w{padding:14px 14px 16px}}
+.bt-wd .bt-s:first-child:not(:last-child){text-align:right}
 /* games: number keys, and what is still shaky */
 .opt-k{margin-top:10px}
 @media (hover:hover) and (min-width:821px){.qz .opts{counter-reset:o}.qz .opts .opt{counter-increment:o}.qz .opts .opt::before{content:counter(o);font-style:italic;color:var(--ink-3);margin-right:12px}}
@@ -3918,7 +3921,7 @@ body{transition:filter 1.2s}
 .sg-t{margin:8px 0 0;text-align:center}.sg-t b{font-family:var(--f-display);font-weight:500;font-size:1.35rem}
 .sg-r{display:grid;gap:14px}.sg-r p{margin:0}.sg-q{font-family:var(--f-display);font-size:1.4rem;line-height:1.25}.sg-o3{display:grid;gap:10px}.sg-o3 .opt{width:100%;text-align:left}
 .sg-r #sh-msg{display:grid;gap:10px}.sg-r #sh-msg:focus{outline:none}.sg-r .h3{margin:0}.sg-r blockquote{margin:0;font-family:var(--f-display);font-size:1.3rem;line-height:1.35;color:var(--rose)}.sg-r blockquote i{color:var(--ink-3);font-size:.75em;margin-left:10px;white-space:nowrap}
-.sg-h summary{cursor:pointer;min-height:26px;font-style:italic;color:var(--ink-2)}.sg-h p{font-family:var(--f-display);font-size:1.08rem;padding-top:6px}
+.sg-r .link{min-height:26px}.sg-h summary{cursor:pointer;min-height:26px;font-style:italic;color:var(--ink-2)}.sg-h p{font-family:var(--f-display);font-size:1.08rem;padding-top:6px}
 .sg-ps{grid-template-columns:repeat(15,minmax(0,1fr));margin:22px 0 0;border-top:1px solid var(--rule);padding-top:8px}.sg-ps .emb{width:100%;max-width:58px}.sg-ps span{min-height:1.2em;color:var(--ink-3)}
 .sg-all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:16px;align-items:start}.sg-all ul{list-style:none;margin:8px 0 0;padding:0}.sg-all li{border-top:1px solid var(--rule)}.sg-all li button{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:9px 0}.sg-all b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.12rem;line-height:1.2}.sg-all li i{color:var(--ink-2)}.sg-all small{display:block;color:var(--ink-3)}
 @media (hover:hover){.sg-all li button:hover b{color:var(--rose)}}
@@ -3932,6 +3935,19 @@ body{transition:filter 1.2s}
 @media screen and (max-width:900px){.odp-b{grid-template-columns:minmax(0,1fr)}}
 /* Step by step, step 4: the quick check has no reading beside it, so it takes the row */
 .sbjob-grid:not(:has(.sbread)) .sbside{grid-column:1/-1}
+/* any page printed from the browser: the work, without the controls (sheets, boards, letters and the pupil's poem have rules of their own) */
+@media print{
+ html,body{background:#fff!important}
+ :is(.bar,.subnav,.colophon,.d-rib-w,.overlay,.ruler,.speaking,.toast,.nextstep,.recall-ban,#reach,#sbpill,.al-ul,.garland,.no-print),#main :is(.btn,.d-back,.opt-k,.bt-ps,.coldban,.ptools,.ln .exl,.ln .keep,.pc-hint,.dr-ck,.seg){display:none!important}
+ main{max-width:none!important;padding:0!important;margin:0!important}
+ .view{padding:0!important;min-height:0!important}
+ .head{margin-top:0!important}
+ .spr-two{max-height:none!important;overflow:visible!important}.spr{grid-template-columns:minmax(0,1fr)!important}.spr-l,.wd-ta{position:static!important}
+ .sg-all{display:flex!important;gap:24px}.sg-all>section{flex:1;min-width:0}.sg-all li button{grid-template-columns:40px 1fr!important;padding:4px 0!important;gap:8px!important}
+ .dr-steps>li,.arg-c,.odp-b,.wd-ar,.bt,.ht{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ textarea.ta{background:#fff;min-height:90px}
+}
 /* ---------- the scale on a computer (Daisy, 25 Dec 2026: at 100% the page looked zoomed in) ----------
    From 1101px up: smaller type on a page that is no narrower, a shorter header, and the introduction beside its heading, so
    that a page begins on the first screen of a 1520 by 650 window. The same numbers as the sister sites. Phones, small laptop
@@ -10757,7 +10773,7 @@ const SUB={
  uns:[["unseen","The bank"],["cold","Read cold"],["u271","28.1: one poem"],["u272","28.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
 };
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
-let LASTKEY="",ROUTE={v:"home",a:"",b:""};
+let LASTVIEW=false,LASTKEY="",ROUTE={v:"home",a:"",b:""};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:h}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 /* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
@@ -10767,6 +10783,15 @@ function ixEntry(t){const X=typeof INDEX_HEADS!=="undefined"?INDEX_HEADS[t]:null
 function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
   return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
     const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${ixEntry(t.trim())}${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
+/* a redraw replaces the page's HTML, which would drop the keyboard back to the top: remember the control that was in use, and return to it
+   (or to its neighbour of the same kind, or to the page's heading) unless the action has already moved the focus somewhere better */
+const fAttrs=el=>[...el.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
+function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===document.body||!m||!m.contains(e))return null;const t=e.tagName.toLowerCase(),d=fAttrs(e),act=e.dataset.act?`${t}[data-act="${CSS.escape(e.dataset.act)}"]`:"",of=s=>[...m.querySelectorAll(s)].indexOf(e);
+  let c=null;try{c=/^(textarea|input)$/.test(t)?[e.selectionStart,e.selectionEnd]:null}catch(x){}
+  return {id:e.id,sel:d?t+d:"",at:d?of(t+d):0,act,actAt:act?of(act):0,c}}
+function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
+  const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
+  const h=ok($("#main #sh-msg"))||ok($("#main h2"))||m;if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true})}}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
@@ -10778,6 +10803,7 @@ function render(keep){
   html=html.replace(/<p class="d-back[^"]*">(<button[^]*?<\/button>)<\/p>\s*<header class="head"><p class="kick">/,'<header class="head has-back"><p class="kick">$1 ');
   html=html.replace(/‘Sonnet 29 – ‘I think of thee!’’/g,"‘Sonnet 29 – “I think of thee!”’");
   if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
+  const fw=keep||same?focusWas():null,moved=!fw&&LASTVIEW&&!!focusWas();LASTVIEW=true;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;
@@ -10793,6 +10819,9 @@ function render(keep){
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
+  focusBack(fw);
+  /* a new page opened from a control on the old one: start at its heading, as a fresh page would, so a screen reader reads the title */
+  if(moved&&(!document.activeElement||document.activeElement===document.body)){const h=$("#main h2,#main h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 }
 const rerender=()=>render(true);
 function subnav(r){
@@ -12652,7 +12681,7 @@ ACT.clsB=b=>{V.cls=b.dataset.v;rerender()};
 CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsPair=t=>{V.clsPair=+t.value;rerender()};
 ACT.dnA=()=>{V.dnA=!V.dnA;rerender()};
 ACT.clsMin=b=>{V.clsMin=+b.dataset.v;T={id:"cls",left:V.clsMin*60,running:false};rerender()};
-ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}};
+ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}const e=document.activeElement;if(!e||!e.getClientRects().length){const x=$$("#main .bd-c button,#main .cls-board button,#main button").find(b=>b.getClientRects().length);x&&x.focus({preventScroll:true})}};
 ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
 ACT.clsPrint=()=>{R.classList.add("print-board");setTimeout(()=>{try{window.print()}catch(e){toast("Printing isn’t available here: use your browser’s print option")}setTimeout(()=>R.classList.remove("print-board"),400)},60)};
 ACT.fullscreen=()=>{const el=$("#board");try{const p=el.requestFullscreen?el.requestFullscreen():null;if(p&&p.catch)p.catch(()=>toast("Full screen isn’t available here: try Board mode"))}catch(e){toast("Full screen isn’t available here: try Board mode")}};
@@ -15085,6 +15114,9 @@ const NEXT_PAGE={
  resources:[["The fifteen poems","Open any one of them.",'data-go="poems"'],["The Method","One way to meet any poem.",'data-go="method"']]};
 function pageNext(r){const m=$("#main .view"),o=NEXT_PAGE[r.v];if(!o||!m||m.querySelector(".nextstep"))return;
   const [a,b]=o;m.insertAdjacentHTML("beforeend",`<section class="nextstep pg-next"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button><button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button></div></section>`)}
+/* paper is white and cannot be tapped: print in the light colours, and open the folds on the exam pages (elsewhere, what is open on the screen is what prints) */
+{let was=null,shut=[];window.addEventListener("beforeprint",()=>{was=R.getAttribute("data-theme");R.setAttribute("data-theme","light");shut=["exam","ao","method","examday"].includes(ROUTE.v)?$$("#main details:not([open])"):[];shut.forEach(d=>d.open=true)});
+ window.addEventListener("afterprint",()=>{if(was)R.setAttribute("data-theme",was);else R.removeAttribute("data-theme");shut.forEach(d=>d.open=false);shut=[]})}
 /* =====================================================================
    CLASS WORDS (#class.<word>-<word>-<word>), and three more boards for the front of the room: Class words, Name the poem
    (the plates), Tug of thread. Also a teacher's note for each poem (src/content/class-notes.js).

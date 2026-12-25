@@ -61,3 +61,6 @@ const NEXT_PAGE={
  resources:[["The fifteen poems","Open any one of them.",'data-go="poems"'],["The Method","One way to meet any poem.",'data-go="method"']]};
 function pageNext(r){const m=$("#main .view"),o=NEXT_PAGE[r.v];if(!o||!m||m.querySelector(".nextstep"))return;
   const [a,b]=o;m.insertAdjacentHTML("beforeend",`<section class="nextstep pg-next"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button><button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button></div></section>`)}
+/* paper is white and cannot be tapped: print in the light colours, and open the folds on the exam pages (elsewhere, what is open on the screen is what prints) */
+{let was=null,shut=[];window.addEventListener("beforeprint",()=>{was=R.getAttribute("data-theme");R.setAttribute("data-theme","light");shut=["exam","ao","method","examday"].includes(ROUTE.v)?$$("#main details:not([open])"):[];shut.forEach(d=>d.open=true)});
+ window.addEventListener("afterprint",()=>{if(was)R.setAttribute("data-theme",was);else R.removeAttribute("data-theme");shut.forEach(d=>d.open=false);shut=[]})}

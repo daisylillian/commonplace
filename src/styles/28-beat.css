@@ -10,3 +10,4 @@
 .bt-gap{margin:8px 0 0 28px;color:var(--ink-3)}.bt-go{margin-top:20px}
 .bt-r{display:grid;gap:12px}.bt-r p,.bt-r h3{margin:0}.bt-r:focus{outline:none}.bt-r .spot{width:150px;height:auto}.bt-say{border-top:1px solid var(--rule);padding-top:10px}.bt-say i{color:var(--rose)}
 @media screen and (max-width:820px){.bt{grid-template-columns:minmax(0,1fr)}.bt-ps{display:flex;overflow-x:auto;gap:6px}.bt-ps button{flex:0 0 96px}.bt-ps .emb{width:56px}.bt-w{padding:14px 14px 16px}}
+.bt-wd .bt-s:first-child:not(:last-child){text-align:right}

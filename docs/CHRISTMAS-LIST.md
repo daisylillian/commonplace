@@ -15,6 +15,12 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [ ] Class words; tug of thread; a teacher's note for each poem
 - [ ] Three for today; poets' birthdays; new secrets
 
+## Accuracy, all the way through (Daisy, 25 Dec)
+- [ ] Existing content read again, claim by claim: line numbers, methods named correctly, rhyme and form, biography and dates, quiz answers, model paragraphs (every quotation is already checked by machine; what is said about it is not)
+- [ ] Unseen poems: dates, poets, what the notes claim
+- [ ] AOs, marks, question wording and timings against AQA's own documents
+- [ ] New content checked the same way, by a second reader
+
 ## Round two: the exam, taught properly
 - [ ] Five-minute plan: a named poem and a focus dealt at random, a clock, then how strong your partner poem was
 - [ ] Which partner? The question's focus changes and so does the best second poem (a decision pupils rarely practise)

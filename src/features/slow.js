@@ -32,7 +32,8 @@ ACT.slowKeep=b=>{const id=POEM(ROUTE.a)?ROUTE.a:S.lastPoem;toggleKeep(id,b.datas
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="slow"||!["ArrowRight","ArrowLeft"].includes(e.key)||e.target.matches("input,textarea,select"))return;const B=$$("#main .sl-go [data-act=slowGo]"),b=e.key==="ArrowRight"?B[B.length-1]:B.length>1?B[0]:null;if(b){e.preventDefault();b.click()}});
 SECTION.slow="anth";TABOF.slow="poems";
 /* the picture on a poem page, at the head of its first leaf */
-const plateFig=p=>PLATE[p.id]?`<figure class="pl-fig">${plate(p.id,{alt:PLATE_ALT[p.id]})}<figcaption><button type="button" class="btn sm pri" data-go="slow.${p.id}">Read it slowly</button><span>A stanza at a time, while the picture is drawn.</span></figcaption></figure>`:"";
+const plateFig=p=>PLATE[p.id]?`<figure class="pl-fig"><button type="button" class="pl-b" data-act="plBig" aria-expanded="false" aria-label="Make the picture larger">${plate(p.id,{alt:PLATE_ALT[p.id]})}</button><figcaption><span>Read the poem a stanza at a time while its picture is drawn.</span><button type="button" class="btn sm pri" data-go="slow.${p.id}">Read it slowly</button></figcaption></figure>`:"";
+ACT.plBig=b=>{const on=b.closest(".pl-fig").classList.toggle("big");b.setAttribute("aria-expanded",String(on));b.setAttribute("aria-label",on?"Make the picture smaller":"Make the picture larger")};
 
 /* ---------- keepsakes: each poem studied leaves something tucked under the ribbons of the title page's endpaper ---------- */
 function keepsakes(){const on=POEMS.filter(p=>U.studied[p.id]);

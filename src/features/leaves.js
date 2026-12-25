@@ -49,7 +49,7 @@ document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.close
   const L=[...t.parentElement.children],i=L.indexOf(t),n=e.key==="Home"?0:e.key==="End"?L.length-1:(i+(e.key==="ArrowRight"?1:-1)+L.length)%L.length;L[n].click();L[n].focus()});
 /* poem or notes, on a phone */
 function sideSet(v,keepY){const g=$("#main .lf-pg,#main .lf-two"),bar=$("#main .lf-side");if(!g||!bar)return;const id=bar.dataset.id,was=g.dataset.side;V.side[id]=v;if(was===v)return;
-  const small=matchMedia("(max-width:1020px)").matches;if(small)V.sideY[id+was]=scrollY;g.dataset.side=v;
+  const small=matchMedia("(max-width:820px)").matches;if(small)V.sideY[id+was]=scrollY;g.dataset.side=v;
   const b=$$("button",bar);b.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));const f=$("#main .lf-flip");if(f){f.dataset.v=v==="poem"?"notes":"poem";f.textContent=b[v==="poem"?1:0].textContent}
   if(g.classList.contains("lf-pg"))leafShow(V.leaf[id]||"whole");
   if(small&&!keepY){const top=scrollY+bar.getBoundingClientRect().top-10;window.scrollTo(0,V.sideY[id+v]!==undefined?V.sideY[id+v]:Math.min(scrollY,top))}}

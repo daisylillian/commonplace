@@ -458,6 +458,21 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "the poems to know best, writing gathered in the notebook, and a hard word explained"() {
+    const { ctx, page, errors } = await fresh(); const to = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(250); };
+    await to("drills.few"); const thr = c => page.locator(".few-ring>svg path" + c).count();
+    await page.click('[data-act="fewTap"][data-p="nt"]'); ok(await thr("") === 15 - await page.locator('.few-t li:has-text("No partner yet")').count(), "every poem that has a partner has a line to it");
+    await page.click('[data-act="fewShow"]'); ok(await page.locator(".few-n.on").count() === 4 && await thr(".r") === 15 && /All fifteen/.test(await page.textContent("#few-msg")), "four poems give all fifteen a strong partner");
+    const one = await page.$$eval(".few-n.on", L => L.map(x => x.dataset.p).join()); ok(one.includes("nt"), "and the pupil's own choice is kept if it can be");
+    await page.click('[data-act="fewShow"]'); ok(await page.$$eval(".few-n.on", L => L.map(x => x.dataset.p).join()) !== one, "another four is different"); await page.reload(); await page.waitForTimeout(400); ok(await page.locator(".few-n.on").count() === 4, "the choice is kept");
+    await to("play.stage"); await to("write"); await page.fill('[data-store="plan.thesis"]', "Both speakers grieve in silence."); await page.waitForTimeout(400); await to("play.beat.wwtp");
+    await to("poem.fol.context"); await page.evaluate(() => { const t = document.querySelector('[data-store="notes.fol.ao2"]'); t.value = "The verb makes him a ship."; t.dispatchEvent(new Event("input", { bubbles: true })); }); await page.waitForTimeout(400);
+    await to("book"); const gt = await page.textContent("#gt"); ok(/2 pieces/.test(gt) && /grieve in silence/.test(gt) && /makes him a ship/.test(gt), "both sentences are in the notebook"); await page.click('.gt-g:has-text("Follower") [data-go="poem.fol"]'); await page.waitForTimeout(300); ok(/#poem\.fol/.test(page.url()), "and Open goes back to the poem");
+    await to("themes"); const w = page.locator(".whp:visible").first(), name = await w.textContent(); await w.click(); ok((await page.textContent(".whp-pop")).toLowerCase().includes(name.toLowerCase()), "a dotted word says what it means"); await page.click(".whp-pop .btn");
+    await page.keyboard.press("Escape"); ok(!(await page.$(".whp-pop")), "Escape closes it"); ok(await page.evaluate(() => JSON.parse(localStorage.getItem("cp-u-words")).length) === 1, "and the word is kept"); ok(!(await page.$(".poem .whp, blockquote .whp, h2 .whp")), "poems, quotations and headings are left alone");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

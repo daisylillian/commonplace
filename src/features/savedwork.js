@@ -19,7 +19,7 @@ const SW_EXACT={
  "cp-u-eggs":["secrets","eggs"],"cp-set":["settings","settings"]};
 const SW_PAT=[[/^cp-u-./,"notes","nest"]];   /* notes, ex, plan, u271, u272, mock, bookNotes and any later field */
 /* what the page writes for itself at start-up (the settings in 01-app-core.js): on this device they count as "not set", so a file's choice wins */
-const SW_DEFAULTS={show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true};
+const SW_DEFAULTS={show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,wh:true};
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const swScalar=x=>x===null||swS(x)||swN(x)||swB(x);
 /* a nested object of notes: strings, numbers, booleans or short lists of them at the leaves; no deeper than 8; no __proto__ */
@@ -200,7 +200,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("cp-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"cp-set":"Settings","cp-u-saved":"Kept lines","cp-u-words":"Word list","cp-u-eggs":"Secrets found","cp-u-studied":"Poems studied","cp-u-rc":"Review records",
  "cp-u-notes":"Your notes","cp-u-ex":"Explosion notes","cp-u-meth":"Method steps","cp-u-plan":"Plans","cp-u-u271":"Unseen 28.1","cp-u-u272":"Unseen 28.2","cp-u-mock":"Mock","cp-u-bookNotes":"Notes on kept lines","cp-u-self":"Self-assessment","cp-u-sbs":"Step by step"};
-const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
+const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",wh:"Word help",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="cp-set")return base+" · "+(SW_SET[path[0]]||path[0]);

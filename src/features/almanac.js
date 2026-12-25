@@ -101,7 +101,7 @@ function alRecord(){const r=ROUTE;if(!r||r.v==="home")return;const key=r.key;con
     if(POEMS.every(p=>U.notes.seen[p.id])&&!(U.eggs||[]).includes("x.fifteen"))setTimeout(()=>{alPetals(14);flyCard("x.fifteen","All fifteen","","","You have opened every poem in the cluster. In 1512 Erasmus told students to read everything once before choosing what to keep. Next, keep the lines you would quote with ☞.")},600)}
   save()}
 function alAgo(iso){const d=(Date.now()-new Date(iso))/6e4;if(!(d>=0))return "";if(d<2)return "just now";if(d<60)return Math.round(d)+" min ago";if(d<1440)return Math.round(d/60)+" h ago";const n=Math.round(d/1440);return n===1?"yesterday":n+" days ago"}
-function trailHTML(){const T=alTrail().slice(0,14);
+function trailHTML(){const T=alTrail().slice(0,10);
   return `<section class="home-sec al-trail"><div class="row"><p class="kick" style="flex:1">Your trail</p>${T.length?`<button type="button" class="btn sm" data-act="alTrailClear">Clear the trail</button>`:""}</div>
    ${T.length?`<p class="note">The last pages you opened, newest first.</p><ol class="trail">${T.map((x,i)=>{const [h,t,at]=x.split("\t");const v=h.split(".")[0];const P=v==="poem"?POEM(h.split(".")[1]):null;
      return `<li style="--i:${i}"><button type="button" data-go="${esc(h)}">${P?`<span class="tr-emb">${emb(P.id)}</span>`:`<span class="tr-dot" aria-hidden="true"></span>`}<span class="tr-t">${esc(t||h)}</span><span class="tr-at">${esc(alAgo(at))}</span></button></li>`}).join("")}</ol>`:`<p class="note">Nothing yet. The pages you open will be listed here.</p>`}

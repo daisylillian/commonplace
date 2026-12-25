@@ -23,7 +23,7 @@ function load(){
   if(old&&typeof old==="object"){if(old.S&&!lsGet("cp-set"))o.S=old.S;if(old.U)Object.keys(U_FIELDS).forEach(f=>{if(o.U[f]===undefined&&old.U[f]!==undefined)o.U[f]=old.U[f]})}
   return o}
 const STORED=load();
-const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
+const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,wh:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 {const D0={show:1,year:"10",size:"m",ov:"off",ovA:45,theme:"auto",rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards"};Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in D0?D0[k]:null})}
 delete S.aim;
@@ -220,7 +220,8 @@ function dispPanel(){
      <button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
      <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
      <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
-     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button></div>
+     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button>
+     <button type="button" class="tog" data-act="tglS" data-k="wh" aria-pressed="${S.wh}" title="A dotted line under hard words in the notes: press one for its meaning">Word help</button></div>
      <p class="note">Recall hides key words and covers answers. First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
@@ -359,7 +360,7 @@ ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings()};
 ACT.setRate=b=>{S.rate=+b.dataset.v;applySettings()};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(b.dataset.k==="cn")rerender()};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(b.dataset.k==="cn"||b.dataset.k==="wh")rerender()};
 ACT.ttog=b=>{const t=$("#tools");t.classList.toggle("open");b.setAttribute("aria-expanded",String(t.classList.contains("open")))};
 ACT.stopSpeak=()=>{try{speechSynthesis.cancel()}catch(e){}$("#speaking").hidden=true};
 ACT.hear=b=>{

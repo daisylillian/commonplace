@@ -57,7 +57,8 @@ const drBack=`<p class="d-back dr-back"><button type="button" class="btn sm" dat
 const drHead=(h,lede)=>`${drBack}<header class="head"><p class="kick">Section B · practice</p><h2 class="h2" data-place="${h}">${h}</h2><p class="lede">${lede}</p></header>`;
 
 /* ---------- the list ---------- */
-const DR_LIST=()=>[["plan","plan5","5 minutes","Five-minute plan","A question you have not chosen. Pick a partner, two quotations and one sentence."],
+const DR_LIST=()=>[["few","few","5 minutes","The poems to know best","Choose the few you will know by heart, and see which questions they leave you without a partner for."],
+ ["plan","plan5","5 minutes","Five-minute plan","A question you have not chosen. Pick a partner, two quotations and one sentence."],
  ["partner","signpost","3 minutes","Which partner?","The same poem, asked two different ways. The best partner changes."],
  ["thesis","nib","4 minutes","First sentences","Three ways to open one essay. Put them in order, then write your own."],
  ["build","bricks","4 minutes","Build a paragraph","A model paragraph in pieces. What has to come first?"],

@@ -3792,6 +3792,12 @@ body{transition:filter 1.2s}
 .opt.wrong::before,.qz .opts .opt.wrong.wrong::before{content:"✗";color:inherit;font-style:normal;margin-right:10px;display:inline-block}
 .dots i.no{background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}
 .pl-kept{margin:6px 0 10px}.pl-kept .link{min-height:26px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}.pl-kept .link:hover{color:var(--navy);text-decoration-color:currentColor}
+/* laptop: the three points of a plan stand side by side, and a quotation's four buttons stay on one line */
+@media screen and (min-width:1160px){
+ .moves:has(>.move:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ .moves:has(>.move:nth-child(3):last-child) .grid2{grid-template-columns:minmax(0,1fr)}
+ .qc>.row{gap:6px}.qc>.row .btn.sm{padding-inline:6px}
+}
 /* by heart */
 .ht{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:20px clamp(26px,4vw,56px);margin-top:16px;align-items:start}
 .ht-s .inp{width:100%}.ht-s ul{list-style:none;margin:10px 0 0;padding:0}.ht-s li{border-top:1px solid var(--rule)}.ht-s li button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:8px 2px;min-height:40px;font-family:var(--f-display);font-size:1.04rem;line-height:1.3;color:var(--ink-2)}
@@ -3854,6 +3860,63 @@ body{transition:filter 1.2s}
  .bt-s{border-bottom-color:Canvas}.bt-ps button,.sg-ps button{border-bottom-color:Canvas}.bt-s.st::before{forced-color-adjust:none;background:CanvasText;border-color:CanvasText}
  .bt-s.now{outline:2px solid Highlight}
 }
+/* The poems to know best (features/few.js), what you have written (features/gather.js) and word help (features/wordhelp.js) */
+.few{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px 48px;align-items:start;margin-top:6px}
+.few-ring{position:relative;aspect-ratio:1;width:100%;max-width:440px;margin:0 auto}
+.few-k{text-align:center;margin:0}
+.few-ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.few-ring>svg path{fill:none;stroke-width:.7;stroke-linecap:round}
+.few-ring>svg path.r{stroke:var(--rose)}
+.few-ring>svg path.b{stroke:var(--navy);stroke-opacity:.45;stroke-width:.4}
+.few-ring>svg path.new{stroke-dasharray:1;animation:few-draw .7s ease-out both}
+@keyframes few-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.few-n{position:absolute;transform:translate(-50%,-50%);width:76px;display:grid;justify-items:center;gap:0;padding:2px 0;color:var(--ink-2);font-family:var(--f-display);font-size:.88rem;line-height:1.1}
+.few-n svg{width:44px;height:44px;opacity:.55}
+.few-n:hover svg,.few-n.ok svg,.few-n.on svg{opacity:1}
+.few-n.on{color:var(--ink);font-weight:600}
+.few-n.on span{border-bottom:2px solid var(--rose)}
+.few-n.on svg{background:var(--paper);outline:1.5px solid var(--rose);outline-offset:1px}
+.few-l{list-style:none;margin:12px 0 14px;padding:0;border-top:1px solid var(--rule)}
+.few-l li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.few-l svg{width:36px;height:36px}
+.few-l b{display:block;font-family:var(--f-display);font-weight:600}
+.few-l span{color:var(--ink-2);font-size:.92rem}
+.few-t ul{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.few-t li{border-top:1px solid var(--rule);padding:9px 0 12px;display:grid;align-content:start;justify-items:start;gap:3px}
+.few-t li>b{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.few-t li p{margin:0 0 4px;font-size:.95rem;color:var(--ink-2)}
+.few-b{color:var(--rose)}
+.few-t li:not(.v2) .few-b{color:var(--ink-2)}
+@media (max-width:1100px){.few{gap:16px 28px;grid-template-columns:minmax(0,430px) minmax(0,1fr)}.few-t ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){.few{grid-template-columns:minmax(0,1fr)}.few-n{width:58px;font-size:.76rem}.few-n svg{width:36px;height:36px}.few-t ul{grid-template-columns:minmax(0,1fr)}}
+:root[data-calm] .few-ring>svg path.new{animation:none}
+@media (prefers-reduced-motion:reduce){.few-ring>svg path.new{animation:none}}
+
+.view .gt{display:block}
+.view .gt-g{margin:0;padding:0;background:none;border:0;border-top:1px solid var(--rule)}
+.view .gt-g:last-of-type{border-bottom:1px solid var(--rule)}
+.gt-g>summary{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;list-style:none}
+.gt-g>summary::-webkit-details-marker{display:none}
+.gt-g>summary svg,.gt-e{width:32px;height:32px;flex:none}
+.gt-e{display:grid;place-items:center;color:var(--rose);font-size:1.2rem}
+.gt-g>summary b{font-family:var(--f-display);font-weight:600;font-size:1.1rem}
+.gt-g>summary .note{margin:0 0 0 auto}
+.gt-g>summary::after{content:"";width:8px;height:8px;margin:0 4px 0 2px;border:solid var(--ink-2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.gt-g[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.gt-g ul{list-style:none;margin:0 0 14px;padding:0 0 0 44px}
+.gt-g li{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:4px 20px;align-items:start;padding:8px 0;border-top:1px dotted var(--rule)}
+.gt-g li p{margin:0}
+.gt-l{color:var(--ink-2);font-style:italic}
+.gt-v{white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}
+@media screen and (max-width:760px){.gt-g ul{padding-left:0}.gt-g li{grid-template-columns:minmax(0,1fr)}.gt-g li .btn{justify-self:start}}
+
+.whp{display:inline;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;padding:0;margin:0;border:0;border-bottom:1.5px dotted var(--def);background:none;cursor:help;position:relative}
+.whp:hover,.whp[aria-expanded="true"]{color:var(--def);border-bottom-style:solid}
+.whp::after{content:"";position:absolute;inset:-4px -2px}
+.whp-pop{position:absolute;z-index:30;left:0;top:0;width:max-content;max-width:min(320px,calc(100vw - 24px));margin:0;font-style:normal;text-align:left;text-indent:0;letter-spacing:normal;font-weight:400}
+#main .whp-pop,#main .whp-pop>span,#main .whp-pop .btn{color:var(--ink);font-size:.95rem}
+#main .whp-pop .btn{font-size:.74rem}
+@media print{.whp{border-bottom:0}.whp-pop{display:none}}
 /* ---------- the scale on a computer (Daisy, 25 Dec 2026: at 100% the page looked zoomed in) ----------
    From 1101px up: smaller type on a page that is no narrower, a shorter header, and the introduction beside its heading, so
    that a page begins on the first screen of a 1520 by 650 window. The same numbers as the sister sites. Phones, small laptop
@@ -10167,6 +10230,60 @@ const TERMS = [
  {t:"short sentences (syntax)", g:"Form", d:"The way sentences are built: length, order and punctuation.", ex:"And strangled her. No pain felt she;", p:"porph", does:"Controls pace and shows the speaker’s mind.", weak:"The sentences are short.", strong:"The brisk statement of murder, followed by his reassurance, shows how calm and self-justifying he is."}
 ];
 const TOOLKIT = TERMS;
+/* Words the guide itself uses that a reader may not know. Each entry: the forms to look for (split by |), then a plain meaning.
+   Terms with their own entry in glossary.js (metaphor, caesura …) are added by the engine. Meanings are for the way this guide uses the word. */
+const WORD_HELP=[
+ ["possessive|possessiveness","wanting to own or control someone; in grammar, a word such as ‘my’ or ‘mine’"],
+ ["conditional","built on ‘if’, ‘would’ or ‘could’: it might happen, or might have happened"],
+ ["tentative|tentatively","careful, not claiming to be certain: ‘perhaps’, ‘could suggest’"],
+ ["unresolved","not settled, even at the end"],
+ ["reticence|reticent","holding back from saying what you feel"],
+ ["restraint|restrained","keeping strong feelings under control"],
+ ["intimate|intimacy","very close and private"],
+ ["resentful|resentment","angry for a long time about being treated unfairly"],
+ ["wistful","a little sad, and wishing for something that is gone"],
+ ["ominous","giving the feeling that something bad is coming"],
+ ["reconciled|reconciliation","friends again after a quarrel"],
+ ["estranged|estrangement","no longer close to someone you used to love"],
+ ["devotion|devoted","deep and loyal love"],
+ ["entitlement|entitled","believing that you have a right to something"],
+ ["octave|octaves","a group of eight lines; in some sonnets, the first eight"],
+ ["sestet|sestets","a group of six lines; in some sonnets, the last six"],
+ ["quintain|quintains","a stanza of five lines"],
+ ["tercet|tercets","a stanza of three lines"],
+ ["tetrameter","a line with four strong beats"],
+ ["pentameter","a line with five strong beats"],
+ ["iambic","going weak beat, strong beat: di-DUM, di-DUM"],
+ ["polysyndeton","using ‘and’, or another joining word, again and again"],
+ ["synaesthesia","describing one sense as if it were another, such as a loud colour"],
+ ["oxymoron","two words side by side that seem to contradict each other"],
+ ["assonance","the same vowel sound repeated in words close together"],
+ ["connotation|connotations","the ideas and feelings that a word brings with it"],
+ ["participle|participles","a form of a verb, often ending in ‘-ing’ or ‘-ed’"],
+ ["superlative|superlatives","the ‘most’ form of a word: coldest, deadest"],
+ ["vulnerable|vulnerability","easily hurt"],
+ ["idealise|idealises|idealised|idealising","to think of someone as better or more perfect than they are"],
+ ["elegy|elegiac","a sad poem for someone or something lost; sounding like one"],
+ ["nostalgia|nostalgic","missing the past, and remembering it as happier"],
+ ["diction","the writer’s choice of words"],
+ ["marital","to do with marriage"],
+ ["exploratory","trying out more than one meaning before you decide"],
+ ["conceptual","built around one big idea"],
+ ["parallelism","two phrases or lines built in the same way"],
+ ["ironic|irony","meaning something different from what the words seem to say"],
+ ["ambiguous","able to mean more than one thing"],
+ ["defiant|defiance","refusing to obey or give in"],
+ ["autonomy","the freedom to decide things for yourself"],
+ ["confinement","being kept shut in"],
+ ["consent","agreeing freely to something"],
+ ["laureate","the Poet Laureate is chosen by the king or queen to write for the nation"],
+ ["fertility","being able to produce new life"],
+ ["accumulation","many things added one on top of another"],
+ ["listing","putting several things in a row"],
+ ["prohibition","a rule that something must not be done"],
+ ["temperament","the kind of person someone is: calm, hot-tempered, shy"],
+ ["obsessive|obsession","unable to stop thinking about something"]
+];
 /* Teachers page only. Practical strategies, drawn from the department briefs on inclusion, progression and examiner feedback.
    These are teaching applications, not AQA requirements and not proven interventions. */
 const TEACH = [
@@ -10452,7 +10569,7 @@ function load(){
   if(old&&typeof old==="object"){if(old.S&&!lsGet("cp-set"))o.S=old.S;if(old.U)Object.keys(U_FIELDS).forEach(f=>{if(o.U[f]===undefined&&old.U[f]!==undefined)o.U[f]=old.U[f]})}
   return o}
 const STORED=load();
-const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
+const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,wh:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 {const D0={show:1,year:"10",size:"m",ov:"off",ovA:45,theme:"auto",rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards"};Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in D0?D0[k]:null})}
 delete S.aim;
@@ -10649,7 +10766,8 @@ function dispPanel(){
      <button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
      <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
      <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
-     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button></div>
+     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button>
+     <button type="button" class="tog" data-act="tglS" data-k="wh" aria-pressed="${S.wh}" title="A dotted line under hard words in the notes: press one for its meaning">Word help</button></div>
      <p class="note">Recall hides key words and covers answers. First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
@@ -10788,7 +10906,7 @@ ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings()};
 ACT.setRate=b=>{S.rate=+b.dataset.v;applySettings()};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(b.dataset.k==="cn")rerender()};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(b.dataset.k==="cn"||b.dataset.k==="wh")rerender()};
 ACT.ttog=b=>{const t=$("#tools");t.classList.toggle("open");b.setAttribute("aria-expanded",String(t.classList.contains("open")))};
 ACT.stopSpeak=()=>{try{speechSynthesis.cancel()}catch(e){}$("#speaking").hidden=true};
 ACT.hear=b=>{
@@ -12496,6 +12614,7 @@ ACT.copyBook=()=>{
   const lines=["MY COMMONPLACE BOOK",""];
   U.saved.forEach(s=>{const p=ANY(s.p);lines.push(`“${s.q}” (${p?p.title:s.p}${s.l?", line "+s.l:""})`);const n=U.bookNotes[s.id.replace(/[^\w]/g,"_")];if(n)lines.push("  "+n)});
   if(U.words.length){lines.push("","MY WORDS");U.words.forEach(w=>lines.push(`${w.w}: ${w.m}${w.h?" · "+w.h:""}`))}
+  const w=gtText();if(w)lines.push(w);
   copyText(lines.join("\n"));
 };
 
@@ -12637,14 +12756,15 @@ const HELP=[
   ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
   ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
   ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
-  ["Practise","is a set of short exercises for Section B: a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden. There is one for Section C too: 28.2 in ten minutes.","drills"],
+  ["Practise","is a set of short exercises for Section B: the poems to know best, a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden. There is one for Section C too: 28.2 in ten minutes.","drills"],
+  ["The poems to know best","shows which few poems to learn by heart, so that whichever poem is printed you have a partner for it.","drills.few"],
   ["The patchwork","has a patch for each poem. Choose its partner, write two quotations from memory, and it is sewn in. After two weeks the stitches loosen, so you know when to go back.","ready"],
   ["The day itself","has the evening before, the morning, your own finishing times and what to do if your mind goes blank. It prints.","examday"],
   ["Unseen","has practice pairs for Section C: question 28.1, then 28.2, and a timed mock.","unseen"],
   ["Unseen models","answer one unseen pair at grades 3, 5, 7 and 9, for both 28.1 and 28.2, with the marks tagged.","umodels"],
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
  ["My notebook and Scrapbook",[
-  ["My notebook","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
+  ["My notebook","holds the lines you kept, the words you collected and your notes. It gathers every sentence you have typed in this guide under its poem, and shows your trail (pages you opened) and the seals you have earned.","book"],
   ["Your own poem","is number sixteen: borrow a move from one of the poets, write a few lines, draw the picture and print it.","sixteen"],
   ["Your bookplate","has your name and a drawing you choose. It is inside the cover, on the flyleaf.","play.flyleaf"],
   ["Scrapbook","is for making things: a blackout poem, a letter back to the poet, postcards. What you make is pasted in, and the secrets of the book are here too.","play"]]],
@@ -14071,7 +14191,7 @@ function alRecord(){const r=ROUTE;if(!r||r.v==="home")return;const key=r.key;con
     if(POEMS.every(p=>U.notes.seen[p.id])&&!(U.eggs||[]).includes("x.fifteen"))setTimeout(()=>{alPetals(14);flyCard("x.fifteen","All fifteen","","","You have opened every poem in the cluster. In 1512 Erasmus told students to read everything once before choosing what to keep. Next, keep the lines you would quote with ☞.")},600)}
   save()}
 function alAgo(iso){const d=(Date.now()-new Date(iso))/6e4;if(!(d>=0))return "";if(d<2)return "just now";if(d<60)return Math.round(d)+" min ago";if(d<1440)return Math.round(d/60)+" h ago";const n=Math.round(d/1440);return n===1?"yesterday":n+" days ago"}
-function trailHTML(){const T=alTrail().slice(0,14);
+function trailHTML(){const T=alTrail().slice(0,10);
   return `<section class="home-sec al-trail"><div class="row"><p class="kick" style="flex:1">Your trail</p>${T.length?`<button type="button" class="btn sm" data-act="alTrailClear">Clear the trail</button>`:""}</div>
    ${T.length?`<p class="note">The last pages you opened, newest first.</p><ol class="trail">${T.map((x,i)=>{const [h,t,at]=x.split("\t");const v=h.split(".")[0];const P=v==="poem"?POEM(h.split(".")[1]):null;
      return `<li style="--i:${i}"><button type="button" data-go="${esc(h)}">${P?`<span class="tr-emb">${emb(P.id)}</span>`:`<span class="tr-dot" aria-hidden="true"></span>`}<span class="tr-t">${esc(t||h)}</span><span class="tr-at">${esc(alAgo(at))}</span></button></li>`}).join("")}</ol>`:`<p class="note">Nothing yet. The pages you open will be listed here.</p>`}
@@ -14942,7 +15062,7 @@ ACT.sbPillX=()=>{V.sbFrom=null;$("#sbpill").hidden=true};
 let INDEX=[];
 function buildIndex(){
   /* every page a pupil might ask for, with the words they are likely to type */
-  const pages=[["home","Title page",""],["drills.sprint","28.2 in ten minutes","Unseen comparison: two methods, two comparisons, timed"],["play.heart","By heart","Learn a quotation: a line loses its words a few at a time, then write it from memory"],["play.stage","Who is speaking to whom?","Voice, speaker and listener: who is addressed in each poem; pronouns, you, thee"],["play.beat","Tap the beat","Rhythm and metre: tap the stressed syllables, hear them, say what they do"],["sixteen","Your own poem","Number sixteen: write and draw one, borrowing a move from a poet; print it"],["play.margins","Arguments in the margins","Two readers disagree about every poem: alternative readings, Winifred Page, R., take a side"],["poems","Poems: all fifteen","The anthology, Love and Relationships"],["pairs","Pairs: which poems to compare","Compare, comparison, second poem"],["themes","The poems by theme","Which poems suit which question"],["face","Facing pages: two poems side by side","Compare lines, comparison"],["reply","Write back","Answer a poem as the person it speaks to: letter, creative"],["play.upgrade","Spot the upgrade","Improve a sentence, analysis"],["images","Images the poems share","Imagery, symbols: water, birds, cold, hands, light, trees"],["play.slips","Sorting the slips","Today’s puzzle, daily game"],["quotes","Quotations to learn","Quotes and key lines from every poem"],["quotes.weigh","Weigh the evidence","Which line argues against the claim?"],["quotes.clinic","Interpretation clinic","Rewrite a sentence that says too much"],["recall","Games to learn the poems","Test yourself, revise, recall"],["play","Scrapbook","Blackout poems, ransom notes and other small games"],["write","Plan and write a comparison","Essay planner for Section B"],["ko","Knowledge organisers","One page to print for each poem"],["timeline","When the poems were written","Timeline: dates, poets’ lives and events for context"],["ao","AO guide and levels","Mark scheme in plain words: what AO1, AO2 and AO3 reward"],["exam","The exam: Paper 2","Times, marks and what you have to do"],["planner","Exam plan","Revision planner: a timetable for the weeks you have"],["pastq","Past questions","Every Section B and Section C question so far"],["drills","Practise for Section B","Five-minute plan, which partner, first sentences, build a paragraph, context, mark it yourself"],["ready","The patchwork","A partner and two quotations ready for each of the fifteen poems"],["examday","The day itself","The evening before the exam, timings, extra time, if your mind goes blank"],["models","Model answers","Whole essays at different grades"],["routes","Grade routes","How to move up from grade 4 to 9"],["feedback","Examiners say","What helped, and what did not"],["method","The Method","Six steps for any poem you have not seen before"],["unseen","Unseen poems to practise","Section C, in pairs"],["cold","Read a poem cold","A first meeting, with no notes"],["u271","28.1: one unseen poem","24 marks"],["u272","28.2: compare two unseen poems","8 marks"],["toolkit","Methods toolkit","Terms and what they do: techniques, devices"],["play.word","The poet’s word","Choose the missing word, and say why: word choice, vocabulary"],["play.shades","Four shades","Words by strength: tone words, vocabulary, fond, devoted, bitter"],["play.turn","Where does it turn?","The turn, the volta, a change in tone"],["play.ends.all","First and last lines of all fifteen","Openings, endings, structure"],["words","Words to know","Hard words, meanings, glossary, your own language"],["hedging","Hedging bank","Ways to say perhaps"],["pitfalls","Pitfalls and how to fix them","The mistakes that cost marks"],["mock","Unseen mock exam","45 minutes, both questions"],["umodels","Unseen model answers","Grades 3, 5, 7 and 9"],["book","My commonplace book","Lines, words and notes you have kept"],["resources","Resources: videos and links","Watch, listen, read and practise"],["classroom","Classroom","Boards for lessons"],["classroom.lesson","A whole lesson","Fifty minutes, step by step, for any poem or pair: lesson plan"],["sheets","Sheets to print","Worksheets: gaps, notes in the margin, strips, cards, bingo"],["help","How to use this guide",""]].filter(([v])=>VIEWS[v.split(".")[0]]||v==="help");
+  const pages=[["home","Title page",""],["drills.few","The poems to know best","Which poems to learn by heart so that every printed poem has a partner"],["drills.sprint","28.2 in ten minutes","Unseen comparison: two methods, two comparisons, timed"],["play.heart","By heart","Learn a quotation: a line loses its words a few at a time, then write it from memory"],["play.stage","Who is speaking to whom?","Voice, speaker and listener: who is addressed in each poem; pronouns, you, thee"],["play.beat","Tap the beat","Rhythm and metre: tap the stressed syllables, hear them, say what they do"],["sixteen","Your own poem","Number sixteen: write and draw one, borrowing a move from a poet; print it"],["play.margins","Arguments in the margins","Two readers disagree about every poem: alternative readings, Winifred Page, R., take a side"],["poems","Poems: all fifteen","The anthology, Love and Relationships"],["pairs","Pairs: which poems to compare","Compare, comparison, second poem"],["themes","The poems by theme","Which poems suit which question"],["face","Facing pages: two poems side by side","Compare lines, comparison"],["reply","Write back","Answer a poem as the person it speaks to: letter, creative"],["play.upgrade","Spot the upgrade","Improve a sentence, analysis"],["images","Images the poems share","Imagery, symbols: water, birds, cold, hands, light, trees"],["play.slips","Sorting the slips","Today’s puzzle, daily game"],["quotes","Quotations to learn","Quotes and key lines from every poem"],["quotes.weigh","Weigh the evidence","Which line argues against the claim?"],["quotes.clinic","Interpretation clinic","Rewrite a sentence that says too much"],["recall","Games to learn the poems","Test yourself, revise, recall"],["play","Scrapbook","Blackout poems, ransom notes and other small games"],["write","Plan and write a comparison","Essay planner for Section B"],["ko","Knowledge organisers","One page to print for each poem"],["timeline","When the poems were written","Timeline: dates, poets’ lives and events for context"],["ao","AO guide and levels","Mark scheme in plain words: what AO1, AO2 and AO3 reward"],["exam","The exam: Paper 2","Times, marks and what you have to do"],["planner","Exam plan","Revision planner: a timetable for the weeks you have"],["pastq","Past questions","Every Section B and Section C question so far"],["drills","Practise for Section B","Five-minute plan, which partner, first sentences, build a paragraph, context, mark it yourself"],["ready","The patchwork","A partner and two quotations ready for each of the fifteen poems"],["examday","The day itself","The evening before the exam, timings, extra time, if your mind goes blank"],["models","Model answers","Whole essays at different grades"],["routes","Grade routes","How to move up from grade 4 to 9"],["feedback","Examiners say","What helped, and what did not"],["method","The Method","Six steps for any poem you have not seen before"],["unseen","Unseen poems to practise","Section C, in pairs"],["cold","Read a poem cold","A first meeting, with no notes"],["u271","28.1: one unseen poem","24 marks"],["u272","28.2: compare two unseen poems","8 marks"],["toolkit","Methods toolkit","Terms and what they do: techniques, devices"],["play.word","The poet’s word","Choose the missing word, and say why: word choice, vocabulary"],["play.shades","Four shades","Words by strength: tone words, vocabulary, fond, devoted, bitter"],["play.turn","Where does it turn?","The turn, the volta, a change in tone"],["play.ends.all","First and last lines of all fifteen","Openings, endings, structure"],["words","Words to know","Hard words, meanings, glossary, your own language"],["hedging","Hedging bank","Ways to say perhaps"],["pitfalls","Pitfalls and how to fix them","The mistakes that cost marks"],["mock","Unseen mock exam","45 minutes, both questions"],["umodels","Unseen model answers","Grades 3, 5, 7 and 9"],["book","My commonplace book","Lines, words and notes you have kept"],["resources","Resources: videos and links","Watch, listen, read and practise"],["classroom","Classroom","Boards for lessons"],["classroom.lesson","A whole lesson","Fifty minutes, step by step, for any poem or pair: lesson plan"],["sheets","Sheets to print","Worksheets: gaps, notes in the margin, strips, cards, bingo"],["help","How to use this guide",""]].filter(([v])=>VIEWS[v.split(".")[0]]||v==="help");
   pages.forEach(([v,t,s])=>INDEX.push({k:"Page",t,s,go:v}));
   INDEX.push({k:"Page",t:"Step by step",s:"A calmer route: one job at a time, with plain English and sentence starters",go:"steps"});
   SB_PAGES.forEach(P=>INDEX.push({k:"Page",t:"Step by step · "+P.n+" "+P.h,s:P.goal,go:"steps."+P.id}));
@@ -15203,7 +15323,8 @@ const drBack=`<p class="d-back dr-back"><button type="button" class="btn sm" dat
 const drHead=(h,lede)=>`${drBack}<header class="head"><p class="kick">Section B · practice</p><h2 class="h2" data-place="${h}">${h}</h2><p class="lede">${lede}</p></header>`;
 
 /* ---------- the list ---------- */
-const DR_LIST=()=>[["plan","plan5","5 minutes","Five-minute plan","A question you have not chosen. Pick a partner, two quotations and one sentence."],
+const DR_LIST=()=>[["few","few","5 minutes","The poems to know best","Choose the few you will know by heart, and see which questions they leave you without a partner for."],
+ ["plan","plan5","5 minutes","Five-minute plan","A question you have not chosen. Pick a partner, two quotations and one sentence."],
  ["partner","signpost","3 minutes","Which partner?","The same poem, asked two different ways. The best partner changes."],
  ["thesis","nib","4 minutes","First sentences","Three ways to open one essay. Put them in order, then write your own."],
  ["build","bricks","4 minutes","Build a paragraph","A model paragraph in pieces. What has to come first?"],
@@ -15800,6 +15921,117 @@ ACT.sgPick=b=>{const id=b.dataset.p;if(!U.notes.stage||typeof U.notes.stage!=="o
   const f=$(".sg-set"),t=STAGE[id][0];if(f&&!dQuiet()){f.dataset.at=t;setTimeout(()=>{if($(`[data-act="sgPick"][data-p="${id}"]`)){rerender();shFocus()}},950)}else{rerender();shFocus()}};
 ACT.sgX=b=>{delete U.notes.stage[b.dataset.p];save();rerender();const x=$('[data-act="sgPick"]');x&&x.focus({preventScroll:true})};
 {const _v=shelfView;shelfView=(a,b)=>a==="stage"?sgView(b):_v(a,b)}
+/* ================= THE POEMS TO KNOW BEST (25 Dec 2026) =================
+   #drills.few: any of the fifteen can be printed, but the partner has to come from memory. Pupils choose the few poems they will know
+   best, and a crayon line runs from every poem to its best partner among them (drVerdict and rankPartners decide how strong it is).
+   Fours that give all fifteen a strong partner are worked out here, not listed. Saved: U.notes.few = "lp,s29,…". State: V.few. */
+const FEW_NAME={wwtp:"Parted",lp:"Philosophy",porph:"Porphyria",s29:"Sonnet 29",nt:"Neutral",lfy:"Yorkshire",fb:"Farmer",wa:"Walking",er:"Eden",fol:"Follower",mad:"Mother",bywm:"Before",ws:"Swans",ss:"Singh",cmg:"Climbing"};
+Object.assign(SPOT,{few:`<circle class="b" cx="60" cy="46" r="38" stroke-dasharray="2 9.9"/><circle class="b" cx="46" cy="34" r="7"/><circle class="b" cx="76" cy="38" r="7"/><circle class="b" cx="58" cy="64" r="7"/><path class="r" d="M39 31L25 28M44 27L41 12M80 31L88 18M83 40L97 44M63 70L72 82M51 67L38 78M45 41L24 58"/>`});
+Object.assign(SPOT_WASH,{few:`<circle class="wr" cx="47" cy="35" r="7"/><circle class="wb" cx="77" cy="39" r="7"/><circle class="wy" cx="59" cy="65" r="7"/>`});
+const fewIds=()=>String(U.notes.few||"").split(",").filter((x,i,a)=>x&&POEM(x)&&a.indexOf(x)===i);
+const FEW_V={};const fewV=(a,b)=>{const k=a+"_"+b;return k in FEW_V?FEW_V[k]:FEW_V[k]=drVerdict(a,b).v};
+/* the best partner for one printed poem from those chosen: the strength first, then the order the Pairs page gives */
+function fewBest(a,ids){const R=rankPartners(a,"").map(r=>r.p.id).filter(id=>ids.includes(id));return R.sort((x,y)=>fewV(a,y)-fewV(a,x))[0]||""}
+/* what to say about a pair: the shared idea and the difference, in the guide's own words */
+function fewWhy(a,b){const s=pairInfo(a,b)||routeInfo(a,b)||(POEM(a).pairs||[]).find(x=>x.w===b)||(POEM(b).pairs||[]).find(x=>x.w===a);if(s)return `Both are about ${s.idea.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())}.`;
+  const n=rankPartners(a,"").find(x=>x.p.id===b).shared.map(k=>HEAD(k).name.toLowerCase());return n.length?`Both belong under ${n.join(" and ")}. Work out the difference first.`:"The guide puts them under different themes."}
+let FEW_SETS=null;
+function fewSets(){if(FEW_SETS)return FEW_SETS;const I=POEMS.map(p=>p.id),out=[];for(let a=0;a<15;a++)for(let b=a+1;b<15;b++)for(let c=b+1;c<15;c++)for(let d=c+1;d<15;d++){const s=[a,b,c,d];if(I.every((x,i)=>s.some(j=>j!==i&&fewV(x,I[j])===2)))out.push(s.map(j=>I[j]))}return FEW_SETS=out}
+function fewRing(ids,best){const P=POEMS.map((p,i)=>{const t=-Math.PI/2+i*2*Math.PI/15;return {p,x:50+41*Math.cos(t),y:50+41*Math.sin(t)}}),at=id=>P.find(o=>o.p.id===id);
+  const thr=P.filter(o=>best[o.p.id]).map(o=>{const q=at(best[o.p.id]),v=fewV(o.p.id,q.p.id),mx=(o.x+q.x)/2,my=(o.y+q.y)/2,cx=mx+(50-mx)*.55,cy=my+(50-my)*.55,cut=(x,y)=>{const d=Math.hypot(cx-x,cy-y)||1;return [(x+(cx-x)/d*8).toFixed(1),(y+(cy-y)/d*8).toFixed(1)]},s=cut(q.x,q.y),e=cut(o.x,o.y);
+    return `<path class="${v===2?"r":"b"}${V.few.now===q.p.id?" new":""}" pathLength="1" d="M${s}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${e}"/>`}).join("");
+  return `<div class="few-ring" role="group" aria-label="The fifteen poems. Choose the ones you will know best"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="few-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9"/></filter></defs><g filter="url(#few-cr)">${thr}</g></svg>${P.map(o=>{const on=ids.includes(o.p.id),b=best[o.p.id];
+    return `<button type="button" class="few-n${on?" on":""}${b&&fewV(o.p.id,b)===2?" ok":""}" style="left:${o.x.toFixed(1)}%;top:${o.y.toFixed(1)}%" data-act="fewTap" data-p="${o.p.id}" aria-pressed="${on}" aria-label="${esc(o.p.title)}">${emb(o.p.id)}<span aria-hidden="true">${FEW_NAME[o.p.id]}</span></button>`}).join("")}</div>`}
+function fewView(){V.few=V.few||{};const ids=fewIds(),best={};POEMS.forEach(p=>{best[p.id]=fewBest(p.id,ids)});
+  const strong=POEMS.filter(p=>best[p.id]&&fewV(p.id,best[p.id])===2),gaps=POEMS.filter(p=>!strong.includes(p)),kn=htKnown(),n=ids.length;
+  /* the next poem that would help most */
+  const help=gaps.length&&n?POEMS.filter(p=>!ids.includes(p.id)).map(p=>({p,g:gaps.filter(q=>q!==p&&fewV(q.id,p.id)===2).length})).sort((a,b)=>b.g-a.g)[0]:null;
+  const say=!n?`<p class="d-hand">Tap a poem to start.</p><p>Most people begin with the two they like best.</p>`
+   :!gaps.length?`<p class="d-hand">All fifteen are covered.</p><p>${n>4?"It can be done with four. Is there one you could leave out?":"Four is the fewest that will do it. Now learn them thoroughly."}</p>`
+   :`<p class="d-hand">${strong.length} of 15 have a strong partner.</p><p>${gaps.length<7?`Not yet: ${gaps.map(p=>esc(p.title)).join(", ").replace(/, ([^,]*)$/," and $1")}.`:"Keep going."}${help&&help.g&&S.show<3?` <b>${esc(help.p.title)}</b> would help with ${help.g} of them.`:""}</p>`;
+  return `${drHead("The poems to know best","The exam prints one poem for you. The second has to come from your memory, so it helps to know a few poems very well.")}
+  <div class="few"><div>${fewRing(ids,best)}${n?`<p class="note few-k">Red lines join strong pairs. ${POEMS.some(p=>best[p.id]&&fewV(p.id,best[p.id])<2)?"Faint ones only share a theme.":""}</p>`:""}</div>
+   <div class="few-s"><div id="few-msg" tabindex="-1" role="status">${say}</div>
+    ${n?`<ul class="few-l">${ids.map(id=>{const k=kn.filter(x=>x.p.id===id).length,m=POEMS.filter(p=>best[p.id]===id).length;return `<li>${emb(id)}<div><b>${esc(POEM(id).title)}</b><span>Partner for ${m} poem${m===1?"":"s"}. ${k?`${k} line${k===1?"":"s"} by heart.`:"No lines by heart yet."}</span></div><button type="button" class="btn sm" data-go="play.heart.${id}">Learn a line</button></li>`}).join("")}</ul>`:""}
+    <div class="row"><button type="button" class="btn${n?"":" pri"}" data-act="fewShow">${V.few.shown?"Show me another four":"Show me four that work"}</button>${n?`<button type="button" class="btn" data-act="fewClear">Start again</button>`:""}</div>
+    <p class="note">Learning a few poems best is advice, not a rule. Keep reading all fifteen, because any of them could be the one printed.</p></div></div>
+  ${n?`<section class="home-sec few-t"><h3 class="ghub-h">If this poem is printed</h3><ul>${POEMS.map(p=>{const b=best[p.id],v=b?fewV(p.id,b):0;return `<li class="v${v}"><b>${esc(p.title)}</b>${b?`<span class="few-b">${v===2?"✓":"?"} ${esc(POEM(b).title)}</span><p>${esc(fewWhy(p.id,b))}</p><button type="button" class="btn sm" data-go="face.${p.id}.${b}" aria-label="${esc(p.title)} and ${esc(POEM(b).title)}, side by side">Side by side</button>`:`<span class="few-b">No partner yet</span>`}</li>`}).join("")}</ul>
+   <p class="note" data-d="2">✓ is a pair the guide recommends. ? means they share a theme, but you would have to find the argument yourself. The words of the question still decide: test your partner against them.</p></section>`:""}`}
+const fewPut=(ids,now)=>{V.few=Object.assign(V.few||{},{now});U.notes.few=ids.join(",");save();rerender();V.few.now=""};
+ACT.fewTap=b=>{const id=b.dataset.p,I=fewIds(),on=I.includes(id);if(!on&&I.length>=6){toast("Six is plenty. Take one out first.");return}V.few.shown=false;fewPut(on?I.filter(x=>x!==id):I.concat(id),on?"":id)};
+ACT.fewClear=()=>{V.few.shown=false;V.few.was=U.notes.few;fewPut([],"")};
+/* a four that keeps as many of the pupil's own choices as it can, and a different one each time it is asked */
+ACT.fewShow=()=>{const mine=V.few.shown?V.few.mine||[]:fewIds();V.few.mine=mine;V.few.i=V.few.shown?(V.few.i||0)+1:0;V.few.shown=true;
+  const L=fewSets().slice().sort((a,b)=>b.filter(x=>mine.includes(x)).length-a.filter(x=>mine.includes(x)).length);fewPut(L[V.few.i%L.length],"")};
+{const _d=VIEWS.drills;VIEWS.drills=a=>a==="few"?fewView():_d(a)}
+/* ================= WHAT YOU HAVE WRITTEN (25 Dec 2026) =================
+   My commonplace book gathers the sentences a pupil has typed anywhere on the site, under the poem they belong to, with a way back to
+   where each was written. Nothing new is saved: it reads U.notes, U.plan and U.ex by the paths below. GT_FROM: first part of the path
+   → rest of the path → {p: poem id, b: second poem, t: what it was, go: route}. A path not listed here is not shown. */
+const gtOne=(t,go)=>r=>POEM(r[0])?{p:r[0],t,go:go(r[0])}:null;
+const gtTwo=(t,go)=>r=>{const [a,b]=r[0].split("_");return POEM(a)&&POEM(b)?{p:a,b,t,go:go(a,b)}:null};
+const GT_FROM={
+ beat:gtOne("The rhythm",p=>"play.beat."+p),boWhy:gtOne("What I left out of a found poem",()=>"play.blackout"),turnSay:gtOne("Where it turns",p=>"play.turn."+p),
+ reply:gtOne("My reply",p=>"reply."+p),replyPoint:gtOne("The point my reply makes",p=>"reply."+p),
+ margSay:r=>{const p=r[0].split("_")[0];return POEM(p)?{p,t:"Whose side I took",go:"poem."+p}:null},
+ drc:r=>POEM(r[0])&&{d:1,r:1,c:1}[r[1]]?{p:r[0],t:{d:"First draft",r:"Second draft",c:"Compared with a model"}[r[1]],go:"write"}:null,
+ weave:gtTwo("Both poems in a sentence",(a,b)=>`play.weave.${a}-${b}`),thesis:gtTwo("First sentence of an essay",()=>"drills.thesis"),oddp:gtTwo("An unlikely pair",()=>"pairs"),
+ face:gtTwo("Side by side",(a,b)=>`face.${a}.${b}`),
+ pq:r=>{const X=xBItems(),q=X.past.concat(X.hyp).find(x=>x.id===r[0]),t={focus:"The focus",a:"Poem 1",b:"Poem 2",claim:"My one-sentence answer"}[r[1]];return q&&t?{p:q.poem,t:`${t}: ${qTopic(q.q)}`,go:"pastq"}:null},
+ sprint:r=>{const s=UNSEEN_SETS.find(x=>x.id===r[0].split("_")[0]);return s?{p:"",t:"28.2 in ten minutes",go:"drills.sprint"}:null},
+ images:()=>({p:"",t:"An image in two poems",go:"images"}),upgrade:r=>({p:"",t:r[0]==="before"?"A sentence before":"The same sentence, upgraded",go:"play.upgrade"}),
+ clinic:()=>({p:"",t:"A mended sentence",go:"quotes.clinic"}),use:()=>({p:"",t:"Now use it",go:"quotes"}),p16:()=>({p:"",t:"My own poem",go:"sixteen"}),p16x:()=>({p:"",t:"About my own poem",go:"sixteen"}),
+ cards:r=>{const p=POEMS.find(x=>r[0].indexOf(x.id)===0&&!/[a-z]/.test(r[0][x.id.length]||"."));return p?{p:p.id,t:"The back of a postcard",go:"play.card"}:null}
+};
+const GT_POEM={whole:"The big idea",ao2:"The language, in a sentence",ao3:"Context, in a sentence",debate:"Which reading I believe",stretch:"Stretch answer"};
+function gtAll(){const out=[],add=(x,v)=>x&&out.push(Object.assign({v:v.trim()},x));
+  const go=(o,path)=>{for(const k of Object.keys(o)){const v=o[k];if(v&&typeof v==="object"&&!Array.isArray(v)){if(path.length<3)go(v,path.concat(k));continue}
+    if(typeof v!=="string"||v.trim().length<8)continue;const f=(path[0]||k),r=path.slice(1).concat(path.length?k:[]);
+    if(POEM(f)&&r.length){const pr=/^pair(.+)/.exec(r[0]);add({p:f,t:GT_POEM[r[0]]||(pr?"Comparison sentence":"Note"),go:"poem."+f},v)}
+    else if(UN(f)&&r.length)add({p:"",t:`‘${UN(f).title}’: ${r[0]==="stretch"?"Stretch answer":"note"}`,go:"cold."+f},v);
+    else if(GT_FROM[f])try{add(GT_FROM[f](r),v)}catch(e){}}};
+  go(U.notes,[]);
+  const plan=(P,id)=>{if(!P||typeof P!=="object")return;[["thesis","Thesis"],["essay","Answer"]].forEach(([k,t])=>{if(typeof P[k]==="string"&&P[k].trim().length>7)add({p:id,t:"Plan: "+t.toLowerCase(),go:"write"},P[k])})};
+  plan(U.plan,planPoem(U.plan));if(PLAN_EACH&&U.notes.plans)Object.keys(U.notes.plans).forEach(id=>POEM(id)&&plan(U.notes.plans[id],id));
+  return out}
+const gtGroups=()=>{const A=gtAll();return POEMS.map(p=>({h:p.title,id:p.id,L:A.filter(x=>x.p===p.id)})).concat({h:"Not about one poem",id:"",L:A.filter(x=>!x.p)}).filter(g=>g.L.length)};
+const gtT=x=>x.t+(x.b?`, with ‘${POEM(x.b).title}’`:"");
+function gtHTML(){const G=gtGroups(),n=G.reduce((s,g)=>s+g.L.length,0);
+  return `<section class="home-sec gt" id="gt"><h3 class="ghub-h">What you have written</h3>${n?`<p class="ghub-d">${n} piece${n===1?"":"s"} of writing from all over this guide, sorted by poem. Reading them again is good revision: can you make one of them more exact?</p>
+   ${G.map((g,i)=>`<details class="gt-g"${G.length<3||g.id===S.lastPoem?" open":""}><summary>${g.id?emb(g.id):`<span class="gt-e" aria-hidden="true">✳</span>`}<b>${esc(g.h)}</b><span class="note">${g.L.length}</span></summary><ul>${g.L.map(x=>`<li><p class="gt-l">${esc(gtT(x))}</p><p class="gt-v">${esc(x.v)}</p><button type="button" class="btn sm" data-go="${x.go}" aria-label="Open: ${esc(gtT(x))}">Open</button></li>`).join("")}</ul></details>`).join("")}`
+   :`<p class="ghub-d">When you type a sentence anywhere in this guide, it is gathered here under its poem.</p>`}</section>`}
+const gtText=()=>{const G=gtGroups();return G.length?["","WHAT I HAVE WRITTEN"].concat(G.flatMap(g=>["",g.h.toUpperCase()].concat(g.L.map(x=>`${gtT(x)}: ${x.v}`)))).join("\n"):""};
+{const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b),i=h.indexOf('<section class="home-sec');return i<0?h+gtHTML():h.slice(0,i)+gtHTML()+h.slice(i)}}
+/* ================= WORD HELP (25 Dec 2026) =================
+   After a page is drawn, the first use of a hard word in each part of it gets a dotted line, the same as the dotted words in a poem.
+   Press it for a plain meaning, and to put it in My words. Words: src/content/word-help.js and the terms in glossary.js.
+   Left alone: poems, quotations, headings, anything already a control, and the pages where a meaning would give an answer away.
+   Settings, Word help, turns it off (S.wh). Nothing is saved but the setting and the words a pupil keeps. */
+const WHP=(()=>{const M={},skip=new Set(["speaker","tone","tense","dialogue","repetition","rhythm","imagery","open ending","short sentences (syntax)","turn (volta)","end rhyme","couplet"]);
+  TERMS.forEach(t=>{const k=t.t.toLowerCase();if(!skip.has(k)){M[k]=[t.t,t.d];if(!/s$/.test(k)&&!/y$/.test(k))M[k+"s"]=[t.t,t.d]}});const v=TERMS.find(t=>/volta/.test(t.t));if(v)M.volta=["volta",v.d];
+  WORD_HELP.forEach(([f,d])=>f.split("|").forEach(w=>{M[w]=[w,d]}));
+  const L=Object.keys(M).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&"));
+  return {M,re:L.length?new RegExp("(?<![A-Za-z’-])("+L.join("|")+")(?![A-Za-z-]|’[a-z])","i"):null}})();
+const WHP_NOT="button,a,summary,label,h1,h2,h3,h4,textarea,select,blockquote,svg,script,.poem,.whp-pop,.kick,.lede,.frame,.bq,.mono,.btn,.chip,.sr,.cv,[contenteditable],[data-nowh]";
+const WHP_PAGES=new Set(["play","classroom","class","book","home","help","words","toolkit","recall","lesson","sheets","quotes","mock","resources","teachers","ko"]);
+function whpMark(root){if(!S.wh||!WHP.re||!root||WHP_PAGES.has(ROUTE.v)||S.recall)return;
+  const seen=new Map(),tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.length>5&&!n.parentElement.closest(WHP_NOT)?1:2}),N=[];let n;while(n=tw.nextNode())N.push(n);
+  for(let t of N){const box=t.parentElement.closest(ROUTE.v==="poem"?"details,section,.box":"details")||root;let S0=seen.get(box);if(!S0){S0=new Set([...box.querySelectorAll(".whp")].map(b=>b.dataset.k));seen.set(box,S0)}
+    let from=0;for(;;){const m=WHP.re.exec(t.data.slice(from));if(!m)break;const k=WHP.M[m[1].toLowerCase()],i=from+m.index,q=t.data.lastIndexOf("‘",i),e=t.data.lastIndexOf("’",i);
+      /* a word inside quotation marks belongs to the poem */
+      if(S0.has(k[0])||q>e){from=i+m[1].length;continue}
+      S0.add(k[0]);const w=t.splitText(i),rest=w.splitText(m[1].length),b=document.createElement("button");b.type="button";b.className="whp";b.dataset.act="whp";b.dataset.k=k[0];b.setAttribute("aria-expanded","false");w.replaceWith(b);b.append(w);t=rest;from=0}}}
+const whpShut=()=>{const p=$(".whp-pop");if(p)p.remove();const b=$('.whp[aria-expanded="true"]');if(b)b.setAttribute("aria-expanded","false");return b};
+ACT.whp=b=>{if(whpShut()===b)return;const w=b.textContent,k=WHP.M[w.toLowerCase()];if(!k)return;b.setAttribute("aria-expanded","true");
+  b.insertAdjacentHTML("afterend",`<span class="wpop whp-pop" role="status"><span><b>${esc(w.toLowerCase())}</b> ${esc(k[1])}</span><button type="button" class="btn sm" data-act="addWord" data-w="${esc(k[0])}" data-m="${esc(k[1])}">Add to my words</button></span>`);
+  const p=b.nextElementSibling,a=b.getBoundingClientRect(),r=p.getBoundingClientRect(),x=Math.max(10,Math.min(a.left,document.documentElement.clientWidth-r.width-10)),up=a.bottom+r.height+10>innerHeight&&a.top>r.height+140;
+  p.style.left=(p.offsetLeft+x-r.left)+"px";p.style.top=(p.offsetTop+(up?a.top-r.height-6:a.bottom+6)-r.top)+"px"};
+document.addEventListener("click",e=>{if($(".whp-pop")&&!e.target.closest(".whp,.whp-pop"))whpShut()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".whp-pop")){const b=whpShut();b&&b.focus()}});
+/* pages are redrawn whole or in part, so watch the page rather than every place that draws */
+let whpT=0;const whpGo=()=>{whpT=0;const m=$("#main .view");try{whpMark(m)}catch(e){console.error(e)}whpEye.takeRecords()};
+const whpEye=new MutationObserver(L=>{if(!whpT&&L.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.matches(".whp,.whp-pop,.wpop"))))whpT=requestAnimationFrame(whpGo)});
+whpEye.observe($("#main")||document.body,{childList:true,subtree:true});
 /* =====================================================================
    SHEETS TO PRINT (#sheets.<kind>.<poem>): seven kinds, for any poem, each with three amounts of help. The page shows the sheet
    as it will print, on A4. Everything is made from the poems and their notes, so nothing here is written twice. State: V.pr. Nothing is saved.
@@ -15888,7 +16120,7 @@ const SW_EXACT={
  "cp-u-eggs":["secrets","eggs"],"cp-set":["settings","settings"]};
 const SW_PAT=[[/^cp-u-./,"notes","nest"]];   /* notes, ex, plan, u271, u272, mock, bookNotes and any later field */
 /* what the page writes for itself at start-up (the settings in 01-app-core.js): on this device they count as "not set", so a file's choice wins */
-const SW_DEFAULTS={show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true};
+const SW_DEFAULTS={show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,wh:true};
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const swScalar=x=>x===null||swS(x)||swN(x)||swB(x);
 /* a nested object of notes: strings, numbers, booleans or short lists of them at the leaves; no deeper than 8; no __proto__ */
@@ -16069,7 +16301,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("cp-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"cp-set":"Settings","cp-u-saved":"Kept lines","cp-u-words":"Word list","cp-u-eggs":"Secrets found","cp-u-studied":"Poems studied","cp-u-rc":"Review records",
  "cp-u-notes":"Your notes","cp-u-ex":"Explosion notes","cp-u-meth":"Method steps","cp-u-plan":"Plans","cp-u-u271":"Unseen 28.1","cp-u-u272":"Unseen 28.2","cp-u-mock":"Mock","cp-u-bookNotes":"Notes on kept lines","cp-u-self":"Self-assessment","cp-u-sbs":"Step by step"};
-const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
+const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",wh:"Word help",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="cp-set")return base+" · "+(SW_SET[path[0]]||path[0]);

@@ -12,3 +12,9 @@
 .opt.wrong::before,.qz .opts .opt.wrong.wrong::before{content:"✗";color:inherit;font-style:normal;margin-right:10px;display:inline-block}
 .dots i.no{background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}
 .pl-kept{margin:6px 0 10px}.pl-kept .link{min-height:26px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}.pl-kept .link:hover{color:var(--navy);text-decoration-color:currentColor}
+/* laptop: the three points of a plan stand side by side, and a quotation's four buttons stay on one line */
+@media screen and (min-width:1160px){
+ .moves:has(>.move:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ .moves:has(>.move:nth-child(3):last-child) .grid2{grid-template-columns:minmax(0,1fr)}
+ .qc>.row{gap:6px}.qc>.row .btn.sm{padding-inline:6px}
+}

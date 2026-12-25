@@ -36,6 +36,7 @@ src/styles/31-stage.css
 src/styles/32-odd-pairs.css
 src/styles/33-print.css
 src/styles/34-contrast.css
+src/styles/35-few.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html
@@ -91,6 +92,7 @@ src/content/voices.js
 src/content/clinic.js
 src/content/dyk.js
 src/content/glossary.js
+src/content/word-help.js
 src/content/teachers.js
 src/content/resources.js
 src/content/90-portrait.js
@@ -129,6 +131,9 @@ src/features/sprint.js
 src/features/beat.js
 src/features/heart.js
 src/features/stage.js
+src/features/few.js
+src/features/gather.js
+src/features/wordhelp.js
 src/features/sheets.js
 src/features/pinquote.js
 src/features/savedwork.js

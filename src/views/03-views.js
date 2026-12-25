@@ -792,6 +792,7 @@ ACT.copyBook=()=>{
   const lines=["MY COMMONPLACE BOOK",""];
   U.saved.forEach(s=>{const p=ANY(s.p);lines.push(`“${s.q}” (${p?p.title:s.p}${s.l?", line "+s.l:""})`);const n=U.bookNotes[s.id.replace(/[^\w]/g,"_")];if(n)lines.push("  "+n)});
   if(U.words.length){lines.push("","MY WORDS");U.words.forEach(w=>lines.push(`${w.w}: ${w.m}${w.h?" · "+w.h:""}`))}
+  const w=gtText();if(w)lines.push(w);
   copyText(lines.join("\n"));
 };
 
@@ -933,14 +934,15 @@ const HELP=[
   ["The Method","is six steps for meeting any poem, from the surface down. Learn it on any of the fifteen, practise it with a worked example for each step, then time it.","method"],
   ["Write","has a practice question for each poem, sentence frames, model paragraphs at three grades, and Draft, revise, compare.","write"],
   ["The Exam room","has the paper at a glance, past and practice questions, four full model answers and grade routes.","exam"],
-  ["Practise","is a set of short exercises for Section B: a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden. There is one for Section C too: 28.2 in ten minutes.","drills"],
+  ["Practise","is a set of short exercises for Section B: the poems to know best, a five-minute plan, choosing a partner, first sentences, building a paragraph, context, and marking an answer with its grade hidden. There is one for Section C too: 28.2 in ten minutes.","drills"],
+  ["The poems to know best","shows which few poems to learn by heart, so that whichever poem is printed you have a partner for it.","drills.few"],
   ["The patchwork","has a patch for each poem. Choose its partner, write two quotations from memory, and it is sewn in. After two weeks the stitches loosen, so you know when to go back.","ready"],
   ["The day itself","has the evening before, the morning, your own finishing times and what to do if your mind goes blank. It prints.","examday"],
   ["Unseen","has practice pairs for Section C: question 28.1, then 28.2, and a timed mock.","unseen"],
   ["Unseen models","answer one unseen pair at grades 3, 5, 7 and 9, for both 28.1 and 28.2, with the marks tagged.","umodels"],
   ["The AO guide","explains what each assessment objective rewards, with examples from the anthology.","ao"]]],
  ["My notebook and Scrapbook",[
-  ["My notebook","holds the lines you kept, the words you collected and your notes. It also shows your trail (pages you opened) and the seals you have earned.","book"],
+  ["My notebook","holds the lines you kept, the words you collected and your notes. It gathers every sentence you have typed in this guide under its poem, and shows your trail (pages you opened) and the seals you have earned.","book"],
   ["Your own poem","is number sixteen: borrow a move from one of the poets, write a few lines, draw the picture and print it.","sixteen"],
   ["Your bookplate","has your name and a drawing you choose. It is inside the cover, on the flyleaf.","play.flyleaf"],
   ["Scrapbook","is for making things: a blackout poem, a letter back to the poet, postcards. What you make is pasted in, and the secrets of the book are here too.","play"]]],

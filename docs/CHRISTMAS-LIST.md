@@ -71,10 +71,10 @@ From the fresh read (25 Dec), to do in that pass:
 - [ ] Keyboard and screen reader pass on every new tool; colour never the only sign
 
 ## Round two: teachers
-- [ ] Ready lessons: fifteen 50-minute outlines that open the right boards in order
-- [ ] Printable sheets: twelve postcards, bingo, slips to sort by hand, a cloze of any poem
-- [ ] A board for each new game
-- [ ] Muddles list: what pupils get wrong about each poem, and the question that fixes it
+- [x] Ready lessons: fifteen 50-minute outlines that open the right boards in order
+- [x] Printable sheets: twelve postcards, bingo, slips to sort by hand, a cloze of any poem
+- [x] A board for each new game
+- [x] Muddles list: what pupils get wrong about each poem, and the question that fixes it
 
 ## Round two: fun, seasons and style
 - [ ] More of the last owner: Winifred Page's pencil in the margins of the poems, with opinions

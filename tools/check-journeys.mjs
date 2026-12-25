@@ -395,6 +395,22 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "a whole lesson runs from the board, and the sheets print"() {
+    const { ctx, page, errors } = await fresh(); const to = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(200); };
+    for (const k of ["meet", "pair", "again"]) {
+      await to("classroom.lesson"); await page.click(`[data-act="lsKind"][data-v="${k}"]`);
+      ok((await page.$$eval(".ls-plan td:first-child", t => t.reduce((n, x) => n + +x.textContent, 0))) === 50, `${k}: the plan adds up to fifty minutes`);
+      await page.click('[data-act="lsStart"]');
+      for (let i = 0; i < 5; i++) { ok((await page.textContent("#board")).trim().length > 20, `${k}, step ${i + 1}: something on the board`); await page.click('.ls [data-act="lsGo"][data-d="1"]'); }
+      ok(await page.locator(".ls-t .ok").count() === 5, "the bar shows how far the lesson has got"); await page.click(".ls-tn summary"); const w = (await page.textContent(".ls-tn b")).split(" · ").join("-");
+      await page.click('.ls-now [data-act="lsEnd"]'); await to("class." + w); ok(await page.locator(".cw-l li").count() >= 3, `${k}: the homework words open a list`); }
+    await to("classroom.lesson"); await page.click('[data-act="lsStart"]'); await page.click('.ls [data-act="boardMode"]'); await page.keyboard.press("PageDown"); await page.waitForTimeout(100);
+    ok(await page.getAttribute(".ls-t li:nth-child(2) button", "aria-current") === "step", "a clicker moves the lesson on in board mode"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+    for (const k of ["notes", "gaps", "strips", "four", "compare", "cards", "bingo"]) for (const p of ["porph", "lp", "ss"]) { await to(`sheets.${k}.${p}`); ok(await page.locator(".pr-pg").count() >= 1 && !/undefined|NaN/.test(await page.textContent(".pr-all")), `the ${k} sheet for ${p}`); }
+    await to("sheets.gaps.fol"); await page.click('[data-act="prTog"][data-k="ans"]'); ok(await page.locator(".pr-gap").count() === await page.locator(".pr-ans li").count(), "every gap has its answer"); await page.emulateMedia({ media: "print" }); ok(!(await page.isVisible(".pr-o")) && await page.isVisible(".pr-pg"), "only the sheets print");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

@@ -25,6 +25,7 @@ src/styles/20-classwords.css
 src/styles/21-drills.css
 src/styles/22-scraps.css
 src/styles/23-words.css
+src/styles/24-teaching.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html
@@ -69,6 +70,7 @@ src/content/class-notes.js
 src/content/drills.js
 src/content/play-notes.js
 src/content/word-play.js
+src/content/lessons.js
 src/content/voices.js
 src/content/clinic.js
 src/content/dyk.js
@@ -103,6 +105,8 @@ src/features/classwords.js
 src/features/drills.js
 src/features/scraps.js
 src/features/words.js
+src/features/lessons.js
+src/features/sheets.js
 src/features/pinquote.js
 src/features/savedwork.js
 src/init.js

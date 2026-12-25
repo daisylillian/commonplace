@@ -31,6 +31,9 @@ src/styles/26-sixteen.css
 src/styles/27-sprint.css
 src/styles/28-beat.css
 src/styles/29-games.css
+src/styles/30-heart.css
+src/styles/31-stage.css
+src/styles/32-odd-pairs.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html
@@ -77,6 +80,8 @@ src/content/play-notes.js
 src/content/word-play.js
 src/content/moves.js
 src/content/beats.js
+src/content/odd-pairs.js
+src/content/stage.js
 src/content/margins.js
 src/content/sixteen.js
 src/content/lessons.js
@@ -120,6 +125,8 @@ src/features/margins.js
 src/features/sixteen.js
 src/features/sprint.js
 src/features/beat.js
+src/features/heart.js
+src/features/stage.js
 src/features/sheets.js
 src/features/pinquote.js
 src/features/savedwork.js

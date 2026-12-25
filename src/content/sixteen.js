@@ -2,7 +2,7 @@
    [poem, the move, how to do it, an exact fragment of one line that does it, a first line to start from, a harder rule for Stretch].
    Checked by tools/check.mjs. */
 const SIXTEEN=[
- ["wwtp","Say less than you feel","Keep every line short. Leave out the name, and leave out the reason.","In silence and tears,","I saw you on Tuesday","Two beats a line, and use one word at the start and the end."],
+ ["wwtp","Say less than you feel","Keep every line short. Leave out the name, and leave out the reason.","In silence and tears,","I saw you on Tuesday","Keep to two beats a line, and use the same word near the start and again at the end."],
  ["lp","Win an argument","Ask for something. Give three examples from the world before you ask.","And the sunlight clasps the earth,","The kettle has its plug, the bus its stop","Make the last line the only question."],
  ["porph","Stay too calm","Let somebody describe a terrible thing they did as if it were nothing.","No pain felt she;","I only took what was already mine","Rhyme it neatly. The neatness should be the frightening part."],
  ["s29","Follow one picture","Choose one plant, animal or machine for a feeling, and stay with it to the last line.","Put out broad leaves, and soon there’s nought to see","You are the ivy on our side of the wall","Break the picture on purpose near the end."],

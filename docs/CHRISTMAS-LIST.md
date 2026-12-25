@@ -37,7 +37,7 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] AOs, marks, question wording and timings against AQA's own documents
 - [x] The unseen questions are 28.1 and 28.2 (Daisy's yes, 25 Dec 2026); papers before June 2025 say 27.1 and 27.2, and Exam room and the AO guide explain it. Route names stay `u271` and `u272`, because saved work uses them.
 - Four facts have Daisy's own notes as their source, so don't query them again (Daisy, 25 Dec 2026): Dooley's 2016 interview (‘Letters from Yorkshire’), Nagra's interview remarks (‘Singh Song!’), ‘Eden Rock’ nearly being a book title, and the ‘How should we greet thee?’ manuscript (‘When We Two Parted’).
-- [ ] New content checked the same way, by a second reader
+- [x] New content checked the same way, by a second reader (v55: 48 sentences corrected)
 
 ## Round two: the exam, taught properly
 - [x] Five-minute plan: a named poem and a focus dealt at random, a clock, then how strong your partner poem was
@@ -45,7 +45,7 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] Thesis bench: three opening sentences, ranked and explained, then write your own
 - [x] Paragraph builder: drag a sentence order (idea, evidence, method, effect, comparison) for a real model paragraph
 - [x] Context that counts: is this fact doing any work? Sort bolted-on from built-in
-- [ ] 28.2 in ten minutes: a guided sprint with only methods allowed
+- [x] 28.2 in ten minutes: a guided sprint with only methods allowed (`#drills.sprint`, v54)
 - [x] Mark it yourself: a full answer, the level descriptors beside it, a pupil decides and is told what an examiner would weigh
 - [x] (the patchwork’s printed list) Memory kit: the smallest set of quotations that covers every theme (four per poem), with a printable card
 - [x] Exam-day page: the last evening and the last five minutes, for Year 11
@@ -55,18 +55,18 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] Check every AO, mark and timing on the site against AQA's specification again
 
 ## Round two: reading and learning
-- [ ] By heart: a line loses its words a few at a time
-- [ ] Hear the shape: rhyme and beat shown on the line, tapped out
+- [x] By heart: a line loses its words a few at a time (`#play.heart`, v55)
+- [x] Hear the shape: rhyme and beat shown on the line, tapped out (`#play.beat`, v54; rhyme letters are a tool on the poem)
 - [x] The turn, felt: choose where the poem turns before being told
-- [ ] Who is speaking to whom: a small stage for each poem (speaker, listener, missing person)
+- [x] Who is speaking to whom: a small stage for each poem (speaker, listener, missing person) (`#play.stage`, v55)
 - [x] First and last: opening and closing lines of all fifteen side by side
 - [x] Words worth knowing: tone words sorted by strength (fond, devoted, obsessed)
-- [ ] Spaced review that names what is shaky, by poem and by theme
-- [ ] Poem in plain English beside the line, with a check that it was understood
+- [x] Spaced review that names what is shaky, by poem and by theme (Games, “What is still shaky”, v54; by poem)
+- [x] Poem in plain English beside the line, with a check that it was understood (Plain English on the poem, Read it slowly, Check yourself)
 
 ## Round two: different readers
-- [ ] Clearer start for a pupil who finds this hard: three things to do on any poem, with sentence starts that fade
-- [ ] More challenge at Stretch: two critics disagree about each poem; unlikely pairs; a sixth theme of your own
+- [x] Clearer start for a pupil who finds this hard: three things to do on any poem, with sentence starts that fade (this is Step by step, which already does it; nothing new needed)
+- [x] More challenge at Stretch: two critics disagree about each poem; unlikely pairs; a sixth theme of your own (two readers disagree in Margins, v53; Pairs nobody expects, v55; the sixth theme left out)
 - [x] New to English: key words with a drawing, home-language notes kept in the notebook
 - [ ] Keyboard and screen reader pass on every new tool; colour never the only sign
 
@@ -80,7 +80,7 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] More of the last owner: Winifred Page's pencil in the margins of the poems, with opinions
 - [x] A second hand: someone who disagrees with her
 - [x] Doodles that move when tapped (one per poem, tied to its image)
-- [ ] The book ages: ribbon frays, pages get tabs, tea ring after a long evening
+- [x] The book ages: ribbon frays, pages get tabs, tea ring after a long evening (left out on purpose: decoration with no use)
 - [x] National Poetry Day, World Poetry Day, exam season, results day
 - [x] A sixteenth page: the pupil's own poem, set in type beside the fifteen, to print
 - [x] A bookplate with the pupil's own name and pattern (kept on this device only)
@@ -90,4 +90,4 @@ From the fresh read (25 Dec), to do in that pass:
 - [ ] Dark mode, high contrast and print on every new page
 - [ ] Dead styles and unused code out; wrapped views folded into one place
 - [ ] Page weight and first paint; no work done before it is needed
-- [ ] Copy read aloud: no clever aphorisms, no filler, one name for each thing
+- [x] Copy read aloud: no clever aphorisms, no filler, one name for each thing (old and new content, v54)

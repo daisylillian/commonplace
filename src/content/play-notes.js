@@ -20,13 +20,13 @@ const EMB_WHY={
  bywm:"A girl in a ‘polka-dot dress’, dancing in one frame of a film. Her daughter was not there to see it.",
  ws:"Two swans, close enough for their necks to make a heart, although the poem never says the word.",
  ss:"A shop that ought to be open, and the moon that nobody can price.",
- cmg:"A grandfather as big as a hill, with a small climber on his way up to the heart."
+ cmg:"A grandfather as big as a hill, with a small climber on the way up."
 };
 const WHO_FAIR={
  wwtp:["In secret we met –","Keeping quiet can protect somebody, or punish them. Which is it here?"],
  lp:["Nothing in the world is single;","Is he right, or is he only good with words?"],
  s29:["I will not have my thoughts instead of thee","Would he like being thought about this much?"],
- nt:["Since then, keen lessons that love deceives,","One bad day at a pond: is that enough to decide what love is?"],
+ nt:["Since then, keen lessons that love deceives,","Can what happened to you tell you what love is like for everybody?"],
  lfy:["Is your life more real because you dig and sow?","What would you say back?"],
  fb:["But what to me?","He tells the story, and you are only described in it. What would you like to add?"],
  wa:["love is proved in the letting go","Does the boy in the poem know that he was being watched?"],

@@ -442,6 +442,19 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "a line learnt by heart, who is speaking to whom, and a pair nobody expects"() {
+    const { ctx, page, errors } = await fresh(); const to = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(200); };
+    await to("play.heart.nt-m5"); const gaps = []; for (let i = 0; i < 4; i++) { gaps.push(await page.locator(".ht-g").count()); await page.click('.ht-m .btn.pri'); }
+    ok(gaps[0] === 0 && gaps[1] > 0 && gaps[2] > gaps[1] && gaps[3] === 15, `words go a few at a time (${gaps.join(", ")})`); ok(!(await page.textContent(".ht-c")).includes("deadest"), "at the last step the line is nowhere on the card");
+    await page.fill(".ht-t", "the smile on your mouth was the deadest thing"); await page.click('[data-act="htCheck"]'); ok(/There is more of it/.test(await page.textContent("#sh-msg")), "half of it is recognised as half");
+    await page.fill(".ht-t", "The smile on your mouth was the deadest thing alive enough to have strength to die"); await page.click('[data-act="htCheck"]'); ok(/Word for word/.test(await page.textContent("#sh-msg")) && await page.locator(".ht-k li").count() === 1, "the whole line is marked learnt, and listed");
+    await to("play.stage.porph"); await page.click('[data-act="sgPick"][data-v="here"]'); await page.waitForTimeout(1200); ok(await page.getAttribute(".sg-set", "data-at") === "front" && /No pain felt she/.test(await page.textContent("#sh-msg")), "the figures move to the guide's answer, with the words that show it");
+    await to("play.stage.ws"); await page.click('[data-act="sgPick"][data-v="gone"]'); await page.waitForTimeout(1200); ok(/You could argue that/.test(await page.textContent("#sh-msg")), "another answer that can be argued is allowed"); await to("play.stage.all"); ok(await page.locator(".sg-all li").count() === 15, "all fifteen in three groups");
+    await page.click('.show-bar [data-v="3"], [data-act="setShow"][data-v="3"] >> nth=0'); await to("pairs"); await page.fill("#odp textarea", "Love is what a person refuses to do."); await page.click('[data-act="oddShow"]'); ok(/One way to argue it/.test(await page.textContent("#odp")), "an unlikely pair, with one way to argue it"); await page.waitForTimeout(700);
+    await page.reload(); await page.waitForTimeout(400); ok(/refuses/.test(await page.inputValue("#odp textarea")), "the argument is kept"); await to("play.heart.nt-m5"); ok(await page.locator(".ht-k li").count() === 1, "and so is the line");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

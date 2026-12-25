@@ -8,17 +8,17 @@
    ===================================================================== */
 const DRILL_PARTNER=[
   {p:"fol",f:"growing up",o:[
-    ["mad",2,"Both show a child growing away from a parent. Heaney’s ending is settled and Armitage’s is still open (‘to fall or fly’), so there is a real difference to argue about."],
-    ["cmg",1,"There is a grandson and a climb, but the poem is about getting to know somebody. You would have to stretch it to reach growing up."],
+    ["mad",2,"Both show a child growing away from a parent. In Heaney’s poem the two have changed places by the end, while Armitage’s ending is still open (‘to fall or fly’), so there is a real difference to argue about."],
+    ["cmg",1,"There is a grandchild and a climb, but the poem is about getting to know somebody. You would have to stretch it to reach growing up."],
     ["s29",0,"This is love between adults. Nothing in it is about growing up."]]},
   {p:"fol",f:"admiration for a family member",o:[
     ["cmg",2,"Both speakers look up at an older man through his body and his work. Heaney’s admiration is complicated by age, while Waterhouse’s ends at ‘the slow pulse of his good heart’."],
     ["wa",1,"There is plenty of love here, but it is the father who is looking at the child. It is about worry more than admiration."],
     ["nt",0,"A cold memory of a love that failed. Nobody is admired in it."]]},
   {p:"nt",f:"the end of love",o:[
-    ["wwtp",2,"Two speakers go back to the same moment. Byron’s is left with ‘silence and tears’, and Hardy’s with a lesson ‘that love deceives’."],
+    ["wwtp",2,"Each speaker goes back to one painful moment. Byron’s is left with ‘silence and tears’, and Hardy’s with a lesson ‘that love deceives’."],
     ["ws",1,"The couple are close to an ending, and then their hands meet. It is a good contrast, as long as you say that love does not end here."],
-    ["er",0,"Love in this poem has lasted beyond death, which is nearly the opposite of the question."]]},
+    ["er",0,"Love in this poem seems to last even beyond death, which is nearly the opposite of the question."]]},
   {p:"nt",f:"the natural world",o:[
     ["ws",2,"A pond and a lake, both in winter, both standing for what the couple cannot say. Only one of them has any life on it."],
     ["lp",1,"Nature is in nearly every line, but the speaker is using it to win an argument. That could be your contrast, if you say so clearly."],
@@ -28,19 +28,19 @@ const DRILL_PARTNER=[
     ["ss",1,"There is some playful bossing about, but both of them enjoy it. It works only as a contrast."],
     ["nt",0,"The speaker is hurt by the relationship, but neither person controls the other."]]},
   {p:"fb",f:"what people cannot say to each other",o:[
-    ["wwtp",2,"Byron’s speaker has to keep a secret (‘In silence I grieve’). Mew’s farmer lives beside a silence he does not understand."],
-    ["ws",1,"The couple are ‘silent and apart’, but the silence is broken and then mended. Good for a contrast in how the poems end."],
+    ["wwtp",1,"Byron’s speaker cannot tell anyone (‘In silence I grieve’), but the secret is kept from other people more than from the person who was loved. It can work if you say so."],
+    ["ws",2,"Both couples live with a silence. Sheers’s pair are ‘silent and apart’ until their hands meet, while nothing in Mew’s poem brings the farmer and his wife together."],
     ["cmg",0,"The grandfather never speaks, but nothing is being held back. The quiet in this poem is comfortable."]]},
   {p:"wa",f:"letting a child go",o:[
     ["mad",2,"The same parting from two sides: a father who has to let go, and a grown child who is doing the leaving."],
     ["fol",1,"A father and son change places, but nobody is let go. The father ‘will not go away’, which could make a contrast."],
-    ["lfy",0,"The two people live far apart, but they are friends writing to each other. Nobody is being let go."]]},
+    ["lfy",0,"The two people live far apart, but they are still writing to each other. Nobody is being let go."]]},
   {p:"wa",f:"memory",o:[
     ["er",2,"Both bring back a parent and a child in exact detail. Day-Lewis’s memory ‘Gnaws’ at him, while Causley’s calls him over."],
     ["bywm",1,"The daughter pictures a time before she was born, so she is imagining more than remembering. Say that, and it can work well."],
     ["lp",0,"It is all argument, in the present tense. Nobody looks back at anything."]]},
   {p:"s29",f:"longing for someone who is not there",o:[
-    ["lfy",2,"Both speakers have only words to join them to a man who is somewhere else. Dooley’s trusts them; Barrett Browning’s is tired of them."],
+    ["lfy",2,"Both speakers are apart from a man they care about. Dooley’s trusts letters to reach him, while Barrett Browning’s is tired of having only her thoughts."],
     ["lp",1,"He longs for a kiss, but the person seems near enough to be argued with. What is missing is a yes."],
     ["ss",0,"This couple are together, upstairs and under the moon. Nobody is missing."]]},
   {p:"s29",f:"images of nature",o:[
@@ -56,7 +56,7 @@ const DRILL_PARTNER=[
     ["fb",1,"The villagers and the women have something to say about the marriage, but only in a few lines. Use it for one paragraph, not for the whole essay."],
     ["s29",0,"The speaker and the man she loves are the only two people in the poem."]]},
   {p:"cmg",f:"love for an older relative",o:[
-    ["er",2,"Both speakers move slowly towards an older generation: one climbs, and the other is asked to cross a stream."],
+    ["er",2,"Both poems bring a speaker closer to the family who came before: one climbs, and the other is called across a stream."],
     ["wa",1,"The same kind of love pointed the other way: here it is the older person who loves the younger one."],
     ["ws",0,"The two people here are a couple. No older relative appears."]]},
   {p:"porph",f:"control over another person",o:[
@@ -65,14 +65,14 @@ const DRILL_PARTNER=[
     ["lfy",0,"Two equals who like hearing about each other’s lives. Nobody is in charge."]]},
   {p:"wwtp",f:"secrecy",o:[
     ["porph",2,"Both couples meet where nobody can see them. Byron’s speaker is left keeping the secret, and Browning’s tells us his as if nothing were wrong."],
-    ["nt",1,"It is a private memory, but it is not a secret one. Two people quarrelled, and one of them cannot forget it."],
+    ["nt",1,"It is a private memory, but it is not a secret one. Love ended between two people, and one of them cannot forget it."],
     ["cmg",0,"The speaker finds things out about his grandfather, but nobody has hidden them."]]},
   {p:"mad",f:"leaving home",o:[
     ["wa",2,"In both, somebody walks away from a parent. Day-Lewis stays behind and watches; Armitage’s speaker is already reaching for the hatch."],
     ["fol",1,"The child grows up, but the poem stays on the farm. You could argue that this son cannot leave his father behind."],
     ["bywm",0,"The daughter looks back to a time before she was born. Nobody leaves home."]]},
   {p:"ws",f:"tension between two people",o:[
-    ["nt",2,"Two couples stand beside winter water with something wrong between them. Sheers lets them mend it, and Hardy does not."],
+    ["nt",2,"Two couples are beside winter water, with something wrong between them. Sheers lets them mend it, and Hardy does not."],
     ["s29",1,"There is tension, but it is between the speaker’s thoughts and the real man. The couple have not fallen out."],
     ["er",0,"Everything here is calm, even the crossing. There is no quarrel to write about."]]}
 ];
@@ -116,7 +116,7 @@ const DRILL_CONTEXT=[
   {p:"porph",ok:false,s:"Browning was a Victorian poet, and he married Elizabeth Barrett in 1846.",y:"A fact about his life, ten years after the poem first appeared. No word of the poem changes because of it.",x:"To make it work, use what Victorian readers expected of a woman visiting a man alone, and take it to a line."},
   {p:"porph",ok:true,s:"Many Victorian readers would have been shocked by a woman visiting a man alone at night, so ‘soiled gloves’ may hint at the reputation she is risking.",y:"It says who would have thought it, takes it to two words, and uses ‘may’. The context changes how we read the gloves."},
   {p:"wwtp",ok:false,s:"Byron was a famous Romantic poet who had many love affairs.",y:"This is gossip. It does not explain anything the speaker says.",x:"To make it work, ask why this speaker cannot tell anyone, and quote the line that shows it."},
-  {p:"wwtp",ok:true,s:"If the poem is about a hidden affair, ‘In secret we met’ also explains why the speaker has to grieve in silence: nobody is allowed to know what he has lost.",y:"‘If’ is honest, because the poem names nobody. The context then explains the silence in the poem."},
+  {p:"wwtp",ok:true,s:"If the poem is about a hidden affair, ‘In secret we met’ also explains why the speaker has to grieve in silence: nobody is allowed to know what the speaker has lost.",y:"‘If’ is honest, because the poem names nobody. The context then explains the silence in the poem."},
   {p:"fol",ok:false,s:"Heaney grew up on a farm in County Derry.",y:"It is true, but it stops there. What does it change?",x:"To make it work, carry on: he left farming for writing, so what does that do to ‘All I ever did was follow’?"},
   {p:"fol",ok:true,s:"Heaney was a farmer’s son who became a writer, so ‘All I ever did was follow’ may carry some guilt about leaving his father’s work to others.",y:"One fact, one line and a feeling. ‘May’ shows that it is a reading."},
   {p:"fb",ok:false,s:"In those days women had no rights.",y:"Which days, and which rights? It is too big to be accurate, and it could be written about any old poem.",x:"To make it work, be exact: the poem appeared in 1912, while marriage and divorce were being argued about."},
@@ -133,13 +133,13 @@ const DRILL_CONTEXT=[
 ];
 
 const EXAM_DAY=[
-  {k:"eve",t:"The evening before",n:"About forty minutes, then stop.",l:[
+  {k:"eve",t:"The evening before",n:"Our advice: about forty minutes, then stop.",l:[
     "Go through your quotations for the poems you would choose as partners. The printed poem will be in front of you; the other one will not.",
     "Say one sentence aloud about each of the fifteen: who is speaking, and what they want.",
     "Read one short poem you have never seen, and find where it changes. That is all the practice the unseen needs tonight.",
     "Pack two black pens, and check the time and the room.",
     "Close the book. Sleep will do more for you than one more model answer."]},
-  {k:"morn",t:"On the morning",n:"Ten minutes is enough.",l:[
+  {k:"morn",t:"On the morning",n:"Our advice: ten minutes is enough.",l:[
     "Look at three poems, not fifteen. Choose the ones you would like to write about.",
     "Say your quotations out loud, or write them on scrap paper.",
     "Remind yourself of the order: the modern text, the anthology, then the unseen poems."]},

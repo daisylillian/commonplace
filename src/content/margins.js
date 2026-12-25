@@ -47,5 +47,5 @@ const MARGINS={
   ["Is priceless baby –","The best last line in the book. He has put a price on everything else in the shop.","It’s a chat-up line. A good one, and he says it ‘each night’."]],
  cmg:[
   ["I decide to do it free, without a rope or net.","Showing off, the way children do. I love that nobody tells him to get down.","I don’t hear a child. ‘Traverse’ and ‘purchase’ are a grown-up’s words, looking back."],
-  ["the slow pulse of his good heart.","Asleep in the sun, and all is well. The happiest ending of the fifteen.","Or somebody is listening, to be sure. Why else would you notice a pulse?"]]
+  ["the slow pulse of his good heart.","They are both resting, and all is well. The happiest ending of the fifteen.","Or somebody is listening, to be sure. Why else would you notice a pulse?"]]
 };

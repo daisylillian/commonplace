@@ -1992,6 +1992,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-rbar{margin:16px 0 4px}
 .d-note{position:relative;margin:18px 0 22px;padding:30px clamp(14px,3vw,34px) 26px;background:var(--d-kraft);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);transform:rotate(-.6deg)}
 .d-note blockquote{margin:0;font-size:clamp(1.45rem,3.6vw,2.3rem);line-height:1.75}
+.d-opts .btn{white-space:normal;min-width:0}
 .d-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
 .d-opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px}
 .d-opt .emb{width:46px;flex:none}
@@ -3589,6 +3590,35 @@ body{transition:filter 1.2s}
 .up-n{font-style:italic;font-size:1.15rem;color:var(--ink-2)}
 .up-own{margin-top:18px;max-width:760px;display:grid;gap:10px}.up-own ul{margin:0;padding-left:1.1rem;columns:2;column-gap:28px}.up-own li{break-inside:avoid}
 @media (max-width:720px){.up-two,.up-w{grid-template-columns:minmax(0,1fr)}.up-s{font-size:1.2rem;padding:14px 16px}.up-own ul{columns:1}}
+/* ---------- class words, the picture board, tug of thread, teacher's notes (src/features/classwords.js) ---------- */
+.cw-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px}.cw-f label{font-style:italic;color:var(--ink-2)}.cw-f .inp{flex:1 1 170px;min-width:0;max-width:300px}.cw-f .note{flex-basis:100%;margin:0}
+.cw-l{list-style:none;margin:18px 0 12px;padding:0;counter-reset:c;max-width:760px}
+.cw-l li{counter-increment:c;border-bottom:1px solid var(--rule)}.cw-l button{display:grid;grid-template-columns:54px 1fr;width:100%;text-align:left;padding:13px 0}
+.cw-l button::before{content:counter(c);grid-row:1/3;font-family:var(--f-display);font-style:italic;font-size:2.4rem;line-height:1;color:var(--rose)}.cw-l .ok button::before{content:"✓";font-style:normal;color:var(--cornflower)}
+.cw-l b{font-family:var(--f-display);font-weight:500;font-size:1.5rem;line-height:1.2}.cw-l span{color:var(--ink-3);font-style:italic}.cw-l button:hover b{color:var(--rose)}
+.cw-bar{max-width:var(--page);margin:10px auto 0;display:flex;align-items:center;gap:6px 18px;border:1px solid var(--ink);background:var(--leaf);padding:5px 14px}
+.cw-bar ol{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0;flex:1}.cw-bar li button{min-height:30px;font-size:1rem;color:var(--ink-2);text-align:left}.cw-bar li i{font-family:var(--f-display);color:var(--rose);margin-right:3px}.cw-bar .ok i::after{content:" ✓";font-style:normal}
+.cw-bar [aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}.cw-n{font-family:var(--f-display);font-size:1.14rem;min-height:30px}.cw-bar .link{min-height:30px}
+@media (max-width:820px){.cw-bar{flex-wrap:wrap}.cw-bar ol{order:3;flex-basis:100%;display:grid;gap:0}.cw-n{flex:1;text-align:left}}
+:root[data-present] .cw-bar,[data-board] .cw-bar{display:none}
+@media print{.cw-bar{display:none}}
+.cw-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cw-w{display:flex;flex-wrap:wrap;gap:16px 26px;margin:14px 0 20px}.cw-w span{background:var(--slip);color:var(--slip-ink);font-family:var(--f-display);font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1.1;padding:.08em .34em .16em;transform:rotate(var(--r));border:1px solid rgba(20,26,48,.35)}
+.cw-t{margin-bottom:6px}.cw-b{margin:0 0 12px;padding-left:1.4em;font-size:1.4rem;line-height:1.5}
+.nm-p .plate{border:1px solid var(--ink);height:min(52vh,560px);width:auto;max-width:100%}
+.tug{width:100%;max-width:1000px;display:block}.tug path{fill:none;stroke-width:5;stroke-linecap:round}.tug .ra{stroke:var(--rose)}.tug .rb{stroke:var(--cornflower)}.tug .mk{stroke:var(--ink-3);stroke-width:2;stroke-dasharray:4 5}
+.tug .kn{animation:tug .5s ease-out}@keyframes tug{from{transform:translateX(var(--from,0))}}
+:root[data-calm] .tug .kn{animation:none}@media (prefers-reduced-motion:reduce){.tug .kn{animation:none}}
+.btn.tug-r{border-bottom:4px solid var(--rose)}.btn.tug-b{border-bottom:4px solid var(--cornflower)}
+.cls-tn{grid-column:1/-1;margin-top:14px;border-top:1px solid var(--rule)}.cls-tn summary{padding:9px 0;font-family:var(--f-display);font-size:1.16rem;min-height:30px;cursor:pointer}[data-board] .cls-tn{display:none}
+.tn{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:4px 0 14px;max-width:900px}.tn dt{font-style:italic;color:var(--rose)}.tn dd{margin:0}
+.tn-all summary{display:flex;justify-content:space-between;gap:14px;list-style:none;cursor:pointer;padding:9px 0;min-height:40px;font-family:var(--f-display);font-size:1.16rem}.tn-all details{border-bottom:1px solid var(--rule)}
+@media (max-width:640px){.tn{grid-template-columns:1fr;gap:1px}.tn dd{margin-bottom:8px}.cw-pick{grid-template-columns:minmax(0,1fr)}}
+/* a shorter way down to the board: the poems read stand beside the buttons, and the list of boards is closer set */
+@media (min-width:821px){#v-classroom .head{position:relative}#v-classroom .cls-read:not([open]){position:absolute;right:0;bottom:8px;margin:0;padding:3px 12px}#v-classroom .cls-read[open]{grid-column:1/-1}
+ .cls nav{gap:2px}.cls nav button{padding:4px 12px;min-height:30px}.board{padding:clamp(18px,2.4vw,34px)}}
+.cw-bar{padding-right:62px}
+@media (max-width:820px){.cw-bar{padding-right:42px}.nm-p .plate{height:auto;width:100%}.cw-f label{flex-basis:100%}}
 /* ---------- the scale on a computer (Daisy, 25 Dec 2026: at 100% the page looked zoomed in) ----------
    From 1101px up: smaller type on a page that is no narrower, a shorter header, and the introduction beside its heading, so
    that a page begins on the first screen of a 1520 by 650 window. The same numbers as the sister sites. Phones, small laptop
@@ -9221,6 +9251,28 @@ const SLIP_WAYS=[
 {k:"first",n:"The first line of a poem",why:"Openings set the terms. Ask what each one makes you expect.",has:/^$/,
  l:[["wwtp",1,"When we two parted"],["lp",1,"The fountains mingle with the river"],["porph",1,"The rain set early in to-night,"],["fol",1,"My father worked with a horse-plough,"],["er",1,"They are waiting for me somewhere beyond Eden Rock:"],["cmg",1,"I decide to do it free, without a rope or net."],["ss",1,"I run just one ov my daddy’s shops"],["ws",1,"The clouds had given their all -"],["mad",1,"Mother, any distance greater than a single span"],["nt",1,"We stood by a pond that winter day,"]]}
 ];
+/* For teachers, one per poem (Classroom, and the teacher notes in Step by step): the usual muddle, a question that sorts it
+   out, and a complication for when the class is comfortable. Teaching advice, not AQA guidance. */
+const TNOTE={
+ wwtp:{muddle:"Pupils write that the lover has died, because of ‘knell’ and ‘Pale grew thy cheek and cold’.",ask:"Which words tell you that this person is alive and being talked about?",push:"‘Thy vows are all broken’: vows to whom? The poem never says, and that is worth a sentence."},
+ lp:{muddle:"Pupils call it a sweet love poem and stop there.",ask:"Has the other person said yes? How do you know?",push:"Is the argument any good? Find the place where Shelley’s nature has to be bent to make the point."},
+ porph:{muddle:"Pupils mix up the speaker with Browning, or explain everything with “he is mad”.",ask:"What does the speaker want us to believe, and which word makes you doubt it?",push:"Porphyria acts first in almost every line up to 30. Why might Browning give her so much to do?"},
+ s29:{muddle:"Pupils think that she is happy with her thoughts of him.",ask:"What is wrong with the vines?",push:"The turn comes at line 5, sooner than in many sonnets. What does the hurry suggest?"},
+ nt:{muddle:"Pupils say that nothing happens, so there is nothing to write.",ask:"What has the speaker learned since that day, and is he right?",push:"The pond comes back at the end. What has been added to it, and what has been left out?"},
+ lfy:{muddle:"Pupils decide that the two are a couple, or father and daughter, and write it as fact.",ask:"Which words show closeness without telling us what kind?",push:"The speaker asks whether his life is ‘more real’. Does the poem agree?"},
+ fb:{muddle:"Pupils treat the farmer as a simple villain, or as simply lonely.",ask:"Find one line where you feel sorry for him. What does it cost her?",push:"Her only words in the poem come from her eyes. Who is telling us what they say?"},
+ wa:{muddle:"Pupils miss that the speaker is looking back over eighteen years.",ask:"Which words belong to then, and which to now?",push:"The last line, ‘love is proved in the letting go’, sounds certain. Does the rest of the poem make it sound easy?"},
+ er:{muddle:"Pupils state that the parents are dead as if the poem said so.",ask:"What makes this picnic slightly strange? Start with the ages.",push:"‘I had not thought that it would be like this.’ What is ‘this’? Defend two answers."},
+ fol:{muddle:"Pupils read the last lines as cruel, or as only sad.",ask:"Who is following whom at the start, and at the end?",push:"Could the father at the end be a memory and not an old man? What changes if he is?"},
+ mad:{muddle:"Pupils retell the measuring and forget the relationship.",ask:"What is being measured, apart from the house?",push:"The poem ends ‘to fall or fly’ and will not choose. Should an essay?"},
+ bywm:{muddle:"Pupils lose track of time and think the speaker was there.",ask:"Put four moments in order: the pavement, the birth, the red shoes, now.",push:"Is ‘mine’ loving, jealous or guilty? Find a word that supports each."},
+ ws:{muddle:"Pupils write only about the swans as a symbol of love.",ask:"What are the couple like before the swans arrive? Which words say so?",push:"The hands move ‘somehow’. Is this a decision or an accident, and does it matter?"},
+ ss:{muddle:"Pupils call the spelling “bad English”, or say that the poem laughs at the speaker.",ask:"Who is laughing here, and at whom?",push:"The shop counts prices all day. What happens to that language at night?"},
+ cmg:{muddle:"Pupils list the body parts in order and never say why it is a climb.",ask:"Why might a child choose climbing to describe an old man?",push:"The climber says ‘without a rope or net’. Is the trust in the climber or in the mountain?"}
+};
+/* Class words (#class, Classroom): thirty-two words from the fifteen poems, five bits each. The order is fixed for good:
+   changing it would break words already written on a board. */
+const CLASS_WORDS="knell dew river ocean storm cloak vines shadow pond ash lapwings envelope snow hare magpie violets satellite orbit seed terrier thermos stream plough furrow anchor kite ladder scent swans icebergs lemons summit".split(" ");
 /* Write back (#reply.<id>): answer the poem as the person it speaks to, or about. as = who writes; to = whom the letter is
    for; start = a first line to borrow; use = words from the poem to work in (checked); ask = what to think about first.
    Imaginative work with one purpose: the pupil has to decide what the speaker left out, which is what a good reading does. */
@@ -9557,6 +9609,23 @@ const YEAR_DAYS={
  fathers:{name:"Father’s Day",when:"in the week before Father’s Day",p:"fol",title:"Who follows whom",
   q:"But today / It is my father who keeps stumbling / Behind me, and will not go away.",
   n:"Heaney spends the poem following his father across the farm, and the last lines turn the roles round. One reading: ‘will not go away’ is both loving and weary: the father as someone to care for, and a memory the son cannot shake."}
+};
+/* Poets' birthdays, by poem: [month and day, year, a note]. Daljit Nagra's date isn't public, so there are fourteen. */
+const BIRTHDAYS={
+ wwtp:[122,1788,"Byron was twenty-eight when the poem was printed in 1816."],
+ s29:[306,1806,"The sonnets were written while she and Robert Browning were courting, and printed when she was forty-four."],
+ fol:[413,1939,"Heaney grew up on a farm in County Derry, the eldest of nine. This was in his first full collection, printed when he was twenty-seven."],
+ wa:[427,1904,"The poem is for his son Sean. What would the son say back?"],
+ porph:[507,1812,"Browning was twenty-three when this was first printed. The speaker is his invention, and one of his first."],
+ lfy:[518,1957,"The potatoes planted in February would be up by now."],
+ mad:[526,1963,"Armitage has been Poet Laureate since 2019. This came out in 1993, when he was about thirty."],
+ nt:[602,1840,"Hardy dated the poem 1867, when he was in his twenties, and didn’t print it until 1898."],
+ lp:[804,1792,"Shelley was twenty-seven in the autumn when he wrote this."],
+ er:[824,1917,"Causley was born, taught and died in Launceston, Cornwall. There is no Eden Rock on the map there."],
+ ws:[920,1974,"‘Winter Swans’ is in *Skirrid Hill*. Sheers’s note on the title traces the hill’s Welsh name to a word for divorce or separation."],
+ fb:[1115,1869,"Mew was forty-two when the poem was printed in 1912, and she never married."],
+ cmg:[1127,1958,"The poem is from *In*, which won the Forward Prize for a first collection."],
+ bywm:[1223,1955,"If the speaker is Duffy, the pavement where her mother laughs is about 1945: ten years before today’s date in 1955."]
 };
 /* ================= SAVED WORK · VERSION ================= */
 /* Saved work lives in localStorage under cp-, cp3- … cp9- keys (map: docs/HANDOFF.md, "Saved work").
@@ -9898,6 +9967,7 @@ function render(keep){
   ROUTE=r;LASTKEY=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cpPhrase(html)}catch(e){console.error(e)}
+  html=html.replace(/‘Sonnet 29 – ‘I think of thee!’’/g,"‘Sonnet 29 – “I think of thee!”’");
   if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
@@ -11702,12 +11772,11 @@ VIEWS.classroom=()=>{
       <article class="model x-model cls-essay">${a.html}</article>
       <div class="row"><button type="button" class="btn" data-act="clsEl">${V.clsEl?"Hide":"What would lift it?"}</button></div>${V.clsEl?`<p class="cls-why"><b>Grade ${esc(m.g)}</b><br>${esc(m.lift)}</p>`:""}
       <p class="note">${esc(MODELS_NOTE)}</p>`}
-  else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsT" data-v="${m}" aria-pressed="${V.clsT===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsT||10,"",true)}</div><p class="note">7 plan and 26 write for 28.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
+  else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsMin" data-v="${m}" aria-pressed="${V.clsMin===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsMin||10,"",true)}</div><p class="note">7 plan and 26 write for 28.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
   const groups=[...new Set(BOARDS.map(x=>x[2]||"More"))];
   return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
-     <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="clsPrint">Print</button></div></header>
+     <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="clsPrint">Print</button></div><details class="cls-read"${(V.clsT||[]).length?" open":""}><summary>We have read: ${(V.clsT||[]).length?`${clsTaught().length} of 15 poems`:"all fifteen poems"}</summary><div class="row" role="group" aria-label="Poems the class has read"><button type="button" class="chip" data-act="clsT" data-v="" aria-pressed="${!(V.clsT||[]).length}">All fifteen</button>${POEMS.map(p=>`<button type="button" class="chip" data-act="clsT" data-v="${p.id}" aria-pressed="${(V.clsT||[]).includes(p.id)}">${esc(p.title)}</button>`).join("")}</div><p class="note">Boards only offer the poems you tick, so nothing spoils a poem still to come.</p></details></header>
    <button type="button" class="btn sm board-exit" data-act="boardMode">Leave board mode</button>
-   <details class="cls-read"${(V.clsT||[]).length?" open":""}><summary>We have read: ${(V.clsT||[]).length?`${clsTaught().length} of 15 poems`:"all fifteen poems"}</summary><div class="row" role="group" aria-label="Poems the class has read"><button type="button" class="chip" data-act="clsT" data-v="" aria-pressed="${!(V.clsT||[]).length}">All fifteen</button>${POEMS.map(p=>`<button type="button" class="chip" data-act="clsT" data-v="${p.id}" aria-pressed="${(V.clsT||[]).includes(p.id)}">${esc(p.title)}</button>`).join("")}</div><p class="note">Boards only offer the poems you tick, so nothing spoils a poem still to come.</p></details>
    <div class="cls"><nav aria-label="Boards" class="cls-nav">${groups.map(g=>`<p class="cls-g">${esc(g)}</p>${BOARDS.filter(x=>(x[2]||"More")===g).map(([k,l])=>`<button type="button" data-act="clsB" data-v="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}`).join("")}</nav><div class="board" id="board">${poemPick}${body}</div></div>`;
 };
 CH.clsP=t=>{V.clsP=t.value;V.clsQ=null;V.clsLens={};V.clsMk=0;V.clsMg=false;V.clsH=0;V.clsHa=false;V.clsDa=false;V.clsXa=false;V.dnA=false;S.lastPoem=t.value;save();rerender();const s=$("#cls-p");s&&s.focus()};
@@ -11725,7 +11794,7 @@ IN.clsLine=t=>{V.clsLine=+t.value};
 ACT.clsB=b=>{V.cls=b.dataset.v;rerender()};
 CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsPair=t=>{V.clsPair=+t.value;rerender()};
 ACT.dnA=()=>{V.dnA=!V.dnA;rerender()};
-ACT.clsT=b=>{V.clsT=+b.dataset.v;T={id:"cls",left:V.clsT*60,running:false};rerender()};
+ACT.clsMin=b=>{V.clsMin=+b.dataset.v;T={id:"cls",left:V.clsMin*60,running:false};rerender()};
 ACT.boardMode=()=>{if(R.dataset.board!==undefined)delete R.dataset.board;else{R.dataset.board="";toast("Press Escape to leave board mode")}};
 ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
 ACT.clsPrint=()=>{R.classList.add("print-board");setTimeout(()=>{try{window.print()}catch(e){toast("Printing isn’t available here: use your browser’s print option")}setTimeout(()=>R.classList.remove("print-board"),400)},60)};
@@ -13472,6 +13541,7 @@ function crumbs(r){
   if(r.v==="home")TRAIL.length=0;
   else if(r.v==="steps"){n.hidden=true;n.innerHTML="";return}
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&r.v==="classroom"&&cur.key.startsWith("classroom"))cur.key=r.key;
   else{TRAIL.push({key:r.key,t:dPlace(),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
@@ -13485,11 +13555,13 @@ addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});
    to name (Which poem?) and keep. Then every light stays lit until Twelfth Night, and the star opens Christmas (New Year
    on 31 Dec and 1 Jan). Other days (YEAR_DAYS, src/content/year.js) hang the poem's own emblem. Nothing appears on
    arrival. Found days and doors are kept in U.notes.yr (an array of ids), already covered by saved work. */
-const YR_ORDER=["halloween","advent","christmas","newyear","valentine","mothering","fathers"];
+const YR_ORDER=["halloween","advent","christmas","newyear","valentine","mothering","fathers","birthdays"];
 /* Easter Sunday (the anonymous Gregorian method), for Mothering Sunday, three weeks before it */
 function yrEaster(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
  return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1)}
 function yrToday(){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(),n=m*100+d,day=new Date(y,m-1,d);
+ const bd=Object.keys(BIRTHDAYS).find(id=>BIRTHDAYS[id][0]===n);
+ if(bd&&m!==12)return {k:"birthday",p:bd};
  if(m===12&&d<=24)return {k:"advent",door:d};
  if(n===1231||n===101)return {k:"newyear"};
  if(n>=1225||n<=106)return {k:"christmas"};
@@ -13502,7 +13574,8 @@ function yrToday(){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1,d=t.get
 function yrGot(){const a=U.notes&&U.notes.yr;return new Set(Array.isArray(a)?a.filter(x=>typeof x==="string"):[])}
 function yrKeep(id){const f=yrGot();if(f.has(id))return false;f.add(id);U.notes.yr=[...f];save();return true}
 const yrDoors=f=>[...f].filter(x=>/^a\d+$/.test(x)).length;
-const yrDays=f=>YR_ORDER.filter(k=>k==="advent"?yrDoors(f)>0:f.has(k)).length;
+const yrBdays=f=>[...f].filter(x=>/^b-/.test(x)).length;
+const yrDays=f=>YR_ORDER.filter(k=>k==="advent"?yrDoors(f)>0:k==="birthdays"?yrBdays(f)>0:f.has(k)).length;
 /* the 24 doors: a fixed walk through the fifteen (4 steps at a time, so neighbours differ), first a middle anchor, then a last line */
 function yrDoorLine(n){const i=((n-1)*4)%15,p=POEMS[i];if(!p)return null;const A=p.anchors||[];const a=n<=15?A[2]||A[0]:A[A.length-1];return a?{p,q:a[0]}:null}
 
@@ -13520,6 +13593,7 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
   for(const k of [6,12,18]){h+='<span class="yr-orn" style="left:'+(4+k*(92/24)).toFixed(2)+'%" aria-hidden="true">'+YR_STAR+'</span>'}
   h+='<span class="yr-bow" aria-hidden="true">'+YR_BOW+'</span>';
   h+=T.k==="advent"?'<span class="yr-star" aria-hidden="true">'+YR_STAR+'</span>':'<button type="button" class="yr-star yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="A paper star. '+(T.k==="newyear"?"Happy New Year":"Happy Christmas")+'">'+YR_STAR+'</button>'}
+ else if(T.k==="birthday"){const p=POEM(T.p);h='<button type="button" class="yr-hang yr-tap" data-act="yrBday" data-p="'+p.id+'" aria-label="A charm hanging from the page: '+esc(p.poet)+' was born on this day"><i class="yr-str" aria-hidden="true"></i><span class="yr-emb">'+emb(p.id)+'</span></button>'}
  else{const D=YEAR_DAYS[T.k];if(!D||!POEM(D.p))return;h='<button type="button" class="yr-hang yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="'+esc(D.name)+': a charm hanging from the page, the emblem of ‘'+esc(POEM(D.p).title)+'’"><i class="yr-str" aria-hidden="true"></i><span class="yr-emb">'+emb(D.p)+'</span></button>'}
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;bar.appendChild(d)}
 
@@ -13533,15 +13607,18 @@ function yrRing(b){if(b&&!dQuiet()){b.classList.remove("rung");void b.offsetWidt
 ACT.yrDay=b=>{const k=b.dataset.k,D=YEAR_DAYS[k],P=D&&POEM(D.p);if(!P)return;yrRing(b.closest(".yr")?b:null);const isNew=yrKeep(k);
  yrCard(esc(D.name)+" · "+(isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"),D.title,'<blockquote>'+yrLines(D.q)+'</blockquote><p class="fly-src">‘'+esc(P.title)+'’, '+esc(P.poet)+'</p><p>'+esc(D.n)+'</p>',
   '<button type="button" class="btn sm" data-go="poem.'+P.id+'">Open the poem</button>')};
-ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.max(1,Math.min(+b.dataset.n||1,max));const L=yrDoorLine(n);if(!L)return;yrRing(b.closest(".yr")?b:null);yrKeep("a"+n);
- yrCard("Advent · door "+n+" of 24","Which poem?",'<blockquote>'+yrLines(L.q)+'</blockquote><details class="yr-which"><summary>Name it, then check</summary><p class="fly-src">‘'+esc(L.p.title)+'’, '+esc(L.p.poet)+'</p></details><p>Then say what one word in it does.</p>',
+const yrEm=s=>esc(s).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+ACT.yrBday=b=>{const p=POEM(b.dataset.p),B=p&&BIRTHDAYS[p.id],A=p&&(p.anchors||[])[0];if(!B||!A)return;yrRing(b.closest(".yr")?b:null);yrKeep("b-"+p.id);
+ yrCard("Born on this day in "+B[1],p.poet,'<blockquote>'+yrLines(A[0])+'</blockquote><p class="fly-src">‘'+esc(p.title)+'’, line '+A[1]+'</p><p>'+yrEm(B[2])+'</p>','<button type="button" class="btn sm" data-go="poem.'+p.id+'">Open the poem</button>')};
+ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.max(1,Math.min(+b.dataset.n||1,max));const L=yrDoorLine(n);if(!L)return;yrRing(b.closest(".yr")?b:null);yrKeep("a"+n);if(n===23)yrKeep("b-bywm");
+ yrCard("Advent · door "+n+" of 24","Which poem?",'<blockquote>'+yrLines(L.q)+'</blockquote><details class="yr-which"><summary>Name it, then check</summary><p class="fly-src">‘'+esc(L.p.title)+'’, '+esc(L.p.poet)+'</p></details><p>Then say what one word in it does.</p>'+(n===23?"<p>"+yrEm("Carol Ann Duffy was born on this day in 1955. "+BIRTHDAYS.bywm[2])+"</p>":""),
   '<button type="button" class="btn sm" data-go="poem.'+L.p.id+'">Open the poem</button>'+(n>1?'<button type="button" class="btn sm" data-act="yrDoor" data-n="'+(n-1)+'">← Door '+(n-1)+'</button>':"")+(n<max?'<button type="button" class="btn sm" data-act="yrDoor" data-n="'+(n+1)+'">Door '+(n+1)+' →</button>':""))};
 
 /* ---------- Through the year, on the flyleaf ---------- */
 {const _f=flyleafView;flyleafView=function(){const f=yrGot(),n=yrDoors(f);
  const row=(ok,t,r,i)=>'<li class="'+(ok?"got":"")+'"><span class="fly-n">'+i+'</span><div><p class="fly-t">'+(ok?"✓ "+t:"?")+'</p><p class="fly-r">'+r+'</p></div></li>';
  return _f()+'<section class="home-sec yr-list"><p class="kick">Through the year</p><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. '+yrDays(f)+' of '+YR_ORDER.length+' days found.</p><ol class="fly-list">'+
-  YR_ORDER.map((k,i)=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a light for each day, and a line to name",i+1):row(f.has(k),esc(YEAR_DAYS[k].name)+": "+esc(YEAR_DAYS[k].title),f.has(k)?"‘"+esc(POEM(YEAR_DAYS[k].p).title)+"’":"Come back "+esc(YEAR_DAYS[k].when),i+1)).join("")+'</ol></section>'}}
+  YR_ORDER.map((k,i)=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a light for each day, and a line to name",i+1):k==="birthdays"?row(yrBdays(f)>0,"Poets’ birthdays: "+yrBdays(f)+" of "+Object.keys(BIRTHDAYS).length,"Come back on a poet’s birthday. The dates are for you to find",i+1):row(f.has(k),esc(YEAR_DAYS[k].name)+": "+esc(YEAR_DAYS[k].title),f.has(k)?"‘"+esc(POEM(YEAR_DAYS[k].p).title)+"’":"Come back "+esc(YEAR_DAYS[k].when),i+1)).join("")+'</ol></section>'}}
 yrTrim();
 /* =====================================================================
    STEP BY STEP
@@ -13957,6 +14034,7 @@ function sbTeachers(){
   ${sbPlainSec("t-access","Access arrangements and timings","",`<ul class="sbtl"><li>Check each pupil’s approved arrangements with your SENCo, and practise in the same conditions: a reader or computer reader, a scribe or word processor, rest breaks, extra time.</li><li>With 25% extra time, Section B’s ${EXAM.B.mins} minutes become about ${xt(EXAM.B.mins)}, and Section C’s ${EXAM.C.mins} become about ${xt(EXAM.C.mins)}. Work each pupil’s timings out with them.</li><li>Hear it is a practice tool. Whether a reader may be used in the exam is set by the current JCQ regulations.</li></ul>`)}
   ${sbPlainSec("t-sess","Six short sessions","About 25 minutes each, or the second half of a lesson.",`<ol class="sbsess">${SB_SESS.map(s=>`<li><span class="n">${s[0]}</span><b>${s[1]}</b><span>${esc(s[2])}</span></li>`).join("")}</ol>`)}
   ${typeof teachMoves==="function"?sbPlainSec("t-moves","Lesson moves for the whole guide","Practical moves that work with any page in a real lesson, in the order you would use them.",teachMoves()):""}
+  ${typeof TNOTE!=="undefined"?sbPlainSec("t-poems","A note for each poem","The usual muddle, a question that sorts it out, and a way to complicate it.",`<div class="tn-all">${POEMS.map(p=>`<details><summary>${esc(p.title)}</summary>${tnote(p)}</details>`).join("")}</div>`):""}
   <nav class="sbnav" aria-label="Back"><button type="button" data-go="steps"><span class="mono">Back</span>The start</button><button type="button" class="nx" data-go="classroom"><span class="mono">For the board</span>Classroom</button></nav>`;
 }
 
@@ -14081,6 +14159,105 @@ const NEXT_PAGE={
  resources:[["The fifteen poems","Open any one of them.",'data-go="poems"'],["The Method","One way to meet any poem.",'data-go="method"']]};
 function pageNext(r){const m=$("#main .view"),o=NEXT_PAGE[r.v];if(!o||!m||m.querySelector(".nextstep"))return;
   const [a,b]=o;m.insertAdjacentHTML("beforeend",`<section class="nextstep pg-next"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button><button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button></div></section>`)}
+/* =====================================================================
+   CLASS WORDS (#class.<word>-<word>-<word>), and three more boards for the front of the room: Class words, Name the poem
+   (the plates), Tug of thread. Also a teacher's note for each poem (src/content/class-notes.js).
+   Three words from CLASS_WORDS carry the whole choice, five bits each, so there is no account, link or server:
+     1 what the class is working on: a poem (0 to 14), a strong pair (15 to 24) or an unseen pair (25 to 31)
+     2 the set of tasks (0 to 7) x 4 + the Show level (0 leaves the pupil's own)
+     3 the theme to look for (0 to 5) x 5 + a check figure, so that a wrong or swapped word is caught
+   The list a pupil is working through is U.notes.cw = "<words>|<done>", already covered by saved work.
+   ===================================================================== */
+const CW_SETS=[
+ ["Meet it","A first reading, unhurried.",(p,q)=>q?[["face."+p+"."+q,"Read them side by side"],["slow."+p,"Read the first one slowly"],["slow."+q,"Then the second"]]:[["slow."+p,"Read it slowly"],["poem."+p+".whole","What happens, and who speaks"],["poem."+p+".turn","Find where it turns"]]],
+ ["Learn the lines","The quotations worth knowing.",(p,q)=>[["poem."+p+".moments","Explode two key lines"],q?["poem."+q+".moments","Two more from the second poem"]:["ko."+p,"One page: read it, cover it, say it"],["play.odd","Odd one out"]]],
+ ["Look closely","Methods, and what they do.",(p,q)=>[["poem."+p+".aos","Methods in this poem"],["images","One image, and who else uses it"],["play.upgrade","Spot the upgrade"]]],
+ ["Compare","Two poems, one argument.",(p,q)=>[["face."+p+(q?"."+q:""),"Facing pages: choose three threads"],[q&&(WEAVE[p+"-"+q])?"play.weave."+p+"-"+q:"pairs",q&&WEAVE[p+"-"+q]?"Weave the two together":"Test the partner"],["write","Plan the comparison"]]],
+ ["Write","One good paragraph.",(p,q)=>[["poem."+p+".write","Read the models"],["write.drc","Draft, revise, compare"],["pitfalls","Check it for these"]]],
+ ["Remember","Nothing to read first. Test, then check.",(p,q)=>[["poem."+p+".check","Check yourself"],[q?"poem."+q+".check":"recall",q?"Check the second poem":"A quick game"],["play.slips","Today’s puzzle"]]],
+ ["Exam practice","With the clock.",(p,q)=>[["exam","Two minutes: how the paper works"],["write","Plan: four minutes"],["pastq","Choose a past question and answer it"]]],
+ ["Make something","Another way in.",(p,q)=>[["reply."+p,"Write back to the speaker"],["play.blackout."+p,"Black it out"],["play.card","Make a revision postcard"]]]
+];
+const cwSets=()=>UNSEEN_SETS.filter(s=>!s.pending).slice(0,7);
+const cwWhat=()=>POEMS.map(p=>[p.title,p.id]).concat(PAIRS.slice(0,10).map(x=>[POEM(x.a).title+" and "+POEM(x.b).title,x.a,x.b]),cwSets().map(s=>["Unseen: "+(UN(s.a)||{}).title+" and "+(UN(s.b)||{}).title,s.a,s.b,"u"]));
+const cwCheck=(a,b,t)=>(a*3+b*7+t)%5;
+/* the figures are stirred before they become words, so a choice of all noughts isn't the same word three times (13 undoes 5, mod 32) */
+const cwMake=(a,set,lv,th)=>{const b=set*4+lv,c=th*5+cwCheck(a,b,th);return [a,(b*5+a*3+9)%32,(c*5+a*7+b*11+20)%32].map(i=>CLASS_WORDS[i])};
+/* three words, in order, however they are typed */
+function cwRead(s){const w=String(s||"").toLowerCase().split(/[^a-z]+/).filter(Boolean);if(w.length!==3)return null;const n=w.map(x=>CLASS_WORDS.indexOf(x));if(n.some(x=>x<0))return null;
+  const a=n[0],un=(x,k)=>((x-k)*13%32+32)%32,b=un(n[1],a*3+9),c=un(n[2],a*7+b*11+20),th=Math.floor(c/5),W=cwWhat()[a];if(!W||th>5||c%5!==cwCheck(a,b,th))return null;
+  const set=b>>2,lv=b&3,theme=th?HEADS[th-1]:null;
+  const tasks=W[3]?[["cold."+W[1],"Read the first poem cold"],["u271","Answer 28.1 on it"],["u272","Compare the two: 28.2"]]:CW_SETS[set][2](W[1],W[2]);
+  return {key:w.join("-"),a,set,lv,th,title:W[0],p:W[1],q:W[2],un:!!W[3],tasks,theme,name:W[3]?"Unseen practice":CW_SETS[set][0]}}
+const cwTheme=h=>(h.name+" "+h.sub).toLowerCase();
+SECTION.class="";
+const cwNow=()=>{const [k,d]=String(U.notes.cw||"").split("|"),C=cwRead(k);return C?Object.assign(C,{done:new Set([...(d||"")].map(Number))}):null};
+const cwSave=C=>{U.notes.cw=C?C.key+"|"+[...C.done].join(""):"";save()};
+VIEWS.class=a=>{const C=cwRead(a),N=cwNow(),D=C&&N&&N.key===C.key?N.done:new Set();
+  if(!C)return `<header class="head"><p class="kick">From your teacher</p><h2 class="h2">Class words</h2><p class="lede">Three words from the board open today’s work.</p></header>${cwForm(a?"Those three don’t fit together. Check the spelling and the order.":"")}`;
+  return `<header class="head"><p class="kick">${esc(C.key.split("-").join(" · "))}</p><h2 class="h2" data-place="Class: ${esc(C.name)}">${esc(C.name)}</h2><p class="lede">${esc(C.title)}.${C.theme?` Look for ${esc(cwTheme(C.theme))}.`:""}</p></header>
+  <ol class="cw-l">${C.tasks.map(([h,t],i)=>`<li class="${D.has(i)?"ok":""}"><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"><b>${esc(t)}</b><span>${D.has(i)?"Opened. Go back to it":i===0?"Start here":"Then this"}</span></button></li>`).join("")}</ol>
+  <p class="note">The list stays at the top of the page while you work. Put it away when you have finished.</p>`};
+const cwForm=msg=>`<form class="cw-f" data-cw><label for="cw-in">Class words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="three words from the board"><button class="btn" type="submit">Open</button>${msg?`<p class="note" role="status">${esc(msg)}</p>`:""}</form>`;
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-cw]");if(!f)return;e.preventDefault();const v=$("input",f).value.trim();if(!v)return;const C=cwRead(v);go("class."+(C?C.key:"x"))});
+ACT.cwGo=b=>{const C=cwRead(b.dataset.k);if(!C)return;const N=cwNow(),i=+b.dataset.i;C.done=N&&N.key===C.key?N.done:new Set();C.done.add(i);cwSave(C);
+  if(C.lv&&S.show!==C.lv&&C.done.size===1){S.show=C.lv;S.chosen=true;applySettings();save()}
+  if(C.theme)V.pairHead=C.theme.k;if(!C.un){V.pairNamed=C.p;S.lastPoem=C.p;if(!C.q){/* the pupil chooses the partner */}else U.plan=Object.assign(U.plan&&typeof U.plan==="object"?U.plan:{},{named:C.p,partner:C.q})}else{V.u271=C.p;const s=cwSets().find(x=>x.a===C.p);if(s)V.u272set=s.id}
+  go(C.tasks[i][0])};
+ACT.cwEnd=()=>{cwSave(null);cwBar()};
+/* the list at the top of every page while it is being worked through */
+function cwBar(){if(R.dataset.board!==undefined&&ROUTE.v!=="classroom")delete R.dataset.board;let n=$("#cw-bar");const C=cwNow();if(!C||ROUTE.v==="class"||ROUTE.v==="classroom"){if(n)n.remove();return}
+  if(!n){n=document.createElement("nav");n.id="cw-bar";n.className="cw-bar";n.setAttribute("aria-label","Class list");$("#main").before(n)}
+  n.innerHTML=`<button type="button" class="cw-n" data-go="class.${C.key}">${esc(C.name)}</button><ol>${C.tasks.map(([h,t],i)=>`<li><button type="button" class="${C.done.has(i)?"ok":""}" data-act="cwGo" data-k="${C.key}" data-i="${i}"${h===ROUTE.key?' aria-current="page"':""}><i>${i+1}</i> ${esc(t)}</button></li>`).join("")}</ol><button type="button" class="link" data-act="cwEnd">${C.done.size===C.tasks.length?"Finished":"Put away"}</button>`}
+{const _r=render;render=function(k){_r(k);cwBar()}}
+/* typed into Search, the words open the list too */
+{const _s=IN.search;IN.search=t=>{_s(t);const C=cwRead(t.value);if(C)$("#s-res").insertAdjacentHTML("afterbegin",`<button type="button" data-go="class.${C.key}" role="listitem"><span class="k">Class</span><span><span class="t">${esc(C.name)}: ${esc(C.title)}</span><span class="s">Your teacher’s three words</span></span></button>`)}}
+/* and on the title page, under Three for today */
+{const _t=threeToday;threeToday=()=>_t()+cwForm("")}
+
+/* ---------- three more boards ---------- */
+BOARDS.push(["words","Class words","Start"],["name","Name the poem","Start"],["tug","Tug of thread","Check"]);
+const cwPick=()=>V.cwP||(V.cwP={a:POEMS.indexOf(clsPoem()),s:0,l:0,t:0});
+function cwBoard(){const P=cwPick(),W=cwWhat(),w=cwMake(P.a,P.s,P.l,P.t),C=cwRead(w.join(" ")),opt=(k,L)=>`<select class="inp" data-ch="cwPick" data-k="${k}" aria-label="${{a:"Poem or pair",s:"Tasks",l:"Show",t:"Theme"}[k]}">${L.map(([v,t])=>`<option value="${v}"${v===P[k]?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  const all=W.map((x,i)=>[i,x[0]]);
+  return `<div class="cls-top cw-pick"><select class="inp" data-ch="cwPick" data-k="a" aria-label="Poem or pair">${[["Poems",0,15],["Pairs",15,25],["Unseen",25,32]].map(([g,i,j])=>`<optgroup label="${g}">${all.slice(i,j).map(([v,t])=>`<option value="${v}"${v===P.a?" selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select>
+    ${C.un?"":opt("s",CW_SETS.map((x,i)=>[i,x[0]+": "+x[1]]))}${opt("l",[[0,"Show: leave as it is"],[1,"Must know"],[2,"+ Useful"],[3,"+ Stretch"]])}${opt("t",[[0,"No theme"]].concat(HEADS.map((h,i)=>[i+1,h.name])))}</div>
+  <p class="kick">Type these three words on the title page, or in Search</p><p class="cw-w">${w.map((x,i)=>`<span style="--r:${[-2,1.4,-1][i]}deg">${x}</span>`).join(" ")}</p>
+  <p class="bt cw-t">${esc(C.name)}: ${esc(C.title)}</p><ol class="cw-b">${C.tasks.map(t=>`<li>${esc(t[1])}</li>`).join("")}</ol>${C.theme?`<p class="cap">Look for ${esc(cwTheme(C.theme))}.</p>`:""}
+  <p class="note cls-top">The words hold the choice themselves, so nothing is sent anywhere and they never run out. The same choice always gives the same words.</p>`}
+CH.cwPick=t=>{cwPick()[t.dataset.k]=+t.value;rerender()};
+
+/* Name the poem: a plate drawn a layer at a time. The fewer layers, the better */
+function nameNew(){const T=clsTaught().filter(p=>!V.nm||p.id!==V.nm.p);V.nm={p:(shuffle(T)[0]||POEMS[0]).id,n:1,done:false}}
+function nameBoard(){if(!V.nm)nameNew();const N=V.nm,p=POEM(N.p),L=(PLATE[p.id]||[]).length,k=Math.min(N.n,L);
+  const pic=plate(p.id,{alt:N.done?PLATE_ALT[p.id]:"A crayon picture, partly drawn"}).replace(/<g class="pl" data-s="\d+" style="--i:(\d+)">/g,(m,i)=>N.done?m:+i>=k?m.replace('class="pl"','class="pl" data-off'):+i===k-1?m.replace('class="pl"','class="pl now"'):m);
+  return `<p class="kick">Name the poem</p><p class="bt">${N.done?"‘"+esc(p.title)+"’, "+esc(p.poet):"Which poem is being drawn?"}</p><div class="nm-p">${pic}</div>
+  <div class="row">${N.done?"":`${k<L?`<button type="button" class="btn pri" data-act="nmMore">Draw some more</button>`:""}<button type="button" class="btn" data-act="nmShow">Tell us</button>`}<button type="button" class="btn${N.done?" pri":""}" data-act="nmNew">Another</button><span class="note">${N.done?"Now say one thing the picture has left out.":`Part ${k} of ${L}. Name it, then give a line to prove it.`}</span></div>`}
+ACT.nmMore=()=>{V.nm.n++;rerender()};ACT.nmShow=()=>{V.nm.done=true;rerender()};ACT.nmNew=()=>{nameNew();rerender()};
+
+/* Tug of thread: two teams, one question at a time; the teacher gives the pull. Four pulls ahead wins */
+function tugQ(){const T=clsTaught(),p=shuffle(T)[0],q=shuffle(T.length>1?T.filter(x=>x!==p):T)[0],A=shuffle(p.anchors)[0],w=A[0].split(" / ")[0].split(" "),c=Math.max(2,Math.ceil(w.length*.55)),m=shuffle(p.page.moments)[0],tn=p.page.turn.turns[0];
+  const im=shuffle(IMAGES.filter(x=>x.l.some(l=>l[0]===p.id)&&x.l.some(l=>l[0]!==p.id)))[0];
+  return shuffle([
+   {q:`Which poem is this from? “${m.q.replace(/ \/ /g," / ")}”`,a:`‘${p.title}’, ${/[–,]/.test(m.l)?"lines":"line"} ${m.l}`},
+   w.length>3?{q:`Finish the line from ‘${p.title}’: “${w.slice(0,c).join(" ")} …”`,a:`“${A[0].replace(/ \/ /g," / ")}”`}:null,
+   tn?{q:`Where does ‘${p.title}’ turn, and what changes?`,a:`Line ${tn.line}: ${tn.label}`}:null,
+   im?{q:`Quote a line from ‘${p.title}’ for the index under “${im.n}”.`,a:im.l.filter(l=>l[0]===p.id).map(l=>`“${l[2]}” (line ${l[1]})`).join(", or ")+". Accept any other that fits."}:null,
+   q!==p?{q:`One difference between ‘${p.title}’ and ‘${q.title}’, with a word from each.`,a:`Judge it: is it a real difference, and are both quotations exact? ${p.title}: ${p.idea} ${q.title}: ${q.idea}`}:null
+  ].filter(Boolean))[0]}
+function tugBoard(){const G=V.tug||(V.tug={at:0,q:tugQ(),a:false,n:1,last:0}),win=Math.abs(G.at)>=4,x=300+G.at*52;
+  return `<p class="kick">Tug of thread${win?"":` · question ${G.n}`}</p>
+  <svg class="tug" viewBox="0 0 600 96" role="img" aria-label="${win?(G.at<0?"Red wins":"Blue wins"):G.at===0?"The knot is in the middle":(G.at<0?"Red":"Blue")+" is ahead by "+Math.abs(G.at)}"><path class="mk" d="M92 30V66M508 30V66M300 38V58"/><g filter="url(#cp-crayon)"><path class="ra" d="M20 48C${x*.35} ${40+(G.last?6:0)} ${x*.7} 56 ${x-12} 48"/><path class="rb" d="M580 48C${580-(580-x)*.35} 56 ${580-(580-x)*.7} 40 ${x+12} 48"/><g class="kn" style="--from:${-(G.last||0)*52}px"><path class="ra" d="M${x-14} 48c4-16 24-14 22 0s-20 14-18 0"/><path class="rb" d="M${x+14} 48c-4 16-24 14-22 0s20-14 18 0"/></g></g></svg>
+  ${win?`<p class="bt">${G.at<0?"Red wins.":"Blue wins."}</p><div class="row"><button type="button" class="btn pri" data-act="tugNew">Play again</button></div>`:`<p class="bt tug-q">${esc(G.q.q)}</p>${G.a?`<p class="cls-why">${esc(G.q.a)}</p>`:""}
+  <div class="row"><button type="button" class="btn${G.a?"":" pri"}" data-act="tugA">${G.a?"Hide the answer":"Show the answer"}</button><button type="button" class="btn tug-r" data-act="tug" data-v="-1">Red pulls</button><button type="button" class="btn tug-b" data-act="tug" data-v="1">Blue pulls</button><button type="button" class="btn" data-act="tug" data-v="0">Nobody</button></div><p class="note cls-top">Teams confer for a minute, then one voice answers. First to pull the knot past their post wins.</p>`}`}
+ACT.tug=b=>{const G=V.tug,v=+b.dataset.v;G.at+=v;G.last=v;G.n++;G.a=false;G.q=tugQ();rerender();G.last=0};ACT.tugA=()=>{V.tug.a=!V.tug.a;V.tug.last=0;rerender()};ACT.tugNew=()=>{V.tug=null;rerender()};
+
+const CW_BOARD={words:cwBoard,name:nameBoard,tug:tugBoard};
+const tnote=p=>{const N=TNOTE[p.id];return N?`<dl class="tn"><dt>The usual muddle</dt><dd>${esc(N.muddle)}</dd><dt>Ask</dt><dd>${esc(N.ask)}</dd><dt>Then complicate it</dt><dd>${esc(N.push)}</dd></dl>`:""};
+{const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>{if(a&&BOARDS.some(x=>x[0]===a)&&V.clsFrom!==ROUTE.key){V.cls=a;V.clsFrom=ROUTE.key}
+  let h=_c(a,b);const B=CW_BOARD[V.cls];if(B)h=h.replace(/<div class="board" id="board">[^]*$/,()=>`<div class="board" id="board">${B()}</div></div>`);
+  else if(CLS_POEM.includes(V.cls)){const p=clsPoem();h=h.replace(/<\/div>\s*$/,()=>`</div><details class="cls-tn"><summary>A note on teaching ‘${esc(p.title)}’</summary>${tnote(p)}</details>`)}
+  return h}}
 /* ================= THE QUOTATION STAYS IN SIGHT =================
    In the Explode pop-up the five boxes run past the bottom of the screen, so by the third one the quotation has scrolled away.
    Once it has, a slim copy sits along the top edge of the pop-up; tapping it goes back up. Nothing is stored. */

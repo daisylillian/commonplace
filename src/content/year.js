@@ -20,3 +20,20 @@ const YEAR_DAYS={
   q:"But today / It is my father who keeps stumbling / Behind me, and will not go away.",
   n:"Heaney spends the poem following his father across the farm, and the last lines turn the roles round. One reading: ‘will not go away’ is both loving and weary: the father as someone to care for, and a memory the son cannot shake."}
 };
+/* Poets' birthdays, by poem: [month and day, year, a note]. Daljit Nagra's date isn't public, so there are fourteen. */
+const BIRTHDAYS={
+ wwtp:[122,1788,"Byron was twenty-eight when the poem was printed in 1816."],
+ s29:[306,1806,"The sonnets were written while she and Robert Browning were courting, and printed when she was forty-four."],
+ fol:[413,1939,"Heaney grew up on a farm in County Derry, the eldest of nine. This was in his first full collection, printed when he was twenty-seven."],
+ wa:[427,1904,"The poem is for his son Sean. What would the son say back?"],
+ porph:[507,1812,"Browning was twenty-three when this was first printed. The speaker is his invention, and one of his first."],
+ lfy:[518,1957,"The potatoes planted in February would be up by now."],
+ mad:[526,1963,"Armitage has been Poet Laureate since 2019. This came out in 1993, when he was about thirty."],
+ nt:[602,1840,"Hardy dated the poem 1867, when he was in his twenties, and didn’t print it until 1898."],
+ lp:[804,1792,"Shelley was twenty-seven in the autumn when he wrote this."],
+ er:[824,1917,"Causley was born, taught and died in Launceston, Cornwall. There is no Eden Rock on the map there."],
+ ws:[920,1974,"‘Winter Swans’ is in *Skirrid Hill*. Sheers’s note on the title traces the hill’s Welsh name to a word for divorce or separation."],
+ fb:[1115,1869,"Mew was forty-two when the poem was printed in 1912, and she never married."],
+ cmg:[1127,1958,"The poem is from *In*, which won the Forward Prize for a first collection."],
+ bywm:[1223,1955,"If the speaker is Duffy, the pavement where her mother laughs is about 1945: ten years before today’s date in 1955."]
+};

@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 47 | 25 Dec 2026 | Class words: three words from the Classroom open the same list of tasks on every pupil's screen. Two new boards, Name the poem and Tug of thread. A teacher's note for every poem. Poets' birthdays hang from the masthead. Fixed: ticking the poems a class has read had stopped working, and leaving the Classroom in board mode hid the menu. | 1798160740-6f54, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 46 | 25 Dec 2026 | Facing pages (any two poems side by side, with threads between their lines); Write back (a letter from the person each poem speaks to); Spot the upgrade (which sentence does more, and why). | 1798160221-84c4, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 45 | 25 Dec 2026 | On a computer everything is a size smaller on a page as wide as before, with introductions beside headings; the index of images (sixteen images shared by the poems); Sorting the slips, a daily puzzle. | 1798159940-d398, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 44 | 25 Dec 2026 | On a small laptop window the poem sits beside its notes, the tools take one row and the poem’s heading is shorter; the picture on a poem page is small and opens large; Read it slowly fits one screen. | 1798159491-758c, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |

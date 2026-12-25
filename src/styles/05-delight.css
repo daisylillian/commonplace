@@ -84,6 +84,7 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-rbar{margin:16px 0 4px}
 .d-note{position:relative;margin:18px 0 22px;padding:30px clamp(14px,3vw,34px) 26px;background:var(--d-kraft);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);transform:rotate(-.6deg)}
 .d-note blockquote{margin:0;font-size:clamp(1.45rem,3.6vw,2.3rem);line-height:1.75}
+.d-opts .btn{white-space:normal;min-width:0}
 .d-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
 .d-opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px}
 .d-opt .emb{width:46px;flex:none}

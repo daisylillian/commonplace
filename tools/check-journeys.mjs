@@ -191,6 +191,33 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "class words, name the poem and tug of thread"() {
+    const { ctx, page, errors } = await fresh();
+    await page.evaluate(() => { location.hash = "classroom.words"; }); await page.waitForTimeout(300);
+    await page.selectOption('.cw-pick [data-k="a"]', "17"); await page.selectOption('.cw-pick [data-k="s"]', "3"); await page.selectOption('.cw-pick [data-k="l"]', "2");
+    const words = await page.textContent(".cw-w");
+    await page.click('[data-act="boardMode"]');
+    await page.evaluate(() => { location.hash = "home"; }); await page.waitForTimeout(300);
+    ok(await page.isVisible(".bar"), "leaving the Classroom leaves board mode");
+    await page.fill("#cw-in", words.toUpperCase()); await page.press("#cw-in", "Enter");
+    ok(await until(page, () => /Porphyria.s Lover and The Farmer.s Bride/.test(document.querySelector("#v-class .lede")?.textContent || "")), "the three words open the same work");
+    await page.click('[data-act="cwGo"] >> nth=0');
+    ok(await until(page, () => location.hash === "#face.porph.fb") && await page.getAttribute('[data-act="setShow"][data-v="2"]', "aria-pressed") === "true", "the first task opens, at the level the teacher set");
+    await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(300);
+    ok(/Weave the two together/.test(await page.textContent("#cw-bar")), "the list stays on the page, and after a reload");
+    await page.click('[data-act="cwEnd"]'); ok(!(await page.$("#cw-bar")), "and it can be put away");
+    await page.evaluate(() => { location.hash = "class.knell-knell-knell"; });
+    ok(await until(page, () => /fit together/.test(document.querySelector("#v-class")?.textContent || "")), "words that don't belong together say so");
+    await page.evaluate(() => { location.hash = "classroom.tug"; }); await page.waitForTimeout(200);
+    for (let i = 0; i < 4; i++) await page.click('[data-act="tug"][data-v="1"]');
+    ok(/Blue wins/.test(await page.textContent("#board")), "four pulls win the tug");
+    await page.click('[data-act="clsB"][data-v="name"]'); await page.click('[data-act="nmMore"]'); await page.click('[data-act="nmShow"]');
+    ok(await page.evaluate(() => !document.querySelector("#board [data-off]")), "Tell us finishes the picture");
+    await page.click(".cls-read summary"); await page.click('.cls-read [data-v="fol"]'); await page.click('[data-act="clsB"][data-v="quote"]');
+    ok(await page.$$eval("#cls-p option", o => o.length) === 1, "the boards keep to the poems the class has read");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "weigh the evidence, the timeline and a secret"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "quotes.weigh"; }); await page.waitForTimeout(200);
@@ -287,7 +314,7 @@ const JOURNEYS = {
     for (const w of [1280, 390]) {
       const { ctx, page, errors } = await fresh(w);
       await page.evaluate(() => { location.hash = "classroom"; }); await page.waitForTimeout(200);
-      ok((await page.$$eval(".cls-top .row button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print", `${w}px: the four board controls, in order`);
+      ok((await page.$$eval(".cls-top > .row button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print", `${w}px: the four board controls, in order`);
       await page.click('.cls-top [data-act="boardMode"]');
       ok(await page.evaluate(() => document.documentElement.dataset.board !== undefined && getComputedStyle(document.querySelector(".bar")).display === "none"), `${w}px: Board mode hides the bar`);
       await page.click(".board-exit");

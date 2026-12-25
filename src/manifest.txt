@@ -21,6 +21,7 @@ src/styles/15-leaves.css
 src/styles/16-plates.css
 src/styles/17-images.css
 src/styles/19-facing.css
+src/styles/20-classwords.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html
@@ -61,6 +62,7 @@ src/content/models-c.js
 src/content/compare.js
 src/content/weave.js
 src/content/images.js
+src/content/class-notes.js
 src/content/voices.js
 src/content/clinic.js
 src/content/dyk.js
@@ -91,6 +93,7 @@ src/features/almanac.js
 src/features/year.js
 src/core/04-steps-search.js
 src/features/reach.js
+src/features/classwords.js
 src/features/pinquote.js
 src/features/savedwork.js
 src/init.js

@@ -16,6 +16,9 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [ ] Class words; tug of thread; a teacher's note for each poem
 - [ ] (Three for today done) poets' birthdays; new secrets
 
+## The games already here (Daisy, 25 Dec: after round one, order otherwise unchanged)
+Play every existing game through, start to finish, on a laptop and a phone. For each: is the first screen clear, is a wrong answer explained, is there somewhere harder to go, does it end with something worth keeping, is there a reason to come back? Then fix what is flat.
+
 ## Accuracy, all the way through (Daisy, 25 Dec)
 - [x] Existing content read again, claim by claim: line numbers, methods named correctly, rhyme and form, biography and dates, quiz answers, model paragraphs (every quotation is already checked by machine; what is said about it is not)
 - [x] Unseen poems: dates, poets, what the notes claim

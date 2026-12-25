@@ -15,11 +15,11 @@ const bad = m => { failures++; console.log("  ✗ " + m); };
 /* ---------- 1. quotations ---------- */
 console.log("Quotations");
 const content = ["src/content/poems", "src/content/unseen"].flatMap(d => readdirSync(ROOT + d).filter(f => f.endsWith(".js")).sort().map(f => d + "/" + f))
-  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/weave.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js", "src/content/images.js", "src/content/voices.js"]);
+  .concat(["src/content/exam.js", "src/content/compare.js", "src/content/weave.js", "src/content/clinic.js", "src/content/glossary.js", "src/content/models-c.js", "src/content/year.js", "src/content/images.js", "src/content/voices.js", "src/content/class-notes.js"]);
 for (const f of readdirSync(ROOT + "src/content").filter(f => f.endsWith(".js"))) if (!["method", "phrases", "index-heads", "dyk", "teachers", "resources", "90-portrait"].includes(f.slice(0, -3)) && !content.includes("src/content/" + f)) bad(`${f} is new content that nothing checks: add it to the list above`);
 const code = content.map(f => readFileSync(ROOT + f, "utf8")).join("\n;\n");
 const POEMS = [], UNSEEN = [], SETS = [];
-const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[],PAIRS:typeof PAIRS!=='undefined'?PAIRS:[],REPLY:typeof REPLY!=='undefined'?REPLY:{},UPGRADES:typeof UPGRADES!=='undefined'?UPGRADES:[],IMAGES:typeof IMAGES!=='undefined'?IMAGES:[],SLIP_WAYS:typeof SLIP_WAYS!=='undefined'?SLIP_WAYS:[],WEAVE:typeof WEAVE!=='undefined'?WEAVE:{}};")(POEMS, UNSEEN, SETS);
+const C = new Function("POEMS", "UNSEEN", "UNSEEN_SETS", code + "\n;return {TNOTE:typeof TNOTE!=='undefined'?TNOTE:{}, YEAR_DAYS:typeof YEAR_DAYS!=='undefined'?YEAR_DAYS:{}, TERMS:typeof TERMS!=='undefined'?TERMS:[], WEIGH:typeof WEIGH!=='undefined'?WEIGH:[], CLINIC:typeof CLINIC!=='undefined'?CLINIC:[], MODELS_C:typeof MODELS_C!=='undefined'?MODELS_C:[],PAIRS:typeof PAIRS!=='undefined'?PAIRS:[],REPLY:typeof REPLY!=='undefined'?REPLY:{},UPGRADES:typeof UPGRADES!=='undefined'?UPGRADES:[],IMAGES:typeof IMAGES!=='undefined'?IMAGES:[],SLIP_WAYS:typeof SLIP_WAYS!=='undefined'?SLIP_WAYS:[],WEAVE:typeof WEAVE!=='undefined'?WEAVE:{}};")(POEMS, UNSEEN, SETS);
 const norm = s => String(s).replace(/\s+/g, " ").replace(/^[“"‘']+|[”"’']+$/g, "").trim();
 const textOf = p => p.stanzas.flat().join(" / ");
 const has = (txt, q) => String(q).split(/\s*…\s*/).every(part => { part = norm(part).replace(/[.,;:!?]+$/, ""); return !part || txt.includes(part); });
@@ -33,6 +33,8 @@ const want = (p, q, where, also) => {
 };
 // Through the year (src/content/year.js): each day's lines, and ‘quoted’ words in its note
 for (const [k, d] of Object.entries(C.YEAR_DAYS)) { const p = BY[d.p]; if (!p) { bad(`year ${k}: no poem ${d.p}`); continue; } want(p, d.q, "year " + k); quotesIn(d.n, q => want(p, q, "year " + k + " note"), new Set()); }
+// Teacher's notes (src/content/class-notes.js)
+for (const p of POEMS) { const N = C.TNOTE[p.id]; if (!N) bad(`class-notes: nothing for ${p.id}`); else Object.values(N).forEach(t => quotesIn(t, q => want(p, q, "teacher's note"), new Set())); }
 for (const p of [...POEMS, ...UNSEEN]) {
   const L = p.stanzas.flat();
   (p.explode || []).forEach((e, i) => want(p, e.q, "explode " + (i + 1)));
@@ -101,7 +103,7 @@ else {
   const dir = mkdtempSync(join(tmpdir(), "commonplace-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.weave", "play.weave.wwtp-nt", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "play.who", "play.card", "play.grade", "slow.fol", "slow.porph", "face", "face.nt.ws", "face.porph.ss", "reply.fb", "reply.ss", "play.upgrade", "images", "images.birds", "images.hands", "play.slips", "play.slips.3", "planner", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources", "umodels"];
+  const fixed = ["home", "poems", "pairs", "themes", "quotes", "recall", "play", "play.thread", "play.ransom", "play.match", "play.odd", "play.mm", "play.weave", "play.weave.wwtp-nt", "class", "class.knell-ash-thermos", "classroom.words", "classroom.name", "classroom.tug", "play.blackout.porph", "play.cert", "soon", "soon.fol", "steps.meet.fol", "steps.write.fol", "steps.pair.s07", "steps.teachers", "ko", "write", "ao", "unseen", "cold", "u271", "u272", "toolkit", "hedging", "pitfalls", "mock", "method", "steps", "book", "classroom", "timeline", "quotes.weigh", "quotes.clinic", "write.drc", "play.flyleaf", "play.who", "play.card", "play.grade", "slow.fol", "slow.porph", "face", "face.nt.ws", "face.porph.ss", "reply.fb", "reply.ss", "play.upgrade", "images", "images.birds", "images.hands", "play.slips", "play.slips.3", "planner", "exam", "pastq", "models", "routes", "feedback", "teachers", "resources", "umodels"];
   const routes = fixed.concat(POEMS.map(p => "poem." + p.id), POEMS.map(p => "ko." + p.id));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   for (const w of [1280, 390]) {

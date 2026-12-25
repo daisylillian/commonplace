@@ -18,7 +18,7 @@
  .fc{grid-template-columns:minmax(0,1fr)}.fc-p{height:auto;overflow:visible;padding:12px 14px}.fc-p.a{border-right:0}.fc-p.b{border-left:0}.fc-l b{box-shadow:none}.fc-gut{height:34px;border-block:1px solid var(--rule)}
  .fc-l:not(.near){display:none}.fc-st{margin:0}.fc-say{grid-template-columns:minmax(0,1fr)}}
 /* write back */
-.rp{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);margin-top:18px;align-items:start}
+.rp:has(.rp-l){display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);margin-top:18px;align-items:start}
 .rp-l{display:grid;gap:8px}.rp-pic{border:1px solid var(--ink);max-width:340px;margin-bottom:4px}.rp-l ul{margin:0;padding-left:1.1rem;display:grid;gap:4px}.rp-u{margin:0 4px 6px 0}
 .rp-r{display:grid;gap:12px}
 .rp-paper{background:var(--slip);color:var(--slip-ink);padding:22px 26px 18px;transform:rotate(-.4deg);border:1px solid rgba(20,26,48,.3)}
@@ -27,7 +27,7 @@
 .rp-to,.rp-from{font-family:var(--f-display);font-style:italic;font-size:1.12rem}.rp-from{text-align:right;margin-top:8px}.rp-to{margin-bottom:8px}
 :root[data-read="clear"] .rp-paper .ta{font-family:var(--f-body);font-size:1.1rem}
 .rp-copy{display:none}
-@media (max-width:820px){.rp{grid-template-columns:minmax(0,1fr)}.rp-r{grid-row:1}.rp-pic{max-width:220px}.rp-paper{padding:16px 16px 12px}}
+@media (max-width:820px){.rp:has(.rp-l){grid-template-columns:minmax(0,1fr)}.rp-r{grid-row:1}.rp-pic{max-width:220px}.rp-paper{padding:16px 16px 12px}}
 @media print{.print-letter body>*:not(main){display:none!important}.print-letter main>*{display:none!important}.print-letter main .view,.print-letter main>:has(.rp-paper){display:block!important}.print-letter .d-back,.print-letter .head,.print-letter .rp-l,.print-letter .rp-r>*:not(.rp-paper),.print-letter .rp-paper .ta,.print-letter .pg-next{display:none!important}.print-letter .rp{display:block}.print-letter .rp-paper{background:none;border:0;transform:none;color:#000}.print-letter .rp-copy{display:block;white-space:pre-wrap;font-family:var(--f-hand,"Caveat",cursive);font-size:17pt;line-height:1.5}}
 /* spot the upgrade */
 .up-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}

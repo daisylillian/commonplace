@@ -4,7 +4,7 @@
    to name (Which poem?) and keep. Then every light stays lit until Twelfth Night, and the star opens Christmas (New Year
    on 31 Dec and 1 Jan). Other days (YEAR_DAYS, src/content/year.js) hang the poem's own emblem. Nothing appears on
    arrival. Found days and doors are kept in U.notes.yr (an array of ids), already covered by saved work. */
-const YR_ORDER=["halloween","advent","christmas","newyear","valentine","mothering","fathers","birthdays"];
+const YR_ORDER=["halloween","advent","christmas","newyear","valentine","mothering","worldpoetry","exams","fathers","results","poetryday","birthdays"];
 /* Easter Sunday (the anonymous Gregorian method), for Mothering Sunday, three weeks before it */
 function yrEaster(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
  return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1)}
@@ -18,7 +18,11 @@ function yrToday(){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1,d=t.get
  if(n>=207&&n<=214)return {k:"valentine"};
  const week=s=>{const g=(s-day)/864e5;return g>=0&&g<=6};
  const ms=yrEaster(y);ms.setDate(ms.getDate()-21);if(week(ms))return {k:"mothering"};
+ if(n>=319&&n<=323)return {k:"worldpoetry"};
+ const oct=new Date(y,9,1);oct.setDate(1+((11-oct.getDay())%7));if(+oct===+day)return {k:"poetryday"};
+ if(n>=818&&n<=828)return {k:"results"};
  const fd=new Date(y,5,1);fd.setDate(1+((7-fd.getDay())%7)+14);if(week(fd))return {k:"fathers"};
+ if(n>=508&&n<=612)return {k:"exams"};
  return null}
 function yrGot(){const a=U.notes&&U.notes.yr;return new Set(Array.isArray(a)?a.filter(x=>typeof x==="string"):[])}
 function yrKeep(id){const f=yrGot();if(f.has(id))return false;f.add(id);U.notes.yr=[...f];save();return true}

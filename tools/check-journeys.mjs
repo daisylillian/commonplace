@@ -411,6 +411,24 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "every picture moves and comes to rest, the margins argue, and a sixteenth poem is written and drawn"() {
+    const { ctx, page, errors } = await fresh(); const to = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(200); };
+    const ids = ["wwtp", "lp", "porph", "s29", "nt", "lfy", "fb", "wa", "er", "fol", "mad", "bywm", "ws", "ss", "cmg"];
+    for (const id of ids) { await to("poem." + id + ".whole"); await page.click('.pl-fig [data-act="plMove"]'); const n = await page.evaluate(() => document.querySelector(".pl-fig svg").getAnimations({ subtree: true }).length);
+      ok(n >= 3, `${id}: the picture moves (${n} parts)`); ok(await page.locator(".pl-say q").count() === 1, `${id}: and says which line it is acting out`); }
+    await page.evaluate(() => document.querySelector(".pl-fig svg").getAnimations({ subtree: true }).forEach(a => a.finish())); ok(await page.evaluate(() => !document.querySelector(".pl-fig svg").getAnimations({ subtree: true }).length), "then it is the still drawing again");
+    await page.emulateMedia({ reducedMotion: "reduce" }); ok(!(await page.isVisible('[data-act="plMove"]')), "no button under reduced motion"); await page.emulateMedia({ reducedMotion: "no-preference" });
+    await to("poem.fol"); await page.click('[data-act="pt"][data-k="marg"]'); ok(await page.locator(".ln .arg").count() === 2, "two arguments in the margins of the poem"); await page.click('[data-act="mgOpen"]'); await page.click('[data-act="mgSide"][data-v="r"]'); await page.fill(".ln .arg .ta", "Because of ‘expert’.");
+    await to("play.margins.fol"); ok(await page.getAttribute('[data-act="mgSide"][data-v="r"]', "aria-pressed") === "true" && /expert/.test(await page.inputValue(".arg .ta")), "the side taken and the reason are kept");
+    await to("sixteen"); await page.selectOption('[data-ch="s16M"]', "er"); await page.click('[data-act="s16Start"]'); await page.keyboard.type("nobody listening to it"); await page.fill('[data-k="t"]', "Sunday");
+    ok(/Four chairs[^]*nobody listening/.test(await page.textContent("#s16-txt")) && /Sunday/.test(await page.textContent("#s16-txt")), "the poem is set on the page as it is typed");
+    const pad = await page.locator("#s16-pad").boundingBox(); await page.mouse.move(pad.x + 40, pad.y + 40); await page.mouse.down(); await page.mouse.move(pad.x + 120, pad.y + 80, { steps: 6 }); await page.mouse.up(); ok(await page.locator("#s16-pad path").count() === 1, "a crayon stroke is drawn");
+    await page.click('[data-act="s16X"]'); ok(await page.locator("#s16-pad path").count() === 0, "cleared"); await page.click('[data-act="s16Re"]'); ok(await page.locator("#s16-pad path").count() === 1, "and brought back"); await page.waitForTimeout(700); await page.reload(); await page.waitForTimeout(500);
+    ok(await page.locator("#s16-pad path").count() === 1 && /Sunday/.test(await page.textContent("#s16-txt")), "poem and drawing are still there after a reload"); await to("poems"); ok(/Sunday/.test(await page.textContent(".d-p16")), "it stands after the fifteen");
+    await to("play.flyleaf"); await page.fill(".own-in", "Amina"); await to("home"); ok(/Ex libris Amina/.test(await page.textContent(".bookplate")), "the bookplate names its owner");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

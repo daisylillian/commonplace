@@ -15,7 +15,7 @@ function scrapItems(){const N=U.notes||{},out=[],obj=o=>o&&typeof o==="object"?o
   Object.keys(obj(N.reply)).forEach(id=>{const p=POEM(id),t=String(N.reply[id]||"").trim();if(p&&t&&REPLY[id])out.push({k:"let",go:"reply."+id,h:`<em>To ${esc(REPLY[id].to)}</em><span>${esc(cut(t,170))}</span><i>from ${esc(REPLY[id].as)}</i>`})});
   Object.keys(obj(N.cards)).forEach(k=>{const m=k.match(/^c_([a-z0-9]+)_/),p=m&&POEM(m[1]),t=String(N.cards[k]||"").trim();if(p&&t)out.push({k:"pc",go:"play.card",h:`${emb(p.id)}<span>${esc(cut(t,120))}</span><i>${esc(p.title)}</i>`})});
   wvPairs().forEach(x=>{if(+dPlay()[wvKey(x.k)])out.push({k:"wv",go:"play.weave."+x.k,h:`${wvLoom(x.k,true)}<i>${esc(POEM(x.a).title)} with ${esc(POEM(x.b).title)}</i>`})});
-  if(String(N.p16||"").trim())out.push({k:"six",go:"poems",h:`<span>${esc(cut(N.p16,220)).replace(/\n/g,"<br>")}</span><i>number sixteen, by you</i>`});
+  if(String(N.p16||"").trim())out.push({k:"six",go:"sixteen",h:`<span>${esc(cut(N.p16,220)).replace(/\n/g,"<br>")}</span><i>number sixteen, by you</i>`});
   const sewn=POEMS.filter(p=>rdState(p.id)).length;if(sewn)out.push({k:"qu",go:"ready",h:`<span class="rd-mini">${POEMS.map(p=>`<u class="fab f${p.n%5}${rdState(p.id)?" on":""}" style="--c:${p.colour}"></u>`).join("")}</span><i>the patchwork, ${sewn} of 15</i>`});
   if(dFound()===7)out.push({k:"ct",go:"play.cert",h:`<span>☞</span><i>a certificate for noticing</i>`});
   return out}

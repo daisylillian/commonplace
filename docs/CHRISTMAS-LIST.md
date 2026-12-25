@@ -77,13 +77,13 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] Muddles list: what pupils get wrong about each poem, and the question that fixes it
 
 ## Round two: fun, seasons and style
-- [ ] More of the last owner: Winifred Page's pencil in the margins of the poems, with opinions
-- [ ] A second hand: someone who disagrees with her
-- [ ] Doodles that move when tapped (one per poem, tied to its image)
+- [x] More of the last owner: Winifred Page's pencil in the margins of the poems, with opinions
+- [x] A second hand: someone who disagrees with her
+- [x] Doodles that move when tapped (one per poem, tied to its image)
 - [ ] The book ages: ribbon frays, pages get tabs, tea ring after a long evening
-- [ ] National Poetry Day, World Poetry Day, exam season, results day
-- [ ] A sixteenth page: the pupil's own poem, set in type beside the fifteen, to print
-- [ ] A bookplate with the pupil's own name and pattern (kept on this device only)
+- [x] National Poetry Day, World Poetry Day, exam season, results day
+- [x] A sixteenth page: the pupil's own poem, set in type beside the fifteen, to print
+- [x] A bookplate with the pupil's own name and pattern (kept on this device only)
 
 ## Round three: polish and code
 - [ ] Every animation looked at frame by frame; nothing janky, nothing that repeats for ever

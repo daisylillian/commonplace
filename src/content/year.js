@@ -18,7 +18,19 @@ const YEAR_DAYS={
   n:"Armitage measures his new house with his mother holding the other end of the tape. One reading: the tape is the bond between them, and the further he reaches, the more it is stretched ‘to breaking point’."},
  fathers:{name:"Father’s Day",when:"in the week before Father’s Day",p:"fol",title:"Who follows whom",
   q:"But today / It is my father who keeps stumbling / Behind me, and will not go away.",
-  n:"Heaney spends the poem following his father across the farm, and the last lines turn the roles round. One reading: ‘will not go away’ is both loving and weary: the father as someone to care for, and a memory the son cannot shake."}
+  n:"Heaney spends the poem following his father across the farm, and the last lines turn the roles round. One reading: ‘will not go away’ is both loving and weary: the father as someone to care for, and a memory the son cannot shake."},
+ worldpoetry:{name:"World Poetry Day",when:"around 21 March",p:"cmg",title:"The one you have been avoiding",
+  q:"I decide to do it free, without a rope or net.",
+  n:"Choose the poem of the fifteen that you like least, and go up it the way Waterhouse’s speaker climbs: one hold at a time, with a rest halfway."},
+ exams:{name:"The summer exams",when:"when the summer exams begin",p:"fol",title:"Check the tools, then do the job",
+  q:"An expert. He would set the wing / And fit the bright steel-pointed sock.",
+  n:"Heaney’s father gets his plough ready before he starts. Yours is two black pens, the question read twice, and the quotations you already know. Then go to bed."},
+ results:{name:"Results week",when:"in late August",p:"mad",title:"At the hatch",
+  q:"towards a hatch that opens on an endless sky / to fall or fly.",
+  n:"For anybody opening an envelope this week. Armitage stops before we find out which it is. One reading: what the poem cares about is the reaching, and who was holding the other end of the tape."},
+ poetryday:{name:"National Poetry Day",when:"on the first Thursday in October",p:"ss",title:"Read this one aloud",
+  q:"from di stool each night I say, / Is priceless baby –",
+  n:"Nagra’s spelling tells your voice what to do, so the poem only half works in silence. Read the last eight lines with somebody else, taking a part each."}
 };
 /* Poets' birthdays, by poem: [month and day, year, a note]. Daljit Nagra's date isn't public, so there are fourteen. */
 const BIRTHDAYS={

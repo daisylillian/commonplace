@@ -249,13 +249,9 @@ ACT.dFlower=b=>{const open=b.getAttribute("aria-expanded")!=="true";b.setAttribu
   if(open){if(!n||!n.classList.contains("d-flower-n")){n=document.createElement("p");n.className="d-flower-n d-hand";n.innerHTML=`“And there is pansies, that’s for thoughts.” <span>Ophelia, in <i>Hamlet</i>. Pressed here for the ${POEMS.filter(p=>U.studied[p.id]).length} poems you have studied: thoughts kept flat between the pages.</span>`;b.after(n)}n.hidden=false;b.classList.add("got");dEgg("x.flower")}
   else if(n&&n.classList.contains("d-flower-n"))n.hidden=true};
 
-/* 4. the sixteenth poem: an empty slot after the fifteen, for the one the pupil writes */
-function dSixteen(){if(ROUTE.v!=="poems")return;const root=$("#v-poems");if(!root||$(".d-p16",root))return;const txt=(U.notes.p16||"");
-  const d=document.createElement("div");d.className="d-p16";
-  d.innerHTML=`<button type="button" class="d-p16-b" data-act="dP16" aria-expanded="${!!txt}"><span class="d-p16-n">16</span><span class="d-p16-t">${txt?"Your poem":"&nbsp;"}</span></button>
-   <div class="d-p16-x"${txt?"":" hidden"}><p class="d-hand">Every commonplace book ends with the owner’s own lines.</p><p class="note">Write four lines about someone you love (or have lost, or argue with). Use one method from the fifteen on purpose: a turn, an image that changes, a line that breaks early. Then say which poem taught you it.</p>
-   ${ta("notes.p16","Four lines of your own …",5,"Your sixteenth poem")}</div>`;root.append(d)}
-ACT.dP16=b=>{const x=b.nextElementSibling;const open=x.hidden;x.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){dEgg("x.p16");const t=$("textarea",x);t&&t.focus()}};
+/* 4. the sixteenth poem: a slot after the fifteen for the pupil's own, which opens its page (src/features/sixteen.js) */
+function dSixteen(){if(ROUTE.v!=="poems")return;const root=$("#v-poems");if(!root||$(".d-p16",root))return;const L=s16Lines().filter(l=>l.trim()),X=s16X(),d=document.createElement("div");d.className="d-p16";
+  d.innerHTML=`<button type="button" class="d-p16-b" data-go="sixteen"><span class="d-p16-n">16</span>${s16D().length?s16Svg():""}<span class="d-p16-t">${L.length?`<b>${esc(X.t||"Your poem")}</b>${esc(L[0])}`:`<b>${esc(X.t||"An empty page")}</b>For a poem of your own`}</span></button>`;root.append(d)}
 
 /* 5. the knot in the footer: untie it to open a short history of commonplace books (the two threads loosen and part) */
 const D_HIST=`<p class="d-hand">A short history of the commonplace</p>

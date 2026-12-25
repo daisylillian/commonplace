@@ -26,6 +26,8 @@ src/styles/21-drills.css
 src/styles/22-scraps.css
 src/styles/23-words.css
 src/styles/24-teaching.css
+src/styles/25-margins.css
+src/styles/26-sixteen.css
 src/styles/18-scale.css
 > </style>
 src/markup/01-body.html
@@ -70,6 +72,9 @@ src/content/class-notes.js
 src/content/drills.js
 src/content/play-notes.js
 src/content/word-play.js
+src/content/moves.js
+src/content/margins.js
+src/content/sixteen.js
 src/content/lessons.js
 src/content/voices.js
 src/content/clinic.js
@@ -92,6 +97,7 @@ src/features/delight.js
 src/features/shelf.js
 src/features/weave.js
 src/features/leaves.js
+src/features/moving.js
 src/features/slow.js
 src/features/images.js
 src/features/facing.js
@@ -106,6 +112,8 @@ src/features/drills.js
 src/features/scraps.js
 src/features/words.js
 src/features/lessons.js
+src/features/margins.js
+src/features/sixteen.js
 src/features/sheets.js
 src/features/pinquote.js
 src/features/savedwork.js

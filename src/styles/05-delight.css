@@ -171,13 +171,6 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 .d-flower-n span{display:block;font-family:var(--f-body);font-size:.88rem;margin-top:6px;color:var(--slip-ink)}
 
 /* the sixteenth poem */
-.d-p16{margin:30px 0 0;display:grid;gap:12px;justify-items:start}
-.d-p16-b{display:flex;align-items:center;gap:14px;padding:12px 18px;border:1.5px dashed var(--rule);background:transparent;color:var(--ink-3);min-width:min(320px,100%);text-align:left}
-.d-p16-b:hover,.d-p16-b:focus-visible,.d-p16-b[aria-expanded="true"]{border-color:var(--rose);color:var(--ink)}
-.d-p16-n{font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--rose);opacity:.6}
-.d-p16-t{font-family:var(--f-hand);font-size:1.3rem}
-.d-p16-x{display:grid;gap:8px;max-width:60ch;width:100%}
-.d-p16-x .ta{font-family:var(--f-hand);font-size:1.35rem;line-height:1.5;background-image:linear-gradient(transparent calc(100% - 1px),var(--rule) 0);background-size:100% 2.025rem}
 
 /* the wax seal on the knot, and the history it opens */
 .d-wax{display:grid;place-items:center;width:38px;height:38px;position:absolute;left:50%;top:50%;margin:-19px 0 0 -19px;border-radius:47% 53% 50% 48%;color:#F6E6D8;font-size:1.05rem;

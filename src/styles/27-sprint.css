@@ -1,0 +1,11 @@
+/* 28.2 in ten minutes */
+.spr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:20px clamp(24px,3vw,46px);align-items:start}.spr-q{margin:16px 0 18px}
+.spr-ab{display:none}.spr-l{position:sticky;top:64px;min-width:0}.spr-two{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:var(--leaf);max-height:calc(100vh - 90px);overflow:auto}
+.spr-po{padding:16px 18px 20px;min-width:0}.spr-po+.spr-po{border-left:1px solid var(--ink)}.spr-po h3{font-family:var(--f-display);font-weight:500;font-size:1.35rem;margin:0;line-height:1.15}.spr-po .note{margin:0 0 10px}
+.spr-s{margin-bottom:12px}.spr-s p{display:grid;grid-template-columns:22px 1fr;margin:0;font-family:var(--f-display);font-size:1.04rem;line-height:1.42}.spr-s i{font-size:.72em;color:var(--ink-3);align-self:start;padding-top:.3em}.spr-s span{padding-left:.9em;text-indent:-.9em}
+.spr-m{display:flex;flex-wrap:wrap;gap:8px}.spr-r .dr-steps .ta{width:100%}.spr-r .note{margin:0}
+.spr-g{border-top:1px solid var(--rule);padding-top:8px;display:grid;gap:4px}.spr-g p{margin:0}.spr-g b{color:var(--rose);font-weight:500;font-style:italic;margin-right:4px}
+.spr-mod{margin:14px 0;border-top:1px solid var(--ink);padding-top:10px}.spr-mod summary{cursor:pointer;font-family:var(--f-display);font-size:1.15rem;min-height:28px}.spr-mod p{margin:8px 0}
+@media screen and (max-width:1000px){.spr{grid-template-columns:minmax(0,1fr)}.spr-l{position:static}.spr-two{max-height:60vh}}
+@media screen and (max-width:700px){.spr-ab{display:flex;margin-bottom:8px}.spr-ab button{flex:1}.spr-two{display:block;max-height:none}.spr-po+.spr-po{border:0}.spr-two[data-ab="a"] .spr-po:nth-child(2),.spr-two[data-ab="b"] .spr-po:nth-child(1){display:none}}
+.spr-q .dr-ck .clock,.spr-q .dr-ck{white-space:nowrap}

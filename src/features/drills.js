@@ -62,7 +62,8 @@ const DR_LIST=()=>[["plan","plan5","5 minutes","Five-minute plan","A question yo
  ["thesis","nib","4 minutes","First sentences","Three ways to open one essay. Put them in order, then write your own."],
  ["build","bricks","4 minutes","Build a paragraph","A model paragraph in pieces. What has to come first?"],
  ["context","bolt","3 minutes","Context that counts","Does the fact do some work, or has it only been added on?"],
- ["mark","redpen","5 minutes","Mark it yourself","A whole answer with the grade hidden. What would you give it?"]];
+ ["mark","redpen","5 minutes","Mark it yourself","A whole answer with the grade hidden. What would you give it?"],
+ ["sprint","twoleaf","10 minutes","28.2 in ten minutes","Two unseen poems, two methods, two comparisons. For Section C."]];
 VIEWS.drills=a=>{const f={plan:drPlan,partner:drPartner,thesis:drThesis,build:drBuild,context:drContext,mark:drMark}[a];if(f)return f();
   const n=POEMS.filter(p=>rdState(p.id)).length;
   return `<header class="head"><p class="kick">Section B · anthology</p><h2 class="h2">Practise</h2><p class="lede">Each one is a small part of comparing two poems and takes a few minutes. You never have to write the whole essay.</p></header>

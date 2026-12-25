@@ -25,7 +25,7 @@ ACT.mgSide=b=>{const {k,v}=b.dataset;if(!U.notes.marg||typeof U.notes.marg!=="ob
 /* ---------- a page of arguments ---------- */
 function mgView(b){const at=POEM(b)?b:"";
   if(!at){const n=mgCount();return `${shHead("Games · readings","Arguments in the margins","Winifred Page, who used to own this book, wrote in it in pencil. Somebody who signed only ‘R.’ wrote back in blue. They disagree about every poem. Read both, take a side, and give your reason.")}
-   <p class="note">Both readers are made up. ${n?`You have taken a side in ${n} of ${MG_ALL.length}.`:"The arguments are worth having."}</p>
+   <p class="note">Both readers are made up. ${n?`You have taken a side in ${n} of ${MG_ALL.length}.`:""}</p>
    <div class="arg-list">${POEMS.map(p=>`<button type="button" data-go="play.margins.${p.id}">${emb(p.id)}<b>${esc(p.title)}</b><span class="arg-w">${esc(MARGINS[p.id][0][1])}</span><i>${MARGINS[p.id].map((_,i)=>({w:"with Winifred",r:"with R.",n:"with neither"})[mgPick(p.id+"_"+i)]||"").filter(Boolean).join(", ")||"not read yet"}</i></button>`).join("")}</div>`}
   const p=POEM(at),nx=POEMS[(POEMS.indexOf(p)+1)%15];
   return `${dBackTo("play.margins","All the arguments")}<header class="head"><p class="kick">Arguments in the margins</p><h2 class="h2">${esc(p.title)}</h2><p class="lede">${esc(p.poet)}. Read the line first and decide what you think. Then see what two other readers made of it.</p></header>

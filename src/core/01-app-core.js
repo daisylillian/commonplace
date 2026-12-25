@@ -126,7 +126,7 @@ function rankPartners(a,head){
   return POEMS.filter(p=>p.id!==a).map(B=>{
     let s=0;const why=[];const sp=pairInfo(a,B.id),rt=routeInfo(a,B.id);
     if(sp){s+=6;why.push("one of the six strong pairs")}
-    if(rt){s+=4;why.push("a less obvious route with leverage")}
+    if(rt){s+=4;why.push("a less obvious pair, with plenty to argue about")}
     if((A.pair&&A.pair[0]===B.id)||(B.pair&&B.pair[0]===a)){s+=2;if(!sp)why.push("suggested on the poem card")}
     if(head){const x=A.mx[head],y=B.mx[head];if(y===0){s-=4}else{s+=x+y;why.push(`${y===2?"a strong":"a partial"} route for ${HEAD(head).name.toLowerCase()}`)}}
     const shared=A.heads.filter(k=>B.heads.includes(k));s+=shared.length;

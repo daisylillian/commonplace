@@ -52,9 +52,9 @@ UNSEEN.push({
     {g:"7", t:"Kenyon presents ordinary moments as precious precisely because they are fragile. The poem’s list of simple pleasures is full of gratitude: ‘two strong legs’ celebrates a body that works, and the adjectives ‘ripe, flawless’ lift a peach into something perfect. Each pleasure is followed by the refrain ‘It might / have been otherwise’, whose repetition acts like a quiet chant, and the line breaks, which split the phrase across lines, add hesitation, as if the speaker is nervous of her own luck. The tense shifts from the confident past of ‘I ate’ to the future of ‘it will be otherwise’, and ‘But’ turns the poem sharply. The ending is brief and unadorned, which makes it more devastating, and the word ‘know’ implies that this awareness is calm rather than panicked, so the value of the day is deepened by knowing its limit."}
   ],
   pits:[
-    "Do not say the poem is simply happy. The refrain and the last line show the speaker’s awareness of loss.",
-    "Do not guess what ‘otherwise’ means in detail (illness, death). The poem leaves it open, so say ‘a worse outcome’ or ‘loss’.",
-    "Do not leave the refrain as ‘repetition’. Say what it does to the happy list."
+    "Don’t say the poem is simply happy. The refrain and the last line show the speaker’s awareness of loss.",
+    "Don’t guess what ‘otherwise’ means in detail (illness, death). The poem leaves it open, so say ‘a worse outcome’ or ‘loss’.",
+    "Don’t leave the refrain as ‘repetition’. Say what it does to the happy list."
   ],
   explode:[
     {q:"on two strong legs.", m:"She is grateful that she can walk and move.", i:"‘strong’ and ‘two’ make the body specific and sturdy.", f:"Quiet thankfulness.", a:"Kenyon begins with the body, the most basic thing we take for granted.", k:"Link to the ending: ‘otherwise’ could include losing that strength.", arg:"Kenyon presents the value of ordinary life by beginning with the body, so what we take for granted becomes the first thing to be grateful for.", into:"The opening sentence, ‘I got out of bed / on two strong legs’, is plain, and the numeral ‘two’ counts what is usually unnoticed. ‘strong’ is a blunt adjective that gives the body dignity. The poem hardly asks for admiration, which is exactly the point: gratitude for the unremarkable. Yet the next sentence, ‘It might have been / otherwise’, suggests that the strength is fragile, so this opening is the first of the pleasures the refrain will shadow.", st:"Is the speaker’s gratitude joyful, or is it fear in disguise?"},
@@ -101,9 +101,9 @@ UNSEEN.push({
     {g:"7", t:"Berry presents nature as a refuge from the mind’s anxieties. The first three lines are long and tumbling, with ‘despair’ that ‘grows’, which suggests anxiety that expands in the dark, and the fear specifically for ‘my children’s lives’ makes it personal and tender. The turn comes with the active verb ‘I go and lie down’, and the images that follow are of rest: the drake ‘rests in his beauty’ and the heron ‘feeds’, creatures who live without ‘forethought / of grief’. The repetition of ‘I come into’ gradually moves him inward, from ‘the peace of wild things’ to ‘the presence of still water’. The phrase ‘day-blind stars’ is an unusual image of stars that are present but unseen, which may suggest that hope is always there, and the final line’s calm monosyllables, ‘am free’, resolve the tension. The phrase ‘For a time’ is honest that this peace is temporary, so the comfort is real but not a cure."}
   ],
   pits:[
-    "Do not say nature ‘cures’ his fear. The poem says ‘for a time’.",
-    "Do not ignore the first three lines. The depth of the fear shows how much the peace is worth.",
-    "Do not describe it only as ‘descriptive’. Explain what the calm images do to the anxious opening."
+    "Don’t say nature ‘cures’ his fear. The poem says ‘for a time’.",
+    "Don’t ignore the first three lines. The depth of the fear shows how much the peace is worth.",
+    "Don’t describe it only as ‘descriptive’. Explain what the calm images do to the anxious opening."
   ],
   explode:[
     {q:"When despair for the world grows in me", m:"The speaker feels hopeless about the world and it is increasing.", i:"The verb ‘grows’ makes despair sound like a plant or an illness.", f:"Dread.", a:"Berry starts in the speaker’s own head before moving outdoors.", k:"Link to the end, where ‘grace’ replaces ‘despair’.", arg:"Berry presents the search for comfort as a response to a fear that begins inside the speaker’s mind, before he moves outdoors.", into:"The opening clause names ‘despair’ before anything else, so the poem begins in the speaker’s mind, and the verb ‘grows’ makes the feeling organic, like something taking root. The sprawling sentence is not resolved until ‘I go and lie down’, which delays relief as despair delays rest. One reading is that the natural world becomes a remedy for the same kind of growth: despair rises in him, but the poem ends with the world’s ‘grace’.", st:"Is his despair for the world, or for his children?"},

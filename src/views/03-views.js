@@ -192,7 +192,7 @@ function fullPanels(p){
     <dl class="facts">${P.form.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>
     <div class="silbox"><p class="kick">The shape on the page</p>${silSVG(p)}</div>
     ${why.length?`<div class="why"><span class="mono" style="color:var(--navy)">Why this form?</span>${why.map(([k,d],i)=>`<p${d>1?` data-d="${d}"`:""}${i?' style="margin-top:6px"':""}>${d===2?'<span class="lvl">Useful</span> ':d>2?'<span class="lvl">Stretch</span> ':""}${esc(P.form.why[k])}</p>`).join("")}</div>`:""}
-    ${T.rhyme||PATTERNS[id]||T.stress?`<div class="row" style="margin-top:10px">${T.rhyme?`<button type="button" class="btn sm" data-act="ptOn" data-p="${id}" data-k="rhyme">Show rhyme letters</button>`:""}${PATTERNS[id]?`<button type="button" class="btn sm" data-act="ptOn" data-p="${id}" data-k="pat">Trace a pattern</button>`:""}${T.stress?`<button type="button" class="btn sm" data-act="ptOn" data-p="${id}" data-k="stress" data-d="3">Show stresses</button>`:""}</div>`:""}</section>
+    ${T.rhyme||PATTERNS[id]||T.stress?`<div class="row" style="margin-top:10px">${T.rhyme?`<button type="button" class="btn sm" data-act="ptOn" data-p="${id}" data-k="rhyme">Show rhyme letters</button>`:""}${PATTERNS[id]?`<button type="button" class="btn sm" data-act="ptOn" data-p="${id}" data-k="pat">Trace a pattern</button>`:""}${T.stress?`<button type="button" class="btn sm" data-act="ptOn" data-p="${id}" data-k="stress" data-d="3">Show stresses</button>`:""}</div>`:""}${BEATS.some(x=>x.p===id)?`<p style="margin-top:10px"><button type="button" class="btn sm" data-go="play.beat.${id}">Tap the beat of a few lines</button></p>`:""}</section>
   <section class="panel">${panelHead("context","Context (AO3)",1)}
     <div class="ctx">
       ${P.context.portrait&&typeof BYRON!=="undefined"?`<figure class="portrait" style="margin:0"><img alt="Portrait of Lord Byron in profile, chin resting on his hand, wearing a red cloak" src="data:image/jpeg;base64,${BYRON}" width="120" height="120"><figcaption>${esc(P.context.portrait.cap)}</figcaption></figure>`:""}
@@ -331,7 +331,7 @@ VIEWS.cold=(a)=>{
   const p=ANY(V.coldPick)&&visible(ANY(V.coldPick))?ANY(V.coldPick):opts[0];
   const sp=V.coldSpeed==="timed"&&timedOn()?"timed":"practise";
   const titleShown=!V.hideTitle;const un=(U.meth[p.id]&&U.meth[p.id].u)||1;
-  return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns open at step 5, notes at step 6.</p></header>
+  return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, because Section C has no marks for context. Patterns open at step 5, notes at step 6.</p></header>
    <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?" · "+esc(x.level.toLowerCase()):" · anthology"):esc(x.title)+(UN(x.id)?" · "+esc(x.level.toLowerCase()):"")}</option>`).join("")}</select>
      <button type="button" class="tog" data-act="hideTitle" aria-pressed="${V.hideTitle}">Hide the title</button>
      ${timedOn()?`<span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("coldSpeed",sp,[["practise","Practise"],["timed","Timed"]])}</span>`:""}</div>
@@ -460,7 +460,7 @@ const GAMES=[
 /* the hub on the sister sites' layout (Set C part 2, 12 Dec 2026): three named groups, each game with one line saying what it trains, Review today first */
 /* every game, once: [heading, what it is for, [{k: a recall game} or {go, s: its spot picture}]]. Review today and today's puzzle stand above them; things to make are in the Scrapbook */
 const GHUB=()=>[["Learn the lines","So that the second poem is in your head on the day.",["which","finish","gap","first","order"].map(k=>{const g=GAMES.find(x=>x[0]===k);return {k,t:g[1],d:g[2]}}).concat({go:"play.ransom",t:"Ransom note",d:"A cut-out quotation: whose is it?"})],
- ["Read closely","What one word does, and where a poem changes.",[{go:"play.word",s:"word1",t:"The poet’s word",d:"Three words fit the line. Which did the poet choose?"},{go:"play.margins",s:"margins",t:"Arguments in the margins",d:"Two readers disagree about every poem. Whose side are you on?"},{go:"play.shades",t:"Four shades",d:"Four words for one feeling, from pale to dark."},{go:"play.turn",s:"turn9",t:"Where does it turn?",d:"Find the line where the poem changes its mind."},{go:"play.ends",t:"First and last",d:"An opening line. Which ending belongs to it?"}]],
+ ["Read closely","What one word does, and where a poem changes.",[{go:"play.word",s:"word1",t:"The poet’s word",d:"Three words fit the line. Which did the poet choose?"},{go:"play.margins",s:"margins",t:"Arguments in the margins",d:"Two readers disagree about every poem. Whose side are you on?"},{go:"play.shades",t:"Four shades",d:"Four words for one feeling, from pale to dark."},{go:"play.turn",s:"turn9",t:"Where does it turn?",d:"Find the line where the poem changes its mind."},{go:"play.ends",t:"First and last",d:"An opening line. Which ending belongs to it?"},{go:"play.beat",s:"beat",t:"Tap the beat",d:"Tap where your voice leans, listen, then ask why the rhythm changes."}]],
  ["Know the poems","Who speaks in each one, and which belong together.",[{go:"play.match",t:"Emblem match",d:"Six crayon drawings, six titles."},{go:"play.odd",t:"Odd one out",d:"Four lines, and one is from another poem."},{go:"play.thread",t:"The red thread",d:"Pin the pairs, and spot the two poems that do not belong."},{go:"play.mm",t:"Matchmaker",d:"Find a partner, then say what they share."},{go:"play.weave",t:"Weave a comparison",d:"Six claims make a piece of cloth."}]],
  ["Judge the writing","Mark it, mend it, argue with it.",[{go:"play.upgrade",t:"Spot the upgrade",d:"Two sentences, one point. Which does more, and why?"},{go:"play.grade",t:"Guess the grade",d:"A model paragraph. Is it a 4, a 6 or an 8?"},{go:"quotes.weigh",t:"Weigh the evidence",d:"A claim that is too simple: which line argues back?"},{go:"quotes.clinic",t:"Interpretation clinic",d:"Rewrite a sentence that says too much."},{go:"drills",s:"signpost",t:"Practise for Section B",d:"Plans, partners and first sentences."}]]];
 function newGame(type){
@@ -472,8 +472,16 @@ function newGame(type){
   if(type==="first")list=GP.text.stanzas.map((s,i)=>ITEMS["fls."+GP.id+"."+i]).slice(0,6);
   if(type==="order")list=[{id:"order."+GP.id,type:"order",p:GP.id}];
   if(type==="queue")list=shuffle(dueItems()).slice(0,12);
+  if(type==="shaky"){const L=(shakyBy().find(x=>x.p.id===V.shP)||{L:[]}).L.slice(0,8);
+    /* "Which poem?" gives itself away if every answer is the same, so lines from other poems are mixed in */
+    list=shuffle(L.concat(L.some(i=>i.type==="which")?shuffle(Object.values(ITEMS).filter(i=>i.type==="which"&&i.ans!==V.shP&&(!must||i.must))).slice(0,Math.max(3,L.length)):[]))}
   V.game={type,list,base:list.length,again:[],i:0,res:[],done:false,opts:null,order:[],ans:null};
 }
+/* the lines still being missed, gathered under their poems, worst first */
+const SHAKY_WHAT={which:["naming the poem","When a line comes back, say which word gives its poem away."],finish:["what comes next","Read the pair of lines aloud three times, then come back to them."],gap:["the key word","Say why the poet chose that word. A reason makes it stick."],mcq:["what a line means","Open the poem and read it slowly before you try again."],first:["whole stanzas","Learn two lines at a time, from the end of the stanza backwards."]};
+function shakyBy(){const M={};notYet().forEach(it=>{const id=it.type==="which"?it.ans:it.p,p=POEM(id);if(p)(M[id]=M[id]||{p,L:[]}).L.push(it)});
+  return Object.values(M).map(x=>{const c={};x.L.forEach(i=>c[i.type]=(c[i.type]||0)+1);x.k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return x}).sort((a,b)=>b.L.length-a.L.length)}
+ACT.shaky=b=>{V.shP=b.dataset.p;newGame("shaky");rerender();window.scrollTo(0,0)};
 /* these three are played on one poem at a time, so they say which */
 const G_POEM=["finish","first","order"];
 CH.gamePoem=t=>{V.gp=t.value;newGame(V.game.type);rerender()};
@@ -506,7 +514,7 @@ function gameHTML(){
     inner=`<p class="mono">Stanza order</p><p class="ask">Tap the opening lines in the order the stanzas come.</p><div class="order">${g.shuf.map(s=>{const k=g.order.indexOf(s);return `<button type="button" class="${k>=0?"on":""}" data-act="orderPick" data-s="${s}" ${answered?"disabled":""}><span class="o">${k>=0?k+1:""}</span>${esc(OS[s][0])} …</button>`}).join("")}</div>${answered?`<p class="fb">${g.res[g.i]?"Right order.":"The order runs: "+OS.map(s=>"‘"+s[0]+"’").join(" → ")}</p>`:""}`}
   return `<div class="qz">${dots}<div style="margin-top:12px">${inner}</div>${answered?`<div class="row" style="margin-top:14px"><button type="button" class="btn pri" data-act="gNext">${g.i===g.list.length-1?"Finish":"Next"}</button></div>`:""}</div>`;
 }
-function optsHTML(g,right){const answered=g.ans!==null;return `<div class="opts" style="margin-top:10px">${g.opts.map(o=>`<button type="button" class="opt${answered&&o.v===right?" right":""}${answered&&o.v===g.ans&&o.v!==right?" wrong":""}" data-act="gPick" data-v="${esc(o.v)}" ${answered?"disabled":""}>${esc(o.t)}</button>`).join("")}</div>`}
+function optsHTML(g,right){const answered=g.ans!==null;return `<div class="opts" style="margin-top:10px">${g.opts.map(o=>`<button type="button" class="opt${answered&&o.v===right?" right":""}${answered&&o.v===g.ans&&o.v!==right?" wrong":""}" data-act="gPick" data-v="${esc(o.v)}" ${answered?"disabled":""}>${esc(o.t)}</button>`).join("")}</div>${answered?"":`<p class="note opt-k">On a keyboard, press 1 to ${g.opts.length} to choose and Enter to go on.</p>`}`}
 /* a line you miss comes back once at the end of the round; the score is for first tries */
 function gAnswer(ok){const g=V.game;const it=g.list[g.i];g.res[g.i]=ok;if(!ok&&g.base>1&&!g.again.includes(it.id)){g.again.push(it.id);g.list.push(it)}mark(it.id,ok);rerender()}
 ACT.gPick=b=>{const g=V.game;const it=g.list[g.i];g.ans=b.dataset.v;const right=it.type==="mcq"?String(it.a):it.ans;gAnswer(g.ans===right)};
@@ -516,19 +524,23 @@ ACT.flReveal=()=>{V.game.reveal=true;rerender()};
 ACT.selfMark=b=>{V.game.ans=b.dataset.ok;gAnswer(b.dataset.ok==="1")};
 ACT.orderPick=b=>{const g=V.game;const s=+b.dataset.s;const k=g.order.indexOf(s);if(k>=0)g.order.splice(k,1);else g.order.push(s);if(g.order.length===g.shuf.length){g.ans="x";gAnswer(g.order.join()===g.shuf.map((_,i)=>i).join())}else rerender()};
 ACT.gNext=()=>{const g=V.game;g.i++;g.ans=null;g.opts=null;g.reveal=false;g.typed="";g.shuf=null;g.order=[];if(g.i>=g.list.length){g.done=true;g.i=g.list.length-1}rerender()};
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gap-in"){e.preventDefault();ACT.gapCheck()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gap-in"){e.preventDefault();ACT.gapCheck()}
+  /* 1 to 4 choose an answer, Enter goes on */
+  else if(ROUTE.v==="recall"&&V.game&&!V.game.done&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$("dialog[open]")&&!(e.target.matches&&e.target.matches("input,textarea,select"))){
+    if(/^[1-6]$/.test(e.key)){const o=$$("#main .qz .opt")[+e.key-1];if(o&&!o.disabled){e.preventDefault();o.click()}}
+    else if(e.key==="Enter"&&!(e.target.closest&&e.target.closest("button,a,summary"))){const n=$('#main [data-act="gNext"]');if(n){e.preventDefault();n.click()}}}});
 VIEWS.recall=(a)=>{
   if(a==="queue"&&(!V.game||V.game.type!=="queue"))newGame("queue");
   const due=dueItems().length,ny=notYet();
   /* a game in play has the page to itself */
-  if(V.game){const g=GAMES.find(x=>x[0]===V.game.type)||["queue","Review today"],n=V.game.list.length,cur=POEM(V.gp)?V.gp:POEM(S.lastPoem)?S.lastPoem:POEMS[0].id;
+  if(V.game){const g=GAMES.find(x=>x[0]===V.game.type)||(V.game.type==="shaky"?["queue","Shaky lines"]:["queue","Review today"]),n=V.game.list.length,cur=POEM(V.gp)?V.gp:POEM(S.lastPoem)?S.lastPoem:POEMS[0].id;
     return `<p class="d-back"><button type="button" class="btn sm" data-act="gameEnd">← All the games</button></p>
     <header class="head"><p class="kick">Games · ${V.game.list[V.game.i]&&V.game.i>=V.game.base?"one you missed":n?`${V.game.i+1} of ${V.game.base}`:"nothing due"}</p><h2 class="h2" data-place="${g[1]}">${g[1]}</h2></header>
     <div class="gm">${gameHTML()}<aside class="gm-a">${spot(g[0])}${G_POEM.includes(V.game.type)?`<label>Play it on<select class="inp" data-ch="gamePoem">${POEMS.map(p=>`<option value="${p.id}"${p.id===cur?" selected":""}>${esc(p.title)}</option>`).join("")}</select></label>`:""}</aside></div>`}
   return `<header class="head"><p class="kick">The second poem is recalled, not read</p><h2 class="h2">Games</h2><p class="lede">In Section B the second poem has to come from memory. Ten minutes on three different days will help more than half an hour on one.${S.show===1?" At Must know, the games use only the most important quotations.":""}</p></header>
    <div class="gtop"><button type="button" class="sl-td rv-td${due?" due":""}" data-act="startGame" data-g="queue" aria-pressed="${!!(V.game&&V.game.type==="queue")}">${spot("queue")}<span><i>${due?`${due} waiting`:"Nothing waiting"}</i><b>Review today</b><span>${due?"Lines you have met before, back for another look.":"Lines you play come back here after 1, 3, 7 and 14 days."}</span></span></button></div>
    <div class="ghub">${GHUB().map(([h,d,L],gi)=>`<section class="ghub-g" aria-labelledby="gh-${gi}"><h3 class="ghub-h" id="gh-${gi}">${esc(h)}</h3><p class="ghub-d">${esc(d)}</p><div class="ghub-l">${L.map(g=>`<button type="button" class="game gstub" ${g.k?`data-act="startGame" data-g="${g.k}" aria-pressed="${!!(V.game&&V.game.type===g.k)}"`:`data-go="${g.go}"`}>${spot(g.k||g.s||g.go.split(".")[1])}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join("")}</div></section>`).join("")}</div>
-   <section class="home-sec"><p class="kick">What I don’t know yet · ${ny.length}</p>${ny.length?`<div class="qcards">${ny.slice(0,24).map(it=>`<div class="qc"><blockquote style="font-size:1.1rem">${esc(it.q||("Stanza "+((it.s||0)+1)+" from memory"))}</blockquote><p class="src">${esc({which:"Which poem?",finish:"Finish the line",gap:"Fill the gap",mcq:"Check yourself",first:"First letters"}[it.type]||"")}${it.ans&&POEM(it.ans)?" · "+esc(POEM(it.ans).title):""}</p></div>`).join("")}</div>`:`<p class="note">Nothing yet. Lines you miss land here until you get them right twice.</p>`}</section>`;
+   <section class="home-sec shk"><h3 class="ghub-h">What is still shaky</h3>${ny.length?`<p class="ghub-d">${ny.length===1?"One line":ny.length+" lines"} you have missed and not yet got right twice. ${SHAKY_WHAT[shakyBy()[0].k][1]}</p><div class="shk-l">${shakyBy().map(x=>`<section>${emb(x.p.id)}<div><h4>${esc(x.p.title)}</h4><p>${x.L.length} shaky ${x.L.length===1?"line":"lines"}${x.L.length>1?", mostly":":"} ${SHAKY_WHAT[x.k][0]}</p><details><summary>See ${x.L.length===1?"it":"them"}</summary><ul>${x.L.map(it=>`<li>${esc(it.q||("Stanza "+((it.s||0)+1)+", from memory"))}</li>`).join("")}</ul></details></div><button type="button" class="btn sm" data-act="shaky" data-p="${x.p.id}">Practise ${x.L.length===1?"it":"these"}</button></section>`).join("")}</div>`:`<p class="note">Nothing yet. Lines you miss are gathered here under their poems until you get them right twice.</p>`}</section>`;
 };
 
 /* ---------- write (Section B planner) ---------- */

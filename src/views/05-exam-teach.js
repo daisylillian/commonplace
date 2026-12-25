@@ -178,7 +178,7 @@ VIEWS.routes=()=>{
     return `<section class="x-rung" style="--n:${n}" ${n===2?'data-d="3"':n===1?'data-d="2"':""}><div class="x-rh"><span class="x-gr"><b>${esc(r.from)}</b><i aria-hidden="true">→</i><b>${esc(r.to)}</b></span><div><h3>${esc(r.title)}</h3><p class="mono">${done} of ${r.moves.length} moves tried</p></div></div>
      <ol class="x-moves">${r.moves.map((mv,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-k="${xTickKey(r,i)}"${U.self[xTickKey(r,i)]?" checked":""}><span>${esc(mv)}</span></label></li>`).join("")}</ol>
      <div class="grid2 x-ba"><div class="x-bef"><p class="mono">Before</p><p>${esc(r.before)}</p></div><div class="x-aft"><p class="mono">After</p><p>${esc(r.after)}</p></div></div></section>`}).join("");
-  return xHead("Section B","Grade routes","You do not jump a grade; you climb it one move at a time. Tick a move when you have used it in your own writing.")+
+  return xHead("Section B","Grade routes","Each step up is one new thing your writing does. Tick it when you have done it in an answer of your own.")+
   `<div class="x-ladder">${steps}</div><p class="note x-n">${esc(LADDER_NOTE)}</p><section class="home-sec">${xLinks("routes")}</section>`;
 };
 CH.xTick=t=>{U.self[t.dataset.k]=t.checked?1:0;save();rerender()};

@@ -562,10 +562,10 @@ function exBeyond(o){
   const named=terms.length?`<div class="xb-box" data-d="2"><p class="lab">Name the method ${aoTag("AO2")}</p><ul class="xb-terms">${terms.map(({m,t})=>`<li><b>${esc(m)}</b>${t?` ${esc(t.d)}`:""}</li>`).join("")}</ul><p class="note">Name it only to explain what it does here.</p></div>`:"";
   const pr=!un&&P&&P.page.pairs[0],PB=pr&&POEM(pr.id);
   const pair=PB?`<div class="xb-box" data-d="2"><p class="lab">Set it beside a partner</p><p><button type="button" class="xb-poem" data-go="poem.${PB.id}">${emb(PB.id,"sm")}‘${esc(PB.title)}’</button> ${esc(pr.sim)}</p>${pr.frame?`<p class="frame">${esc(pr.frame)}</p>`:""}</div>`:"";
-  const st=(u.rv||u.st)?`<details class="xb-st" data-d="3"${S.show===3?" open":""}><summary><span class="lvl">Stretch</span> Two readings, and a question to argue</summary>
+  const st=(u.rv||u.st)?`<details class="xb-st" data-d="3"${S.show===3?" open":""}><summary><span class="lvl">Stretch</span> Two readings, and something harder</summary>
     ${u.rv?`<div class="xb-rv"><div><p class="mono">Reading A</p><p>${esc(u.rv.a)}</p></div><div><p class="mono">Reading B</p><p>${esc(u.rv.b)}</p></div></div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:""}
     ${u.k?`<p class="xb-zoom"><span class="mono">Zoom</span> Write one sentence on the single word ‘${esc(u.k)}’. What would the line lose without it?</p>`:""}
-    ${u.st?`<p class="xb-q"><span class="mono">Argue it</span>${esc(u.st)}</p>`:""}</details>`:"";
+    ${u.st?`<p class="xb-q"><span class="mono">Go further</span>${esc(u.st)}</p>`:""}</details>`:"";
   return `<section class="xb" aria-label="Beyond the lenses"><p class="kick">Beyond the lenses · use it</p>
     ${u.arg?`<div class="xb-box xb-arg"><p class="lab">It helps prove ${aoTag("AO1")}</p><p class="xb-claim">${esc(u.arg)}</p></div>`:""}
     ${chain}${named}${pair}

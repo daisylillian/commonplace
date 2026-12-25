@@ -429,6 +429,19 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "28.2 in ten minutes, the beat of a line, and what is still shaky"() {
+    const { ctx, page, errors } = await fresh(); const to = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(200); };
+    await to("drills.sprint"); for (const i of [0, 2]) await page.click(`[data-act="sprM"][data-i="${i}"]`); ok(await page.locator(".spr-r textarea").count() === 2, "two methods, two boxes");
+    const [a, b] = await page.locator(".spr-po h3").allTextContents(); await page.fill(".spr-r textarea >> nth=0", `In ‘${a}’ the word ‘one’ suggests a feeling that is calm, whereas ‘${b}’ uses ‘two’ to suggest something much louder.`); await page.click('[data-act="sprCheck"]');
+    ok(await page.locator(".spr-r .dr-v").count() === 1 && /Nothing written yet/.test(await page.textContent(".spr-r .dr-say")), "a full comparison passes and an empty one is noticed"); ok(await page.locator(".spr-g").count() === 2, "the guide's own notes on the pair appear");
+    await to("play.beat.nt"); for (const n of [1, 3]) await page.click(`.bt-s[data-n="${n}"]`); await page.click('[data-act="btPlay"]'); await page.waitForTimeout(500); ok(await page.locator(".bt-s.now").count() === 1, "the beat moves along the line"); await page.click('[data-act="btPlay"]'); ok(await page.locator(".bt-s.now").count() === 0, "and stops");
+    await page.click('[data-act="btShow"]'); ok(/leaned on 2 of the/.test(await page.textContent(".bt-r")), "the pupil's reading is set beside one way of saying it"); await page.fill(".bt-r textarea", "The stresses fall on ‘wrings’ and ‘wrong’."); await page.waitForTimeout(700);
+    await to("recall"); await page.click('[data-g="which"]'); for (let i = 0; i < 8; i++) { const right = await page.evaluate(() => { const o = [...document.querySelectorAll("#main .opt")]; return o.length; }); ok(right > 1, "question " + (i + 1)); await page.keyboard.press("1"); await page.waitForTimeout(60); await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.keyboard.press("Enter"); await page.waitForTimeout(60); }
+    await page.click('[data-act="gameEnd"]'); const n = await page.locator(".shk-l>section").count(); ok(n >= 1, `${n} poems named as shaky`); await page.click('[data-act="shaky"]'); ok(/Shaky lines/.test(await page.textContent("h2.h2")) && await page.locator(".dots i").count() >= 4, "they can be practised, with other poems mixed in");
+    await page.reload(); await page.waitForTimeout(400); await to("play.beat.nt"); await page.click('[data-act="btShow"]'); ok(/wrings/.test(await page.inputValue(".bt-r textarea")), "the sentence about the beat is kept");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "a Play game plays through"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "play.mm"; }); await page.waitForTimeout(200);

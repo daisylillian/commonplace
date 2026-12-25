@@ -11,6 +11,7 @@ Each published version, recorded only after it goes live.
 
 | Version | Date | What changed | Artifact |
 |---|---|---|---|
+| 45 | 25 Dec 2026 | On a computer everything is a size smaller on a page as wide as before, with introductions beside headings; the index of images (sixteen images shared by the poems); Sorting the slips, a daily puzzle. | 1798159940-d398, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 44 | 25 Dec 2026 | On a small laptop window the poem sits beside its notes, the tools take one row and the poem’s heading is shorter; the picture on a poem page is small and opens large; Read it slowly fits one screen. | 1798159491-758c, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 43 | 25 Dec 2026 | Fifteen crayon pictures, one for each poem; Read it slowly (a stanza at a time while the picture is drawn); keepsakes on the title page for poems studied; Three for today. | 1798159168-6f03, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |
 | 42 | 25 Dec 2026 | A poem page turns by index tabs, with the poem beside the notes (on a phone, a button swaps them); Poems, Toolkit, Past questions, Examiners say, Pitfalls, the Method and Exam room open one thing at a time; a shorter phone header; labels in the book's own lettering; the unseen questions renumbered 28.1 and 28.2; about 110 corrections to notes on the poems. | 1798158547-e4db, [Live](https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV) |

@@ -6,7 +6,7 @@
 .btn .ast{color:inherit}
 .btn:hover .ast,.exa:hover .ast{animation:astspin .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes astspin{from{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.35)}to{transform:rotate(180deg) scale(1)}}
-.aotag{display:inline-block;font-family:var(--f-mono);font-size:.56rem;letter-spacing:.08em;font-weight:600;padding:1px 5px;border-radius:2px;background:var(--navy-fill);color:var(--on-navy);vertical-align:1px;margin-right:6px}
+.aotag{display:inline-block;font-family:var(--f-display);font-size:0.73rem;letter-spacing:0;font-weight:600;padding:1px 5px;border-radius:2px;background:var(--navy-fill);color:var(--on-navy);vertical-align:1px;margin-right:6px}
 .wholefacts dd b{font-family:var(--f-display);font-size:1.12rem;font-weight:600;color:var(--navy)}
 .wk2{margin-top:6px}
 .wk3{margin-top:6px}

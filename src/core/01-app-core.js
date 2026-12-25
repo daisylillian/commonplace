@@ -301,7 +301,7 @@ function subStrip(n,centre){
 window.addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)},{passive:true});
 function setStick(){const b=$(".bar");const st=getComputedStyle(b).position==="sticky";const p=st?headPin(b):0;R.style.setProperty("--bar-pin",p+"px");R.style.setProperty("--stick",(st?b.offsetHeight-p+14:60)+"px")}
 window.addEventListener("resize",setStick);
-window.addEventListener("hashchange",()=>render(false));
+window.addEventListener("hashchange",()=>{const fc=$("#fly-card");if(fc)fc.hidden=true;/* a secret found on the last page does not follow you to the next */render(false)});
 
 /* ---------- events ---------- */
 const ACT={},IN={},CH={};

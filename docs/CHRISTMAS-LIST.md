@@ -1,0 +1,66 @@
+# The long list (25 Dec 2026)
+
+Daisy: “they can do even more on all fronts”. Work through this in rounds. After each round, look at the site afresh on a laptop and a phone before starting the next. Tick what is live. Rules in `CLAUDE.md` still hold. Patterns shared with the sister sites: poem beside task, one thing at a time, folds that say what is in them, today's puzzle, Three for today, class word, no typewriter labels.
+
+## Round one: shape, pictures, comparison
+- [ ] Labels in the book's own small capitals, not typewriter capitals (buttons and toolbar keep theirs: Daisy, 2 Dec)
+- [ ] Poem page: thumb-index tabs, one job at a time beside the poem; on a phone, a button swaps poem and notes
+- [ ] Key moments: a list, one open at a time
+- [ ] Poems page: short cards; Toolkit, Past questions, Examiners say, 27.1, 27.2, Exam room, Method: lists and steps, not scrolls
+- [ ] Fifteen crayon plates; Read it slowly (a stanza at a time, the picture drawing itself)
+- [ ] Keepsakes tucked into the endpaper as poems are studied
+- [ ] Index of images across the fifteen; Sorting the slips (daily puzzle)
+- [ ] Facing pages: two poems side by side with threads
+- [ ] Upgrade a sentence; Write back
+- [ ] Class words; tug of thread; a teacher's note for each poem
+- [ ] Three for today; poets' birthdays; new secrets
+
+## Round two: the exam, taught properly
+- [ ] Five-minute plan: a named poem and a focus dealt at random, a clock, then how strong your partner poem was
+- [ ] Which partner? The question's focus changes and so does the best second poem (a decision pupils rarely practise)
+- [ ] Thesis bench: three opening sentences, ranked and explained, then write your own
+- [ ] Paragraph builder: drag a sentence order (idea, evidence, method, effect, comparison) for a real model paragraph
+- [ ] Context that counts: is this fact doing any work? Sort bolted-on from built-in
+- [ ] 27.2 in ten minutes: a guided sprint with only methods allowed
+- [ ] Mark it yourself: a full answer, the level descriptors beside it, a pupil decides and is told what an examiner would weigh
+- [ ] Memory kit: the smallest set of quotations that covers every theme (four per poem), with a printable card
+- [ ] Exam-day page: the last evening and the last five minutes, for Year 11
+- [ ] Check every AO, mark and timing on the site against AQA's specification again
+
+## Round two: reading and learning
+- [ ] By heart: a line loses its words a few at a time
+- [ ] Hear the shape: rhyme and beat shown on the line, tapped out
+- [ ] The turn, felt: choose where the poem turns before being told
+- [ ] Who is speaking to whom: a small stage for each poem (speaker, listener, missing person)
+- [ ] First and last: opening and closing lines of all fifteen side by side
+- [ ] Words worth knowing: tone words sorted by strength (fond, devoted, obsessed)
+- [ ] Spaced review that names what is shaky, by poem and by theme
+- [ ] Poem in plain English beside the line, with a check that it was understood
+
+## Round two: different readers
+- [ ] Clearer start for a pupil who finds this hard: three things to do on any poem, with sentence starts that fade
+- [ ] More challenge at Stretch: two critics disagree about each poem; unlikely pairs; a sixth theme of your own
+- [ ] New to English: key words with a drawing, home-language notes kept in the notebook
+- [ ] Keyboard and screen reader pass on every new tool; colour never the only sign
+
+## Round two: teachers
+- [ ] Ready lessons: fifteen 50-minute outlines that open the right boards in order
+- [ ] Printable sheets: twelve postcards, bingo, slips to sort by hand, a cloze of any poem
+- [ ] A board for each new game
+- [ ] Muddles list: what pupils get wrong about each poem, and the question that fixes it
+
+## Round two: fun, seasons and style
+- [ ] More of the last owner: Winifred Page's pencil in the margins of the poems, with opinions
+- [ ] A second hand: someone who disagrees with her
+- [ ] Doodles that move when tapped (one per poem, tied to its image)
+- [ ] The book ages: ribbon frays, pages get tabs, tea ring after a long evening
+- [ ] National Poetry Day, World Poetry Day, exam season, results day
+- [ ] A sixteenth page: the pupil's own poem, set in type beside the fifteen, to print
+- [ ] A bookplate with the pupil's own name and pattern (kept on this device only)
+
+## Round three: polish and code
+- [ ] Every animation looked at frame by frame; nothing janky, nothing that repeats for ever
+- [ ] Dark mode, high contrast and print on every new page
+- [ ] Dead styles and unused code out; wrapped views folded into one place
+- [ ] Page weight and first paint; no work done before it is needed
+- [ ] Copy read aloud: no clever aphorisms, no filler, one name for each thing

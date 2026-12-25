@@ -85,6 +85,12 @@ From the fresh read (25 Dec), to do in that pass:
 - [x] A sixteenth page: the pupil's own poem, set in type beside the fifteen, to print
 - [x] A bookplate with the pupil's own name and pattern (kept on this device only)
 
+## Added at the last look round (v57)
+- [x] The poems to know best: which few to learn so that every printed poem has a partner (`#drills.few`)
+- [x] What you have written: every sentence a pupil has typed, gathered in My notebook
+- [x] Word help: a plain meaning for hard words in the notes
+- [x] Write: the three points side by side on a laptop
+
 ## Round three: polish and code
 - [x] Every animation looked at frame by frame; nothing janky, nothing that repeats for ever (film strips in v53; only the seasonal lights and three small stars repeat, and Calmer motion stops them)
 - [x] Dark mode, high contrast and print on every new page (v56)

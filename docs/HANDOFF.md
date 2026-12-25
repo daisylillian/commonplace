@@ -181,3 +181,29 @@ The list being worked through is `docs/CHRISTMAS-LIST.md`: read it first when pi
 - **Poem or notes on a phone**: `sideBar(id,label)` before a `.pg.lf-two` (or `.lf-pg`) with `data-side` gives any page that sets a poem beside a task a switch, and a corner button once the switch has scrolled away.
 - **Sections that fold**: `FOLD_SECS` in `leaves.js` lists the views whose `section.home-sec` blocks fold under their own headings, and how many stay open.
 - Labels inside the page are EB Garamond small capitals; buttons and the toolbar keep the typewriter capitals (Daisy, 2 Dec).
+- **Scale** (`styles/18-scale.css`, joined last on purpose): from 821px the type is a size smaller on a page as wide as before. Daisy's windows are about 1520 by 650 and 949 by 640 CSS pixels: look at both, and at 390.
+- **Every new exercise** starts with a comment that says its route, its content file and what it saves. All of them save under `U.notes`, so the saved-work rules did not change. New routes go in four places: the search list in `core/04-steps-search.js`, `HELP` in `views/03-views.js`, `fixed` in `tools/check.mjs`, and `a11y.routes` in `site.json`.
+
+| Where | What | File in `src/features/` |
+|---|---|---|
+| `#slow.<id>`, `core/02-plates.js` | Read it slowly, while the crayon plate is drawn | `slow.js` |
+| Set it moving (poem page, How the plates move) | A plate acts out one line, once | `moving.js` |
+| `#images`, `#play.slips` | Index of images; Sorting the slips, a daily puzzle | `images.js` |
+| `#face.<a>.<b>`, `#reply.<id>`, `#play.upgrade` | Facing pages; Write back; Spot the upgrade | `facing.js` |
+| `#class.<w>-<w>-<w>`, `#classroom.words`, `.name`, `.tug` | Class words, Name the poem, Tug of thread, a teacher's note for each poem | `classwords.js` |
+| `#drills`, `#ready`, `#examday` | Practice for Section B, the patchwork, the day itself | `drills.js` |
+| `#drills.sprint` | 28.2 in ten minutes | `sprint.js` |
+| `#drills.few` | The poems to know best. The sets of four are worked out in the page from `drVerdict`, not listed | `few.js` |
+| `#play` | The Scrapbook wall | `scraps.js` |
+| `#play.word`, `.turn`, `.ends`, `.shades`, `#words.<id>` | Reading closely, and each poem's words | `words.js` |
+| `#classroom.lesson`, `#sheets` | A whole lesson in six steps; sheets to print | `lessons.js`, `sheets.js` |
+| Margins on a poem, `#play.margins` | Winifred and R. disagree; the pupil takes a side | `margins.js` |
+| `#sixteen` | The pupil's own poem and drawing | `sixteen.js` |
+| `#play.beat`, `#play.heart`, `#play.stage` | Tap the beat; By heart; Who is speaking to whom? | `beat.js`, `heart.js`, `stage.js` |
+| Pairs, at Stretch | Pairs nobody expects | `oddPairHTML()` in `views/03-views.js` |
+
+- **What you have written** (`gather.js`, on `#book`): reads `U.notes` and `U.plan` and saves nothing. When a tool starts to save pupils' writing somewhere new, add its path to `GT_FROM`, or the notebook will not show it.
+- **Word help** (`wordhelp.js`, `content/word-help.js`): a `MutationObserver` on `#main` dots the first use of each hard word after any redraw. It leaves out poems, quotations, headings, controls and the pages in `WHP_PAGES`. The setting is `S.wh`.
+- **Focus** (`focusWas()` and `focusBack()` in `core/01-app-core.js`): a redraw used to drop keyboard focus. Any code that redraws part of a page itself must put the focus back.
+- **Print and high contrast**: `33-print.css`, `34-contrast.css`, and the two print listeners at the end of `reach.js`. Phone rules need `@media screen and`, or they also apply to an A4 sheet.
+- **A plan for each poem** (`PLAN_EACH` in `views/03-views.js`, off on live, on the test link since 25 Dec): `U.plan` is the plan in hand and the rest wait in `U.notes.plans`. `swLinePlans()` in `savedwork.js` lines up two devices on import, so a plan for one poem never mixes with a plan for another. `check:savedwork` section 7 and one journey test it when it is on.

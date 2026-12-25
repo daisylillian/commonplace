@@ -97,4 +97,12 @@ Phased from Daisy's ideas list (19 Oct 2026). Small sets first. ✓ = in the fir
 From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv): align what a pupil has to learn to use, keep and sharpen each site's look. Sets A to F, one PR per site per set.
 - ✓ Set A, names and wayfinding (live 11 Dec 2026): My book is My notebook (tab, Menu, How to use; the page keeps its title My commonplace book); Play is Scrapbook (route id stays `play`); Your trail along the top of every page (`#crumbs`, `crumbs()` at the end of `src/features/almanac.js`, this visit only, not saved work); Learn the poems heads the Menu; How to use opens with "Choose your year and how much to show". Version 20.
 - ✓ Set E, AQA (live 11 Dec 2026): Before you finish in the exam room.
-- ☑ Set B: page shape and proportions (live 11 Dec 2026). ☑ Set C: shared tools (live 12 Dec 2026). ☑ Set D: Classroom and teachers (live 12 Dec 2026). ☑ Set F: small faults (live 11 Dec 2026). ☑ Kit check `check:a11y` (16 Dec 2026, kit 1.1.0): every page at 390px, controls named and at least 24px, nothing moving under reduced motion. ☐ More its own.
+- ☑ Set B: page shape and proportions (live 11 Dec 2026). ☑ Set C: shared tools (live 12 Dec 2026). ☑ Set D: Classroom and teachers (live 12 Dec 2026). ☑ Set F: small faults (live 11 Dec 2026). ☑ Kit check `check:a11y` (16 Dec 2026, kit 1.1.0): every page at 390px, controls named and at least 24px, nothing moving under reduced motion. ☑ More its own (24 Dec 2026, version 40).
+
+## The Christmas round (Daisy, 25 Dec 2026) · versions 42 to 57
+- [x] Everything in `docs/CHRISTMAS-LIST.md`, in PR #36: shorter pages, fifteen crayon plates, Section B and C practice, better games, reading closely, lessons and sheets, Margins, By heart, the poems to know best, word help, keyboard focus, printing.
+- [ ] A saved plan for each poem on Write: on the test link, waiting for Daisy's yes. To turn it on, set `PLAN_EACH` to `true` in `src/views/03-views.js`, build, run `check:savedwork`, publish.
+
+### Next up
+- [ ] Daisy to look at the verdicts in Which partner? and Context that counts (`src/content/drills.js`), which are judgements and not facts.
+- [ ] After a term's use, ask which exercises pupils go back to, and drop the ones they don't.

@@ -327,12 +327,12 @@ VIEWS.quotes=()=>{
 /* ---------- unseen: read cold ---------- */
 VIEWS.cold=(a)=>{
   if(a&&ANY(a))V.coldPick=a;
-  const opts=UNSEEN.filter(visible).concat(POEMS);
+  const lv=x=>["Accessible","Moderate","Challenging"].indexOf(x.level),opts=UNSEEN.filter(visible).sort((x,y)=>lv(x)-lv(y)).concat(POEMS);
   const p=ANY(V.coldPick)&&visible(ANY(V.coldPick))?ANY(V.coldPick):opts[0];
   const sp=V.coldSpeed==="timed"&&timedOn()?"timed":"practise";
   const titleShown=!V.hideTitle;const un=(U.meth[p.id]&&U.meth[p.id].u)||1;
   return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns open at step 5, notes at step 6.</p></header>
-   <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?"":" (anthology)"):esc(x.title)}</option>`).join("")}</select>
+   <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?" · "+esc(x.level.toLowerCase()):" · anthology"):esc(x.title)+(UN(x.id)?" · "+esc(x.level.toLowerCase()):"")}</option>`).join("")}</select>
      <button type="button" class="tog" data-act="hideTitle" aria-pressed="${V.hideTitle}">Hide the title</button>
      ${timedOn()?`<span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("coldSpeed",sp,[["practise","Practise"],["timed","Timed"]])}</span>`:""}</div>
      ${sp==="timed"?clockHTML("cold",EXAM.C.split[0][1],"Steps 1–6 in 7 minutes of planning (advice)"):""}</div>
@@ -372,7 +372,7 @@ ACT.annot=b=>{const m=b.closest(".model");m.classList.toggle("ann");b.textConten
 ACT.allModels=b=>{const k=b.dataset.p;V.showAllModels[k]=!V.showAllModels[k];rerender()};
 ACT.jump=b=>{if(leafGo(b.dataset.k))return;const el=document.getElementById("pn-"+b.dataset.k);if(!el)return;const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
 ACT.ptOn=b=>{const st=ptState(b.dataset.p);st[b.dataset.k]=!st[b.dataset.k];rerender();const pc=$("#poem-"+b.dataset.p);if(pc&&window.innerWidth<1020)pc.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
-ACT.planFrom=b=>{const P=POEM(b.dataset.p);if(!P){go("write");return}U.plan.named=b.dataset.p;U.plan.partner=(P.page&&P.page.write&&P.page.write.partner)||U.plan.partner;save();go("write")};
+ACT.planFrom=b=>{const P=POEM(b.dataset.p);if(!P){go("write");return}planFor(b.dataset.p);if(!U.plan.partner)U.plan.partner=(P.page&&P.page.write&&P.page.write.partner)||"";save();go("write")};
 ACT.drill=b=>{V.u272set="drill";V.drillA=b.dataset.a||"wwtp";V.drill=b.dataset.b;go("u272")};
 
 /* cold read */
@@ -409,7 +409,7 @@ VIEWS.pairs=()=>{
 CH.pairNamed=t=>{V.pairNamed=t.value;rerender()};
 ACT.pairHead=b=>{V.pairHead=b.dataset.v;rerender()};
 ACT.try2024=()=>{V.pairNamed="nt";V.pairHead="I";rerender()};
-ACT.planPair=b=>{U.plan.named=b.dataset.a;U.plan.partner=b.dataset.b;save();go("write")};
+ACT.planPair=b=>{planFor(b.dataset.a,b.dataset.b);go("write")};
 
 /* ---------- themes ---------- */
 VIEWS.themes=()=>{
@@ -532,9 +532,10 @@ VIEWS.write=()=>{
    3:`<p><b>Integrated, thesis-led.</b> Every paragraph is one comparative idea with both poems inside it. Compare outcomes, not just themes; track how each ending revises its opening.</p><p style="margin-top:6px"><b>Then make it conceptual.</b> Let the comparison generate the argument. Go beyond ‘both… but’: say what the difference shows.</p>`
   }[sv];
   const models=(A.page&&A.page.write&&A.page.write.models)||[];
-  const mv=i=>`<div class="move"><h4>Point ${i}</h4>${ta(`plan.m${i}.idea`,"Comparative idea",2,"Move "+i+" idea")}<div class="grid2" style="gap:8px">${ta(`plan.m${i}.a`,A.title+": reference + method",2,"Poem A evidence")}${ta(`plan.m${i}.b`,B.title+": reference + method",2,"Poem B evidence")}</div>${ta(`plan.m${i}.d`,"The difference, and why it matters",2,"Difference")}</div>`;
+  const mt=(k,l,ph)=>`<div class="mv-f"><label for="${fid("plan."+k)}">${esc(l)}</label>${ta("plan."+k,ph,2,l)}</div>`;
+  const mv=i=>`<div class="move"><h4>Point ${i}</h4>${mt(`m${i}.idea`,"One idea about both poems","Both speakers …")}<div class="grid2" style="gap:8px">${mt(`m${i}.a`,A.title,"A short quotation, and the method")}${mt(`m${i}.b`,B.title,"A short quotation, and the method")}</div>${mt(`m${i}.d`,"The difference, and why it matters","However, …")}</div>`;
   return `<header class="head"><p class="kick">Section B · ${EXAM.B.marks} marks · ${EXAM.B.aos}</p><h2 class="h2">Write</h2><p class="lede">Compare the printed poem with one from memory. Integrated or linked blocks both work; there is no compulsory alternating formula.</p></header>
-   <div class="qbox"><span class="mono">${esc(EXAM.B.real.src)}</span>${esc(EXAM.B.real.q)}</div>
+   ${(Q=>{const q=Q[(+P.qi||0)%Q.length]||[EXAM.B.real.q,EXAM.B.real.src];return `<div class="qbox wr-q"><span class="mono">${esc(q[1])}</span><span>${esc(q[0])}</span>${Q.length>1?`<button type="button" class="btn sm" data-act="plQ">Another question</button>`:""}</div>`})(planQs(A))}
    <div class="timebar">${EXAM.B.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div><p class="note" style="margin-top:4px">${EXAM.B.mins} minutes is advice, not an AQA rule.</p>
    <div class="plan">
     <div class="pbox"><p class="kick">1 · Focus</p><h3>The question</h3>
@@ -558,7 +559,18 @@ VIEWS.write=()=>{
    <section class="home-sec"><div class="row"><p class="kick" style="flex:1">Levelled models</p>${models.length>1?`<button type="button" class="tog" data-act="allModelsW" aria-pressed="${!!V.showAllModels.w}">Show every model</button>`:""}</div>
     ${models.length?`<div class="models">${models.map(m=>modelHTML(m,V.showAllModels.w)).join("")}</div><p class="note">Practice question: ${esc(A.page.write.q)}</p>`:`<div class="empty"><b>Models to come</b>Levelled models arrive with each poem’s full page. </div>`}</section>`;
 };
-CH.plNamed=t=>{U.plan.named=t.value;U.plan.partner="";save();rerender()};
+/* one plan for each named poem: the one in hand is U.plan, the rest wait in U.notes.plans */
+/* PLAN_EACH moves a pupil's existing plan into U.notes.plans when they change poem, so it waits for a yes on the test
+   link. Until then changing the poem keeps the same boxes, as it always has. */
+const PLAN_EACH=false;
+function planFor(id,partner){if(!PLAN_EACH){if(!U.plan||typeof U.plan!=="object")U.plan={};if(id&&id!==U.plan.named)U.plan.partner="";if(id)U.plan.named=id;if(partner)U.plan.partner=partner;save();return}
+  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={}),old=P.named||"wwtp";
+  if(id&&id!==old){const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:(U.notes.plans={});all[old]=Object.assign({},P,{named:old});U.plan=Object.assign({},all[id]||{},{named:id});delete all[id]}
+  if(partner)U.plan.partner=partner;save()}
+/* past papers first, then practice questions, for one poem */
+const planQs=p=>{const x=xBItems();return x.past.filter(q=>q.poem===p.id&&!q.unv).map(q=>[q.q,"AQA, "+q.tag]).concat(x.hyp.filter(q=>q.poem===p.id).map(q=>[q.q,"Practice question"]),p.page.write.q?[[p.page.write.q,"Practice question, with models on the poem’s Write page"]]:[])};
+ACT.plQ=()=>{const P=U.plan;P.qi=(+P.qi||0)+1;save();rerender()};
+CH.plNamed=t=>{planFor(t.value);rerender()};
 ACT.plHead=b=>{U.plan.head=b.dataset.v;U.plan.partner="";save();rerender()};
 CH.plPartner=t=>{U.plan.partner=t.value;save();rerender()};
 CH.plCheck=t=>{U.plan.checks=U.plan.checks||[];U.plan.checks[+t.dataset.i]=t.checked;save()};
@@ -600,7 +612,7 @@ ACT.setPick=b=>{V.u272set=b.dataset.s;go("u272")};
 CH.coldP=t=>{V.coldPick=t.value;rerender()};
 ACT.hideTitle=()=>{V.hideTitle=!V.hideTitle;rerender()};
 ACT.coldSpeed=b=>{V.coldSpeed=b.dataset.v;rerender()};
-ACT.kinPlan=b=>{const u=UN(b.dataset.u);U.plan.named=b.dataset.k;U.plan.partner="";U.plan.focus=u.situation;save();toast("Section B practice: the anthology poem from memory");go("write")};
+ACT.kinPlan=b=>{const u=UN(b.dataset.u);planFor(b.dataset.k);U.plan.focus=u.situation;save();toast("Section B practice: the anthology poem from memory");go("write")};
 
 /* ---------- unseen: 28.1 ---------- */
 VIEWS.u271=()=>{
@@ -708,9 +720,9 @@ VIEWS.mock=()=>{
   const sets=UNSEEN_SETS.filter(s=>!s.pending&&UN(s.a)&&UN(s.b)),set=sets.find(s=>s.id===V.mockSet)||sets[0];const A=UN(set.a),B=UN(set.b);
   const mk=set.id==="s00"?"s1":set.id,sk=set.id==="s00"?"":"_"+set.id,pn=s=>s.id.replace(/^s0?/,"")||"0";
   return `<header class="head"><p class="kick">Section C · ${EXAM.C.mins} minutes · 28.1 then 28.2</p><h2 class="h2">Mock</h2><p class="lede">The whole of Section C, both questions, against the clock. Read the 28.2 question before poem B.</p></header>
-   <div class="mk-pick"><p class="lab">Which pair?</p><div class="row">${sets.map(s=>`<button type="button" class="chip" data-act="mockSet" data-s="${s.id}" aria-pressed="${s===set}" >Pair ${esc(pn(s))}</button>`).join("")}<button type="button" class="btn sm" data-act="mockSet" data-s="?">✳ Surprise me</button></div>
+   <div class="mk-pick"><p class="lab">Which pair?</p><div class="row">${sets.map(s=>`<button type="button" class="chip" data-act="mockSet" data-s="${s.id}" aria-pressed="${s===set}" >${pn(s)==="0"?"Sample pair":"Pair "+esc(pn(s))}</button>`).join("")}<button type="button" class="btn sm" data-act="mockSet" data-s="?">✳ Surprise me</button></div>
      <p class="note">${sets.length} pairs to choose from. In the exam the question is all you get, so look at what links the pair only after you have written.</p>
-     <details class="more"><summary>What links pair ${esc(pn(set))}?</summary><p>${esc(set.idea||"")}</p></details></div>
+     <details class="more"><summary>What links ${pn(set)==="0"?"the sample pair":"pair "+esc(pn(set))}?</summary><p>${esc(set.idea||"")}</p></details></div>
    <div class="timebar" style="margin-top:16px">${EXAM.C.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div>
    <div style="margin-top:12px">${clockHTML("mock",EXAM.C.mins,"45 minutes for both questions",true)}</div>
    <div class="qbox"><span class="mono">28.1 · 24 marks</span>${esc(A.q271)}</div>
@@ -817,7 +829,7 @@ VIEWS.classroom=()=>{
       <article class="model x-model cls-essay">${a.html}</article>
       <div class="row"><button type="button" class="btn" data-act="clsEl">${V.clsEl?"Hide":"What would lift it?"}</button></div>${V.clsEl?`<p class="cls-why"><b>Grade ${esc(m.g)}</b><br>${esc(m.lift)}</p>`:""}
       <p class="note">${esc(MODELS_NOTE)}</p>`}
-  else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsMin" data-v="${m}" aria-pressed="${V.clsMin===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsMin||10,"",true)}</div><p class="note">7 plan and 26 write for 28.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
+  else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsMin" data-v="${m}" aria-pressed="${V.clsMin===m}">${m} min</button>`).join("")}</div><div class="tm">${clockHTML("cls",V.clsMin||10,"",true)}<svg class="tm-th" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C90 4 170 36 260 20S430 6 520 20S700 34 780 20S930 8 996 20"/></svg></div><p class="note">7 plan and 26 write for 28.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
   const groups=[...new Set(BOARDS.map(x=>x[2]||"More"))];
   return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
      <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="clsPrint">Print</button></div><details class="cls-read"${(V.clsT||[]).length?" open":""}><summary>We have read: ${(V.clsT||[]).length?`${clsTaught().length} of 15 poems`:"all fifteen poems"}</summary><div class="row" role="group" aria-label="Poems the class has read"><button type="button" class="chip" data-act="clsT" data-v="" aria-pressed="${!(V.clsT||[]).length}">All fifteen</button>${POEMS.map(p=>`<button type="button" class="chip" data-act="clsT" data-v="${p.id}" aria-pressed="${(V.clsT||[]).includes(p.id)}">${esc(p.title)}</button>`).join("")}</div><p class="note">Boards only offer the poems you tick, so nothing spoils a poem still to come.</p></details></header>

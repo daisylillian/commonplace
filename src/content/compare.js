@@ -85,6 +85,6 @@ const DONOW = [
   {q:"What turns the roles around in ‘Follower’?", a:"‘But today’: the father now stumbles behind the son."},
   {q:"Which two poems are told by a speaker who kills or confines the person they love?", a:"‘Porphyria’s Lover’ (kills) and ‘The Farmer’s Bride’ (confines)."},
   {q:"What do the swans do that the couple in ‘Winter Swans’ cannot at first?", a:"Move in unison (‘tipping in unison’); the couple’s hands later move together."},
-  {q:"Name the five themes on the map.", a:"Intimacy and desire, Distance and loss, Power and autonomy, Family and identity, Memory and change."},
+  {q:"Name the five themes this guide uses.", a:"Intimacy and desire, Distance and loss, Power and autonomy, Family and identity, Memory and change."},
   {q:"What do you check first when choosing a second poem?", a:"That it fits the exact focus of the question, with 2–3 secure references."}
 ];

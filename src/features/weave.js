@@ -44,7 +44,7 @@ function wvView(k){
   return `${back}<header class="head"><p class="kick">Scrapbook · comparison · thread ${G.n+1} of ${N}</p><h2 class="h2">Weave a comparison</h2><p class="lede">This claim is true. Which poem is it true of?</p></header>
   <div class="wv-play">${loom}<div class="wv-side"><p class="wv-claim">${esc(c.t)}</p>
     <div class="wv-opts" role="group" aria-label="Which poem is the claim true of?">${opt("a",`${emb(A.id)}<span>${esc(A.title)}</span>`)}${opt("ab","<span>Both</span>")}${opt("b",`${emb(B.id)}<span>${esc(B.title)}</span>`)}</div>
-    ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"A knot in the thread."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
+    ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"Not this one."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
       <div class="row"><button type="button" class="btn pri" data-act="wvNext">${G.n===N-1?"Take it off the loom":"Next thread"}</button></div>`:`<p class="note" data-d="1">Not sure? Think of one line from each poem and test the claim against it.</p>`}</div></div>`}
 ACT.wvPick=b=>{const G=V.wv;if(!G||G.pick)return;const c=WEAVE[G.k].c[G.order[G.n]];G.pick=b.dataset.s;const ok=G.pick===c.s;G.res[G.n]={s:c.s,miss:!ok};if(ok)G.score++;rerender();shFocus()};
 ACT.wvNext=()=>{const G=V.wv;G.n++;G.pick=null;if(G.n>=WEAVE[G.k].c.length)shSave(wvKey(G.k),Math.max(1,G.score));rerender();window.scrollTo(0,0)};

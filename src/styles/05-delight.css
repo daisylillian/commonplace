@@ -46,11 +46,11 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 /* the red thread */
 .d-board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;margin-top:26px;padding:22px 14px 30px;background:var(--d-kraft);border:1px solid var(--rule)}
 @media (max-width:640px){.d-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;padding:20px 10px 24px}}
-.d-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.d-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .d-threads .d-thr{stroke-width:2.6;filter:drop-shadow(1px 2px 0 var(--shadow))}
 .d-threads .d-thr.fresh{stroke-dasharray:1;stroke-dashoffset:1;animation:d-draw .9s ease-out forwards}
 @keyframes d-draw{to{stroke-dashoffset:0}}
-.d-pc{position:relative;display:grid;justify-items:center;gap:4px;padding:18px 8px 12px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);transform:rotate(var(--r));transition:transform .2s,box-shadow .2s;text-align:center;min-width:0}
+.d-pc{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;padding:18px 8px 12px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);transform:rotate(var(--r));transition:transform .2s,box-shadow .2s;text-align:center;min-width:0}
 .d-pc .emb{max-width:78px}
 .d-pc b{font-family:var(--f-display);font-size:1.08rem;line-height:1.1;overflow-wrap:anywhere}
 .d-pc .mono{color:var(--ink-3);font-size:max(var(--tiny),.58rem)}

@@ -40,7 +40,7 @@ const fid=path=>"f-"+path.replace(/[^\w-]/g,"-");
 const ta=(path,ph,rows,label)=>`<textarea class="ta" id="${fid(path)}" data-store="${esc(path)}" rows="${rows||3}" placeholder="${esc(ph||"")}" aria-label="${esc(label||ph||"Your notes")}">${esc(getPath(path)||"")}</textarea>`;
 
 /* view state kept in memory */
-const V={pt:{},cold:{},hit:{},focus:{},exLvl:null,disp:false,game:null,cls:"donow",clsQ:"w9",clsPair:0,qf:{},tk:"",themeHead:"D",u272set:"s00",drill:"nt",coldPick:"voice",hideTitle:true,m:"learn",mPoem:"wwtp",u271:"voice",pairNamed:"wwtp",pairHead:"",showAllModels:{}};
+const V={pt:{},cold:{},hit:{},focus:{},exLvl:null,disp:false,game:null,cls:"donow",clsQ:"w9",clsPair:0,qf:{},tk:"",themeHead:"D",u272set:"s00",drill:"nt",coldPick:"",hideTitle:true,m:"learn",mPoem:"wwtp",u271:"voice",pairNamed:"wwtp",pairHead:"",showAllModels:{}};
 
 /* ---------- icons ---------- */
 const IC={
@@ -98,7 +98,7 @@ let T=null;
 const fmt=s=>{s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function clockHTML(id,mins,label,always){
   const run=T&&T.id===id;const left=run?T.left:mins*60;
-  return `<div class="row${always?"":" timed"}"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run?"Resume":"Start")} timer</button><button class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
+  return `<div class="row${always?"":" timed"}"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run&&T.left<mins*60?"Resume":"Start")} timer</button><button class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
 }
 setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});if(T.left<=0){T.running=false;toast("Time");$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
 
@@ -254,7 +254,7 @@ function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/
 /* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
 /* the index entry beside a page's name: “Of memory; see also Quotations”, as a commonplace book was indexed (src/content/index-heads.js) */
 function ixEntry(t){const X=typeof INDEX_HEADS!=="undefined"?INDEX_HEADS[t]:null;if(!X)return "";
-  return `<p class="ix-of"><i>${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
+  return `<p class="ix-of"><i data-d="2">${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
 function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
   return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
     const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${ixEntry(t.trim())}${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
@@ -277,7 +277,7 @@ function render(keep){
   try{crumbs(r)}catch(e){console.error(e)}
   try{pageNext(r)}catch(e){console.error(e)}
   setStick();
-  if(keep||same)window.scrollTo(0,y);
+  if(keep||same){window.scrollTo(0,y);const w=$(".d-win,.al-done,.up-own");if(w&&!V.won&&!w.closest(".d-tied")){const q=w.getBoundingClientRect();if(q.top<130||q.bottom>innerHeight)window.scrollTo(0,Math.max(0,q.top+scrollY-(innerHeight-Math.min(q.height,innerHeight*.6))/2));w.tabIndex=-1;w.focus({preventScroll:true})}V.won=!!w}
   else if(r.v==="poem"&&r.b&&leafGo(r.b,true))window.scrollTo(0,0);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);

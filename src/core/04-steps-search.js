@@ -39,23 +39,24 @@ const SB_WHY=[
  ["nt","One cold meeting","A rule about all love","Later heartbreak makes him see the pond as proof that ‘love deceives’."]
 ];
 
-/* ---------- step 2 · one line per poem (i = anchor index in the poem record) ---------- */
+/* ---------- step 3 · one line per poem: the line itself (q, l), what it means, a key word, and the word the gap takes out.
+   tools/check.mjs checks each line against the poem, and that both words are in it ---------- */
 const SB_Q={
- wwtp:{i:2,mean:"They met in secret, so now he has to grieve alone, without telling anyone.",w:"grieve",d:"feel deep sadness, as when someone dies",gap:"grieve"},
- lp:{i:2,mean:"His last words: everything in nature kisses, so what is it all worth if you won’t kiss me?",w:"kiss not me",d:"old word order for ‘do not kiss me’",gap:"kiss"},
- porph:{i:1,mean:"He repeats ‘mine’: he believes he owns her.",w:"mine",d:"belonging to me",gap:"mine"},
- s29:{i:0,mean:"She thinks about him all the time.",w:"thee",d:"an old word for ‘you’",gap:"think"},
- nt:{i:2,mean:"He has learned that love lies and lets people down.",w:"deceives",d:"lies to; tricks",gap:"deceives"},
- lfy:{i:2,mean:"By the end, ‘me’ and ‘you’ have become ‘our’: the letters join them.",w:"souls",d:"the deep, inner part of a person",gap:"souls"},
- fb:{i:1,mean:"The bride almost never speaks: we only hear the farmer’s side.",w:"hardly",d:"almost not at all",gap:"speak"},
- wa:{i:2,mean:"Loving your child means letting them leave.",w:"letting go",d:"allowing someone to leave; no longer holding on",gap:"letting"},
- er:{i:1,mean:"His parents wait across the stream, on the other side.",w:"bank",d:"the land along the side of a river or stream",gap:"bank"},
- fol:{i:2,mean:"These two words flip the poem: now the father follows the son.",w:"But",d:"a word that warns you something is about to change",gap:"today"},
- mad:{i:1,mean:"His mother is the anchor that keeps him safe. He is the kite that wants to fly.",w:"anchor",d:"a heavy weight that stops a ship drifting away",gap:"Kite"},
- bywm:{i:2,mean:"The daughter imagines her mother before she was born, when the mother’s life was her own.",w:"mine",d:"belonging to me",gap:"Before"},
- ws:{i:2,mean:"At the end, the couple’s joined hands are like a pair of wings: together again.",w:"pair",d:"two things that belong together",gap:"wings"},
- ss:{i:2,mean:"His love is worth more than anything in the shop.",w:"priceless",d:"so valuable that no price is enough",gap:"priceless"},
- cmg:{i:2,mean:"The climb ends at his heart: what the grandchild finds is his love and kindness.",w:"heart",d:"also means kindness and love",gap:"heart"}
+ wwtp:{q:"In silence I grieve,",l:26,mean:"They met in secret, so now he has to grieve alone, without telling anyone.",w:"grieve",d:"feel deep sadness, as when someone dies",gap:"grieve"},
+ lp:{q:"what are all these kissings worth, / If thou kiss not me?",l:"15–16",mean:"His last words: everything in nature kisses, so what is it all worth if you won’t kiss me?",w:"kiss not me",d:"old word order for ‘do not kiss me’",gap:"kiss"},
+ porph:{q:"That moment she was mine, mine, fair,",l:36,mean:"He repeats ‘mine’: he believes he owns her.",w:"mine",d:"belonging to me",gap:"mine"},
+ s29:{q:"I think of thee! – my thoughts do twine and bud",l:1,mean:"She thinks about him all the time.",w:"thee",d:"an old word for ‘you’",gap:"think"},
+ nt:{q:"Since then, keen lessons that love deceives,",l:13,mean:"He has learned that love lies and lets people down.",w:"deceives",d:"lies to; tricks",gap:"deceives"},
+ lfy:{q:"our souls tap out messages across the icy miles.",l:15,mean:"By the end, ‘me’ and ‘you’ have become ‘our’: the letters join them.",w:"souls",d:"the deep, inner part of a person",gap:"souls"},
+ fb:{q:"I’ve hardly heard her speak at all.",l:29,mean:"The bride almost never speaks: we only hear the farmer’s side.",w:"hardly",d:"almost not at all",gap:"speak"},
+ wa:{q:"And love is proved in the letting go.",l:20,mean:"Loving your child means letting them leave.",w:"letting go",d:"allowing someone to leave; no longer holding on",gap:"letting"},
+ er:{q:"They beckon to me from the other bank.",l:17,mean:"His parents wait across the stream, on the other side.",w:"bank",d:"the land along the side of a river or stream",gap:"bank"},
+ fol:{q:"But today / It is my father who keeps stumbling",l:"22–23",mean:"These two words flip the poem: now the father follows the son.",w:"But",d:"a word that warns you something is about to change",gap:"today"},
+ mad:{q:"Anchor. Kite.",l:8,mean:"His mother is the anchor that keeps him safe. He is the kite that wants to fly.",w:"Anchor",d:"a heavy weight that stops a ship drifting away",gap:"Kite"},
+ bywm:{q:"Before you were mine",l:9,mean:"The daughter imagines her mother before she was born, when the mother’s life was her own.",w:"mine",d:"belonging to me",gap:"Before"},
+ ws:{q:"like a pair of wings settling after flight.",l:20,mean:"At the end, the couple’s joined hands are like a pair of wings: together again.",w:"pair",d:"two things that belong together",gap:"wings"},
+ ss:{q:"Is priceless baby –",l:58,mean:"His love is worth more than anything in the shop.",w:"priceless",d:"so valuable that no price is enough",gap:"priceless"},
+ cmg:{q:"the slow pulse of his good heart.",l:27,mean:"The climb ends at his heart: what the grandchild finds is his love and kindness.",w:"heart",d:"also means kindness and love",gap:"heart"}
 };
 
 const SB_FEEL=[
@@ -252,7 +253,7 @@ function sbToneSVG(p){const T=p.tone||[];if(T.length<2)return"";const L=allLines
 const SBA={},SBU={};
 SBA.meet=p=>{const X=SB_PLAIN[p.id],W=p.whole||{},o=sbOthers(p.id);
   return {read:`<p class="sbsay">${esc(X.say)}</p><div class="row">${hearBtn(X.say)}</div><p class="sbwho"><span class="mono">Who is speaking</span>${esc(firstSentence(W.voice||""))}</p>${sbFold("m","meet-poem-"+p.id,"Now read the poem once, without stopping",sbPoem(p))}`,
-   check:sbMC("meet."+p.id,"Which sentence fits ‘"+p.title+"’?",[X.say,...o.map(q=>SB_PLAIN[q.id].say)],0,"That is ‘"+p.title+"’. By the end, the speaker is "+X.b+".","That sentence belongs to another poem. Read the plain English again: who is in it?"),
+   check:sbMC("meet."+p.id,"Without looking back: which sentence is about ‘"+p.title+"’?",[W,...o.map(q=>q.whole||{})].map(w=>firstSentence(w.happens||"")),0,"That is ‘"+p.title+"’. By the end, the speaker is "+X.b+".","That sentence belongs to another poem. Read the plain English again: who is in it?"),
    build:{st:["This poem is about ___.","The speaker is ___."],ph:"This poem is about …",model:W.happens||X.say},
    more:[sbFold("u","meet-four","Four questions for any poem",`<ol class="sbfour">${SB_FOUR.map((f,i)=>`<li><span class="n">${i+1}</span><b>${f[0]}</b><span class="frame">${esc(f[1])}</span></li>`).join("")}</ol>`),
     sbFold("u","meet-ideas","Its big ideas",`<ul class="sbheads">${p.heads.map(k=>{const h=HEAD(k);return `<li><span class="hd on" data-k="${k}">${k}</span><div><h3>${esc(h.name)} <i>${esc(h.sub)}</i></h3><p>${esc(SB_HEADS[k])}</p></div></li>`}).join("")}</ul>`),
@@ -267,7 +268,7 @@ SBA.feel=p=>{const X=SB_PLAIN[p.id],W=p.whole||{},o=sbOthers(p.id,q=>SB_PLAIN[q.
    more:[lineOpts.length>2?sbFold("u","feel-where","Where does it change?",sbMC("turn."+p.id,"Which line is the turn?",lineOpts.map(l=>"Line "+l+": ‘"+sbLine(p,l)+"’"),0,tl.why||"That is where the feeling turns.","Look for a word like ‘but’, ‘yet’ or ‘now’, or a change of time.")):"",
     sbFold("u","feel-words","Sharper feeling words",`<div class="sbfeel">${SB_FEEL.map(([w,list])=>`<div class="sbfr"><span class="ev">${w}</span><ul>${list.map(([x,d])=>`<li><b>${x}</b><span class="def">${esc(d)}</span><button type="button" class="sbadd" data-act="addWord" data-w="${x}" data-m="${esc(d)}" aria-label="Add ${x} to my words">+ My words</button></li>`).join("")}</ul></div>`).join("")}</div>`),
     sbFold("x","feel-why","Why does it change?",`${sbStems(["At the start ___, but by the end ___, because ___."])}${ta(`sbs.p.${p.id}.why`,"At the start … but by the end … because …",2,"Why it changes")}${sbModel("sbm-why-"+p.id,why?why[3]:(tl.why||W.tone||""),"Show one reading")}`)]}};
-SBA.lines=p=>{const Q=SB_Q[p.id],key=p.anchors[Q.i],rest=p.anchors.filter((_,i)=>i!==Q.i);const three=[key,...rest.slice(0,2)];
+SBA.lines=p=>{const Q=SB_Q[p.id],key=[Q.q,Q.l],rest=p.anchors.filter(a=>!a[0].split(" / ").some(x=>Q.q.includes(x))&&!a[0].includes(Q.q)&&!Q.q.includes(a[0]));const three=[key,...rest.slice(0,2)];
   const exOf=q=>(p.explode||[]).find(e=>e.q===q||e.q.includes(q)||q.includes(e.q));
   const mean=(a,i)=>i===0?Q.mean:((exOf(a[0])||{}).m||(p.text.gloss||[])[(+a[1]||1)-1]||"");
   const ex=exOf(key[0]);const gapped=esc(key[0]).replace(esc(Q.gap),'<span class="sbgap" aria-label="missing word">______</span>');
@@ -332,7 +333,7 @@ function sbWW(pid,line,w,why){const pk=V.sb.ww[pid];const words=line.split(/(\s+
 
 /* ---------- the four-job builder, which joins into a paragraph ---------- */
 function sbJobs(k,p,unseen){const base=`sbs.p.${k}.w`,prev=x=>getPath(`sbs.p.${k}.${x}`)||"";
-  const seed={p:prev("feel"),e:unseen?"":(p&&SB_Q[p.id]?`This is clear when the speaker says ‘${p.anchors[SB_Q[p.id].i][0]}’.`:""),x:prev("lines")};
+  const seed={p:prev("feel"),e:unseen?"":(p&&SB_Q[p.id]?`This is clear when the speaker says ‘${SB_Q[p.id].q}’.`:""),x:prev("lines")};
   const seedLab={p:"Use my Step 2 sentence",e:"Use my Step 3 line",x:"Use my Step 3 sentence"};
   const jobs=SB_JOBS.concat([SB_DEVJOB]);
   const rows=jobs.map((J,i)=>`<li class="sbjob2" data-j="${J.k}"${J.k==="d"?' data-d="3"':""}><div class="sbjl"><span class="sbjn">${J.k==="d"?"+":i+1}</span><b>${J.n}</b><span class="sbjd">${esc(J.d)}</span></div><div class="sbjb">${sbStems(J.st)}${ta(`${base}.${J.k}`,J.st[0].replace(/___/g,"…"),2,J.n)}${seed[J.k]?`<button type="button" class="btn sm" data-act="sbSeed" data-f="${fid(base+"."+J.k)}" data-v="${esc(seed[J.k])}">${seedLab[J.k]}</button>`:""}</div></li>`).join("");
@@ -362,7 +363,7 @@ function sbPage(id){const P=SB_PAGES.find(x=>x.id===id),k=sbKey(),u=sbIsU(k);
   let X,p=null;if(u){const S0=sbSet(k),A=UN(S0.a),B=S0.b?UN(S0.b):null;X=SBU[id](S0,A,B&&visible(B)?B:null)}else{p=POEM(k);X=SBA[id](p)}
   const B=X.build;const path=B?(B.path||`sbs.p.${k}.${id}`):"";
   const build=id==="write"?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Build your paragraph</h2>${X.q?`<div class="qbox"><span class="mono">${esc(X.qn||"")}</span>${esc(X.q)}</div>`:""}${sbJobs(k,p,u)}</section>`
-   :B?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Your sentence</h2>${sbStems(B.st)}${B.conn?`<div class="row" style="gap:5px">${SB_CONN.map(c=>`<button type="button" class="chip" data-act="sbIns" data-f="${fid(path)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}${ta(path,B.ph,3,"Your sentence")}<div class="row">${B.model?sbModel("sbm-"+id+"-"+k,B.model,B.lab||"Show an example"):""}</div><p class="note sbsaved">Saved as you type. Step 4 uses it.</p></section>`:"";
+   :B?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Your sentence</h2>${sbStems(B.st)}${B.conn?`<div class="row" style="gap:5px">${SB_CONN.map(c=>`<button type="button" class="chip" data-act="sbIns" data-f="${fid(path)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}${ta(path,B.ph,3,"Your sentence")}<div class="row">${B.model?sbModel("sbm-"+id+"-"+k,B.model,B.lab||"Show an example"):""}</div><p class="note sbsaved">Saved as you type. You will need it in step 4.</p></section>`:"";
   const more=(X.more||[]).filter(Boolean);
   const hidden=more.filter(h=>/data-d="(\d)"/.test(h)&&+h.match(/data-d="(\d)"/)[1]>S.show).length;
   return sbStrip(k,id)+sbHead(P,u)+

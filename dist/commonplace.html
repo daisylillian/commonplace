@@ -1954,11 +1954,11 @@ button.d-piece:hover{transform:rotate(0deg) translateY(-3px)}
 /* the red thread */
 .d-board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;margin-top:26px;padding:22px 14px 30px;background:var(--d-kraft);border:1px solid var(--rule)}
 @media (max-width:640px){.d-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;padding:20px 10px 24px}}
-.d-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.d-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .d-threads .d-thr{stroke-width:2.6;filter:drop-shadow(1px 2px 0 var(--shadow))}
 .d-threads .d-thr.fresh{stroke-dasharray:1;stroke-dashoffset:1;animation:d-draw .9s ease-out forwards}
 @keyframes d-draw{to{stroke-dashoffset:0}}
-.d-pc{position:relative;display:grid;justify-items:center;gap:4px;padding:18px 8px 12px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);transform:rotate(var(--r));transition:transform .2s,box-shadow .2s;text-align:center;min-width:0}
+.d-pc{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;padding:18px 8px 12px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);transform:rotate(var(--r));transition:transform .2s,box-shadow .2s;text-align:center;min-width:0}
 .d-pc .emb{max-width:78px}
 .d-pc b{font-family:var(--f-display);font-size:1.08rem;line-height:1.1;overflow-wrap:anywhere}
 .d-pc .mono{color:var(--ink-3);font-size:max(var(--tiny),.58rem)}
@@ -3597,7 +3597,7 @@ body{transition:filter 1.2s}
 .cw-l button::before{content:counter(c);grid-row:1/3;font-family:var(--f-display);font-style:italic;font-size:2.4rem;line-height:1;color:var(--rose)}.cw-l .ok button::before{content:"✓";font-style:normal;color:var(--cornflower)}
 .cw-l b{font-family:var(--f-display);font-weight:500;font-size:1.5rem;line-height:1.2}.cw-l span{color:var(--ink-3);font-style:italic}.cw-l button:hover b{color:var(--rose)}
 .cw-bar{max-width:var(--page);margin:10px auto 0;display:flex;align-items:center;gap:6px 18px;border:1px solid var(--ink);background:var(--leaf);padding:5px 14px}
-.cw-bar ol{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0;flex:1}.cw-bar li button{min-height:30px;font-size:1rem;color:var(--ink-2);text-align:left}.cw-bar li i{font-family:var(--f-display);color:var(--rose);margin-right:3px}.cw-bar .ok i::after{content:" ✓";font-style:normal}
+.cw-bar ol{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0;flex:1}.cw-bar li{display:flex;align-items:center;gap:8px}.cw-tk{width:24px;height:24px;flex:none;border:1.5px solid var(--ink-3);background:var(--paper)}.cw-tk[aria-pressed=true]{background:var(--rose);border-color:var(--rose)}.cw-tk[aria-pressed=true]::after{content:"✓";color:#fff;display:block;text-align:center;line-height:1}.cw-bar li button:not(.cw-tk){min-height:30px;font-size:1rem;color:var(--ink-2);text-align:left}
 .cw-bar [aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}.cw-n{font-family:var(--f-display);font-size:1.14rem;min-height:30px}.cw-bar .link{min-height:30px}
 @media (max-width:820px){.cw-bar{flex-wrap:wrap}.cw-bar ol{order:3;flex-basis:100%;display:grid;gap:0}.cw-n{flex:1;text-align:left}}
 :root[data-present] .cw-bar,[data-board] .cw-bar{display:none}
@@ -3619,6 +3619,18 @@ body{transition:filter 1.2s}
  .cls nav{gap:2px}.cls nav button{padding:4px 12px;min-height:30px}.board{padding:clamp(18px,2.4vw,34px)}}
 .cw-bar{padding-right:62px}
 @media (max-width:820px){.cw-bar{padding-right:42px}.nm-p .plate{height:auto;width:100%}.cw-f label{flex-basis:100%}}
+.cw-on .coldban{display:none}
+/* the timer on the board */
+.tm{display:grid;gap:8px}.tm .clock{font-size:clamp(4.6rem,17vw,13rem);line-height:1;font-family:var(--f-display);letter-spacing:0}.tm .row{align-items:center}
+.tm-th{width:100%;height:40px;clip-path:inset(0 calc(100% - var(--p,1)*100%) 0 0);transition:clip-path .5s linear}.tm-th path{fill:none;stroke:var(--rose);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+:root[data-calm] .tm-th{transition:none}@media (prefers-reduced-motion:reduce){.tm-th{transition:none}}
+/* board mode: big enough for the back row */
+@media (min-width:821px){:root[data-board]{--fs:21px}[data-board] .board{min-height:calc(100vh - 70px);padding:26px 34px;gap:14px}[data-board] .cls{margin-top:34px}
+ [data-board] .board .dn{grid-template-columns:1fr 1fr;gap:22px 44px}[data-board] .board .kick,[data-board] .board .note,[data-board] .board .cap,[data-board] .board .pocket :is(b,span,i){font-size:1.15rem}[data-board] .board .btn{font-size:1rem}}
+/* the plan: every box keeps its name when it is full */
+.mv-f{display:grid;gap:2px;align-content:start}.mv-f label{font-style:italic;color:var(--ink-2)}
+.wr-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center}.wr-q .mono{grid-column:1/-1}@media (max-width:640px){.wr-q{grid-template-columns:1fr}.wr-q .btn{justify-self:start}}
+.sbv .head .lede{padding-right:150px}@media (max-width:820px){.sbv .head .lede{padding-right:0}}
 /* ---------- the scale on a computer (Daisy, 25 Dec 2026: at 100% the page looked zoomed in) ----------
    From 1101px up: smaller type on a page that is no narrower, a shorter header, and the introduction beside its heading, so
    that a page begins on the first screen of a 1520 by 650 window. The same numbers as the sister sites. Phones, small laptop
@@ -9007,7 +9019,7 @@ const DONOW = [
   {q:"What turns the roles around in ‘Follower’?", a:"‘But today’: the father now stumbles behind the son."},
   {q:"Which two poems are told by a speaker who kills or confines the person they love?", a:"‘Porphyria’s Lover’ (kills) and ‘The Farmer’s Bride’ (confines)."},
   {q:"What do the swans do that the couple in ‘Winter Swans’ cannot at first?", a:"Move in unison (‘tipping in unison’); the couple’s hands later move together."},
-  {q:"Name the five themes on the map.", a:"Intimacy and desire, Distance and loss, Power and autonomy, Family and identity, Memory and change."},
+  {q:"Name the five themes this guide uses.", a:"Intimacy and desire, Distance and loss, Power and autonomy, Family and identity, Memory and change."},
   {q:"What do you check first when choosing a second poem?", a:"That it fits the exact focus of the question, with 2–3 secure references."}
 ];
 /* Weave a comparison (#play.weave): the ten strong pairs in PAIRS, six true claims each. s = whose claim it is: "a", "b" or
@@ -9112,71 +9124,70 @@ const IMAGES=[
   ["lp",10,"And the waves clasp one another;","t","‘Clasp’ gives the waves arms, as if the sea were already doing what the speaker wants."]],
  cmp:["er","ws","In both poems water lies between people who love each other, but Causley’s stream has still to be crossed at the end, whereas in ‘Winter Swans’ the hands have already ‘swum the distance’."]},
 {k:"birds",n:"Birds",says:"A bird can show freedom, a warning, or a partner for life.",see:["water","trees"],has:/bird|lapwing|magpie|swan|half-fledged|feather|wing|flight|a-wing/i,
- l:[["nt",12,"Like an ominous bird a-wing…","a","Her bitter smile passes like a bad omen, and the dots leave us waiting for what it means."],
+ l:[["nt",12,"Like an ominous bird a-wing…","a","The bitter smile passes like a bad omen, and the dots leave us waiting for what it means."],
   ["lfy",2,"he saw the first lapwings return","t","The birds give him a reason to write: something small and real to share."],
   ["wa",8,"With the pathos of a half-fledged thing set free","a","He is free before he is ready, and the father sees the danger more than the freedom."],
   ["fb",37,"A magpie’s spotted feathers lie","a","Feathers without the bird: something may have been caught or killed nearby."],
   ["ws",20,"like a pair of wings settling after flight.","t","Two hands become two wings of one bird, and the movement ends in rest."],
   ["cmg",25,"watching clouds and birds circle,","t","From the top of the climb the world is wide and calm, and he is not alone in it."]],
- cmp:["nt","ws","Hardy’s ‘ominous bird’ passes over a love that is already dead, whereas Sheers’s ‘pair of wings settling’ turns a bird into two people at rest together."]},
-{k:"cold",n:"Cold",says:"Cold often shows feeling going out of a relationship. Look for the one poem where it means something else.",see:["water","silence"],has:/cold|chill|ice\b|icebergs|icy|winter|rime|snow/i,
+ cmp:["nt","ws","Hardy’s ‘ominous bird’ passes over a love that is already dead, whereas Sheers’s ‘pair of wings settling’ turns two people’s hands into one bird, at rest."]},
+{k:"cold",n:"Cold",says:"Cold often shows feeling going out of a relationship. Look for the poems where it means something else.",see:["water","silence"],has:/cold|chill|ice\b|icebergs|icy|winter|rime|snow/i,
  l:[["wwtp",6,"Colder thy kiss;","a","A kiss ought to be warm. The comparative says that love was already leaving."],
   ["wwtp",10,"Sunk chill on my brow –","a","The morning’s dew becomes a warning he only understands later."],
   ["porph",7,"She shut the cold out and the storm,","t","Porphyria brings warmth and takes charge of the room, which makes what follows more shocking."],
-  ["lfy",10,"breaking ice on a waterbutt,","a","His cold is physical work outdoors, a long way from the speaker’s warm desk."],
+  ["lfy",10,"breaking ice on a waterbutt,","a","His cold is physical work outdoors, a long way from the speaker’s ‘blank screen’."],
   ["fb",6,"Like the shut of a winter’s day","a","Her smile closes as fast as the light goes in winter."],
   ["cmg",10,"like warm ice.","t","An oxymoron: old skin has the shine of ice, but touching it is a comfort."],
   ["lfy",15,"across the icy miles.","a","The miles are cold, yet the messages still get across them."]],
  cmp:["wwtp","cmg","Byron makes a kiss ‘colder’ to show love ending, whereas Waterhouse’s ‘warm ice’ puts cold and warmth together to show an old man who is still close."]},
-{k:"hands",n:"Hands",says:"Hands do what the speakers can’t quite say: hold on, let go, work, take control.",see:["thread","earth"],has:/\bhands?\b|knuckles|finger|\barms?\b|turned the key/i,
- l:[["lfy",3,"his knuckles singing","t","The hands seem to have a voice, as if the work itself were a kind of happiness to send her."],
+{k:"hands",n:"Hands",says:"Hands do what the speakers can’t quite say: hold on, let go, work, take control.",see:["thread","earth"],has:/\bhands?\b|knuckles|finger|\barms?\b/i,
+ l:[["lfy",3,"his knuckles singing","t","The hands seem to have a voice, as if the work itself were a kind of happiness to share."],
   ["ws",17,"I noticed our hands, that had, somehow,","t","‘Somehow’: the hands make peace before either person decides to."],
   ["mad",12,"two floors below your fingertips still pinch","t","She holds only the very end of the tape, but she is still holding it."],
   ["bywm",12,"I remember my hands in those high-heeled red shoes, relics,","t","The child’s hands fill the shoes, now ‘relics’ of a life her mother gave up."],
   ["porph",16,"She put my arm about her waist,","t","She has to move his arm for him. For now she leads and he does nothing."],
-  ["cmg",7,"to an earth-stained hand.","t","The stain is years of work, noticed close up and with respect."],
-  ["fb",19,"And turned the key upon her, fast.","a","No hand is named, but one turned the key: his."]],
+  ["cmg",7,"to an earth-stained hand.","t","The stain is years of work, noticed close up and with respect."]],
  cmp:["ws","mad","In both poems hands show a bond that words leave out, but Sheers’s couple fold theirs together, whereas Armitage’s mother holds on with ‘fingertips’ to something that is leaving."]},
-{k:"hair",n:"Hair",says:"Three speakers look hard at someone’s hair. It is worth asking who is doing the looking, and what they want.",see:["eyes","clothes"],has:/\bhair\b|crew cut|tress|yellow string/i,
- l:[["porph",20,"And spread, o’er all, her yellow hair,","t","She covers him with her hair as a sign of love, and gives him the idea for his ‘string’."],
+{k:"hair",n:"Hair",says:"Five speakers look hard at someone’s hair. It is worth asking who is doing the looking, and what they want.",see:["eyes","clothes"],has:/\bhair\b|crew cut|tress|yellow string/i,
+ l:[["porph",20,"And spread, o’er all, her yellow hair,","t","She covers him with her hair as a sign of love, and perhaps gives him the idea for his ‘string’."],
   ["porph",39,"In one long yellow string I wound","a","The hair has turned from hers into his: a loving detail becomes a weapon."],
-  ["fb",46,"The brown of her – her eyes, her hair, her hair!","a","He repeats what he can see and may not touch, and loses control of the sentence."],
+  ["fb",46,"The brown of her – her eyes, her hair, her hair!","a","He repeats what he can picture and may not touch, and loses control of the sentence."],
   ["er",8,"Her hair, the colour of wheat, takes on the light.","t","Wheat and sunlight make his mother young, ordinary and a little holy at once."],
-  ["ss",31,"she hav a red crew cut","t","She has cut and coloured it to please herself, and he delights in that."],
+  ["ss",31,"she hav a red crew cut","t","She seems to wear it to please herself, and he delights in that."],
   ["cmg",22,"to his thick hair (soft and white","t","His grandfather’s hair is the snow on the summit: age makes him grand, not weak."]],
- cmp:["porph","fb","Both men stare at a woman’s hair, but Browning’s speaker uses it to possess her completely, whereas Mew’s farmer can only repeat ‘her hair, her hair!’ from the wrong side of the stair."]},
+ cmp:["porph","fb","Both men fix on a woman’s hair, but Browning’s speaker uses it to possess her completely, whereas Mew’s farmer can only repeat ‘her hair, her hair!’ from the foot of the stair."]},
 {k:"walking",n:"Walking and following",says:"Who is in front, who is behind, and who is walking away?",see:["earth","time"],has:/walk|follow|stumbl|chased|\bwake\b|pavement|drifting away|path\b|space-walk|slow-stepping|skirted|runned|the steps|way home/i,
- l:[["wa",7,"You walking away from me towards the school","a","‘Away from’ and ‘towards’ sit in one line: every step to somewhere is a step from someone."],
+ l:[["wa",7,"You walking away from me towards the school","a","‘Away from’ and ‘towards’ sit in one line: to reach the school he has to leave his father."],
   ["fol",19,"All I ever did was follow","t","As a boy he could only copy. The plain words sound half ashamed, half fond."],
   ["fol",23,"It is my father who keeps stumbling","a","The two have changed places, and the word that belonged to the child is now the father’s."],
-  ["fb",15,"We chased her, flying like a hare","a","The whole village hunts her, so running away becomes proof of how trapped she is."],
-  ["ws",16,"slow-stepping in the lake’s shingle and sand,","t","Their steps have slowed to match each other before they touch."],
+  ["fb",15,"We chased her, flying like a hare","a","The farmer and others hunt her like an animal. Even her escape shows how trapped she is."],
+  ["ws",16,"slow-stepping in the lake’s shingle and sand,","t","Their steps have slowed, before either of them reaches for the other."],
   ["bywm",16,"Cha cha cha! You’d teach me the steps on the way home from Mass,","t","Dancing home: a glimpse of the girl her mother used to be."],
   ["mad",9,"I space-walk through the empty bedrooms, climb","a","Astronauts float free but stay on a line, as he does on the tape."]],
  cmp:["wa","fol","Both poems watch someone walk, but Day-Lewis is the parent left standing as a son goes ahead, whereas Heaney’s speaker once followed and now can’t shake his father off."]},
 {k:"earth",n:"Earth and soil",says:"Soil links love to work: digging, ploughing, standing on starving ground.",see:["hands","trees"],has:/\bearth\b|\bsod\b|digging|\bdig\b|\bclay\b|plough|furrow|soil/i,
- l:[["lfy",1,"In February, digging his garden, planting potatoes,","t","He puts things in cold ground and trusts them to grow, as the friendship does."],
+ l:[["lfy",1,"In February, digging his garden, planting potatoes,","t","He puts things in cold ground and trusts them to grow. The relationship may be growing in the same slow way."],
   ["fol",7,"The sod rolled over without breaking.","t","The earth obeys him. The child sees a kind of perfection."],
   ["nt",3,"And a few leaves lay on the starving sod;","a","Even the ground has nothing to live on, so the love has no chance of growing."],
   ["ws",4,"the waterlogged earth","a","The ground has had too much, like the couple after ‘two days of rain’."],
-  ["wa",15,"Ordeals which fire one’s irresolute clay.","a","Clay must go through fire to hold its shape: being apart hurts, and it makes him."],
+  ["wa",15,"Ordeals which fire one’s irresolute clay.","a","Clay must go through fire to hold its shape: being apart hurts, but it helps him to grow up."],
   ["fb",38,"On the black earth spread white with rime,","a","Black and white, frozen: the farm outside is as cold as the house."]],
- cmp:["nt","lfy","Hardy’s ‘starving sod’ has nothing left to give, whereas in Dooley’s poem winter ground is being planted, so distance looks survivable."]},
+ cmp:["nt","lfy","Hardy’s ‘starving sod’ has nothing left to give, whereas in Dooley’s poem winter ground is being planted, so there is hope of something growing."]},
 {k:"light",n:"Sun and light",says:"Light can bless a scene, bleach it, or make it hard to believe.",see:["night","eyes"],has:/\bsuns?\b|sunlight|sunny|\blights?\b|\blit\b|moonbeam/i,
  l:[["nt",2,"And the sun was white, as though chidden of God,","a","Told off by God, the sun gives no warmth and no comfort."],
   ["er",13,"The sky whitens as if lit by three suns.","t","Impossible light. It may be heaven, or the way memory brightens what it loves."],
-  ["lp",13,"And the sunlight clasps the earth,","t","Even light holds on to something, so why, he asks, won’t she?"],
-  ["lfy",13,"pouring air and light into an envelope.","t","He sends what she lacks: a letter becomes a window."],
-  ["ws",15,"but as we moved on through the afternoon light,","t","After two days of rain the light changes just before the couple do."],
+  ["lp",13,"And the sunlight clasps the earth,","t","Even light holds on to something, so why, the speaker asks, won’t you?"],
+  ["lfy",13,"pouring air and light into an envelope.","t","He sends what the speaker’s day lacks: a letter becomes a window."],
+  ["ws",15,"but as we moved on through the afternoon light,","t","After ‘two days of rain’ there is light again, just before the couple soften."],
   ["wa",2,"A sunny day with leaves just turning,","a","Bright, but the leaves are ‘turning’: the first hint that something is ending."]],
- cmp:["nt","er","Both poets make the sky white, but Hardy’s ‘chidden’ sun drains love from the scene, whereas Causley’s ‘three suns’ make the reunion look holy."]},
-{k:"night",n:"Night and the moon",says:"Night is when these couples are alone, for better or worse.",see:["light","silence"],has:/night|moon|midnight/i,
+ cmp:["nt","er","Both poets use white light, but Hardy’s ‘chidden’ sun drains the warmth from the scene, whereas Causley’s ‘three suns’ may make the far bank look holy."]},
+{k:"night",n:"Night and the moon",says:"Night can bring two people together, hide a crime, or give somebody the chance to run.",see:["light","silence"],has:/night|moon|midnight/i,
  l:[["ss",50,"at di beaches ov di UK in di brightey moon –","t","A shop at midnight turns into a moonlit beach because they are looking at it together."],
   ["porph",59,"And all night long we have not stirred,","a","‘We’ is the most frightening word here: only one of them could stir."],
   ["lfy",14,"at night, watching the same news in different houses,","t","‘Same’ and ‘different’ balance: they are apart, but looking at one thing."],
   ["fb",9,"One night, in the Fall, she runned away.","a","She chooses the dark rather than the house."],
   ["lp",14,"And the moonbeams kiss the sea –","t","The moon joins his list of evidence, as if the whole sky were on his side."]],
- cmp:["porph","ss","Both couples sit up together at night, but Browning’s lovers are together only because one has killed the other, whereas Nagra’s joke and flirt until the shop turns ‘priceless’."]},
+ cmp:["porph","ss","Both couples sit up together at night, but Browning’s lovers are together only because one has killed the other, whereas Nagra’s couple joke about prices until the only answer left is ‘priceless’."]},
 {k:"trees",n:"Trees and leaves",says:"Growing, clinging, falling: a tree can stand for a person, and its leaves for what is lost.",see:["earth","birds"],has:/\btrees?\b|palm-tree|leaves|leaf\b|\bvines\b|\bash\b|larch|\boaks\b|\bbud\b|boughs|\bstem\b|elm|greenery/i,
  l:[["s29",2,"About thee, as wild vines, about a tree,","t","Her thoughts hold on to him so tightly that they begin to hide him."],
   ["s29",9,"Rustle thy boughs and set thy trunk all bare,","t","She orders the tree to shake off the leaves: she wants the man, not the idea of him."],
@@ -9185,11 +9196,11 @@ const IMAGES=[
   ["wa",12,"Like a winged seed loosened from its parent stem,","a","Seeds have to leave the tree to grow. It is natural, and it is still a loss."],
   ["fb",36,"One leaf in the still air falls slowly down,","a","One leaf on its own, like each of the two people in the house."],
   ["bywm",14,"till I see you, clear as scent, under the tree,","t","The daughter’s wish is so strong that a scene from before her birth comes into focus."]],
- cmp:["s29","nt","Barrett Browning’s ‘wild vines’ grow with too much life, whereas Hardy’s fallen leaves are ‘grey’, so the same image shows love increasing in one poem and finished in the other."]},
+ cmp:["s29","nt","Barrett Browning’s ‘wild vines’ grow with too much life, whereas Hardy’s fallen leaves are ‘grey’, so plants show love growing in one poem and finished in the other."]},
 {k:"eyes",n:"Eyes and looking",says:"Watch who looks, who is looked at, and who can’t look back.",see:["hair","silence"],has:/\beyes?\b|\bpupil\b|stare|\blooks?\b|looked|\bsee\b|watch/i,
  l:[["porph",31,"Be sure I looked up at her eyes","t","He reads worship in her eyes. We have only his word for it."],
   ["porph",45,"Laughed the blue eyes without a stain.","a","He decides that dead eyes are laughing: he can now make them say anything."],
-  ["nt",5,"Your eyes on me were as eyes that rove","a","Her eyes wander over him as if he were an old, boring puzzle."],
+  ["nt",5,"Your eyes on me were as eyes that rove","a","The other person’s eyes wander over the speaker as if over an old, boring puzzle."],
   ["fb",13,"Lying awake with her wide brown stare.","a","Even her nights are watchful. Her eyes say what she never tells him."],
   ["er",14,"My mother shades her eyes and looks my way","t","A small, everyday gesture that says he is expected."],
   ["cmg",19,"to stare into his brown eyes, watch a pupil","t","The climb stops for the closest look in the poem: he is a person, not only a mountain."],
@@ -9202,50 +9213,50 @@ const IMAGES=[
   ["fb",29,"I’ve hardly heard her speak at all.","a","He has noticed her silence. He hasn’t asked what it means."],
   ["ws",14,"porcelain over the stilling water. I didn’t reply","t","This silence is different from the one before the swans: something is settling."],
   ["ss",46,"vee cum down whispering stairs","t","Quiet, shared mischief: the shop is theirs once everyone has gone."]],
- cmp:["fb","ws","In both poems someone doesn’t speak, but the bride’s silence is fear that her husband never understands, whereas Sheers’s ‘I didn’t reply’ leads towards two hands folding."]},
+ cmp:["fb","ws","In both poems someone doesn’t speak, but the bride’s silence seems to come from a fear that her husband notices and never asks about, whereas Sheers’s ‘I didn’t reply’ leads towards two hands folding."]},
 {k:"thread",n:"Lines, ropes and ties",says:"A line joins two people, and it also measures how far apart they are.",see:["hands","climbing"],has:/\brope\b|\bnet\b|the line\b|\btape\b|strung|\bstring\b|Anchor|bands of|orbit|\bbound\b/i,
  l:[["mad",7,"up the stairs, the line still feeding out, unreeling","t","The tape keeps them joined, and every centimetre of it is distance."],
-  ["mad",8,"years between us. Anchor. Kite.","t","One word holds and one word flies. They need the same string."],
-  ["cmg",1,"I decide to do it free, without a rope or net.","t","No safety line. As a child he trusts the old man completely."],
+  ["mad",8,"years between us. Anchor. Kite.","t","An anchor holds you still and a kite lets you fly, but both need a line."],
+  ["cmg",1,"I decide to do it free, without a rope or net.","t","No safety line: the speaker trusts the old man completely, as a child might."],
   ["s29",10,"And let these bands of greenery which insphere thee","a","The vines have become bands: her thoughts are tying him up."],
   ["wa",5,"Wrenched from its orbit, go drifting away","a","An orbit is an invisible tie, and ‘wrenched’ says it did not come undone gently."],
   ["fol",2,"His shoulders globed like a full sail strung","t","Rope and sail make the father a ship, and the boy travels in his ‘wake’."]],
  cmp:["mad","wa","Both poets imagine a tie between parent and child, but Armitage’s tape is still ‘feeding out’, whereas Day-Lewis’s satellite has been ‘wrenched from its orbit’ already."]},
-{k:"climbing",n:"Climbing and height",says:"Upwards can mean growing up, getting closer, or being out of reach.",see:["thread","light"],has:/summit|ladder|\bloft\b|mountain|attic|altitude|above my head|sky\b|high Heaven|Up in/i,
+{k:"climbing",n:"Climbing and height",says:"Upwards can mean growing up, getting closer, or being out of reach.",see:["thread","light"],has:/summit|ladder|\bloft\b|mountain|attic|altitude|above my head|climb|\bstairs?\b|sky\b|high Heaven|Up in/i,
  l:[["cmg",23,"reaching for the summit,","t","To know somebody fully is a climb, and he has nearly done it."],
   ["mad",10,"the ladder to the loft, to breaking point, where something","a","At the top the tape runs out: the next step has to be his own."],
   ["mad",14,"towards a hatch that opens on an endless sky","a","A tiny door and too much sky: freedom that could go either way."],
   ["fb",42,"She sleeps up in the attic there","a","She has gone as far from him as the house allows."],
-  ["lp",9,"See the mountains kiss high Heaven","t","Even earth and heaven touch, he claims, so she has no excuse."],
+  ["lp",9,"See the mountains kiss high Heaven","t","Even earth and heaven touch, the speaker claims, so there is no excuse for staying apart."],
   ["ss",18,"Above my head high heel tap di ground","t","He hears her overhead while he works, and she is all he can think about."]],
- cmp:["cmg","fb","Waterhouse’s climb brings the child closer with every handhold, whereas Mew’s single stair is a height the farmer must not climb."]},
-{k:"clothes",n:"Clothes and shoes",says:"What people wear shows who they were before we met them, or who they refuse to be.",see:["hair","walking"],has:/dress\b|\bshoes\b|\bsari\b|pinnie|brogues|trousers|cloak|tweed|\bshirt\b|jacket|hob-nailed|pumps|\bsuit\b|gloves|\bhat\b|belt/i,
+ cmp:["cmg","fb","Waterhouse’s climb brings the climber closer with every handhold, whereas Mew’s single stair is a height the farmer must not climb."]},
+{k:"clothes",n:"Clothes and shoes",says:"Clothes can fix a person in one time and place, or show who they have chosen to be.",see:["hair","walking"],has:/dress\b|\bshoes\b|\bsari\b|pinnie|brogues|trousers|cloak|tweed|\bshirt\b|jacket|hob-nailed|pumps|heels?\b|\bsuit\b|gloves|\bhat\b|belt/i,
  l:[["er",5,"My mother, twenty-three, in a sprigged dress","t","Her age and her dress are fixed, like a photograph he knows by heart."],
   ["er",3,"Of Genuine Irish Tweed, his terrier Jack","t","The capitals sound like a label. He remembers exact things to keep them real."],
   ["bywm",5,"Your polka-dot dress blows round your legs. Marilyn.","t","For one sentence her mother is a film star."],
   ["ss",32,"and she wear a Tartan sari","t","Two traditions in one outfit: she will not choose between them."],
   ["ss",10,"Ven I return vid my pinnie untied","t","The untied apron tells the customers exactly where he has been."],
   ["cmg",2,"First, the old brogues, dusty and cracked;","t","The climb starts at the bottom, with shoes that have done a lot of walking."],
-  ["porph",11,"Withdrew the dripping cloak and shawl,","t","She undoes her outdoor self in small, calm steps, at home in his house."],
+  ["porph",11,"Withdrew the dripping cloak and shawl,","t","She takes off her wet things one at a time, calmly, as if she belongs there."],
   ["fol",13,"I stumbled in his hob-nailed wake,","a","His father’s boots leave marks too big for him to walk in."]],
- cmp:["bywm","er","Both children picture a parent before they knew them, but Duffy’s ‘polka-dot dress’ belongs to a life the child will end, whereas Causley’s ‘sprigged dress’ belongs to a mother still waiting for him."]},
+ cmp:["bywm","er","Both speakers picture a parent when young, but Duffy’s ‘polka-dot dress’ belongs to a life the child will change, whereas Causley’s ‘sprigged dress’ belongs to a mother still waiting for him."]},
 {k:"time",n:"Years and counting",says:"Speakers count when they are trying to hold on to something, or to work out how long it has hurt.",see:["walking","night"],has:/\byears?\b|decade|eighteen|twenty-|Summers|o’clock|\bdays?\b|half an hour/i,
  l:[["wa",1,"It is eighteen years ago, almost to the day –","t","He knows the date. The memory has not faded."],
   ["wwtp",4,"To sever for years,","a","‘Sever’ is a cut, and ‘for years’ says it was never expected to heal quickly."],
   ["fb",1,"Three Summers since I chose a maid,","a","He counts the time like a farmer, and ‘chose’ like a buyer."],
-  ["er",2,"My father, twenty-five, in the same suit","t","The father is younger than his grown-up son can be: time has gone strange."],
+  ["er",2,"My father, twenty-five, in the same suit","t","The father is probably younger than the son who is speaking, so time has gone strange."],
   ["bywm",1,"I’m ten years away from the corner you laugh on","t","She measures time like distance, as if she could walk back to it."],
   ["nt",6,"Over tedious riddles of years ago;","a","The past is not treasured here. It is an old puzzle nobody wants to finish."]],
- cmp:["wa","bywm","Both speakers count the years, but Day-Lewis looks back to the day a child left him, whereas Duffy looks back to the days before she arrived and changed everything."]}
+ cmp:["wa","bywm","Both speakers count the years, but Day-Lewis looks back to the day his son first walked away from him, whereas Duffy looks back to the days before she arrived and changed everything."]}
 ];
 /* the other headings the daily puzzle can hide: how a line is made. l = [poem, line, exact words] */
 const SLIP_WAYS=[
 {k:"simile",n:"Similes",why:"Each one compares two things with ‘like’ or ‘as’.",has:/\blike\b|\bas\b/i,
- l:[["nt",12,"Like an ominous bird a-wing…"],["fb",21,"but like a mouse:"],["wa",4,"like a satellite"],["cmg",10,"like warm ice."],["ss",25,"den stumble like a drunk"],["ws",12,"like boats righting in rough weather."],["ws",20,"like a pair of wings settling after flight."],["fb",30,"Shy as a leveret, swift as he,"],["porph",43,"As a shut bud that holds a bee,"],["wa",12,"Like a winged seed loosened from its parent stem,"],["fol",2,"globed like a full sail"],["s29",8,"as a strong tree should,"]]},
+ l:[["nt",12,"Like an ominous bird a-wing…"],["fb",21,"but like a mouse:"],["wa",4,"like a satellite"],["cmg",10,"like warm ice."],["ss",25,"den stumble like a drunk"],["ws",12,"like boats righting in rough weather."],["ws",20,"like a pair of wings settling after flight."],["fb",30,"Shy as a leveret, swift as he,"],["porph",43,"As a shut bud that holds a bee,"],["wa",12,"Like a winged seed loosened from its parent stem,"],["fol",2,"globed like a full sail"],["s29",2,"as wild vines, about a tree,"]]},
 {k:"question",n:"Questions",why:"Each one asks something. Ask whether anybody answers.",has:/\?/,
  l:[["wwtp",20,"Why wert thou so dear?"],["wwtp",31,"How should I greet thee? –"],["lp",8,"Why not I with thine?"],["lp",16,"If thou kiss not me?"],["fb",33,"But what to me?"],["bywm",11,"was the best one, eh?"],["ss",12,"Hey Singh, ver yoo bin?"],["ss",56,"How much does dat come to baby?"],["bywm",15,"and whose small bites on your neck, sweetheart?"],["lfy",9,"Is your life more real because you dig and sow?"]]},
 {k:"spoken",n:"Words somebody says aloud",why:"Each one is speech inside the poem, not the speaker’s own thought.",has:/‘|Hey Singh|for dat moon|half di cost/,
- l:[["er",18,"I hear them call, ‘See where the stream-path is!"],["er",19,"Crossing is not as hard as you might think.’"],["fb",10,"‘Out ’mong the sheep, her be,’ they said,"],["fb",25,"‘Not near, not near!’ her eyes beseech"],["ws",13,"‘They mate for life’ you said as they left,"],["ss",12,"Hey Singh, ver yoo bin?"],["ss",52,"How much do yoo charge for dat moon baby?"],["ss",54,"Is half di cost ov yoo baby,"]]},
+ l:[["er",18,"I hear them call, ‘See where the stream-path is!"],["er",19,"Crossing is not as hard as you might think.’"],["fb",10,"‘Out ’mong the sheep, her be,’ they said,"],["ws",13,"‘They mate for life’ you said as they left,"],["ss",12,"Hey Singh, ver yoo bin?"],["ss",52,"How much do yoo charge for dat moon baby?"],["ss",54,"Is half di cost ov yoo baby,"]]},
 {k:"last",n:"The last line of a poem",why:"Endings carry extra weight. Ask what each one leaves you with.",has:/^$/,
  l:[["wwtp",32,"With silence and tears."],["porph",60,"And yet God has not said a word!"],["s29",14,"I do not think of thee – I am too near thee."],["nt",16,"And a pond edged with greyish leaves."],["wa",20,"And love is proved in the letting go."],["er",20,"I had not thought that it would be like this."],["fol",24,"Behind me, and will not go away."],["mad",15,"to fall or fly."],["cmg",27,"the slow pulse of his good heart."],["ss",58,"Is priceless baby –"],["bywm",20,"where you sparkle and waltz and laugh before you were mine."]]},
 {k:"first",n:"The first line of a poem",why:"Openings set the terms. Ask what each one makes you expect.",has:/^$/,
@@ -9256,7 +9267,7 @@ const SLIP_WAYS=[
 const TNOTE={
  wwtp:{muddle:"Pupils write that the lover has died, because of ‘knell’ and ‘Pale grew thy cheek and cold’.",ask:"Which words tell you that this person is alive and being talked about?",push:"‘Thy vows are all broken’: vows to whom? The poem never says, and that is worth a sentence."},
  lp:{muddle:"Pupils call it a sweet love poem and stop there.",ask:"Has the other person said yes? How do you know?",push:"Is the argument any good? Find the place where Shelley’s nature has to be bent to make the point."},
- porph:{muddle:"Pupils mix up the speaker with Browning, or explain everything with “he is mad”.",ask:"What does the speaker want us to believe, and which word makes you doubt it?",push:"Porphyria acts first in almost every line up to 30. Why might Browning give her so much to do?"},
+ porph:{muddle:"Pupils mix up the speaker with Browning, or explain everything with “he is mad”.",ask:"What does the speaker want us to believe, and which word makes you doubt it?",push:"From line 6 to line 20, almost every action is Porphyria’s. Why might Browning give her so much to do?"},
  s29:{muddle:"Pupils think that she is happy with her thoughts of him.",ask:"What is wrong with the vines?",push:"The turn comes at line 5, sooner than in many sonnets. What does the hurry suggest?"},
  nt:{muddle:"Pupils say that nothing happens, so there is nothing to write.",ask:"What has the speaker learned since that day, and is he right?",push:"The pond comes back at the end. What has been added to it, and what has been left out?"},
  lfy:{muddle:"Pupils decide that the two are a couple, or father and daughter, and write it as fact.",ask:"Which words show closeness without telling us what kind?",push:"The speaker asks whether his life is ‘more real’. Does the poem agree?"},
@@ -9268,7 +9279,7 @@ const TNOTE={
  bywm:{muddle:"Pupils lose track of time and think the speaker was there.",ask:"Put four moments in order: the pavement, the birth, the red shoes, now.",push:"Is ‘mine’ loving, jealous or guilty? Find a word that supports each."},
  ws:{muddle:"Pupils write only about the swans as a symbol of love.",ask:"What are the couple like before the swans arrive? Which words say so?",push:"The hands move ‘somehow’. Is this a decision or an accident, and does it matter?"},
  ss:{muddle:"Pupils call the spelling “bad English”, or say that the poem laughs at the speaker.",ask:"Who is laughing here, and at whom?",push:"The shop counts prices all day. What happens to that language at night?"},
- cmg:{muddle:"Pupils list the body parts in order and never say why it is a climb.",ask:"Why might a child choose climbing to describe an old man?",push:"The climber says ‘without a rope or net’. Is the trust in the climber or in the mountain?"}
+ cmg:{muddle:"Pupils list the body parts in order and never say why it is a climb.",ask:"Why might the speaker choose climbing to describe an old man?",push:"The climber says ‘without a rope or net’. Is the trust in the climber or in the mountain?"}
 };
 /* Class words (#class, Classroom): thirty-two words from the fifteen poems, five bits each. The order is fixed for good:
    changing it would break words already written on a board. */
@@ -9279,11 +9290,11 @@ const CLASS_WORDS="knell dew river ocean storm cloak vines shadow pond ash lapwi
 const REPLY={
  wwtp:{as:"the one he lost",to:"the speaker of ‘When We Two Parted’",start:"I heard that you still think of me.",use:["In secret we met","broken","silence and tears"],ask:["Is his account fair?","What did keeping the secret cost you?","Will you greet him, if you meet again?"]},
  lp:{as:"the person he wants to kiss",to:"the speaker of ‘Love’s Philosophy’",start:"I have read your list of rivers and mountains.",use:["single","law divine","kissings"],ask:["Is nature good evidence?","Are you charmed, annoyed, or both?","What is he not telling you?"]},
- porph:{as:"Porphyria, on the afternoon before the storm",to:"the speaker of ‘Porphyria’s Lover’",start:"I will come tonight if I can get away.",use:["gay feast","pride","wind and rain"],ask:["Why do you keep going back?","What stops you staying?","What have you noticed about him that worries you?"]},
+ porph:{as:"Porphyria, on the afternoon before the storm",to:"the speaker of ‘Porphyria’s Lover’",start:"There is a feast tonight, so I don’t think I can come.",use:["gay feast","pride","wind and rain"],ask:["Why do you keep going back?","What stops you staying?","What have you noticed about him that worries you?"]},
  s29:{as:"the man she is thinking about",to:"the speaker of ‘Sonnet 29’",start:"Your letter was full of leaves.",use:["wild vines","palm-tree","shadow"],ask:["How does it feel to be turned into a tree?","Would you rather be thought about, or met?","What do you want to say in plain words?"]},
  nt:{as:"the other person at the pond",to:"the speaker of ‘Neutral Tones’",start:"You remember my smile. I remember yours.",use:["white","tedious riddles","a few leaves"],ask:["Were your eyes really bored?","Who stopped loving first?","What did he leave out of the story?"]},
- lfy:{as:"the gardener",to:"the speaker of ‘Letters from Yorkshire’",start:"The lapwings are back, so I came in to tell you.",use:["planting potatoes","that other world","the same news"],ask:["Is your life more real than theirs?","Why do you write by hand?","What do you miss about them?"]},
- fb:{as:"the farmer’s wife",to:"anyone who will read it",start:"He says I never speak. Nobody has asked me anything.",use:["like a mouse","turned the key","wild violets"],ask:["What happened on the night you ran?","What are you safe with, and why?","What would have to change before you spoke?"]},
+ lfy:{as:"the gardener",to:"the speaker of ‘Letters from Yorkshire’",start:"The lapwings are back, so I came in to tell you.",use:["planting potatoes","that other world","the same news"],ask:["Is your life more real than the speaker’s?","Why do you send letters?","What do you miss about the person you write to?"]},
+ fb:{as:"the farmer’s wife",to:"anyone who will read it",start:"He says I hardly speak. Nobody has asked me anything.",use:["like a mouse","turned the key","wild violets"],ask:["What happened on the night you ran?","Who or what do you feel safe with, and why?","What would have to change before you spoke?"]},
  wa:{as:"the son, grown up",to:"the speaker of ‘Walking Away’",start:"I didn’t know that you were watching.",use:["half-fledged","football","the letting go"],ask:["How did that day feel from your side?","Were you as lost as he thought?","What do you understand now that you didn’t then?"]},
  er:{as:"the mother",to:"the speaker of ‘Eden Rock’",start:"We have put out three plates.",use:["The same three plates","the stream-path","not as hard as you might think"],ask:["How long have you been waiting?","Would you hurry him?","What do you want him to know about crossing?"]},
  fol:{as:"the father",to:"the speaker of ‘Follower’",start:"You were never a nuisance.",use:["hob-nailed wake","broad shadow","stumbling"],ask:["What did you think of the boy behind you?","What is it like to be the one who follows?","Is he right that you will not go away?"]},
@@ -9300,7 +9311,7 @@ const UPGRADES=[
  {p:["wwtp"],r:"effect",w:"Byron repeats the word ‘silence’ in this poem.",s:"Byron’s ‘silence’, there at the beginning and again at the end, suggests that years have passed and nothing has been said.",n:"Both notice the repetition. Only one says what it tells us."},
  {p:["lp"],r:"embed",w:"Shelley says that the light from the moon and the sea are touching as if they were people in love.",s:"Shelley’s ‘moonbeams kiss the sea’, so even light seems to be in love.",n:"Four words of the poem do the work of a long description."},
  {p:["porph"],r:"perhaps",w:"The speaker is mad, and that is why he kills her.",s:"The speaker’s claim that he is ‘quite sure she felt no pain’ may suggest that he needs to convince himself.",n:"‘May suggest’ keeps the reading open, and the quotation gives it a reason."},
- {p:["nt","ws"],r:"compare",w:"‘Neutral Tones’ is about a relationship that has ended. ‘Winter Swans’ is also about a relationship.",s:"Hardy’s couple stand still beside their pond, whereas Sheers’s couple walk on round their lake until their hands have ‘folded’.",n:"‘Also’ only puts the poems next to each other. ‘Whereas’ makes them argue."},
+ {p:["nt","ws"],r:"compare",w:"‘Neutral Tones’ is about a relationship that has ended. ‘Winter Swans’ is also about a relationship.",s:"Hardy’s couple stand still beside their pond, whereas Sheers’s couple walk on round their lake until their hands have ‘folded’.",n:"‘Also’ only puts the poems next to each other. ‘Whereas’ shows exactly how they differ."},
  {p:["fb"],r:"context",w:"At the time women had fewer rights than men. The farmer’s wife is scared of him.",s:"The farmer says he ‘chose a maid’, as if her choice did not matter, which reflects a time when a wife had far less power than her husband.",n:"The fact is the same. In the second sentence it explains a word."},
  {p:["fol"],r:"change",w:"At the start the father is strong and at the end he is old.",s:"The child who was ‘tripping, falling’ becomes the steady one, while his father now ‘keeps stumbling’ behind him.",n:"The second sentence shows the change happening, in Heaney’s own words."},
  {p:["wa"],r:"effect",w:"Day-Lewis uses a simile when he compares his son to a satellite.",s:"Comparing his son to a satellite ‘Wrenched from its orbit’ makes a few steps across a field feel violent and final.",n:"Naming the simile is a start. The marks are for what it does."},
@@ -9310,7 +9321,7 @@ const UPGRADES=[
  {p:["lp","ss"],r:"compare",w:"Both poems mention the moon, and they are both about love.",s:"Shelley’s ‘moonbeams’ are there to win an argument, but Nagra’s ‘brightey moon’ is shared by two people who have already won each other.",n:"The likeness gets one phrase. The difference gets the rest."},
  {p:["cmg"],r:"effect",w:"The poem is an extended metaphor about climbing a mountain.",s:"By turning his grandfather into a mountain, the speaker shows how huge, and how safe, an old man can seem to a child.",n:"Ask ‘so what?’ after every method you name."},
  {p:["s29"],r:"change",w:"The speaker thinks about him a lot and there are images of plants.",s:"The ‘wild vines’ of her thoughts are told to ‘Drop heavily down’, so the poem moves from imagining him to wanting him there.",n:"Two short quotations, from two places, show the poem turning."},
- {p:["lfy"],r:"perhaps",w:"The two people in the poem are in love.",s:"Dooley leaves the relationship open: ‘our souls tap out messages’ could describe love, friendship or family.",n:"Saying that a poem leaves something open is a point in itself."}
+ {p:["lfy"],r:"perhaps",w:"The two people in the poem are in love.",s:"Dooley leaves the relationship open: the speaker says ‘It’s not romance’, yet ‘our souls tap out messages’ sounds very close.",n:"Saying that a poem leaves something open is a point in itself."}
 ];
 /* Clinic: "Weigh the evidence" (pick the best counter-quotation) and "Sentence clinic" (repair an over-confident sentence).
    Every quotation is checked against the poem text by tools/check.mjs. */
@@ -9620,7 +9631,7 @@ const BIRTHDAYS={
  lfy:[518,1957,"The potatoes planted in February would be up by now."],
  mad:[526,1963,"Armitage has been Poet Laureate since 2019. This came out in 1993, when he was about thirty."],
  nt:[602,1840,"Hardy dated the poem 1867, when he was in his twenties, and didn’t print it until 1898."],
- lp:[804,1792,"Shelley was twenty-seven in the autumn when he wrote this."],
+ lp:[804,1792,"Shelley was twenty-seven when this was first printed, in 1819."],
  er:[824,1917,"Causley was born, taught and died in Launceston, Cornwall. There is no Eden Rock on the map there."],
  ws:[920,1974,"‘Winter Swans’ is in *Skirrid Hill*. Sheers’s note on the title traces the hill’s Welsh name to a word for divorce or separation."],
  fb:[1115,1869,"Mew was forty-two when the poem was printed in 1912, and she never married."],
@@ -9742,7 +9753,7 @@ const fid=path=>"f-"+path.replace(/[^\w-]/g,"-");
 const ta=(path,ph,rows,label)=>`<textarea class="ta" id="${fid(path)}" data-store="${esc(path)}" rows="${rows||3}" placeholder="${esc(ph||"")}" aria-label="${esc(label||ph||"Your notes")}">${esc(getPath(path)||"")}</textarea>`;
 
 /* view state kept in memory */
-const V={pt:{},cold:{},hit:{},focus:{},exLvl:null,disp:false,game:null,cls:"donow",clsQ:"w9",clsPair:0,qf:{},tk:"",themeHead:"D",u272set:"s00",drill:"nt",coldPick:"voice",hideTitle:true,m:"learn",mPoem:"wwtp",u271:"voice",pairNamed:"wwtp",pairHead:"",showAllModels:{}};
+const V={pt:{},cold:{},hit:{},focus:{},exLvl:null,disp:false,game:null,cls:"donow",clsQ:"w9",clsPair:0,qf:{},tk:"",themeHead:"D",u272set:"s00",drill:"nt",coldPick:"",hideTitle:true,m:"learn",mPoem:"wwtp",u271:"voice",pairNamed:"wwtp",pairHead:"",showAllModels:{}};
 
 /* ---------- icons ---------- */
 const IC={
@@ -9800,7 +9811,7 @@ let T=null;
 const fmt=s=>{s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function clockHTML(id,mins,label,always){
   const run=T&&T.id===id;const left=run?T.left:mins*60;
-  return `<div class="row${always?"":" timed"}"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run?"Resume":"Start")} timer</button><button class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
+  return `<div class="row${always?"":" timed"}"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run&&T.left<mins*60?"Resume":"Start")} timer</button><button class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
 }
 setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});if(T.left<=0){T.running=false;toast("Time");$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
 
@@ -9956,7 +9967,7 @@ function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/
 /* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
 /* the index entry beside a page's name: “Of memory; see also Quotations”, as a commonplace book was indexed (src/content/index-heads.js) */
 function ixEntry(t){const X=typeof INDEX_HEADS!=="undefined"?INDEX_HEADS[t]:null;if(!X)return "";
-  return `<p class="ix-of"><i>${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
+  return `<p class="ix-of"><i data-d="2">${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
 function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
   return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
     const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${ixEntry(t.trim())}${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
@@ -9979,7 +9990,7 @@ function render(keep){
   try{crumbs(r)}catch(e){console.error(e)}
   try{pageNext(r)}catch(e){console.error(e)}
   setStick();
-  if(keep||same)window.scrollTo(0,y);
+  if(keep||same){window.scrollTo(0,y);const w=$(".d-win,.al-done,.up-own");if(w&&!V.won&&!w.closest(".d-tied")){const q=w.getBoundingClientRect();if(q.top<130||q.bottom>innerHeight)window.scrollTo(0,Math.max(0,q.top+scrollY-(innerHeight-Math.min(q.height,innerHeight*.6))/2));w.tabIndex=-1;w.focus({preventScroll:true})}V.won=!!w}
   else if(r.v==="poem"&&r.b&&leafGo(r.b,true))window.scrollTo(0,0);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
@@ -11282,12 +11293,12 @@ VIEWS.quotes=()=>{
 /* ---------- unseen: read cold ---------- */
 VIEWS.cold=(a)=>{
   if(a&&ANY(a))V.coldPick=a;
-  const opts=UNSEEN.filter(visible).concat(POEMS);
+  const lv=x=>["Accessible","Moderate","Challenging"].indexOf(x.level),opts=UNSEEN.filter(visible).sort((x,y)=>lv(x)-lv(y)).concat(POEMS);
   const p=ANY(V.coldPick)&&visible(ANY(V.coldPick))?ANY(V.coldPick):opts[0];
   const sp=V.coldSpeed==="timed"&&timedOn()?"timed":"practise";
   const titleShown=!V.hideTitle;const un=(U.meth[p.id]&&U.meth[p.id].u)||1;
   return `<header class="head"><p class="kick">Section C · first meeting</p><h2 class="h2">Read cold</h2><p class="lede">Run the Method on a poem you haven’t studied. There is no context panel here, by design: Section C has no marks for context. Patterns open at step 5, notes at step 6.</p></header>
-   <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?"":" (anthology)"):esc(x.title)}</option>`).join("")}</select>
+   <div class="filters"><div class="frow"><span class="lab">Poem</span><select class="inp" id="cold-p" data-ch="coldP">${opts.map((x,i)=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${V.hideTitle?"Poem "+(i+1)+(UN(x.id)?" · "+esc(x.level.toLowerCase()):" · anthology"):esc(x.title)+(UN(x.id)?" · "+esc(x.level.toLowerCase()):"")}</option>`).join("")}</select>
      <button type="button" class="tog" data-act="hideTitle" aria-pressed="${V.hideTitle}">Hide the title</button>
      ${timedOn()?`<span class="lab">Speed</span><span class="seg" role="group" aria-label="Speed">${segBtns("coldSpeed",sp,[["practise","Practise"],["timed","Timed"]])}</span>`:""}</div>
      ${sp==="timed"?clockHTML("cold",EXAM.C.split[0][1],"Steps 1–6 in 7 minutes of planning (advice)"):""}</div>
@@ -11327,7 +11338,7 @@ ACT.annot=b=>{const m=b.closest(".model");m.classList.toggle("ann");b.textConten
 ACT.allModels=b=>{const k=b.dataset.p;V.showAllModels[k]=!V.showAllModels[k];rerender()};
 ACT.jump=b=>{if(leafGo(b.dataset.k))return;const el=document.getElementById("pn-"+b.dataset.k);if(!el)return;const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
 ACT.ptOn=b=>{const st=ptState(b.dataset.p);st[b.dataset.k]=!st[b.dataset.k];rerender();const pc=$("#poem-"+b.dataset.p);if(pc&&window.innerWidth<1020)pc.scrollIntoView({behavior:S.calm?"auto":"smooth"})};
-ACT.planFrom=b=>{const P=POEM(b.dataset.p);if(!P){go("write");return}U.plan.named=b.dataset.p;U.plan.partner=(P.page&&P.page.write&&P.page.write.partner)||U.plan.partner;save();go("write")};
+ACT.planFrom=b=>{const P=POEM(b.dataset.p);if(!P){go("write");return}planFor(b.dataset.p);if(!U.plan.partner)U.plan.partner=(P.page&&P.page.write&&P.page.write.partner)||"";save();go("write")};
 ACT.drill=b=>{V.u272set="drill";V.drillA=b.dataset.a||"wwtp";V.drill=b.dataset.b;go("u272")};
 
 /* cold read */
@@ -11364,7 +11375,7 @@ VIEWS.pairs=()=>{
 CH.pairNamed=t=>{V.pairNamed=t.value;rerender()};
 ACT.pairHead=b=>{V.pairHead=b.dataset.v;rerender()};
 ACT.try2024=()=>{V.pairNamed="nt";V.pairHead="I";rerender()};
-ACT.planPair=b=>{U.plan.named=b.dataset.a;U.plan.partner=b.dataset.b;save();go("write")};
+ACT.planPair=b=>{planFor(b.dataset.a,b.dataset.b);go("write")};
 
 /* ---------- themes ---------- */
 VIEWS.themes=()=>{
@@ -11487,9 +11498,10 @@ VIEWS.write=()=>{
    3:`<p><b>Integrated, thesis-led.</b> Every paragraph is one comparative idea with both poems inside it. Compare outcomes, not just themes; track how each ending revises its opening.</p><p style="margin-top:6px"><b>Then make it conceptual.</b> Let the comparison generate the argument. Go beyond ‘both… but’: say what the difference shows.</p>`
   }[sv];
   const models=(A.page&&A.page.write&&A.page.write.models)||[];
-  const mv=i=>`<div class="move"><h4>Point ${i}</h4>${ta(`plan.m${i}.idea`,"Comparative idea",2,"Move "+i+" idea")}<div class="grid2" style="gap:8px">${ta(`plan.m${i}.a`,A.title+": reference + method",2,"Poem A evidence")}${ta(`plan.m${i}.b`,B.title+": reference + method",2,"Poem B evidence")}</div>${ta(`plan.m${i}.d`,"The difference, and why it matters",2,"Difference")}</div>`;
+  const mt=(k,l,ph)=>`<div class="mv-f"><label for="${fid("plan."+k)}">${esc(l)}</label>${ta("plan."+k,ph,2,l)}</div>`;
+  const mv=i=>`<div class="move"><h4>Point ${i}</h4>${mt(`m${i}.idea`,"One idea about both poems","Both speakers …")}<div class="grid2" style="gap:8px">${mt(`m${i}.a`,A.title,"A short quotation, and the method")}${mt(`m${i}.b`,B.title,"A short quotation, and the method")}</div>${mt(`m${i}.d`,"The difference, and why it matters","However, …")}</div>`;
   return `<header class="head"><p class="kick">Section B · ${EXAM.B.marks} marks · ${EXAM.B.aos}</p><h2 class="h2">Write</h2><p class="lede">Compare the printed poem with one from memory. Integrated or linked blocks both work; there is no compulsory alternating formula.</p></header>
-   <div class="qbox"><span class="mono">${esc(EXAM.B.real.src)}</span>${esc(EXAM.B.real.q)}</div>
+   ${(Q=>{const q=Q[(+P.qi||0)%Q.length]||[EXAM.B.real.q,EXAM.B.real.src];return `<div class="qbox wr-q"><span class="mono">${esc(q[1])}</span><span>${esc(q[0])}</span>${Q.length>1?`<button type="button" class="btn sm" data-act="plQ">Another question</button>`:""}</div>`})(planQs(A))}
    <div class="timebar">${EXAM.B.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div><p class="note" style="margin-top:4px">${EXAM.B.mins} minutes is advice, not an AQA rule.</p>
    <div class="plan">
     <div class="pbox"><p class="kick">1 · Focus</p><h3>The question</h3>
@@ -11513,7 +11525,18 @@ VIEWS.write=()=>{
    <section class="home-sec"><div class="row"><p class="kick" style="flex:1">Levelled models</p>${models.length>1?`<button type="button" class="tog" data-act="allModelsW" aria-pressed="${!!V.showAllModels.w}">Show every model</button>`:""}</div>
     ${models.length?`<div class="models">${models.map(m=>modelHTML(m,V.showAllModels.w)).join("")}</div><p class="note">Practice question: ${esc(A.page.write.q)}</p>`:`<div class="empty"><b>Models to come</b>Levelled models arrive with each poem’s full page. </div>`}</section>`;
 };
-CH.plNamed=t=>{U.plan.named=t.value;U.plan.partner="";save();rerender()};
+/* one plan for each named poem: the one in hand is U.plan, the rest wait in U.notes.plans */
+/* PLAN_EACH moves a pupil's existing plan into U.notes.plans when they change poem, so it waits for a yes on the test
+   link. Until then changing the poem keeps the same boxes, as it always has. */
+const PLAN_EACH=false;
+function planFor(id,partner){if(!PLAN_EACH){if(!U.plan||typeof U.plan!=="object")U.plan={};if(id&&id!==U.plan.named)U.plan.partner="";if(id)U.plan.named=id;if(partner)U.plan.partner=partner;save();return}
+  const P=U.plan&&typeof U.plan==="object"?U.plan:(U.plan={}),old=P.named||"wwtp";
+  if(id&&id!==old){const all=U.notes.plans&&typeof U.notes.plans==="object"?U.notes.plans:(U.notes.plans={});all[old]=Object.assign({},P,{named:old});U.plan=Object.assign({},all[id]||{},{named:id});delete all[id]}
+  if(partner)U.plan.partner=partner;save()}
+/* past papers first, then practice questions, for one poem */
+const planQs=p=>{const x=xBItems();return x.past.filter(q=>q.poem===p.id&&!q.unv).map(q=>[q.q,"AQA, "+q.tag]).concat(x.hyp.filter(q=>q.poem===p.id).map(q=>[q.q,"Practice question"]),p.page.write.q?[[p.page.write.q,"Practice question, with models on the poem’s Write page"]]:[])};
+ACT.plQ=()=>{const P=U.plan;P.qi=(+P.qi||0)+1;save();rerender()};
+CH.plNamed=t=>{planFor(t.value);rerender()};
 ACT.plHead=b=>{U.plan.head=b.dataset.v;U.plan.partner="";save();rerender()};
 CH.plPartner=t=>{U.plan.partner=t.value;save();rerender()};
 CH.plCheck=t=>{U.plan.checks=U.plan.checks||[];U.plan.checks[+t.dataset.i]=t.checked;save()};
@@ -11555,7 +11578,7 @@ ACT.setPick=b=>{V.u272set=b.dataset.s;go("u272")};
 CH.coldP=t=>{V.coldPick=t.value;rerender()};
 ACT.hideTitle=()=>{V.hideTitle=!V.hideTitle;rerender()};
 ACT.coldSpeed=b=>{V.coldSpeed=b.dataset.v;rerender()};
-ACT.kinPlan=b=>{const u=UN(b.dataset.u);U.plan.named=b.dataset.k;U.plan.partner="";U.plan.focus=u.situation;save();toast("Section B practice: the anthology poem from memory");go("write")};
+ACT.kinPlan=b=>{const u=UN(b.dataset.u);planFor(b.dataset.k);U.plan.focus=u.situation;save();toast("Section B practice: the anthology poem from memory");go("write")};
 
 /* ---------- unseen: 28.1 ---------- */
 VIEWS.u271=()=>{
@@ -11663,9 +11686,9 @@ VIEWS.mock=()=>{
   const sets=UNSEEN_SETS.filter(s=>!s.pending&&UN(s.a)&&UN(s.b)),set=sets.find(s=>s.id===V.mockSet)||sets[0];const A=UN(set.a),B=UN(set.b);
   const mk=set.id==="s00"?"s1":set.id,sk=set.id==="s00"?"":"_"+set.id,pn=s=>s.id.replace(/^s0?/,"")||"0";
   return `<header class="head"><p class="kick">Section C · ${EXAM.C.mins} minutes · 28.1 then 28.2</p><h2 class="h2">Mock</h2><p class="lede">The whole of Section C, both questions, against the clock. Read the 28.2 question before poem B.</p></header>
-   <div class="mk-pick"><p class="lab">Which pair?</p><div class="row">${sets.map(s=>`<button type="button" class="chip" data-act="mockSet" data-s="${s.id}" aria-pressed="${s===set}" >Pair ${esc(pn(s))}</button>`).join("")}<button type="button" class="btn sm" data-act="mockSet" data-s="?">✳ Surprise me</button></div>
+   <div class="mk-pick"><p class="lab">Which pair?</p><div class="row">${sets.map(s=>`<button type="button" class="chip" data-act="mockSet" data-s="${s.id}" aria-pressed="${s===set}" >${pn(s)==="0"?"Sample pair":"Pair "+esc(pn(s))}</button>`).join("")}<button type="button" class="btn sm" data-act="mockSet" data-s="?">✳ Surprise me</button></div>
      <p class="note">${sets.length} pairs to choose from. In the exam the question is all you get, so look at what links the pair only after you have written.</p>
-     <details class="more"><summary>What links pair ${esc(pn(set))}?</summary><p>${esc(set.idea||"")}</p></details></div>
+     <details class="more"><summary>What links ${pn(set)==="0"?"the sample pair":"pair "+esc(pn(set))}?</summary><p>${esc(set.idea||"")}</p></details></div>
    <div class="timebar" style="margin-top:16px">${EXAM.C.split.map(([l,m])=>`<span style="flex:${m}">${l} ${m}</span>`).join("")}</div>
    <div style="margin-top:12px">${clockHTML("mock",EXAM.C.mins,"45 minutes for both questions",true)}</div>
    <div class="qbox"><span class="mono">28.1 · 24 marks</span>${esc(A.q271)}</div>
@@ -11772,7 +11795,7 @@ VIEWS.classroom=()=>{
       <article class="model x-model cls-essay">${a.html}</article>
       <div class="row"><button type="button" class="btn" data-act="clsEl">${V.clsEl?"Hide":"What would lift it?"}</button></div>${V.clsEl?`<p class="cls-why"><b>Grade ${esc(m.g)}</b><br>${esc(m.lift)}</p>`:""}
       <p class="note">${esc(MODELS_NOTE)}</p>`}
-  else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsMin" data-v="${m}" aria-pressed="${V.clsMin===m}">${m} min</button>`).join("")}</div><div style="font-size:2.4rem">${clockHTML("cls",V.clsMin||10,"",true)}</div><p class="note">7 plan and 26 write for 28.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
+  else if(b==="timer")body=`<p class="bt">Timer</p><div class="row cls-top">${[5,7,10,26,35,42,45].map(m=>`<button type="button" class="chip" data-act="clsMin" data-v="${m}" aria-pressed="${V.clsMin===m}">${m} min</button>`).join("")}</div><div class="tm">${clockHTML("cls",V.clsMin||10,"",true)}<svg class="tm-th" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C90 4 170 36 260 20S430 6 520 20S700 34 780 20S930 8 996 20"/></svg></div><p class="note">7 plan and 26 write for 28.1 · 42 for Section B · 45 for Section C: department figures.</p>`;
   const groups=[...new Set(BOARDS.map(x=>x[2]||"More"))];
   return `<header class="head cls-top"><p class="kick">For the board</p><h2 class="h2">Classroom</h2><p class="lede">Sized to read from the back of the room. Choose a poem once and every board follows it. Board mode hides everything else; press Escape to leave it.</p>
      <div class="row"><button type="button" class="btn pri" data-act="boardMode">Board mode</button><button type="button" class="btn" data-act="fullscreen">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="clsPrint">Print</button></div><details class="cls-read"${(V.clsT||[]).length?" open":""}><summary>We have read: ${(V.clsT||[]).length?`${clsTaught().length} of 15 poems`:"all fifteen poems"}</summary><div class="row" role="group" aria-label="Poems the class has read"><button type="button" class="chip" data-act="clsT" data-v="" aria-pressed="${!(V.clsT||[]).length}">All fifteen</button>${POEMS.map(p=>`<button type="button" class="chip" data-act="clsT" data-v="${p.id}" aria-pressed="${(V.clsT||[]).includes(p.id)}">${esc(p.title)}</button>`).join("")}</div><p class="note">Boards only offer the poems you tick, so nothing spoils a poem still to come.</p></details></header>
@@ -12676,7 +12699,7 @@ function wvView(k){
   return `${back}<header class="head"><p class="kick">Scrapbook · comparison · thread ${G.n+1} of ${N}</p><h2 class="h2">Weave a comparison</h2><p class="lede">This claim is true. Which poem is it true of?</p></header>
   <div class="wv-play">${loom}<div class="wv-side"><p class="wv-claim">${esc(c.t)}</p>
     <div class="wv-opts" role="group" aria-label="Which poem is the claim true of?">${opt("a",`${emb(A.id)}<span>${esc(A.title)}</span>`)}${opt("ab","<span>Both</span>")}${opt("b",`${emb(B.id)}<span>${esc(B.title)}</span>`)}</div>
-    ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"A knot in the thread."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
+    ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"Not this one."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
       <div class="row"><button type="button" class="btn pri" data-act="wvNext">${G.n===N-1?"Take it off the loom":"Next thread"}</button></div>`:`<p class="note" data-d="1">Not sure? Think of one line from each poem and test the claim against it.</p>`}</div></div>`}
 ACT.wvPick=b=>{const G=V.wv;if(!G||G.pick)return;const c=WEAVE[G.k].c[G.order[G.n]];G.pick=b.dataset.s;const ok=G.pick===c.s;G.res[G.n]={s:c.s,miss:!ok};if(ok)G.score++;rerender();shFocus()};
 ACT.wvNext=()=>{const G=V.wv;G.n++;G.pick=null;if(G.n>=WEAVE[G.k].c.length)shSave(wvKey(G.k),Math.max(1,G.score));rerender();window.scrollTo(0,0)};
@@ -13064,6 +13087,8 @@ function soonBody(Z){const s=Z.step;
      <div class="row"><button type="button" class="btn pri" data-go="cold">Read a poem cold</button><button type="button" class="btn" data-go="method">The Method</button><button type="button" class="btn" data-go="hedging">Hedging bank</button></div>`;
   else if(wp)next=`<p class="d-soon-next"><b>Your next step:</b> go back to ‘${esc(wp.title)}’. ${weak?`Explode the line you missed, “${esc(weak.q.replace(/ \/ /g," / "))}”, then`:"Read it once aloud, then"} play the ransom note game to test it again tomorrow.</p>
      <div class="row"><button type="button" class="btn pri" data-go="poem.${wp.id}">Open ‘${esc(wp.title)}’</button>${weak?`<button type="button" class="btn" data-act="explode" data-p="${wp.id}" data-l="${parseInt(weak.l)||""}" data-q="${esc(weak.q)}">${IC.burst} Explode it</button>`:""}<button type="button" class="btn" data-go="play.ransom">Ransom note</button></div>`;
+  else if(!Object.keys(Z.got).length&&!Object.keys(Z.rc).length)next=`<p class="d-soon-next"><b>Your next step:</b> you haven’t marked any answers yet, so there is nothing to go on. Go back to the four quotations: say each one, tap to check, then be honest.</p>
+     <div class="row"><button type="button" class="btn pri" data-act="soonStep" data-n="2">Cover and recall</button></div>`;
   else next=`<p class="d-soon-next"><b>Your next step:</b> nothing slipped, so test yourself harder. Write one comparison paragraph from memory in ten minutes, with no notes open, then check it against the model.</p>
      <div class="row"><button type="button" class="btn pri" data-go="write">Write a paragraph</button><button type="button" class="btn" data-go="recall">Games</button></div>`;
   const tot=Z.dn.length+Z.qs.length,ok=Object.values(Z.got).filter(v=>v===1).length+Object.values(Z.rc).filter(v=>v===1).length;
@@ -13208,7 +13233,7 @@ ACT.alTrailClear=()=>{U.notes.trail=[];save();rerender()};
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>_b(a,b)+trailHTML()}
 
 /* ---------- the timeline of the fifteen ---------- */
-const AL_BDAY={wwtp:[1,22],lp:[8,4],porph:[5,7],s29:[3,6],nt:[6,2],fb:[11,15],wa:[4,27],er:[8,24],fol:[4,13],mad:[5,26],bywm:[12,23]};   /* poets' birthdays, month and day */
+const AL_BDAY=Object.fromEntries(Object.entries(BIRTHDAYS).map(([id,[n]])=>[id,[Math.floor(n/100),n%100]]));   /* poets' birthdays, month and day (src/content/year.js) */
 const AL_ERAS=[["Romantic",1780,1837],["Victorian",1837,1901],["Edwardian",1901,1914],["Modern",1914,1980],["Contemporary",1980,2030]];
 const AL_EVENTS=[
  [1837,"Victoria becomes queen","The Victorian poems are written in an age of strict public manners and private feeling."],
@@ -13478,16 +13503,17 @@ function alPlan(){const R0=alRp(),today=alDay(new Date());let end=R0.date?alDay(
   const N=Math.max(3,Math.min(56,Math.round((end-today)/864e5)));const days=Array.from({length:N},()=>[]);
   const order=[];POEMS.forEach(p=>{if(!order.includes(p.id))order.push(p.id);const q=p.pairs&&p.pairs[0]&&p.pairs[0].w;if(q&&!order.includes(q))order.push(q)});
   const span=Math.max(1,Math.floor(N*.6)),gap=Math.max(2,Math.floor(N*.3)),aDay={};
-  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));aDay[id]=d;const p=POEM(id);
-    days[d].push(["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
-    days[Math.min(N-1,d+gap)].push(["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
-  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));days[Math.max(0,d)].push(["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"write.drc"])});
+  /* a poem already studied is only recalled; each task goes on the least busy day near where it should fall, so no day piles up */
+  const put=(d,t)=>{let b=null;for(let x=Math.max(0,d-1);x<=Math.min(N-1,d+3);x++)if(b===null||days[x].length<days[b].length)b=x;if(days[b].length>=5)for(let x=0;x<N-1;x++)if(days[x].length<days[b].length)b=x;days[b].push(t);return b};
+  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));const p=POEM(id),known=!!U.studied[id]&&!R0.done["learn."+id];aDay[id]=known?d:put(d,["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
+    put(Math.min(N-2,aDay[id]+gap),["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
+  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));put(Math.max(0,d),["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"face."+e.a+"."+e.b])});
   for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (28.1), 30 minutes","cold"]);
-  days[N-1].push(["mock","A timed mock: plan Section B, then 28.1 and 28.2","mock"]);
+  days[N-1].push(["mock","A timed Section C mock: 28.1 and 28.2","mock"]);
   return {today,end,N,days}}
 VIEWS.planner=()=>{const R0=alRp(),P=alPlan(),done=R0.done;const all=P.days.flat(),n=all.filter(t=>done[t[0]]).length;
   const dl=d=>{const x=new Date(P.today);x.setDate(x.getDate()+d);return x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
-  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later to pull it back from memory, because the second, harder go is the one that sticks. Unseen practice and comparisons are mixed in, so no two days are the same.</p></header>
+  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later from memory. Poems you have marked as studied go straight to memory. Unseen practice and comparisons are mixed in.</p></header>
    <div class="filters"><div class="frow"><label class="lab" for="rp-d">Exam date</label><input class="inp" type="date" id="rp-d" data-ch="rpDate" value="${esc(R0.date||"")}" style="max-width:200px"><span class="note">${R0.date?`${P.N} days of revision`:"No date yet, so here are two weeks. Add your exam date to fit the plan to it."}</span></div></div>
    <div class="rp-bar" role="img" aria-label="${n} of ${all.length} tasks done"><i style="width:${all.length?(n/all.length*100).toFixed(1):0}%"></i></div><p class="mono muted">${n} of ${all.length} done</p>
    <ol class="rp">${P.days.map((T,d)=>T.length?`<li class="${d===0?"today":""}"><p class="rp-d"><b>${d===0?"Today":d===1?"Tomorrow":"Day "+(d+1)}</b><span>${dl(d)}</span></p><ul>${T.map(([k,t,h])=>`<li class="${done[k]?"done":""}"><button type="button" class="rp-t" data-act="rpTick" data-k="${esc(k)}" aria-pressed="${!!done[k]}" aria-label="Done: ${esc(t)}"></button><span>${esc(t)}</span><button type="button" class="btn sm" data-go="${esc(h)}">Go</button></li>`).join("")}</ul></li>`:"").join("")}</ol>
@@ -13661,23 +13687,24 @@ const SB_WHY=[
  ["nt","One cold meeting","A rule about all love","Later heartbreak makes him see the pond as proof that ‘love deceives’."]
 ];
 
-/* ---------- step 2 · one line per poem (i = anchor index in the poem record) ---------- */
+/* ---------- step 3 · one line per poem: the line itself (q, l), what it means, a key word, and the word the gap takes out.
+   tools/check.mjs checks each line against the poem, and that both words are in it ---------- */
 const SB_Q={
- wwtp:{i:2,mean:"They met in secret, so now he has to grieve alone, without telling anyone.",w:"grieve",d:"feel deep sadness, as when someone dies",gap:"grieve"},
- lp:{i:2,mean:"His last words: everything in nature kisses, so what is it all worth if you won’t kiss me?",w:"kiss not me",d:"old word order for ‘do not kiss me’",gap:"kiss"},
- porph:{i:1,mean:"He repeats ‘mine’: he believes he owns her.",w:"mine",d:"belonging to me",gap:"mine"},
- s29:{i:0,mean:"She thinks about him all the time.",w:"thee",d:"an old word for ‘you’",gap:"think"},
- nt:{i:2,mean:"He has learned that love lies and lets people down.",w:"deceives",d:"lies to; tricks",gap:"deceives"},
- lfy:{i:2,mean:"By the end, ‘me’ and ‘you’ have become ‘our’: the letters join them.",w:"souls",d:"the deep, inner part of a person",gap:"souls"},
- fb:{i:1,mean:"The bride almost never speaks: we only hear the farmer’s side.",w:"hardly",d:"almost not at all",gap:"speak"},
- wa:{i:2,mean:"Loving your child means letting them leave.",w:"letting go",d:"allowing someone to leave; no longer holding on",gap:"letting"},
- er:{i:1,mean:"His parents wait across the stream, on the other side.",w:"bank",d:"the land along the side of a river or stream",gap:"bank"},
- fol:{i:2,mean:"These two words flip the poem: now the father follows the son.",w:"But",d:"a word that warns you something is about to change",gap:"today"},
- mad:{i:1,mean:"His mother is the anchor that keeps him safe. He is the kite that wants to fly.",w:"anchor",d:"a heavy weight that stops a ship drifting away",gap:"Kite"},
- bywm:{i:2,mean:"The daughter imagines her mother before she was born, when the mother’s life was her own.",w:"mine",d:"belonging to me",gap:"Before"},
- ws:{i:2,mean:"At the end, the couple’s joined hands are like a pair of wings: together again.",w:"pair",d:"two things that belong together",gap:"wings"},
- ss:{i:2,mean:"His love is worth more than anything in the shop.",w:"priceless",d:"so valuable that no price is enough",gap:"priceless"},
- cmg:{i:2,mean:"The climb ends at his heart: what the grandchild finds is his love and kindness.",w:"heart",d:"also means kindness and love",gap:"heart"}
+ wwtp:{q:"In silence I grieve,",l:26,mean:"They met in secret, so now he has to grieve alone, without telling anyone.",w:"grieve",d:"feel deep sadness, as when someone dies",gap:"grieve"},
+ lp:{q:"what are all these kissings worth, / If thou kiss not me?",l:"15–16",mean:"His last words: everything in nature kisses, so what is it all worth if you won’t kiss me?",w:"kiss not me",d:"old word order for ‘do not kiss me’",gap:"kiss"},
+ porph:{q:"That moment she was mine, mine, fair,",l:36,mean:"He repeats ‘mine’: he believes he owns her.",w:"mine",d:"belonging to me",gap:"mine"},
+ s29:{q:"I think of thee! – my thoughts do twine and bud",l:1,mean:"She thinks about him all the time.",w:"thee",d:"an old word for ‘you’",gap:"think"},
+ nt:{q:"Since then, keen lessons that love deceives,",l:13,mean:"He has learned that love lies and lets people down.",w:"deceives",d:"lies to; tricks",gap:"deceives"},
+ lfy:{q:"our souls tap out messages across the icy miles.",l:15,mean:"By the end, ‘me’ and ‘you’ have become ‘our’: the letters join them.",w:"souls",d:"the deep, inner part of a person",gap:"souls"},
+ fb:{q:"I’ve hardly heard her speak at all.",l:29,mean:"The bride almost never speaks: we only hear the farmer’s side.",w:"hardly",d:"almost not at all",gap:"speak"},
+ wa:{q:"And love is proved in the letting go.",l:20,mean:"Loving your child means letting them leave.",w:"letting go",d:"allowing someone to leave; no longer holding on",gap:"letting"},
+ er:{q:"They beckon to me from the other bank.",l:17,mean:"His parents wait across the stream, on the other side.",w:"bank",d:"the land along the side of a river or stream",gap:"bank"},
+ fol:{q:"But today / It is my father who keeps stumbling",l:"22–23",mean:"These two words flip the poem: now the father follows the son.",w:"But",d:"a word that warns you something is about to change",gap:"today"},
+ mad:{q:"Anchor. Kite.",l:8,mean:"His mother is the anchor that keeps him safe. He is the kite that wants to fly.",w:"Anchor",d:"a heavy weight that stops a ship drifting away",gap:"Kite"},
+ bywm:{q:"Before you were mine",l:9,mean:"The daughter imagines her mother before she was born, when the mother’s life was her own.",w:"mine",d:"belonging to me",gap:"Before"},
+ ws:{q:"like a pair of wings settling after flight.",l:20,mean:"At the end, the couple’s joined hands are like a pair of wings: together again.",w:"pair",d:"two things that belong together",gap:"wings"},
+ ss:{q:"Is priceless baby –",l:58,mean:"His love is worth more than anything in the shop.",w:"priceless",d:"so valuable that no price is enough",gap:"priceless"},
+ cmg:{q:"the slow pulse of his good heart.",l:27,mean:"The climb ends at his heart: what the grandchild finds is his love and kindness.",w:"heart",d:"also means kindness and love",gap:"heart"}
 };
 
 const SB_FEEL=[
@@ -13874,7 +13901,7 @@ function sbToneSVG(p){const T=p.tone||[];if(T.length<2)return"";const L=allLines
 const SBA={},SBU={};
 SBA.meet=p=>{const X=SB_PLAIN[p.id],W=p.whole||{},o=sbOthers(p.id);
   return {read:`<p class="sbsay">${esc(X.say)}</p><div class="row">${hearBtn(X.say)}</div><p class="sbwho"><span class="mono">Who is speaking</span>${esc(firstSentence(W.voice||""))}</p>${sbFold("m","meet-poem-"+p.id,"Now read the poem once, without stopping",sbPoem(p))}`,
-   check:sbMC("meet."+p.id,"Which sentence fits ‘"+p.title+"’?",[X.say,...o.map(q=>SB_PLAIN[q.id].say)],0,"That is ‘"+p.title+"’. By the end, the speaker is "+X.b+".","That sentence belongs to another poem. Read the plain English again: who is in it?"),
+   check:sbMC("meet."+p.id,"Without looking back: which sentence is about ‘"+p.title+"’?",[W,...o.map(q=>q.whole||{})].map(w=>firstSentence(w.happens||"")),0,"That is ‘"+p.title+"’. By the end, the speaker is "+X.b+".","That sentence belongs to another poem. Read the plain English again: who is in it?"),
    build:{st:["This poem is about ___.","The speaker is ___."],ph:"This poem is about …",model:W.happens||X.say},
    more:[sbFold("u","meet-four","Four questions for any poem",`<ol class="sbfour">${SB_FOUR.map((f,i)=>`<li><span class="n">${i+1}</span><b>${f[0]}</b><span class="frame">${esc(f[1])}</span></li>`).join("")}</ol>`),
     sbFold("u","meet-ideas","Its big ideas",`<ul class="sbheads">${p.heads.map(k=>{const h=HEAD(k);return `<li><span class="hd on" data-k="${k}">${k}</span><div><h3>${esc(h.name)} <i>${esc(h.sub)}</i></h3><p>${esc(SB_HEADS[k])}</p></div></li>`}).join("")}</ul>`),
@@ -13889,7 +13916,7 @@ SBA.feel=p=>{const X=SB_PLAIN[p.id],W=p.whole||{},o=sbOthers(p.id,q=>SB_PLAIN[q.
    more:[lineOpts.length>2?sbFold("u","feel-where","Where does it change?",sbMC("turn."+p.id,"Which line is the turn?",lineOpts.map(l=>"Line "+l+": ‘"+sbLine(p,l)+"’"),0,tl.why||"That is where the feeling turns.","Look for a word like ‘but’, ‘yet’ or ‘now’, or a change of time.")):"",
     sbFold("u","feel-words","Sharper feeling words",`<div class="sbfeel">${SB_FEEL.map(([w,list])=>`<div class="sbfr"><span class="ev">${w}</span><ul>${list.map(([x,d])=>`<li><b>${x}</b><span class="def">${esc(d)}</span><button type="button" class="sbadd" data-act="addWord" data-w="${x}" data-m="${esc(d)}" aria-label="Add ${x} to my words">+ My words</button></li>`).join("")}</ul></div>`).join("")}</div>`),
     sbFold("x","feel-why","Why does it change?",`${sbStems(["At the start ___, but by the end ___, because ___."])}${ta(`sbs.p.${p.id}.why`,"At the start … but by the end … because …",2,"Why it changes")}${sbModel("sbm-why-"+p.id,why?why[3]:(tl.why||W.tone||""),"Show one reading")}`)]}};
-SBA.lines=p=>{const Q=SB_Q[p.id],key=p.anchors[Q.i],rest=p.anchors.filter((_,i)=>i!==Q.i);const three=[key,...rest.slice(0,2)];
+SBA.lines=p=>{const Q=SB_Q[p.id],key=[Q.q,Q.l],rest=p.anchors.filter(a=>!a[0].split(" / ").some(x=>Q.q.includes(x))&&!a[0].includes(Q.q)&&!Q.q.includes(a[0]));const three=[key,...rest.slice(0,2)];
   const exOf=q=>(p.explode||[]).find(e=>e.q===q||e.q.includes(q)||q.includes(e.q));
   const mean=(a,i)=>i===0?Q.mean:((exOf(a[0])||{}).m||(p.text.gloss||[])[(+a[1]||1)-1]||"");
   const ex=exOf(key[0]);const gapped=esc(key[0]).replace(esc(Q.gap),'<span class="sbgap" aria-label="missing word">______</span>');
@@ -13954,7 +13981,7 @@ function sbWW(pid,line,w,why){const pk=V.sb.ww[pid];const words=line.split(/(\s+
 
 /* ---------- the four-job builder, which joins into a paragraph ---------- */
 function sbJobs(k,p,unseen){const base=`sbs.p.${k}.w`,prev=x=>getPath(`sbs.p.${k}.${x}`)||"";
-  const seed={p:prev("feel"),e:unseen?"":(p&&SB_Q[p.id]?`This is clear when the speaker says ‘${p.anchors[SB_Q[p.id].i][0]}’.`:""),x:prev("lines")};
+  const seed={p:prev("feel"),e:unseen?"":(p&&SB_Q[p.id]?`This is clear when the speaker says ‘${SB_Q[p.id].q}’.`:""),x:prev("lines")};
   const seedLab={p:"Use my Step 2 sentence",e:"Use my Step 3 line",x:"Use my Step 3 sentence"};
   const jobs=SB_JOBS.concat([SB_DEVJOB]);
   const rows=jobs.map((J,i)=>`<li class="sbjob2" data-j="${J.k}"${J.k==="d"?' data-d="3"':""}><div class="sbjl"><span class="sbjn">${J.k==="d"?"+":i+1}</span><b>${J.n}</b><span class="sbjd">${esc(J.d)}</span></div><div class="sbjb">${sbStems(J.st)}${ta(`${base}.${J.k}`,J.st[0].replace(/___/g,"…"),2,J.n)}${seed[J.k]?`<button type="button" class="btn sm" data-act="sbSeed" data-f="${fid(base+"."+J.k)}" data-v="${esc(seed[J.k])}">${seedLab[J.k]}</button>`:""}</div></li>`).join("");
@@ -13984,7 +14011,7 @@ function sbPage(id){const P=SB_PAGES.find(x=>x.id===id),k=sbKey(),u=sbIsU(k);
   let X,p=null;if(u){const S0=sbSet(k),A=UN(S0.a),B=S0.b?UN(S0.b):null;X=SBU[id](S0,A,B&&visible(B)?B:null)}else{p=POEM(k);X=SBA[id](p)}
   const B=X.build;const path=B?(B.path||`sbs.p.${k}.${id}`):"";
   const build=id==="write"?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Build your paragraph</h2>${X.q?`<div class="qbox"><span class="mono">${esc(X.qn||"")}</span>${esc(X.q)}</div>`:""}${sbJobs(k,p,u)}</section>`
-   :B?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Your sentence</h2>${sbStems(B.st)}${B.conn?`<div class="row" style="gap:5px">${SB_CONN.map(c=>`<button type="button" class="chip" data-act="sbIns" data-f="${fid(path)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}${ta(path,B.ph,3,"Your sentence")}<div class="row">${B.model?sbModel("sbm-"+id+"-"+k,B.model,B.lab||"Show an example"):""}</div><p class="note sbsaved">Saved as you type. Step 4 uses it.</p></section>`:"";
+   :B?`<section class="sbcard sbbuild" aria-labelledby="h-build"><h2 id="h-build"><span class="sbcn" aria-hidden="true">✎</span>Your sentence</h2>${sbStems(B.st)}${B.conn?`<div class="row" style="gap:5px">${SB_CONN.map(c=>`<button type="button" class="chip" data-act="sbIns" data-f="${fid(path)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}${ta(path,B.ph,3,"Your sentence")}<div class="row">${B.model?sbModel("sbm-"+id+"-"+k,B.model,B.lab||"Show an example"):""}</div><p class="note sbsaved">Saved as you type. You will need it in step 4.</p></section>`:"";
   const more=(X.more||[]).filter(Boolean);
   const hidden=more.filter(h=>/data-d="(\d)"/.test(h)&&+h.match(/data-d="(\d)"/)[1]>S.show).length;
   return sbStrip(k,id)+sbHead(P,u)+
@@ -14196,20 +14223,22 @@ const cwSave=C=>{U.notes.cw=C?C.key+"|"+[...C.done].join(""):"";save()};
 VIEWS.class=a=>{const C=cwRead(a),N=cwNow(),D=C&&N&&N.key===C.key?N.done:new Set();
   if(!C)return `<header class="head"><p class="kick">From your teacher</p><h2 class="h2">Class words</h2><p class="lede">Three words from the board open today’s work.</p></header>${cwForm(a?"Those three don’t fit together. Check the spelling and the order.":"")}`;
   return `<header class="head"><p class="kick">${esc(C.key.split("-").join(" · "))}</p><h2 class="h2" data-place="Class: ${esc(C.name)}">${esc(C.name)}</h2><p class="lede">${esc(C.title)}.${C.theme?` Look for ${esc(cwTheme(C.theme))}.`:""}</p></header>
-  <ol class="cw-l">${C.tasks.map(([h,t],i)=>`<li class="${D.has(i)?"ok":""}"><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"><b>${esc(t)}</b><span>${D.has(i)?"Opened. Go back to it":i===0?"Start here":"Then this"}</span></button></li>`).join("")}</ol>
+  <ol class="cw-l">${C.tasks.map(([h,t],i)=>`<li class="${D.has(i)?"ok":""}"><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"><b>${esc(t)}</b><span>${D.has(i)?"Done. Go back to it":i===0?"Start here":"Then this"}</span></button></li>`).join("")}</ol>
   <p class="note">The list stays at the top of the page while you work. Put it away when you have finished.</p>`};
 const cwForm=msg=>`<form class="cw-f" data-cw><label for="cw-in">Class words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="three words from the board"><button class="btn" type="submit">Open</button>${msg?`<p class="note" role="status">${esc(msg)}</p>`:""}</form>`;
 document.addEventListener("submit",e=>{const f=e.target.closest("[data-cw]");if(!f)return;e.preventDefault();const v=$("input",f).value.trim();if(!v)return;const C=cwRead(v);go("class."+(C?C.key:"x"))});
-ACT.cwGo=b=>{const C=cwRead(b.dataset.k);if(!C)return;const N=cwNow(),i=+b.dataset.i;C.done=N&&N.key===C.key?N.done:new Set();C.done.add(i);cwSave(C);
-  if(C.lv&&S.show!==C.lv&&C.done.size===1){S.show=C.lv;S.chosen=true;applySettings();save()}
-  if(C.theme)V.pairHead=C.theme.k;if(!C.un){V.pairNamed=C.p;S.lastPoem=C.p;if(!C.q){/* the pupil chooses the partner */}else U.plan=Object.assign(U.plan&&typeof U.plan==="object"?U.plan:{},{named:C.p,partner:C.q})}else{V.u271=C.p;const s=cwSets().find(x=>x.a===C.p);if(s)V.u272set=s.id}
+ACT.cwGo=b=>{const C=cwRead(b.dataset.k);if(!C)return;const N=cwNow(),i=+b.dataset.i;C.done=N&&N.key===C.key?N.done:new Set();cwSave(C);
+  if(C.lv&&S.show!==C.lv&&!N){S.show=C.lv;S.chosen=true;applySettings();save()}
+  if(C.theme)V.pairHead=C.theme.k;if(!C.un){V.pairNamed=C.p;S.lastPoem=C.p;if(!C.q){/* the pupil chooses the partner */}else planFor(C.p,C.q)}else{V.u271=C.p;const s=cwSets().find(x=>x.a===C.p);if(s)V.u272set=s.id}
   go(C.tasks[i][0])};
+ACT.cwTick=b=>{const C=cwNow(),i=+b.dataset.i;if(!C)return;C.done.has(i)?C.done.delete(i):C.done.add(i);cwSave(C);cwBar();const n=$(`#cw-bar [data-act=cwTick][data-i="${i}"]`);n&&n.focus();if(C.done.size===C.tasks.length&&C.done.has(i))toast("All three done")};
 ACT.cwEnd=()=>{cwSave(null);cwBar()};
 /* the list at the top of every page while it is being worked through */
-function cwBar(){if(R.dataset.board!==undefined&&ROUTE.v!=="classroom")delete R.dataset.board;let n=$("#cw-bar");const C=cwNow();if(!C||ROUTE.v==="class"||ROUTE.v==="classroom"){if(n)n.remove();return}
+function cwBar(){if(R.dataset.board!==undefined&&ROUTE.v!=="classroom")delete R.dataset.board;let n=$("#cw-bar");const C=cwNow();R.classList.toggle("cw-on",!!C);if(!C||ROUTE.v==="class"||ROUTE.v==="classroom"){if(n)n.remove();return}
   if(!n){n=document.createElement("nav");n.id="cw-bar";n.className="cw-bar";n.setAttribute("aria-label","Class list");$("#main").before(n)}
-  n.innerHTML=`<button type="button" class="cw-n" data-go="class.${C.key}">${esc(C.name)}</button><ol>${C.tasks.map(([h,t],i)=>`<li><button type="button" class="${C.done.has(i)?"ok":""}" data-act="cwGo" data-k="${C.key}" data-i="${i}"${h===ROUTE.key?' aria-current="page"':""}><i>${i+1}</i> ${esc(t)}</button></li>`).join("")}</ol><button type="button" class="link" data-act="cwEnd">${C.done.size===C.tasks.length?"Finished":"Put away"}</button>`}
-{const _r=render;render=function(k){_r(k);cwBar()}}
+  n.innerHTML=`<button type="button" class="cw-n" data-go="class.${C.key}">${esc(C.name)}</button><ol>${C.tasks.map(([h,t],i)=>`<li class="${C.done.has(i)?"ok":""}"><button type="button" class="cw-tk" data-act="cwTick" data-i="${i}" aria-pressed="${C.done.has(i)}" aria-label="Done: ${esc(t)}"></button><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"${h===ROUTE.key?' aria-current="page"':""}>${esc(t)}</button></li>`).join("")}</ol><button type="button" class="link" data-act="cwEnd">${C.done.size===C.tasks.length?"Finished":"Put away"}</button>`}
+/* on a phone a task opens with its own tab in view, not the top of the poem page */
+{const _r=render;render=function(k){_r(k);cwBar();const C=!k&&cwNow();if(C&&innerWidth<821&&ROUTE.v==="poem"&&ROUTE.b&&C.tasks.some(t=>t[0]===ROUTE.key)){const t=$("#main .lf-tabs");if(t)window.scrollTo(0,t.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(R).getPropertyValue("--stick"))||0)-60)}}}
 /* typed into Search, the words open the list too */
 {const _s=IN.search;IN.search=t=>{_s(t);const C=cwRead(t.value);if(C)$("#s-res").insertAdjacentHTML("afterbegin",`<button type="button" data-go="class.${C.key}" role="listitem"><span class="k">Class</span><span><span class="t">${esc(C.name)}: ${esc(C.title)}</span><span class="s">Your teacher’s three words</span></span></button>`)}}
 /* and on the title page, under Three for today */
@@ -14251,6 +14280,9 @@ function tugBoard(){const G=V.tug||(V.tug={at:0,q:tugQ(),a:false,n:1,last:0}),wi
   ${win?`<p class="bt">${G.at<0?"Red wins.":"Blue wins."}</p><div class="row"><button type="button" class="btn pri" data-act="tugNew">Play again</button></div>`:`<p class="bt tug-q">${esc(G.q.q)}</p>${G.a?`<p class="cls-why">${esc(G.q.a)}</p>`:""}
   <div class="row"><button type="button" class="btn${G.a?"":" pri"}" data-act="tugA">${G.a?"Hide the answer":"Show the answer"}</button><button type="button" class="btn tug-r" data-act="tug" data-v="-1">Red pulls</button><button type="button" class="btn tug-b" data-act="tug" data-v="1">Blue pulls</button><button type="button" class="btn" data-act="tug" data-v="0">Nobody</button></div><p class="note cls-top">Teams confer for a minute, then one voice answers. First to pull the knot past their post wins.</p>`}`}
 ACT.tug=b=>{const G=V.tug,v=+b.dataset.v;G.at+=v;G.last=v;G.n++;G.a=false;G.q=tugQ();rerender();G.last=0};ACT.tugA=()=>{V.tug.a=!V.tug.a;V.tug.last=0;rerender()};ACT.tugNew=()=>{V.tug=null;rerender()};
+
+/* the board timer: a red thread that runs out */
+setInterval(()=>{const e=$(".tm-th");if(e&&T&&T.id==="cls")e.style.setProperty("--p",T.left/((V.clsMin||10)*60))},500);
 
 const CW_BOARD={words:cwBoard,name:nameBoard,tug:tugBoard};
 const tnote=p=>{const N=TNOTE[p.id];return N?`<dl class="tn"><dt>The usual muddle</dt><dd>${esc(N.muddle)}</dd><dt>Ask</dt><dd>${esc(N.ask)}</dd><dt>Then complicate it</dt><dd>${esc(N.push)}</dd></dl>`:""};

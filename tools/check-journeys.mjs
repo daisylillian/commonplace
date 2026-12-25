@@ -191,6 +191,31 @@ const JOURNEYS = {
     ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
     await ctx.close();
   },
+  async "a plan kept for each poem, a question that fits it, and a game that ends in view"() {
+    const { ctx, page, errors } = await fresh();
+    await page.setViewportSize({ width: 1520, height: 650 });
+    await page.evaluate(() => { location.hash = "write"; }); await page.waitForTimeout(300);
+    const q = () => page.textContent(".wr-q"), th = '[data-store="plan.thesis"]';
+    ok(/When We Two Parted/.test(await q()), "the question names the poem chosen");
+    await page.fill(th, "Both grieve in silence."); await page.fill('[data-store="plan.m1.idea"]', "Silence"); await page.waitForTimeout(400);
+    await page.selectOption("#pl-named", "fol"); await page.waitForTimeout(200);
+    const each = /const PLAN_EACH=true/.test(await page.content());
+    ok(/Follower/.test(await q()) && (!each || await page.inputValue(th) === ""), "a new poem brings its own question" + (each ? " and an empty plan" : ""));
+    const one = await q(); await page.click('[data-act="plQ"]'); ok(await q() !== one, "Another question changes it");
+    if (each) {
+    await page.fill(th, "The son leads."); await page.waitForTimeout(400);
+    await page.selectOption("#pl-named", "wwtp"); await page.waitForTimeout(200); await page.reload(); await page.waitForTimeout(300);
+    ok(await page.inputValue(th) === "Both grieve in silence." && await page.inputValue('[data-store="plan.m1.idea"]') === "Silence", "the first plan comes back, and survives a reload");
+    await page.selectOption("#pl-named", "fol"); await page.waitForTimeout(200); ok(await page.inputValue(th) === "The son leads.", "and so does the second");
+    }
+    await page.evaluate(() => { location.hash = "steps.lines.fol"; }); await page.waitForTimeout(300);
+    ok(/But .*______|______/.test(await page.textContent(".sbgq")) && /two words flip/.test(await page.textContent(".sb3l .key")) && /But today/.test(await page.textContent(".sb3l .key")), "step 3 has the right line, its meaning and a real gap");
+    await page.evaluate(() => { location.hash = "play.odd"; }); await page.waitForTimeout(300);
+    for (let i = 0; i < 8; i++) { await page.click(".sh-q >> nth=0"); await page.click('[data-act="shOddNext"]'); }
+    ok(await page.$eval(".d-win", e => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom <= innerHeight; }), "the stars at the end of a game are on the screen");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  },
   async "class words, name the poem and tug of thread"() {
     const { ctx, page, errors } = await fresh();
     await page.evaluate(() => { location.hash = "classroom.words"; }); await page.waitForTimeout(300);

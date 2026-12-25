@@ -16,8 +16,19 @@ Daisy: “they can do even more on all fronts”. Work through this in rounds. A
 - [x] Class words; tug of thread; Name the poem; a teacher's note for each poem (that is the muddles list too)
 - [x] Three for today; poets' birthdays (new secrets move to round two, with Winifred Page)
 
+## Waiting for the test link at the end (Daisy's yes)
+- [ ] A plan kept for each named poem on Write: built and tested, switched off by `PLAN_EACH` in `src/views/03-views.js`. It moves what a pupil has already written into `U.notes.plans` when the poem changes. Turn it on in the test-link build only, then ask.
+
 ## The games already here (Daisy, 25 Dec: after round one, order otherwise unchanged)
 Play every existing game through, start to finish, on a laptop and a phone. For each: is the first screen clear, is a wrong answer explained, is there somewhere harder to go, does it end with something worth keeping, is there a reason to come back? Then fix what is flat.
+From the fresh read (25 Dec), to do in that pass:
+- Games and Scrapbook overlap: one shelf for quizzes, one for making things, nothing listed twice
+- Blackout: keep, copy or print the found poem; ask what was cut and what that changed
+- Red thread: two decoy poems, and a sentence on the last pair; Matchmaker: why this partner? credit a defensible second choice
+- Ransom note: missed notes come back until they are right; Odd one out: the stranger comes from a poem on the same theme
+- Guess the grade: compare two paragraphs of similar length, then show which grades were misjudged
+- Weave: keep the finished cloth, show all ten with gaps; Emblem match: one real sentence on why each drawing fits
+- Which poem are you?: a line and “Is that fair?”; Postcards: five a day, blank backs first; Flyleaf: a warmer clue naming the page
 
 ## Accuracy, all the way through (Daisy, 25 Dec)
 - [x] Existing content read again, claim by claim: line numbers, methods named correctly, rhyme and form, biography and dates, quiz answers, model paragraphs (every quotation is already checked by machine; what is said about it is not)
@@ -37,6 +48,9 @@ Play every existing game through, start to finish, on a laptop and a phone. For 
 - [ ] Mark it yourself: a full answer, the level descriptors beside it, a pupil decides and is told what an examiner would weigh
 - [ ] Memory kit: the smallest set of quotations that covers every theme (four per poem), with a printable card
 - [ ] Exam-day page: the last evening and the last five minutes, for Year 11
+- [ ] Plan from memory: two minutes to write the partner poem's quotations, then checked word for word
+- [ ] Partner grid: fifteen poems, and whether a partner and two quotations are ready for each
+- [ ] Change one word: a word in a line is swapped; what is lost? (could be the puzzle on alternate days)
 - [ ] Check every AO, mark and timing on the site against AQA's specification again
 
 ## Round two: reading and learning

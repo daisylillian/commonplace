@@ -107,7 +107,7 @@ ACT.alTrailClear=()=>{U.notes.trail=[];save();rerender()};
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>_b(a,b)+trailHTML()}
 
 /* ---------- the timeline of the fifteen ---------- */
-const AL_BDAY={wwtp:[1,22],lp:[8,4],porph:[5,7],s29:[3,6],nt:[6,2],fb:[11,15],wa:[4,27],er:[8,24],fol:[4,13],mad:[5,26],bywm:[12,23]};   /* poets' birthdays, month and day */
+const AL_BDAY=Object.fromEntries(Object.entries(BIRTHDAYS).map(([id,[n]])=>[id,[Math.floor(n/100),n%100]]));   /* poets' birthdays, month and day (src/content/year.js) */
 const AL_ERAS=[["Romantic",1780,1837],["Victorian",1837,1901],["Edwardian",1901,1914],["Modern",1914,1980],["Contemporary",1980,2030]];
 const AL_EVENTS=[
  [1837,"Victoria becomes queen","The Victorian poems are written in an age of strict public manners and private feeling."],
@@ -377,16 +377,17 @@ function alPlan(){const R0=alRp(),today=alDay(new Date());let end=R0.date?alDay(
   const N=Math.max(3,Math.min(56,Math.round((end-today)/864e5)));const days=Array.from({length:N},()=>[]);
   const order=[];POEMS.forEach(p=>{if(!order.includes(p.id))order.push(p.id);const q=p.pairs&&p.pairs[0]&&p.pairs[0].w;if(q&&!order.includes(q))order.push(q)});
   const span=Math.max(1,Math.floor(N*.6)),gap=Math.max(2,Math.floor(N*.3)),aDay={};
-  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));aDay[id]=d;const p=POEM(id);
-    days[d].push(["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
-    days[Math.min(N-1,d+gap)].push(["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
-  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));days[Math.max(0,d)].push(["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"write.drc"])});
+  /* a poem already studied is only recalled; each task goes on the least busy day near where it should fall, so no day piles up */
+  const put=(d,t)=>{let b=null;for(let x=Math.max(0,d-1);x<=Math.min(N-1,d+3);x++)if(b===null||days[x].length<days[b].length)b=x;if(days[b].length>=5)for(let x=0;x<N-1;x++)if(days[x].length<days[b].length)b=x;days[b].push(t);return b};
+  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));const p=POEM(id),known=!!U.studied[id]&&!R0.done["learn."+id];aDay[id]=known?d:put(d,["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
+    put(Math.min(N-2,aDay[id]+gap),["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
+  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));put(Math.max(0,d),["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"face."+e.a+"."+e.b])});
   for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (28.1), 30 minutes","cold"]);
-  days[N-1].push(["mock","A timed mock: plan Section B, then 28.1 and 28.2","mock"]);
+  days[N-1].push(["mock","A timed Section C mock: 28.1 and 28.2","mock"]);
   return {today,end,N,days}}
 VIEWS.planner=()=>{const R0=alRp(),P=alPlan(),done=R0.done;const all=P.days.flat(),n=all.filter(t=>done[t[0]]).length;
   const dl=d=>{const x=new Date(P.today);x.setDate(x.getDate()+d);return x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
-  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later to pull it back from memory, because the second, harder go is the one that sticks. Unseen practice and comparisons are mixed in, so no two days are the same.</p></header>
+  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later from memory. Poems you have marked as studied go straight to memory. Unseen practice and comparisons are mixed in.</p></header>
    <div class="filters"><div class="frow"><label class="lab" for="rp-d">Exam date</label><input class="inp" type="date" id="rp-d" data-ch="rpDate" value="${esc(R0.date||"")}" style="max-width:200px"><span class="note">${R0.date?`${P.N} days of revision`:"No date yet, so here are two weeks. Add your exam date to fit the plan to it."}</span></div></div>
    <div class="rp-bar" role="img" aria-label="${n} of ${all.length} tasks done"><i style="width:${all.length?(n/all.length*100).toFixed(1):0}%"></i></div><p class="mono muted">${n} of ${all.length} done</p>
    <ol class="rp">${P.days.map((T,d)=>T.length?`<li class="${d===0?"today":""}"><p class="rp-d"><b>${d===0?"Today":d===1?"Tomorrow":"Day "+(d+1)}</b><span>${dl(d)}</span></p><ul>${T.map(([k,t,h])=>`<li class="${done[k]?"done":""}"><button type="button" class="rp-t" data-act="rpTick" data-k="${esc(k)}" aria-pressed="${!!done[k]}" aria-label="Done: ${esc(t)}"></button><span>${esc(t)}</span><button type="button" class="btn sm" data-go="${esc(h)}">Go</button></li>`).join("")}</ul></li>`:"").join("")}</ol>

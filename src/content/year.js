@@ -30,7 +30,7 @@ const BIRTHDAYS={
  lfy:[518,1957,"The potatoes planted in February would be up by now."],
  mad:[526,1963,"Armitage has been Poet Laureate since 2019. This came out in 1993, when he was about thirty."],
  nt:[602,1840,"Hardy dated the poem 1867, when he was in his twenties, and didn’t print it until 1898."],
- lp:[804,1792,"Shelley was twenty-seven in the autumn when he wrote this."],
+ lp:[804,1792,"Shelley was twenty-seven when this was first printed, in 1819."],
  er:[824,1917,"Causley was born, taught and died in Launceston, Cornwall. There is no Eden Rock on the map there."],
  ws:[920,1974,"‘Winter Swans’ is in *Skirrid Hill*. Sheers’s note on the title traces the hill’s Welsh name to a word for divorce or separation."],
  fb:[1115,1869,"Mew was forty-two when the poem was printed in 1912, and she never married."],

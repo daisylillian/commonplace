@@ -33,6 +33,11 @@ const want = (p, q, where, also) => {
 };
 // Through the year (src/content/year.js): each day's lines, and ‘quoted’ words in its note
 for (const [k, d] of Object.entries(C.YEAR_DAYS)) { const p = BY[d.p]; if (!p) { bad(`year ${k}: no poem ${d.p}`); continue; } want(p, d.q, "year " + k); quotesIn(d.n, q => want(p, q, "year " + k + " note"), new Set()); }
+// Step by step, step 3: the line, the gap and the key word
+{ const src = readFileSync(ROOT + "src/core/04-steps-search.js", "utf8"), i = src.indexOf("const SB_Q={"), Q = new Function(src.slice(i, src.indexOf("\n};", i) + 3) + "return SB_Q")();
+  for (const p of POEMS) { const q = Q[p.id]; if (!q) { bad(`step 3: no line for ${p.id}`); continue; } want(p, q.q, "step 3");
+    const at = parseInt(q.l) - 1; if (!has(p.stanzas.flat().slice(at, at + 3).join(" / "), q.q)) bad(`${p.id} step 3: not at line ${q.l}`);
+    for (const w of [q.gap, q.w]) if (!q.q.includes(w)) bad(`${p.id} step 3: “${w}” is not in “${q.q}”`); } }
 // Teacher's notes (src/content/class-notes.js)
 for (const p of POEMS) { const N = C.TNOTE[p.id]; if (!N) bad(`class-notes: nothing for ${p.id}`); else Object.values(N).forEach(t => quotesIn(t, q => want(p, q, "teacher's note"), new Set())); }
 for (const p of [...POEMS, ...UNSEEN]) {

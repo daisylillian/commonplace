@@ -35,20 +35,22 @@ const cwSave=C=>{U.notes.cw=C?C.key+"|"+[...C.done].join(""):"";save()};
 VIEWS.class=a=>{const C=cwRead(a),N=cwNow(),D=C&&N&&N.key===C.key?N.done:new Set();
   if(!C)return `<header class="head"><p class="kick">From your teacher</p><h2 class="h2">Class words</h2><p class="lede">Three words from the board open today’s work.</p></header>${cwForm(a?"Those three don’t fit together. Check the spelling and the order.":"")}`;
   return `<header class="head"><p class="kick">${esc(C.key.split("-").join(" · "))}</p><h2 class="h2" data-place="Class: ${esc(C.name)}">${esc(C.name)}</h2><p class="lede">${esc(C.title)}.${C.theme?` Look for ${esc(cwTheme(C.theme))}.`:""}</p></header>
-  <ol class="cw-l">${C.tasks.map(([h,t],i)=>`<li class="${D.has(i)?"ok":""}"><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"><b>${esc(t)}</b><span>${D.has(i)?"Opened. Go back to it":i===0?"Start here":"Then this"}</span></button></li>`).join("")}</ol>
+  <ol class="cw-l">${C.tasks.map(([h,t],i)=>`<li class="${D.has(i)?"ok":""}"><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"><b>${esc(t)}</b><span>${D.has(i)?"Done. Go back to it":i===0?"Start here":"Then this"}</span></button></li>`).join("")}</ol>
   <p class="note">The list stays at the top of the page while you work. Put it away when you have finished.</p>`};
 const cwForm=msg=>`<form class="cw-f" data-cw><label for="cw-in">Class words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="three words from the board"><button class="btn" type="submit">Open</button>${msg?`<p class="note" role="status">${esc(msg)}</p>`:""}</form>`;
 document.addEventListener("submit",e=>{const f=e.target.closest("[data-cw]");if(!f)return;e.preventDefault();const v=$("input",f).value.trim();if(!v)return;const C=cwRead(v);go("class."+(C?C.key:"x"))});
-ACT.cwGo=b=>{const C=cwRead(b.dataset.k);if(!C)return;const N=cwNow(),i=+b.dataset.i;C.done=N&&N.key===C.key?N.done:new Set();C.done.add(i);cwSave(C);
-  if(C.lv&&S.show!==C.lv&&C.done.size===1){S.show=C.lv;S.chosen=true;applySettings();save()}
-  if(C.theme)V.pairHead=C.theme.k;if(!C.un){V.pairNamed=C.p;S.lastPoem=C.p;if(!C.q){/* the pupil chooses the partner */}else U.plan=Object.assign(U.plan&&typeof U.plan==="object"?U.plan:{},{named:C.p,partner:C.q})}else{V.u271=C.p;const s=cwSets().find(x=>x.a===C.p);if(s)V.u272set=s.id}
+ACT.cwGo=b=>{const C=cwRead(b.dataset.k);if(!C)return;const N=cwNow(),i=+b.dataset.i;C.done=N&&N.key===C.key?N.done:new Set();cwSave(C);
+  if(C.lv&&S.show!==C.lv&&!N){S.show=C.lv;S.chosen=true;applySettings();save()}
+  if(C.theme)V.pairHead=C.theme.k;if(!C.un){V.pairNamed=C.p;S.lastPoem=C.p;if(!C.q){/* the pupil chooses the partner */}else planFor(C.p,C.q)}else{V.u271=C.p;const s=cwSets().find(x=>x.a===C.p);if(s)V.u272set=s.id}
   go(C.tasks[i][0])};
+ACT.cwTick=b=>{const C=cwNow(),i=+b.dataset.i;if(!C)return;C.done.has(i)?C.done.delete(i):C.done.add(i);cwSave(C);cwBar();const n=$(`#cw-bar [data-act=cwTick][data-i="${i}"]`);n&&n.focus();if(C.done.size===C.tasks.length&&C.done.has(i))toast("All three done")};
 ACT.cwEnd=()=>{cwSave(null);cwBar()};
 /* the list at the top of every page while it is being worked through */
-function cwBar(){if(R.dataset.board!==undefined&&ROUTE.v!=="classroom")delete R.dataset.board;let n=$("#cw-bar");const C=cwNow();if(!C||ROUTE.v==="class"||ROUTE.v==="classroom"){if(n)n.remove();return}
+function cwBar(){if(R.dataset.board!==undefined&&ROUTE.v!=="classroom")delete R.dataset.board;let n=$("#cw-bar");const C=cwNow();R.classList.toggle("cw-on",!!C);if(!C||ROUTE.v==="class"||ROUTE.v==="classroom"){if(n)n.remove();return}
   if(!n){n=document.createElement("nav");n.id="cw-bar";n.className="cw-bar";n.setAttribute("aria-label","Class list");$("#main").before(n)}
-  n.innerHTML=`<button type="button" class="cw-n" data-go="class.${C.key}">${esc(C.name)}</button><ol>${C.tasks.map(([h,t],i)=>`<li><button type="button" class="${C.done.has(i)?"ok":""}" data-act="cwGo" data-k="${C.key}" data-i="${i}"${h===ROUTE.key?' aria-current="page"':""}><i>${i+1}</i> ${esc(t)}</button></li>`).join("")}</ol><button type="button" class="link" data-act="cwEnd">${C.done.size===C.tasks.length?"Finished":"Put away"}</button>`}
-{const _r=render;render=function(k){_r(k);cwBar()}}
+  n.innerHTML=`<button type="button" class="cw-n" data-go="class.${C.key}">${esc(C.name)}</button><ol>${C.tasks.map(([h,t],i)=>`<li class="${C.done.has(i)?"ok":""}"><button type="button" class="cw-tk" data-act="cwTick" data-i="${i}" aria-pressed="${C.done.has(i)}" aria-label="Done: ${esc(t)}"></button><button type="button" data-act="cwGo" data-k="${C.key}" data-i="${i}"${h===ROUTE.key?' aria-current="page"':""}>${esc(t)}</button></li>`).join("")}</ol><button type="button" class="link" data-act="cwEnd">${C.done.size===C.tasks.length?"Finished":"Put away"}</button>`}
+/* on a phone a task opens with its own tab in view, not the top of the poem page */
+{const _r=render;render=function(k){_r(k);cwBar();const C=!k&&cwNow();if(C&&innerWidth<821&&ROUTE.v==="poem"&&ROUTE.b&&C.tasks.some(t=>t[0]===ROUTE.key)){const t=$("#main .lf-tabs");if(t)window.scrollTo(0,t.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(R).getPropertyValue("--stick"))||0)-60)}}}
 /* typed into Search, the words open the list too */
 {const _s=IN.search;IN.search=t=>{_s(t);const C=cwRead(t.value);if(C)$("#s-res").insertAdjacentHTML("afterbegin",`<button type="button" data-go="class.${C.key}" role="listitem"><span class="k">Class</span><span><span class="t">${esc(C.name)}: ${esc(C.title)}</span><span class="s">Your teacher’s three words</span></span></button>`)}}
 /* and on the title page, under Three for today */
@@ -90,6 +92,9 @@ function tugBoard(){const G=V.tug||(V.tug={at:0,q:tugQ(),a:false,n:1,last:0}),wi
   ${win?`<p class="bt">${G.at<0?"Red wins.":"Blue wins."}</p><div class="row"><button type="button" class="btn pri" data-act="tugNew">Play again</button></div>`:`<p class="bt tug-q">${esc(G.q.q)}</p>${G.a?`<p class="cls-why">${esc(G.q.a)}</p>`:""}
   <div class="row"><button type="button" class="btn${G.a?"":" pri"}" data-act="tugA">${G.a?"Hide the answer":"Show the answer"}</button><button type="button" class="btn tug-r" data-act="tug" data-v="-1">Red pulls</button><button type="button" class="btn tug-b" data-act="tug" data-v="1">Blue pulls</button><button type="button" class="btn" data-act="tug" data-v="0">Nobody</button></div><p class="note cls-top">Teams confer for a minute, then one voice answers. First to pull the knot past their post wins.</p>`}`}
 ACT.tug=b=>{const G=V.tug,v=+b.dataset.v;G.at+=v;G.last=v;G.n++;G.a=false;G.q=tugQ();rerender();G.last=0};ACT.tugA=()=>{V.tug.a=!V.tug.a;V.tug.last=0;rerender()};ACT.tugNew=()=>{V.tug=null;rerender()};
+
+/* the board timer: a red thread that runs out */
+setInterval(()=>{const e=$(".tm-th");if(e&&T&&T.id==="cls")e.style.setProperty("--p",T.left/((V.clsMin||10)*60))},500);
 
 const CW_BOARD={words:cwBoard,name:nameBoard,tug:tugBoard};
 const tnote=p=>{const N=TNOTE[p.id];return N?`<dl class="tn"><dt>The usual muddle</dt><dd>${esc(N.muddle)}</dd><dt>Ask</dt><dd>${esc(N.ask)}</dd><dt>Then complicate it</dt><dd>${esc(N.push)}</dd></dl>`:""};

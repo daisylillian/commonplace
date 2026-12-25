@@ -3,9 +3,9 @@ const BIG_QUESTION = "How do poets show that love can connect people while also 
 const ERAS = [
   {k:"1816–19", name:"Romantic feeling", ids:["wwtp","lp"], note:"emotion and nature as truth"},
   {k:"1836–50", name:"Victorian voices", ids:["porph","s29"], note:"dramatic monologue · love sonnet"},
-  {k:"1898–1912", name:"Marriage and gender", ids:["nt","fb"], note:"disillusion · a wife’s confinement"},
+  {k:"1898–1912", name:"Love gone wrong", ids:["nt","fb"], note:"disillusion · a wife’s confinement"},
   {k:"1962–66", name:"Family change", ids:["wa","fol"], note:"parents and children"},
-  {k:"1987–2000", name:"Identity and family", ids:["lfy","er","mad","bywm","cmg"], note:""},
+  {k:"1988–2002", name:"Identity and family", ids:["lfy","er","mad","bywm","cmg"], note:""},
   {k:"2005–07", name:"Hybridity and distance", ids:["ws","ss"], note:""}
 ];
 
@@ -18,7 +18,7 @@ const PAIRS = [
   {a:"er", b:"cmg", idea:"love for older relatives", diff:"idealised reunion ↔ embodied discovery"},
   {a:"nt", b:"ws", idea:"strained love and nature", diff:"permanent decay ↔ recovered balance"},
   {a:"fol", b:"wa", idea:"changing roles between parent and child", diff:"the child overtakes the father ↔ the father lets the son go"},
-  {a:"bywm", b:"er", idea:"seeing parents as young", diff:"a daughter imagines her mother’s freedom ↔ a son meets his parents’ ghosts"},
+  {a:"bywm", b:"er", idea:"seeing parents as young", diff:"a daughter imagines her mother’s freedom ↔ a son sees his young parents across a stream"},
   {a:"lfy", b:"s29", idea:"closeness across distance", diff:"letters and news bridge the gap ↔ presence beats imagining"},
   {a:"lp", b:"ss", idea:"desire and wooing, with humour", diff:"an argument for love ↔ a lived, comic marriage"}
 ];

@@ -7,9 +7,7 @@ UNSEEN.push({
   form:"Free verse in three movements: one long sentence building towards a claim, a sudden reversal, and a final voice in italics; second-person ‘you’",
   stanzas:[
     ["The moment when, after many years","of hard work and a long voyage","you stand in the centre of your room,","house, half-acre, square mile, island, country,","knowing at last how you got there,","and say, I own this,"],
-    ["is the same moment the trees unloose","their soft arms from around you,","the birds take back their language,","the cliffs fissure and collapse,"],
-    ["the air moves back from you like a wave"],
-    ["and you can’t breathe."],
+    ["is the same moment the trees unloose","their soft arms from around you,","the birds take back their language,","the cliffs fissure and collapse,","the air moves back from you like a wave","and you can’t breathe."],
     ["No, they whisper. You own nothing.","You were a visitor, time after time","climbing the hill, planting the flag, proclaiming.","We never belonged to you.","You never found us.","It was always the other way round."]
   ],
   gloss:{"unloose":["to let go; to release",""],"fissure":["to split open into a crack",""],"proclaiming":["announcing something loudly and publicly",""]},
@@ -19,7 +17,7 @@ UNSEEN.push({
     {s:3, ask:"Track: where does the poem change?", ans:"The first sentence builds up a proud claim, getting bigger from ‘room’ to ‘country’. The turn is “is the same moment”, when nature withdraws, and the end switches to nature’s own voice."},
     {s:4, ask:"Select: which details would you underline?", ans:"“house, half-acre, square mile, island, country”, “I own this”, “the trees unloose / their soft arms”, “you can’t breathe”, “planting the flag, proclaiming”, “the other way round”."},
     {s:5, ask:"Explain: what do those choices do?", ans:"The widening list of places shows ownership growing greedily. Nature is personified as trees with arms and birds with language, which suggests it was once protective and is now taken away. The ending reverses the idea: people belong to nature."},
-    {s:6, ask:"Check: does your overview fit the whole poem? What complicates it?", ans:"Overview: ownership of nature is an illusion, and people are only visitors. Complication: the voice of nature is threatening (“you can’t breathe”), so the poem may be a warning, not just a reflection."}
+    {s:6, ask:"Check: does your overview fit the whole poem? What complicates it?", ans:"Overview: ownership of nature is an illusion, and people are only visitors. Complication: nature’s withdrawal is threatening (“you can’t breathe”), so the poem may be a warning, not just a reflection."}
   ],
   q1:"In ‘The Moment’, how does the poet present ideas about people trying to own the natural world? [24 marks]",
   plan:["Overview: the poem shows ownership as an illusion – the moment of claiming is the moment of loss.","Language: the widening list from “room” to “country”, the verb “planting the flag, proclaiming”, and personified nature.","Structure: one long, building sentence, the reversal at “is the same moment”, then nature’s reply.","Ending: “We never belonged to you” and “the other way round” – and the threat of “you can’t breathe”."],
@@ -78,8 +76,7 @@ UNSEEN.push({
 });
 UNSEEN_SETS.push({id:"s11", a:"moment", b:"worldends", idea:"belonging, possession and the world around us",
   q2:"In both ‘Perhaps the World Ends Here’ and ‘The Moment’, the poets explore the relationship between people and the places around them. What are the similarities and/or differences between the methods the poets use to present these relationships? [8 marks]",
-  grid:[["method","‘The Moment’","‘Perhaps the World Ends Here’"],
-    ["Voice","a second-person ‘you’, then nature’s reply","a collective ‘we’"],
+  grid:[["Voice","a second-person ‘you’, then nature’s reply","a collective ‘we’"],
     ["Form and structure","free verse that builds then reverses","a prose poem that circles from ‘begins’ to ‘end’"],
     ["Imagery","personified trees, birds and cliffs withdrawing","metaphors of the table as house and umbrella"],
     ["Tone","stern, warning","warm, accepting, bittersweet"],

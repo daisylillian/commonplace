@@ -24,9 +24,9 @@ UNSEEN.push({
     {s:3, ask:"What is surprising? Look for an odd word, a contrast, a change of tone or time.", ans:"A homely list (mints, lipstick, powder) ends in heavy words: ‘love, and anguish, and war’. The poem is about smells and objects, yet the last line contains huge feelings."},
     {s:4, ask:"What might the poem really be about?", ans:"One reading: memory is carried by the senses. A smell can hold a mother’s whole life, including love and fear, for her child."},
     {s:5, ask:"Test it. Do patterns support the idea?", ans:"Yes. ‘My mother’s’ repeats; the letters are worn and refolded, evidence of repeated rereading; the smell comes back twice; ‘ever / since then’ shows the smell has kept its meaning."},
-    {s:6, ask:"Select 3–4 pieces of evidence, then name a method.", ans:"‘My mother’s old leather handbag’ (opening and possessive); ‘mints / and lipstick and Coty powder’ (sensory list); ‘opened, / read, and refolded so often’ (sequence of verbs); ‘love, and anguish, and war’ (list of three)."}
+    {s:6, ask:"Select 3–4 pieces of evidence, then name a method.", ans:"‘My mother’s old leather handbag’ (opening and possessive); ‘mints / and lipstick and Coty powder’ (sensory list); ‘opened, / read, and refolded so often’ (sequence of verbs); ‘womanliness, / and love, and anguish, and war’ (list of four)."}
   ],
-  q1:"In ‘Handbag’, how does the poet present the importance of memories of her mother? [24 marks]",
+  q1:"In ‘Handbag’, how does the poet present the importance of the speaker’s memories of her mother? [24 marks]",
   plan:[
     "Overview: ordinary objects carry a mother’s whole emotional life.",
     "Opening: ‘My mother’s old leather handbag’ and the sensory list of smells.",
@@ -40,7 +40,7 @@ UNSEEN.push({
   pits:[
     "Do not retell the contents of the bag. Say what each detail shows about the mother or the speaker’s memory.",
     "Do not claim the mother is dead. The poem does not say so; it says ‘old’ and ‘since then’.",
-    "Do not leave the final list as ‘a list of three’. Explain what the jump from smell to ‘war’ does."
+    "Do not leave the final list as just ‘a list’. Explain what the jump from smell to ‘war’ does."
   ],
   explode:[
     {q:"mints / and lipstick and Coty powder", m:"The small, everyday things the mother carried and wore.", i:"A sensory list of smell; the brand name is specific and places her in a time.", f:"Warmth and nostalgia.", a:"Fainlight uses the senses to make the memory feel immediate rather than described.", k:"Link to the end: this ordinary smell grows into ‘love, and anguish, and war’.", arg:"Fainlight presents memories of the mother as held in physical things, so the ordinary details of the handbag stand in for a whole relationship.", into:"The list ‘mints / and lipstick and Coty powder’ is small and domestic, and the brand name ‘Coty’ pins the memory to a particular time and to one woman’s habits. The linking ‘and’ lets each item arrive separately, like things being lifted from the bag one by one. One reading is that smell is the surest way back to a person. This ordinariness is the poem’s strategy, because it makes the ending’s ‘anguish, and war’ come as a shock.", st:"Is the mother remembered through her handbag, or has the speaker made the handbag her mother?"},
@@ -60,7 +60,7 @@ UNSEEN.push({
     ["And I thought, just for a second, that you were me.","But then I saw the woman’s jacket,","nipped at the waist, the ballooned jodhpurs,","and of course the date, scratched in the corner."],
     ["All of which told me again,","that this was you at seventeen, holding a horse","and smiling, not yet my mother,","although I was clearly already your child."]
   ],
-  gloss:{"halter":["a head-strap used to lead a horse",""],"jodhpurs":["close-fitting riding trousers",""],"grained":["speckled, with a rough texture, as old photographs can be",""],"nipped":["tightly shaped",""]},
+  gloss:{"halter":["a head-strap used to lead a horse",""],"jodhpurs":["riding trousers, tight below the knee and, in older styles, full at the thigh",""],"grained":["speckled, with a rough texture, as old photographs can be",""],"nipped":["tightly shaped",""]},
   first:[
     {s:1, ask:"What is the poem about? Look at the question’s focus, the title and the shape.", ans:"It is about a son looking at a photograph of his mother when she was young. The title is a puzzle, because ‘not yet’ means the mother is both his mother and not. There are five regular quatrains."},
     {s:2, ask:"What seems to happen? Say the situation in one plain sentence.", ans:"The speaker finds a photograph of his mother at seventeen, holding a horse, and is startled to see his own face in hers."},

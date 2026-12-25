@@ -22,7 +22,7 @@ POEMS.push({
     "knuckles":["the joints of the fingers","" ],
     "romance":["a love affair, or an over-sweet, idealised picture of something","must"],
     "headlines":["the big titles of news stories","must"],
-    "heartful":["a made-up word: as much as a heart can hold","must"],
+    "heartful":["a rare word, built like ‘handful’: as much as a heart can hold","must"],
     "real":["genuine, solid, true to life (the speaker asks if digging is more so)",""],
     "waterbutt":["a barrel that collects rainwater from a roof","must"],
     "Still":["here: even so; despite that","must"],
@@ -65,7 +65,7 @@ POEMS.push({
   ao:[
     {ao:"AO2", h:"Language", pts:[
       {q:"his knuckles singing", l:3, h:"Singing knuckles", t:"Cold hands warming up can sting or throb, so ‘singing’ may turn that discomfort into sound. It shows the body speaking, and suggests that the hand that digs is already the hand that writes.", d:1},
-      {q:"my heartful of headlines", l:7, h:"A heartful of headlines", t:"‘Heartful’ is a made-up word that puts public news inside the speaker’s feelings. The repeated /h/ sound links heart and headlines, so the speaker is full of other people’s troubles as well as her own.", d:2},
+      {q:"my heartful of headlines", l:7, h:"A heartful of headlines", t:"‘Heartful’ is a rare word, built like ‘handful’, that puts public news inside the speaker’s feelings. The repeated /h/ sound links heart and headlines, so the speaker is full of other people’s troubles as well as her own.", d:2},
       {q:"pouring air and light into an envelope", l:13, h:"The impossible envelope", t:"You cannot really fit air and light into an envelope. The verb ‘pouring’ makes a letter sound generous and overflowing, so words become a way to give someone a whole world. The poem does this itself by letting us see the garden in words.", d:3},
       {q:"icy miles", l:15, h:"Icy miles", t:"‘Icy’ keeps the cold of February, snow and ice alive in the last line. Connection is real, but the distance has not gone away.", d:2}
     ]},
@@ -130,8 +130,8 @@ POEMS.push({
      f:"Crowded and pressured, perhaps tired, though she keeps working (‘feeding’).",
      a:"Dooley gives the ‘city’ speaker a heart and body too, so the contrast with the gardener is not simple.",
      k:"‘The same news’ at the end brings headlines back as something shared, not only a burden.",
-     w:"heartful", methods:["neologism","alliteration","metaphor"], must:true,
-     rv:{a:"One reading: she is overwhelmed by news. A ‘heartful of headlines’ is a crowded mind, and the ‘blank screen’ is the emptiness of her work.", b:"Another reading: ‘heartful’ makes the news personal. Behind the weary tone she may care, and ‘feeding’ words sounds dutiful, even nurturing."}, arg:"Dooley presents the speaker as weighed down by the public world, which makes the private act of receiving a letter matter more.", into:"‘Heartful’ is an invented word that pours public news straight into the speaker’s feelings, and the repeated /h/ in ‘heartful of headlines’ locks heart and headlines together. She is ‘feeding words onto a blank screen’, a verb that suggests both duty and care, so she may be tired rather than cold. The later ‘same news’ turns this burden into something she shares, which softens the contrast with the gardener.", st:"Is the speaker’s city life really emptier than the gardener’s?"},
+     w:"heartful", methods:["unusual word choice","alliteration","metaphor"], must:true,
+     rv:{a:"One reading: she is overwhelmed by news. A ‘heartful of headlines’ is a crowded mind, and the ‘blank screen’ is the emptiness of her work.", b:"Another reading: ‘heartful’ makes the news personal. Behind the weary tone she may care, and ‘feeding’ words sounds dutiful, even nurturing."}, arg:"Dooley presents the speaker as weighed down by the public world, which makes the private act of receiving a letter matter more.", into:"‘Heartful’ is an unusual word, built like ‘handful’, that pours public news straight into the speaker’s feelings, and the repeated /h/ in ‘heartful of headlines’ locks heart and headlines together. She is ‘feeding words onto a blank screen’, a verb that suggests both duty and care, so she may be tired rather than cold. The later ‘same news’ turns this burden into something she shares, which softens the contrast with the gardener.", st:"Is the speaker’s city life really emptier than the gardener’s?"},
     {q:"Is your life more real because you dig and sow?", l:"9",
      m:"She asks whether his life is more genuine because it is physical and close to the land.",
      i:"Digging and sowing stand for a simple, rooted way of living.",
@@ -209,7 +209,7 @@ POEMS.push({
     "Line 5 checks the mood (‘It’s not romance’); line 9 asks the central question; line 11 turns with ‘Still, it’s you’; the last line joins their souls across ‘icy miles’.",
     "The poem seems to suggest that distance does not stop closeness when people keep paying attention to each other.",
     "Patterns: ‘he’ becomes ‘you’ and then ‘our’; outside (cold, garden) moves indoors (letter, news); ‘headlines’ and ‘screen’ return as ‘the same news’. Sharpen it: the two lives are different but not opposed.",
-    "Opening ‘digging his garden’ (1) · turn ‘Still, it’s you’ (11) · ending ‘our souls tap out messages’ (15). Methods: enjambment, a made-up word (‘heartful’), an impossible image (‘pouring air and light’), pronoun shift."
+    "Opening ‘digging his garden’ (1) · turn ‘Still, it’s you’ (11) · ending ‘our souls tap out messages’ (15). Methods: enjambment, an unusual word (‘heartful’), an impossible image (‘pouring air and light’), pronoun shift."
   ],
   onoff:{q:"pouring air and light into an envelope",
     ao2:"The verb ‘pouring’ and the impossible image of air and light in an envelope make the gardener’s letter sound generous and full of life, so it can carry his world to her.",
@@ -219,5 +219,5 @@ POEMS.push({
     {l:5, w:"The poem’s check on itself", t:"‘It’s not romance’ stops us reading the poem as a love story and shows the speaker is wary of sweetness."},
     {l:11, w:"The pivot", t:"‘Still’ turns doubt into gratitude and leads the sentence into the last stanza."}
   ],
-  secret:"The words ‘word’ and ‘world’ in lines 12 and 13 differ by a single letter, as if a letter really could carry a whole world."
+  secret:"The words ‘word’ and ‘world’, both in line 12, differ by a single letter, as if a letter really could carry a whole world."
 });

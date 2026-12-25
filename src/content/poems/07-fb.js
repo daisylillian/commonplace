@@ -116,7 +116,7 @@ POEMS.push({
       {t:"The dialect (‘us was wed’, ‘runned’, ‘betwixt’) gives him a rural voice and makes the monologue sound real. It is a way of showing a speaker, not a sign that he is stupid.", h:"Dialect", d:2}
     ]},
     {ao:"AO3", h:"Context", pts:[
-      {t:"The poem first appeared in 1912, a time when marriage and divorce were being argued about in public. Women had few rights, and the poem can be read in that world of unequal marriage. It does not say exactly when or where the story is set.", h:"Marriage in 1912", d:1},
+      {t:"The poem first appeared in 1912, a time when marriage and divorce were being argued about in public. Women could not vote in general elections, and divorce was harder for a wife to get than for a husband, and the poem can be read in that world of unequal marriage. It does not say exactly when or where the story is set.", h:"Marriage in 1912", d:1},
       {t:"Mew uses the dramatic monologue, a form made famous by Robert Browning. It lets a speaker reveal more about himself than he means to, and it is why this farmer’s ‘explanation’ can read as an accusation of him.", h:"Browning’s form", d:2},
       {t:"Mew had family members who were confined in institutions, and her biographer warns against reading the poem simply as autobiography. The bride is not a portrait of anyone; but the poem’s interest in being shut up may be part of Mew’s world.", h:"Careful with the life", d:3}
     ]},
@@ -182,7 +182,7 @@ POEMS.push({
      a:"Mew shows how private frustration can sound like a public expectation of what a marriage should give.",
      k:"His desire for a household sits next to her fear; his sadness does not give him rights over her.",
      w:"other", methods:["rhetorical question","exclamation"], must:false,
-     rv:{a:"One reading: the loneliness is sincere. A house with no ‘other’ may be sad for them both, and he wants a family.", b:"Another reading: ‘we’ is not shared. The wish for ‘some other’ may be an entitlement to a child, and the line could be a threat in disguise."}, arg:"Mew suggests the farmer’s loneliness is real but entitled, expressing a husband’s expectation rather than any concern for his wife’s feelings.", into:"The exclamatory ‘What’s Christmas-time without there be / Some other in the house than we!’ follows a stanza of cold, bare autumn images. ‘Some other’ may mean a child, though the poem does not say so. The pronoun ‘we’ is telling: it claims a couple’s loneliness that the bride has never expressed. One reading is that his sadness is sincere but uses a shared word to cover what only he is asking for.", st:"Does ‘we’ in this line show shared loneliness or the farmer’s assumption?"},
+     rv:{a:"One reading: the loneliness is sincere. A house with no ‘other’ may be sad for them both, and he wants a family.", b:"Another reading: ‘we’ is not shared. The wish for ‘some other’ may be an entitlement to a child, and the line could be a threat in disguise."}, arg:"Mew suggests the farmer’s loneliness is real but entitled, expressing a husband’s expectation rather than any concern for his wife’s feelings.", into:"The exclamatory ‘What’s Christmas-time without there be / Some other in the house than we!’ comes after six lines of cold, bare images in the same stanza. ‘Some other’ may mean a child, though the poem does not say so. The pronoun ‘we’ is telling: it claims a couple’s loneliness that the bride has never expressed. One reading is that his sadness is sincere but uses a shared word to cover what only he is asking for.", st:"Does ‘we’ in this line show shared loneliness or the farmer’s assumption?"},
     {q:"Oh! my God! the down, / The soft young down of her, the brown, / The brown of her – her eyes, her hair, her hair!", l:"44–46",
      m:"His speech breaks down into exclamations about her soft hair and brown eyes. ‘Young’ returns.",
      i:"Soft, fine hair and the colour brown, repeated again and again.",
@@ -241,7 +241,7 @@ POEMS.push({
   method:[
     "Title: a farmer’s bride. She belongs to him in the title. Six unequal stanzas, all rhymed. Practice focus: how does the poet present power in a marriage?",
     "A farmer explains his marriage to a young wife who became afraid, ran away, was caught and locked in, and who now keeps away from men while he longs for her.",
-    "Line 9: she runs away. Line 19: the key. Line 33: ‘But what to me?’. Line 44: ‘’Tis but a stair’. The poem ends before we learn what he does.",
+    "Line 9: she runs away. Line 19: the key. Line 33: ‘But what to me?’. Line 43: ‘’Tis but a stair’. The poem ends before we learn what he does.",
     "The poem seems to suggest that wanting someone is not the same as having a right to them, and that the farmer cannot see this.",
     "Patterns: animals follow her (hare, mouse, leveret); seasons darken from summer to winter; ‘down’ and ‘brown’ change meaning; the farmer speaks and she does not. Sharpen it: he sees her only through his own needs.",
     "Opening ‘I chose a maid’ (1) · turn ‘But what to me?’ (33) · ending ‘her hair, her hair!’ (46). Methods: dramatic monologue, animal imagery, dialect, repetition, rhyme."

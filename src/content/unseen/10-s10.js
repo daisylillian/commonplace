@@ -68,8 +68,7 @@ UNSEEN.push({
 });
 UNSEEN_SETS.push({id:"s10", a:"motherskitchen", b:"farmhouse", idea:"home, possessions and traces of lives",
   q2:"In both ‘Abandoned Farmhouse’ and ‘My mother’s kitchen’, the poets use everyday objects to suggest important experiences in people’s lives. What are the similarities and/or differences between the methods the poets use to present these experiences? [8 marks]",
-  grid:[["method","‘My mother’s kitchen’","‘Abandoned Farmhouse’"],
-    ["Objects","a list of mismatched, ‘ugly’ kitchen things","shoes, a Bible, jars and toys as clues"],
+  grid:[["Objects","a list of mismatched, ‘ugly’ kitchen things","shoes, a Bible, jars and toys as clues"],
     ["Voice","the daughter’s ‘I’, with the mother’s words quoted","an outside observer reading the house"],
     ["Structure","list, then the mother’s moves, then the lost trees","three stanzas: man, woman and child, mystery"],
     ["Sentence style","plain statements such as “It is her ninth time.”","repeated ‘says’ pattern with inferences"],

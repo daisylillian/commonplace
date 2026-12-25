@@ -75,7 +75,7 @@ POEMS.push({
     ]},
     {ao:"AO2", h:"Structure", pts:[
       {q:"I’m not here yet.", l:6, h:"Absent but watching", t:"Short and blunt, this sentence reminds the reader that the daughter is imagining a time she cannot know. The present tense makes the scene feel live, even though it happened before she was born.", d:1},
-      {q:"Before you were mine, your Ma stands at the close", l:9, h:"The title returns", t:"The title phrase is dropped into the middle of a sentence, just as the mother’s own mother appears with a punishment. The mother is shown as a daughter too, under authority, before she belongs to anyone.", d:2},
+      {q:"Before you were mine, your Ma stands at the close", l:9, h:"The title returns", t:"The title phrase is dropped into the middle of a line, just as the mother’s own mother appears with a punishment. The mother is shown as a daughter too, under authority, before she belongs to anyone.", d:2},
       {q:"Cha cha cha!", l:16, h:"The beat arrives", t:"The shout of the dance step is the poem’s turn. We leave the daughter’s imagining and enter a real memory of mother and daughter dancing together. The rhythm of the words copies the dance.", d:2},
       {q:"That glamorous love lasts / where you sparkle and waltz and laugh before you were mine.", l:19, h:"A ring ending", t:"The poem ends on the title’s last words, ‘before you were mine’, but now they sit with ‘sparkle’, ‘waltz’ and ‘laugh’. The ending suggests that the mother’s younger self remains alive in the poem, while the possessive ‘mine’ still has the last word.", d:3}
     ]},
@@ -136,7 +136,7 @@ POEMS.push({
      arg:"Duffy admits that a child’s love is possessive, so the poem’s celebration of her mother carries a note of guilt.",
      into:"The phrase ‘my loud, possessive yell’ reduces the baby to a sound, and the two adjectives make it both noisy and greedy. ‘Possessive’ links to the title’s ‘mine’, turning the poem’s opening claim into something the speaker half-confesses. The chatty ‘eh?’ that follows ‘was the best one’ is almost a nudge, yet it may be asking forgiveness: the decade before her birth was the best, and she may feel she brought it to an end.",
      st:"Is ‘mine’ an expression of love or a claim of ownership?"},
-    {q:"high-heeled red shoes, relics", l:"12", w:"relics", methods:["symbol","listing"], must:true,
+    {q:"high-heeled red shoes, relics", l:"12", w:"relics", methods:["symbol","religious language"], must:true,
      m:"The speaker remembers putting her small hands into her mother’s shoes, now treasured leftovers from a past self.",
      i:"Red heels suggest glamour and grown-up desire; a child’s hands cannot fill them.",
      f:"Fascination turning into a kind of reverence, with some loss.",
@@ -144,9 +144,9 @@ POEMS.push({
      k:"The shoes’ noise returns in ‘your ghost clatters’.",
      rv:{a:"One reading: the shoes are treasured ‘relics’, like holy objects. They show how the daughter honours her mother’s glamour.", b:"Another reading: a relic is what is left of someone gone. The word may hint that the glamorous mother has faded, and only things remain."},
      arg:"Duffy uses objects to link the daughter’s memory to a past she cannot reach, treating the mother’s glamour almost as sacred.",
-     into:"The list ‘high-heeled red shoes, relics’ moves from colourful detail to a religious-sounding word. ‘Relics’ is usually used of the remains of saints, so the shoes are treated as holy, though a relic is also what is left when the person has changed or gone. The comma after ‘shoes’ makes the word land with a pause. This double sense, reverence and loss, may explain why the poem soon summons her ‘ghost’.",
+     into:"The phrase ‘high-heeled red shoes, relics’ moves from colourful detail to a religious-sounding word. ‘Relics’ is usually used of the remains of saints, so the shoes are treated as holy, though a relic is also what is left when the person has changed or gone. The comma after ‘shoes’ makes the word land with a pause. This double sense, reverence and loss, may explain why the poem soon summons her ‘ghost’.",
      st:"Are the shoes treasures of the mother’s past or evidence that it is over?"},
-    {q:"your ghost clatters toward me over George Square / till I see you, clear as scent", l:"13–14", w:"ghost", methods:["personification","simile","synaesthesia"], must:true,
+    {q:"your ghost clatters toward me over George Square / till I see you, clear as scent", l:"13–14", w:"ghost", methods:["metaphor","simile","synaesthesia"], must:true,
      m:"The mother’s younger self comes towards the speaker. ‘Ghost’ may mean this earlier self returning, not necessarily that the mother has died.",
      i:"The sound of heels and the picture of a woman under a lit tree mix with the smell of perfume.",
      f:"Longing and wonder: she recovers someone she could never have met.",
@@ -164,7 +164,7 @@ POEMS.push({
      k:"It is the poem’s turn from imagining to remembering.",
      rv:{a:"One reading: this is real, shared joy. The mother passes on her dancing, and the daughter treasures their closeness.", b:"Another reading: the exclamation is also performing. The speaker may be turning a quiet walk from Mass into a bright dance, because the real moment is already lost."},
      arg:"Duffy shows that motherhood did not end the mother’s vitality, and that her daughter inherited a share of her joy.",
-     into:"The poem’s first exclamation, ‘Cha cha cha!’, brings sound and rhythm into a poem of imagining, and the verb ‘teach’ makes the mother the giver of her own glamour. Setting the dance ‘on the way home from Mass’ puts pleasure on the same pavement as duty, so the mother’s two lives overlap. This is the turn from fantasy to memory: for the first time the daughter is inside the scene.",
+     into:"The poem’s first exclamation, ‘Cha cha cha!’, brings sound and rhythm into a poem of imagining, and the verb ‘teach’ makes the mother the giver of her own glamour. Setting the dance ‘on the way home from Mass’ puts pleasure on the same pavement as duty, so the mother’s two lives overlap. This is the turn towards shared memory: for the first time mother and daughter are in the same scene.",
      st:"Is the daughter finally inside her mother’s past, or still imagining it?"},
     {q:"That glamorous love lasts / where you sparkle and waltz and laugh before you were mine.", l:"19–20", w:"lasts", methods:["repetition","ring structure","verbs"], must:true,
      m:"The speaker says that glamorous love goes on in the place where her mother’s younger self is still dancing.",
@@ -184,7 +184,7 @@ POEMS.push({
     "‘Before You Were Mine’ was first published in Duffy’s collection Mean Time (Anvil, 1993), which won the Forward and Whitbread poetry awards.",
     "Duffy was born in Glasgow in 1955, and her mother’s name was May.",
     "In Scots, a ‘close’ is the shared entrance or passage of a tenement, and George Square is in Glasgow while Portobello is in Edinburgh.",
-    "The poem stays vague on purpose: the speaker says ‘somewhere / in Scotland’ because she cannot know exactly where.",
+    "The poem names Portobello, then blurs it to ‘somewhere / in Scotland’, which may suggest how little the speaker can know about a time before she was born.",
     "Duffy’s family moved to Stafford when she was six, and she went to Roman Catholic schools."
   ],
   pairs:[
@@ -247,8 +247,8 @@ POEMS.push({
     bolted:"Duffy was born in 1955 in Glasgow, so she knows about Scotland.",
     changes:"Marilyn Monroe was famous for a billowing dress, so the comparison asks us to see the ordinary polka-dot dress with a star’s glamour: the mother becomes a star in her daughter’s imagination."},
   lines:[
-    {l:6, w:"The honest line", t:"‘I’m not here yet’ admits that everything that follows is imagined."},
+    {l:6, w:"The honest line", t:"‘I’m not here yet’ admits that this scene is imagined: the speaker had not been born to see it."},
     {l:20, w:"The title returns", t:"The poem ends on its title, but now ‘sparkle and waltz and laugh’ sit beside the possessive ‘mine’."}
   ],
-  secret:"There is no rhyme anywhere in the poem, but the rhythm of ‘Cha cha cha!’ is a real three-step dance beat dropped into the middle of a line."
+  secret:"There is no regular rhyme in the poem, but the rhythm of ‘Cha cha cha!’ is a real three-step dance beat, and it opens the last stanza."
 });

@@ -68,7 +68,7 @@ POEMS.push({
   },
   ao:[
     {ao:"AO2", h:"Language", pts:[
-      {q:"like a satellite / Wrenched from its orbit", l:"4–5", h:"Satellite", t:"‘Wrenched’ is violent: the son seems torn away from the father’s centre. A tiny walk across a playground becomes a huge, cosmic event, which shows how big it feels to the father.", d:2},
+      {q:"like a satellite / Wrenched from its orbit", l:"4–5", h:"Satellite", t:"‘Wrenched’ is violent: the son seems torn away from the father’s centre. A short walk from a football pitch becomes a huge, cosmic event, which shows how big it feels to the father.", d:2},
       {q:"a half-fledged thing set free", l:8, h:"Half-fledged thing", t:"A young bird that is not ready to fly is exposed. ‘Thing’ is a tender word for how small and breakable the boy seems to his father. ‘Set free’ is positive, but the father is afraid.", d:1},
       {q:"Like a winged seed loosened from its parent stem", l:12, h:"Winged seed", t:"‘Loosened’ is gentler than ‘Wrenched’. A seed has to leave the plant to grow, so the father starts to see the separation as natural. Yet a seed is blown about by the wind, so he is still anxious.", d:2},
       {q:"the small, the scorching / Ordeals which fire one’s irresolute clay", l:"14–15", h:"Fired clay", t:"‘Fire’ means to harden clay in a kiln, so painful experiences make a person firm and finished. ‘Irresolute’ is unsure, so the clay is the unfinished self. The father also seems unfinished since he can’t explain it.", d:3}
@@ -118,7 +118,7 @@ POEMS.push({
      a:"Day-Lewis makes the father’s feeling huge by using space, though the event is a boy walking to school.",
      k:"The ‘winged seed’ in line 12 gives a gentler picture of the same event.",
      w:"Wrenched", methods:["simile","violent verb","enjambment"], must:true,
-     rv:{a:"One reading: ‘Wrenched’ is how the father feels, as if his son has been torn out of his orbit by force.", b:"Another reading: a satellite is held in orbit by pull, not by choice. ‘drifting’ may show that the boy goes freely, and only the father feels it as violence."}, arg:"Day-Lewis presents the father’s experience of separation as violent and cosmic, even though the boy is simply walking away to play football.", into:"‘like a satellite / Wrenched from its orbit’ makes a boy walking to a game feel like a cosmic event. ‘Wrenched’ is a violent, physical verb, and the line break drags the reader across the gap as the satellite is pulled away. ‘Drifting’ is quieter, though, and may suggest the boy leaves without force. One reading is that the violence is entirely in the father’s feeling, not in anything his son does.", st:"Is the separation violent, or does the father only feel it so?"},
+     rv:{a:"One reading: ‘Wrenched’ is how the father feels, as if his son has been torn out of his orbit by force.", b:"Another reading: a satellite is held in orbit by pull, not by choice. ‘drifting’ may show that the boy goes freely, and only the father feels it as violence."}, arg:"Day-Lewis presents the father’s experience of separation as violent and cosmic, even though the boy is simply walking back towards the school after a game of football.", into:"‘like a satellite / Wrenched from its orbit’ makes a boy walking away after a game feel like a cosmic event. ‘Wrenched’ is a violent, physical verb, and the line break drags the reader across the gap as the satellite is pulled away. ‘Drifting’ is quieter, though, and may suggest the boy leaves without force. One reading is that the violence is entirely in the father’s feeling, not in anything his son does.", st:"Is the separation violent, or does the father only feel it so?"},
     {q:"With the pathos of a half-fledged thing set free / Into a wilderness", l:"8–9",
      m:"The boy looks like a young bird that has been released before it is ready. The school becomes a ‘wilderness’.",
      i:"A bird with half its feathers, in an empty wild place.",
@@ -140,7 +140,7 @@ POEMS.push({
      i:"A kiln: heat that turns soft clay into something hard.",
      f:"Serious: growing up costs something.",
      a:"The father sees pain as part of making a person, without saying all pain is good.",
-     k:"‘Clay’ may recall God making people from earth, and God appears two lines later.",
+     k:"‘Clay’ may recall God making people from earth, and God appears three lines later.",
      w:"scorching", methods:["metaphor","contrast","alliteration"], must:false,
      rv:{a:"One reading: the lines give pain a purpose. Hard moments may be ‘Ordeals’ that, like fire on clay, shape a person well.", b:"Another reading: ‘scorching’ is a harsh word. The father may be excusing his helplessness by telling himself that suffering is good for the boy."}, arg:"Day-Lewis suggests the father sees painful experience as the way a person is made, and so begins to find meaning in the parting.", into:"‘the small, the scorching / Ordeals which fire one’s irresolute clay’ shifts from the scene to a general idea: that hard experiences shape a person as a kiln hardens clay. The alliteration of ‘small’ and ‘scorching’ places a trivial thing beside an extreme one, which may be the father’s point, that small events can burn. ‘Irresolute’ is both kind and critical of the boy. This reading makes pain purposeful, though the father may also be comforting himself.", st:"Does the father justify his son’s pain, or his own helplessness?"},
     {q:"I have had worse partings, but none that so / Gnaws at my mind still.", l:"16–17",
@@ -200,14 +200,14 @@ POEMS.push({
         ["Day-Lewis and Armitage both suggest that independence is where love is tested, but Day-Lewis explores it as a reflection on the past, whereas Armitage stays inside the risky moment of leaving.","AO1 · conceptual thesis"],
         ["Day-Lewis’s parent revises his own understanding in images, moving from a mechanical ‘satellite’ to a vulnerable ‘half-fledged thing’ to a ‘winged seed’, so the poem becomes a record of changing his mind.","AO2 · sequence of images"],
         ["Yet the pattern never settles: the seed is still ‘eddying’ and the conclusion is qualified by ‘Perhaps’ and ‘roughly’, so the wisdom of ‘love is proved in the letting go’ is hard-won, not complete.","AO2 · hedging and tone"],
-        ["Armitage’s speaker has no such distance: the ‘line still feeding out’ is a present-tense action, the sentence stretches across several lines and ends at ‘breaking point’, so the form shows the strain of separation as it happens.","AO2 · form and syntax"],
+        ["Armitage’s speaker has no such distance: the ‘line still feeding out’ is a present-tense action, the last sentence stretches across a whole stanza, past ‘breaking point’, so the form shows the strain of separation as it happens.","AO2 · form and syntax"],
         ["Both poems end on a gap rather than a comfort, but Day-Lewis’s gap is an idea (letting go) and Armitage’s is a drop (to ‘fall or fly’).","AO1 · evaluative conclusion"]]}
     ],
     fix:"To lift the 4 to a 6, choose a single word (like ‘Wrenched’) and say what it makes the reader feel, then compare the poets’ choices instead of listing them."},
   formfacts:[["Stanzas","4 quintains (five-line stanzas), 20 lines"],["Rhyme","ABACA in each stanza, resetting each time: day / play / away; see / free / be; away / convey / clay; so / show / go"],["Rhythm","often five beats a line but not strictly iambic; line lengths vary"],["Shape","memory (stanza 1) → imagined fear (2) → a new image (3) → explanation (4)"],["Voice","first person, a parent speaking to ‘you’, the grown son"]],
   formwhy:{"4":"The stanzas are neat and the same length, like the father trying to put his feelings in order. The rhyme words keep coming back to ‘away’.","56":"The rhyme in lines 1, 3 and 5 holds each stanza together while the lines in between slip away, as if he is trying to hold on to something that is leaving.","7":"The regular frame contains a restless thought: the sentences run over line ends, and the images keep changing. The control is thin, which fits a father who has not solved his feelings.","89":"Because the stanza pattern is so steady, the poem’s final aphorism feels earned, but the hedges (‘Perhaps’, ‘roughly’) and the remaining ‘Gnaws’ show that the form is a way of containing a feeling, not curing it."},
   method:[
-    "Title: leaving. It is a verb phrase, not a noun, so it describes an action. Four neat stanzas of five lines. Practice focus: how does the poet present a parent’s love?",
+    "Title: leaving. It is built from the verb ‘walk’, so it describes an action, and one that is still going on. Four neat stanzas of five lines. Practice focus: how does the poet present a parent’s love?",
     "A father remembers watching his son walk away on his first day of football at school eighteen years ago, and tries to understand why it still troubles him.",
     "Line 4–5: the satellite. Line 12: the seed. Line 16: ‘I have had worse partings’. Line 20: ‘love is proved in the letting go’.",
     "The poem seems to suggest that loving a child means letting them go, even though it hurts.",
@@ -222,5 +222,5 @@ POEMS.push({
     {l:1, w:"The tense", t:"‘It is’ not ‘It was’: the memory is still present."},
     {l:17, w:"Perhaps", t:"The hedge stops the ending sounding too certain."}
   ],
-  secret:"The title is a verb phrase, and so is the last line’s ‘the letting go’: the poem begins and ends on an action, not a thing."
+  secret:"The title and the last line’s ‘the letting go’ are both built from verbs: the poem begins and ends on an action, not a thing."
 });

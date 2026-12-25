@@ -2,7 +2,7 @@ UNSEEN.push({
   id:"gift", title:"The Gift", poet:"Li-Young Lee", life:"b. 1957", pub:"1986",
   rights:"cleared", source:"",
   set:"s03", role:"A", level:"Moderate",
-  heads:["F","M"], form:"Free verse in uneven stanzas (five, seven, six and eleven lines); the memory and the present moment are joined mid-poem",
+  heads:["F","M"], form:"Free verse in uneven stanzas (five, eight, seven and fifteen lines); the memory and the present moment are joined mid-poem",
   stanzas:[
     ["To pull the metal splinter from my palm","my father recited a story in a low voice.","I watched his lovely face and not the blade.","Before the story ended, he’d removed","the iron sliver I thought I’d die from."],
     ["I can’t remember the tale,","but hear his voice still, a well","of dark water, a prayer.","And I recall his hands,","two measures of tenderness","he laid against my face,","the flames of discipline","he raised above my head."],
@@ -11,14 +11,14 @@ UNSEEN.push({
   ],
   gloss:{"recited":["said aloud from memory",""],"sliver":["a thin, sharp piece",""],"shard":["a sharp broken piece",""],"christen":["give a name to",""],"ore":["rock that contains metal",""]},
   first:[
-    {s:1, ask:"What is the poem about? Look at the question’s focus, the title and the shape.", ans:"It is about care passed from a father to a son. ‘The Gift’ might mean a present, or something less obvious. The poem moves from a memory to the present in the final stanza."},
+    {s:1, ask:"What is the poem about? Look at the question’s focus, the title and the shape.", ans:"It is about care passed from a father to a son. ‘The Gift’ might mean a present, or something less obvious. The poem moves from a memory to the present at the end of stanza 3."},
     {s:2, ask:"What seems to happen? Say the situation in one plain sentence.", ans:"A man remembers his father removing a splinter from his hand while telling a story, then he does the same for his wife."},
     {s:3, ask:"What is surprising? Look for an odd word, a contrast, a change of tone or time.", ans:"Stanza 3 shifts from memory to the present with ‘Had you followed that boy’. The splinter is described in huge terms (‘Little Assassin’), yet the child does ‘what a child does’. Hands are both tender and ‘flames of discipline’."},
     {s:4, ask:"What might the poem really be about?", ans:"One reading: care is a gift that is handed down. The father’s tenderness and storytelling taught the speaker how to care for his wife."},
     {s:5, ask:"Test it. Do patterns support the idea?", ans:"Yes. ‘hands’ and ‘palm’ recur; the father’s voice calms; the ending repeats the action in the present; the child’s simple kiss answers the dramatic things he did not say."},
     {s:6, ask:"Select 3–4 pieces of evidence, then name a method.", ans:"‘a well / of dark water, a prayer’ (metaphor for his voice); ‘two measures of tenderness’ and ‘flames of discipline’ (both sides of his father); ‘where I bend over my wife’s right hand’ (turn to the present); ‘I kissed my father.’ (the short last line)."}
   ],
-  q1:"In ‘The Gift’, how does the poet present the lasting importance of his father’s care? [24 marks]",
+  q1:"In ‘The Gift’, how does the poet present the lasting importance of a father’s care? [24 marks]",
   plan:[
     "Overview: a childhood moment that shapes how the adult cares for others.",
     "Stanza 1: the story, the ‘low voice’ and ‘his lovely face’ replacing the blade.",
@@ -54,7 +54,7 @@ UNSEEN.push({
   first:[
     {s:1, ask:"What is the poem about? Look at the question’s focus, the title and the shape.", ans:"It is about a mother and her daughter. The title suggests a loving address. It has three stanzas of similar length, and the last reads like a set of general statements."},
     {s:2, ask:"What seems to happen? Say the situation in one plain sentence.", ans:"A mother remembers giving birth, speaks to her daughter Caroline, and reflects on how having a child changes a woman’s life."},
-    {s:3, ask:"What is surprising? Look for an odd word, a contrast, a change of tone or time.", ans:"The poem begins with a joke, then makes a surprising claim: ‘Certainly I've never had you / as you still have me’. The mother is called ‘hostage’, yet the baby’s cry is ‘perfect’. The last stanza becomes an abstract statement."},
+    {s:3, ask:"What is surprising? Look for an odd word, a contrast, a change of tone or time.", ans:"The poem begins with a joke, then makes a surprising claim: ‘Certainly I've never had you / as you still have me’. The daughter is called a ‘hostage to fortune’, yet the baby’s cry is ‘perfect’. The last stanza becomes an abstract statement."},
     {s:4, ask:"What might the poem really be about?", ans:"One reading: motherhood is both loss and creation. A woman gives up independence, but belongs more deeply to the world."},
     {s:5, ask:"Test it. Do patterns support the idea?", ans:"Yes. Opposites run through: ‘Heart's needle’ and ‘nothing's more perfect’; ‘alone’ and ‘part of’; ‘her own’ and ‘taken away’. The ending turns personal story into a general truth."},
     {s:6, ask:"Select 3–4 pieces of evidence, then name a method.", ans:"‘Dear, you never have it, / we deliver it.’ (midwife’s voice); ‘Heart's needle, hostage to fortune, / freedom's end.’ (list of metaphors); ‘tiny and alone, creates the mother’ (paradox); ‘When we belong to the world, / we become what we are.’ (conclusion)."}
@@ -84,10 +84,10 @@ UNSEEN.push({
 UNSEEN_SETS.push({id:"s03", a:"gift", b:"daughter", idea:"care between parents and children",
   q2:"In both ‘The Gift’ and ‘Poem for a Daughter’, the poets describe the importance of relationships between parents and children. What are the similarities and/or differences between the methods the poets use to present these relationships? [8 marks]",
   grid:[
-    ["voice and viewpoint","a child, now a father himself, remembers a parent","a mother addresses her daughter, ‘Caroline’"],
+    ["voice and viewpoint","a grown man, now a husband, remembers his father","a mother addresses her daughter, ‘Caroline’"],
     ["imagery","concrete images of voice and hands: ‘a well / of dark water’, ‘flames of discipline’","abstract metaphors: ‘Heart's needle, hostage to fortune’"],
     ["tone","tender, reverent, calm","wry and honest, then reflective"],
     ["structure","memory leads to present repetition: he now removes his wife’s splinter","personal anecdote leads to general truth: ‘a time, a tribe, a war’"],
     ["ending","short, simple: ‘I kissed my father.’","a paradox and a general claim"]
   ],
-  model2:"Both poets present the parent–child bond as something that changes the parent as well as the child, but they use different methods. Lee relies on concrete images and a story: his father’s voice is ‘a well / of dark water, a prayer’, and his hands are both ‘tenderness’ and ‘flames of discipline’. The structure moves from memory to the present, where he repeats the action for his wife, so care is shown to be passed on, and the short final line, ‘I kissed my father.’, ends on simple gratitude. Stevenson uses a wry voice and abstract metaphors, ‘Heart's needle, hostage to fortune’, to show that motherhood costs freedom, and her ending widens into generalisation, ‘a time, a tribe, a war’. So Lee shows a bond through a single inherited act, whereas Stevenson explores a paradox."});
+  model2:"Both poets present the parent–child bond as something that shapes a person for life, but they use different methods. Lee relies on concrete images and a story: his father’s voice is ‘a well / of dark water, a prayer’, and his hands are both ‘tenderness’ and ‘flames of discipline’. The structure moves from memory to the present, where he repeats the action for his wife, so care is shown to be passed on, and the short final line, ‘I kissed my father.’, ends on simple gratitude. Stevenson uses a wry voice and abstract metaphors, ‘Heart's needle, hostage to fortune’, to show that motherhood costs freedom, and her ending widens into generalisation, ‘a time, a tribe, a war’. So Lee shows a bond through a single inherited act, whereas Stevenson explores a paradox."});

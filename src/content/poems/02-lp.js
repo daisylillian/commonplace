@@ -101,7 +101,7 @@ POEMS.push({
      f:"Serene, calm confidence, before the speaker reveals his own interest.",
      a:"Shelley lets the speaker start with a seemingly neutral fact so that the later request sounds natural. The weakness is that water cannot choose.",
      k:"Water comes back as ‘waves’ and ‘sea’ (10, 14), and ‘mingle’ returns in line 7. Compare the impersonal start with the personal ‘me’ at the end.",
-     w:"mingle", methods:["natural imagery","personification","accumulation"], must:true,
+     w:"mingle", methods:["natural imagery","accumulation"], must:true,
      rv:{a:"One reading: nature is offered as a gentle model for love. Streams flowing into rivers and rivers into the ocean make joining seem natural, even peaceful.", b:"Another reading: the image is a one-way pull. Small waters are swallowed by larger ones, which may hint that the speaker expects the smaller partner to give herself up."},
      arg:"Shelley opens with calm natural facts so that the speaker’s later request sounds like part of the way the world already works.", into:"The opening ‘The fountains mingle with the river’ sounds like observation, not persuasion. ‘Mingle’ is soft and gentle, and the water runs from fountain to river to ‘Ocean’ in a widening current. Yet water cannot choose, and smaller streams are simply absorbed by bigger ones. One reading is that Shelley lets the speaker build an innocent-sounding premise first, so the personal ‘I’ in line 8 arrives as if it were the natural conclusion.", st:"Is joining in nature a gentle model for love, or a pressure on her?"},
     {q:"The winds of Heaven mix for ever / With a sweet emotion;", l:"3–4",
@@ -109,8 +109,8 @@ POEMS.push({
      i:"Invisible air currents blending in an open sky, ‘Heaven’ meaning both the sky and something spiritual.",
      f:"Idealistic tenderness: the speaker imagines nature as full of the feeling he wants.",
      a:"He gives the wind an emotion, so nature seems to prove what he already believes. It may be a case of finding love because you are looking for it.",
-     k:"‘sweet’ recurs in the speaker’s mind; ‘Heaven’ links to ‘law divine’ (6) and ‘high Heaven’ (9).",
-     w:"emotion", methods:["personification","alliteration"], must:false,
+     k:"‘sweet’ appears only here, giving the winds the feeling he wants; ‘Heaven’ links to ‘law divine’ (6) and ‘high Heaven’ (9).",
+     w:"emotion", methods:["personification","natural imagery"], must:false,
      rv:{a:"Read as sincere, the winds mix ‘for ever’ and are given a ‘sweet emotion’, so the line feels like a hopeful, almost joyful picture of lasting union.", b:"Against that, the winds are given an ‘emotion’ the speaker simply needs them to have. He may be dressing up his own wish as a fact about the world."},
      arg:"Shelley shows the speaker dressing his own wish as a fact about the world by giving nature feelings that suit his argument.", into:"By giving the winds a ‘sweet emotion’, the speaker makes nature feel what he needs it to feel. The adjective ‘sweet’ is easy and pleasing, and ‘for ever’ lifts the claim from the passing moment to something eternal. One reading is sincere joy; another is that this is the first sign of an argument built to be agreed with, since air has no feelings and nature cannot confirm his claim.", st:"Do the winds prove love is natural, or only reflect what he wants?"},
     {q:"Nothing in the world is single;", l:"5",
@@ -166,7 +166,7 @@ POEMS.push({
      k:"It mirrors line 8; the sequence ‘mingle’, ‘clasp’, ‘kiss’ has reached its bodily goal.",
      w:"me", methods:["rhetorical question","pronoun","hyperbole"], must:true,
      rv:{a:"One reading: the closing question is a pleading, vulnerable cry. All the world’s beauty feels empty to him without her kiss.", b:"Against that, the question is comically self-important: all of creation’s ‘kissings’ are ‘worth’ nothing unless he gets one. The ending may make fun of him, or expose his entitlement."},
-     arg:"Shelley ends on ‘me’ so that the speaker’s grand philosophy is exposed as a personal wish, leaving his confidence unanswered.", into:"The last question, ‘what are all these kissings worth, / If thou kiss not me?’, makes all creation depend on a single kiss. The collapse of scale from cosmos to ‘me’ is either a pleading cry or comically self-important, and the poem lets both stand. By ending on the pronoun held back until line 8, Shelley leaves the beloved’s answer out, so his argument finishes hanging in the air.", st:"Is the final question a heartfelt plea, or comic self-importance?"}
+     arg:"Shelley ends on ‘me’ so that the speaker’s grand philosophy is exposed as a personal wish, leaving his confidence unanswered.", into:"The last question, ‘what are all these kissings worth, / If thou kiss not me?’, makes all creation depend on a single kiss. The collapse of scale from cosmos to ‘me’ is either a pleading cry or comically self-important, and the poem lets both stand. By ending on ‘me’, after holding back ‘I’ until line 8, Shelley leaves the beloved’s answer out, so his argument finishes hanging in the air.", st:"Is the final question a heartfelt plea, or comic self-importance?"}
   ],
   debate:{
     q:"Is the speaker tender, or is he applying pressure?",

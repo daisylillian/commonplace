@@ -97,8 +97,8 @@ POEMS.push({
     "her head, which still droops on it:",
     "the smiling, rosy little head,",
     "so happy it has got what it most wanted,",
-    "so that everything it despised has gone at once,",
-    "and I, who love it, have been gained instead!",
+    "glad that everything it despised has gone at once,",
+    "and that I, the one it loves, have been gained instead!",
     "Porphyria’s love: she never guessed how",
     "her one dear wish would be granted.",
     "And so we sit together now,",
@@ -139,7 +139,7 @@ POEMS.push({
     {ao:"AO2", h:"Form", pts:[
       {h:"Dramatic monologue", t:"The poem is spoken by one character, so we see events only through him. Browning does not condemn him outright; he lets the speaker give himself away. We have to judge him ourselves.", d:1},
       {h:"Calm rhyme, horrid act", t:"The tidy ABABB rhymes keep going through the murder. The smooth sound contrasts with the horror of the content, which may suggest how coldly controlled he is.", d:2},
-      {h:"No remorse", t:"The poem has no break after the killing and no sign of regret. The sentence ‘And strangled her’ opens a line and is followed by a calm detail, so the violence is treated almost as ordinary.", d:3}
+      {h:"No remorse", t:"The poem has no break after the killing and no sign of regret. The clause ‘And strangled her’ opens a line and is followed by a calm detail, so the violence is treated almost as ordinary.", d:3}
     ]},
     {ao:"AO3", h:"Context", pts:[
       {h:"A dramatic monologue", t:"This form lets a poet create a character who is not himself and let him speak. The speaker is not Browning. Readers are meant to see through him.", d:1},
@@ -208,13 +208,13 @@ POEMS.push({
      rv:{a:"One reading: the detail is chillingly controlled. ‘wound’ shows a man in command of every move, turning her own hair into the weapon.", b:"Another reading: it is an oddly gentle, almost loving gesture. The speaker may truly see himself as tender, which is what makes the line so disturbing."},
      arg:"Browning makes the murder weapon part of Porphyria’s beauty, so that the speaker’s tenderness and his violence cannot be separated.", into:"Her ‘yellow hair’ has been a sign of warmth and abundance, but now it is gathered into ‘one long yellow string’, and the careful verb ‘wound’ shows control. The repeated ‘yellow’ links the weapon to the beauty he admired, while the diminutive ‘little throat’ shrinks her. One reading is that he sees himself as gentle, which is exactly what makes the line so disturbing.", st:"Is the strangling cold control, or something he thinks of as tender?"},
     {q:"And strangled her. No pain felt she;", l:"41",
-     m:"The murder is stated in four plain words. He then insists, twice, that she felt nothing.",
+     m:"The murder is stated in three plain words. He then insists, twice, that she felt nothing.",
      i:"We are not shown the act, only the aftermath: the violence is almost invisible.",
      f:"Shocking in its calm. His reassurance sounds more like self-protection than comfort.",
      a:"Browning places the key event after 40 lines of build-up, then makes the voice flat and brief. The lack of horror in the speaker is the horror.",
      k:"His certainty (‘quite sure’) is a claim only he can make, just like ‘worshipped me’ and ‘utmost will’.",
      w:"strangled", methods:["short syntax","caesura","euphemism and denial"], must:true,
-     rv:{a:"One reading: the plain, flat phrasing is the horror. A killing told in four calm words shows how little the speaker feels.", b:"Another reading: he insists ‘No pain felt she’ because he needs it to be true. The reassurance may be an attempt to calm himself rather than any evidence of calm."},
+     rv:{a:"One reading: the plain, flat phrasing is the horror. A killing told in three calm words shows how little the speaker feels.", b:"Another reading: he insists ‘No pain felt she’ because he needs it to be true. The reassurance may be an attempt to calm himself rather than any evidence of calm."},
      arg:"Browning makes the speaker’s calm the real horror, as his flat account and insistence that she felt nothing show how little he feels.", into:"After forty lines of build-up, the murder arrives in three plain words: ‘And strangled her’. The short statement, closed by a full stop, is flat and unadorned, so the lack of horror becomes the horror. His reassurance, ‘No pain felt she’, sounds less like comfort than self-defence, especially as he repeats it with ‘quite sure’. One reading is that he needs it to be true, because only he can make this claim.", st:"Is his calm a sign of cold control, or of self-deception?"},
     {q:"And yet God has not said a word!", l:"60",
      m:"After the murder, God has not spoken. The speaker reads this as meaning no punishment, perhaps approval.",

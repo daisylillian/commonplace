@@ -20,7 +20,7 @@ POEMS.push({
   ],
   gloss:{
     "horse-plough":["a plough pulled by a horse, used to turn over soil","must"],
-    "shafts":["the long poles that attach a plough or cart to the horse",""],
+    "shafts":["here, the long wooden handles the ploughman holds (on a cart, the poles on each side of the horse)",""],
     "furrow":["the long trench a plough cuts in the soil","must"],
     "wing":["part of the plough that guides the soil to the side",""],
     "sock":["the pointed blade of the plough that cuts the earth",""],
@@ -89,7 +89,7 @@ POEMS.push({
     {ao:"AO2", h:"Form", pts:[
       {t:"The six quatrains are of equal size, giving a steady shape like furrows in a field. The shape stays the same even when the roles reverse, which suggests the relationship carries on.", h:"Furrow-like stanzas", d:1},
       {t:"The rhyme is often approximate (strung / tongue is full; eye / exactly is loose), so it sounds like speech not song. The last rhyme, ‘today / away’, closes the poem with a sound that is firm but a feeling that is not settled.", h:"Half-rhyme", d:2},
-      {t:"The sentences carry over the stanza breaks (‘a single pluck / Of reins’), so the movement of ploughing, turning at the ‘headrig’, is felt in the lines. This is one reading and not every break works like this.", h:"Enjambment and ploughing", d:3}
+      {t:"Only one sentence carries over a stanza break (‘a single pluck / Of reins’), and it does so just as the team turns at the ‘headrig’, so the turn can be felt in the lines. This is one reading; the other stanzas all end with a full stop.", h:"Enjambment and ploughing", d:3}
     ]},
     {ao:"AO3", h:"Context", pts:[
       {t:"Heaney grew up on a farm in County Derry, the eldest of nine children. The plough, sock and headrig come from a real working world.", h:"A farm childhood", d:1},
@@ -126,14 +126,14 @@ POEMS.push({
      a:"The sentence makes the father’s skill a fact, which the next lines prove with technical words.",
      k:"It contrasts with ‘All I ever did’ (l. 19), which makes the son seem worthless.",
      w:"expert", methods:["minor sentence","caesura","technical terms"], must:true,
-     rv:{a:"One reading: the short sentence is a child’s awed verdict, and its flatness makes the father’s skill absolute.", b:"Another reading: the fragment has no verb, as if the son cannot say more. Admiration may leave little room for warmth, and ‘An expert’ is respect rather than closeness."}, arg:"Heaney shows the son’s admiration as absolute, using a blunt phrase to make the father’s skill a fact rather than an opinion.", into:"‘An expert.’ is a verbless fragment, and its bluntness makes the judgement feel final, like a child’s unquestioned belief. The full stop lets the line stand alone, and the technical words that follow (‘wing’, ‘sock’, ‘headrig’) back it up. One reading is that the son’s respect is complete; another is that a verdict so cold leaves little room for closeness, and prepares for the later ‘All I ever did was follow’.", st:"Does ‘An expert’ express love, or only respect?"},
+     rv:{a:"One reading: the short sentence is a child’s awed verdict, and its flatness makes the father’s skill absolute.", b:"Another reading: the fragment has no verb, as if the son cannot say more. Admiration may leave little room for warmth, and ‘An expert’ is respect rather than closeness."}, arg:"Heaney shows the son’s admiration as absolute, using a blunt phrase to make the father’s skill a fact rather than an opinion.", into:"‘An expert.’ is a verbless fragment, and its bluntness makes the judgement feel final, like a child’s unquestioned belief. The full stop makes the phrase stand alone, and the technical words that follow (‘wing’, ‘sock’, ‘headrig’) back it up. One reading is that the son’s respect is complete; another is that a verdict so cold leaves little room for closeness, and prepares for the later ‘All I ever did was follow’.", st:"Does ‘An expert’ express love, or only respect?"},
     {q:"The sod rolled over without breaking.", l:"7",
      m:"The earth turns over smoothly and stays in one piece, which is the sign of good ploughing.",
      i:"A neat, unbroken wave of earth.",
      f:"Satisfaction in skilled work.",
      a:"Heaney treats labour like art, with the same attention.",
      k:"The boy falls on this ‘polished sod’ in line 14.",
-     w:"without", methods:["plain narrative","sibilance","negative phrasing"], must:false,
+     w:"without", methods:["plain narrative","assonance","negative phrasing"], must:false,
      rv:{a:"One reading: the unbroken sod is pride in perfect craft. The father’s skill shows in the way the earth turns smoothly.", b:"Another reading: the perfect furrow is also a standard. The son may never reach it, so the line measures what he cannot do."}, arg:"Heaney treats the father’s labour as a craft of near-perfect precision, setting a standard that the son later struggles to match.", into:"‘The sod rolled over without breaking’ is a calm, unshowy sentence, and the long vowels of ‘rolled over’ may suggest the earth turning smoothly. The negative ‘without breaking’ defines success by what does not go wrong, which suggests how exact the father’s work is. The boy later ‘Fell sometimes on the polished sod’, so the same perfect surface is one he stumbles on, and the father’s skill becomes a measure of the son’s difference.", st:"Is the perfect furrow an achievement the son admires or a standard he fears?"},
     {q:"His eye / Narrowed and angled at the ground, / Mapping the furrow exactly.", l:"10–12",
      m:"The father focuses his eye on the ground and plans the exact line of the furrow.",
@@ -142,7 +142,7 @@ POEMS.push({
      a:"Heaney shows that expertise is concentration and judgement.",
      k:"The boy later copies the outer signs (‘To close one eye’), but not the skill behind them.",
      w:"Mapping", methods:["verb choice","enjambment","adverb ‘exactly’"], must:true,
-     rv:{a:"One reading: ‘Mapping’ shows the father as intelligent, planning the line with precision. His work is a kind of art.", b:"Another reading: the narrowed eye may be shut off. The father is lost in the ground, and the child, watching, is left out."}, arg:"Heaney presents the father’s expertise as intelligence as well as strength, which makes the son’s later imitation of him seem superficial.", into:"‘His eye / Narrowed and angled at the ground, / Mapping the furrow exactly’ turns the father’s gaze into a surveyor’s tool. ‘Mapping’ makes ploughing a mental act of planning, and the final adverb ‘exactly’ lands on its own at the stanza’s end, with a finality that matches his skill. His narrowed eye is also closed to the child, so one reading is that the father’s concentration is what the boy later copies without understanding.", st:"Does the father’s focus include the boy or shut him out?"},
+     rv:{a:"One reading: ‘Mapping’ shows the father as intelligent, planning the line with precision. His work is a kind of art.", b:"Another reading: the narrowed eye may be shut off. The father is lost in the ground, and the child, watching, is left out."}, arg:"Heaney presents the father’s expertise as intelligence as well as strength, which makes the son’s later imitation of him seem superficial.", into:"‘His eye / Narrowed and angled at the ground, / Mapping the furrow exactly’ turns the father’s gaze into a surveyor’s tool. ‘Mapping’ makes ploughing a mental act of planning, and the final adverb ‘exactly’ lands as the last word of the stanza, with a finality that matches his skill. His narrowed eye is also closed to the child, so one reading is that the father’s concentration is what the boy later copies without understanding.", st:"Does the father’s focus include the boy or shut him out?"},
     {q:"I stumbled in his hob-nailed wake,", l:"13",
      m:"The child follows in the track left by his father’s heavy boots and trips.",
      i:"A boy staggering in the trail of a ship.",
@@ -177,7 +177,7 @@ POEMS.push({
      rv:{a:"One reading: the reversal is tender. The son now leads, and his father follows, so love has changed direction.", b:"Another reading: ‘will not go away’ may be a burden as well as love. The son might feel guilt, or irritation, at an old man who cannot be shaken off."}, arg:"Heaney turns a tribute into a more complicated reflection, as the son now leads while the aged father follows and ‘will not go away’.", into:"‘But today’ is the turn, a short phrase that drags the poem from memory into the present. The verb ‘stumbling’ echoes the boy’s earlier falls, so the father is now in his son’s place. The last phrase, ‘will not go away’, is double-edged: it can be devoted loyalty, or the exasperation of someone who cannot shake off an old man. One reading is that the poem ends in both love and guilt, and refuses to choose between them.", st:"Is the ending tender, resentful, or both at once?"}
   ],
   debate:{q:"Is the ending tender or resentful?",
-    a:{h:"Tender", pts:["The father who once carried the boy is now followed by him, an image of care.","The poem has shown the father’s skill with love, so the ending is part of that tribute.","The repeated ‘stumbling’ links them as father and son."], ev:["Sometimes he rode me on his back","It is my father who keeps stumbling","Mapping the furrow exactly."]},
+    a:{h:"Tender", pts:["The father who once carried the boy now follows behind him, which can be read as an image of care.","The poem has shown the father’s skill with love, so the ending is part of that tribute.","The repeated ‘stumbling’ links them as father and son."], ev:["Sometimes he rode me on his back","It is my father who keeps stumbling","Mapping the furrow exactly."]},
     b:{h:"Resentful", pts:["‘Will not go away’ sounds like irritation.","The son feels overshadowed.","He is unable to escape his father’s example."], ev:["and will not go away.","In his broad shadow round the farm.","All I ever did was follow"]}},
   facts:[
     "Follower is from Heaney’s first major collection, Death of a Naturalist (1966).",
@@ -238,5 +238,5 @@ POEMS.push({
     {l:5, w:"An expert", t:"A two-word sentence that carries the child’s total admiration."},
     {l:24, w:"The last line", t:"It is ambiguous: the father may be old and slow, or a memory the son cannot shake."}
   ],
-  secret:"Heaney’s ploughman ‘maps the furrow’ while Heaney, the poet, ‘maps’ his father in lines: the two jobs may be more alike than the boy realised."
+  secret:"Heaney’s ploughman is ‘Mapping the furrow’ while Heaney, the poet, ‘maps’ his father in lines: the two jobs may be more alike than the boy realised."
 });

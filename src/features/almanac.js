@@ -342,7 +342,7 @@ function alSeason(){const m=new Date().getMonth();return m>=8&&m<=10?"leaf":m===
 const AL_DRIFT={leaf:'<svg viewBox="0 0 24 24"><path d="M12 2C18 6 20 14 12 22C4 14 6 6 12 2Z"/><path class="v" d="M12 4V21"/></svg>',snow:'<svg viewBox="0 0 24 24"><path class="v" d="M12 2V22M3 7L21 17M21 7L3 17"/></svg>',
  blossom:'<svg viewBox="0 0 24 24"><g><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15" cy="18" r="4"/><circle cx="9" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle class="c" cx="12" cy="12" r="2.5"/></svg>',seed:'<svg viewBox="0 0 24 24"><path class="v" d="M12 22V10M12 10L6 3M12 10L18 3M12 10L12 2M12 10L4 8M12 10L20 8"/></svg>'};
 const AL_CATCH={leaf:["nt","fallen from an ash","‘Neutral Tones’, Thomas Hardy","Hardy’s leaves have already fallen and gone grey before the poem starts: the relationship is over before we arrive."],
- snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, like the argument the couple have just had."],
+ snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, and the couple walk without talking."],
  blossom:["s29","twine and bud","‘Sonnet 29’, Elizabeth Barrett Browning","Her thoughts grow like vines round a tree. In spring everything buds; in the sonnet she wants the real tree, not the leaves."],
  seed:["er","three suns","‘Eden Rock’, Charles Causley","A summer picnic in a strange, bright light."]};
 function alDrift(){if(ROUTE.v!=="home"||dQuiet())return;const v=$("#v-home");if(!v||v.classList.contains("still")||$(".al-drift",v))return;const k=alSeason();

@@ -99,7 +99,7 @@ POEMS.push({
     {ao:"AO2", h:"Structure", pts:[
       {q:"In secret we met – / In silence I grieve,", l:"25–26", h:"We becomes I", t:"The two lines have matching shapes, so the changes stand out: ‘we’ becomes ‘I’, and ‘met’ (past) becomes ‘grieve’ (now). This is where the reader finally understands all the earlier silence.", d:2},
       {q:"With silence and tears.", l:"32", h:"Circular ending", t:"The last line almost repeats line 2, so the poem ends where it began. But ‘In’ has become ‘With’: the silence is no longer the mood of one moment, it is something he would carry into any meeting. One reading is that the ending is circular in shape but heavier in feeling.", d:3},
-      {q:"If I should meet thee / After long years,", l:"29–30", h:"Past, present, future", t:"The poem moves from past (stanza 1) to present (stanzas 2–3) to an imagined future. The future is only a ‘Should’: nothing is promised. Time moves forward but the feeling does not.", d:2}
+      {q:"If I should meet thee / After long years,", l:"29–30", h:"Past, present, future", t:"The poem moves from past (stanza 1) to present (stanzas 2–3) to an imagined future. The meeting is only a ‘should’: nothing is promised. Time moves forward but the feeling does not.", d:2}
     ]},
     {ao:"AO2", h:"Form", pts:[
       {h:"Song-like stanzas", t:"Four equal stanzas of eight short lines, rhymed ABABCDCD. The short lines and regular rhyme sound song-like, and the speaker keeps returning to the same feelings. One reading is that the tidy pattern is the composure he shows to the world over private grief.", d:1},
@@ -189,7 +189,7 @@ POEMS.push({
      k:"It echoes ‘for years’ (4) and anticipates ‘After long years’ (30).",
      w:"rue", methods:["repetition","future tense"], must:false,
      rv:{a:"One reading: ‘Long, long’ is devotion that will not fade. To rue her for years is a way of keeping her, and the love survives as regret.", b:"Another reading: ‘rue’ is regret, not longing. He may be sentencing himself, and her, to a long grudge, so what lasts is hurt pride rather than love."},
-     arg:"Byron suggests that what lasts after the love is regret and resentment, not tenderness, so the speaker’s grief may be a form of grudge.", into:"‘Long, long shall I rue thee’ slows the line with its doubled adjective, and the future ‘shall’ turns the feeling into a sentence he passes on himself. ‘Rue’ means regret, which is not quite longing: it looks back on a mistake. One reading is that his devotion survives only as regret, and echoes of ‘for years’ and ‘After long years’ suggest the poem’s time stretches ahead without relief.", st:"Does ‘rue’ keep her memory alive, or show that he wants it gone?"}
+     arg:"Byron suggests that what lasts after the love is regret and resentment, not tenderness, so the speaker’s grief may be a form of grudge.", into:"‘Long, long shall I rue thee’ slows the line with its doubled adverb, and the future ‘shall’ turns the feeling into a sentence he passes on himself. ‘Rue’ means regret, which is not quite longing: it looks back on a mistake. One reading is that his devotion survives only as regret, and echoes of ‘for years’ and ‘After long years’ suggest the poem’s time stretches ahead without relief.", st:"Does ‘rue’ keep her memory alive, or show that he wants it gone?"}
   ],
   debate:{
     q:"Does the ending preserve love, or only pain?",
@@ -233,7 +233,7 @@ POEMS.push({
   },
   lines:[
     {l:3, w:"‘Half broken-hearted’", t:"‘Half’ may mean only partly broken, or two damaged people, or feeling that is not equal on both sides. Do not claim it proves just one of these."},
-    {l:29, w:"If I should meet thee", t:"The only future in the poem is imagined. It is a ‘should’, not a promise, so the ending does not tell us they meet."}
+    {l:29, w:"If I should meet thee", t:"The future meeting is only imagined. It is a ‘should’, not a promise, so the ending does not tell us they meet."}
   ],
   secret:"The woman is never named in the poem, and its first readers were given a misleading date as well: the poem hides its secret on the page and in its publication history."
 });

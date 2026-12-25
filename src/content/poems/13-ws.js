@@ -73,7 +73,7 @@ POEMS.push({
   ao:[
     {ao:"AO2", h:"Language", pts:[
       {q:"the waterlogged earth / gulping for breath at our feet", l:4, h:"The ground that cannot breathe", t:"The saturated ground is imagined as a living thing struggling for air. This personification makes the landscape feel stifled and tense, which may match the pressure between the couple. It is a reading that the poem leaves unexplained.", d:1},
-      {q:"silent and apart", l:6, h:"Together yet separate", t:"‘We’ shows that there is a pair, but ‘apart’ shows that they are not close. The sound of the three words, with sibilance in ‘silent’, is quiet and hushed. The poem gives no reason for the silence, so it could suggest hurt, anger or difficulty speaking.", d:1},
+      {q:"silent and apart", l:6, h:"Together yet separate", t:"‘We’ shows that there is a pair, but ‘apart’ shows that they are not close. The soft s sounds of ‘skirted’ and ‘silent’ make the line quiet and hushed. The poem gives no reason for the silence, so it could suggest hurt, anger or difficulty speaking.", d:1},
       {q:"icebergs of white feather", l:11, h:"Cold and hidden", t:"The swans’ white bodies are compared to icebergs, which suggests cold, bulk and something hidden below the surface. It may hint at the unspoken feelings between the couple, though that is only one reading.", d:2},
       {q:"porcelain over the stilling water", l:14, h:"Beautiful but breakable", t:"‘Porcelain’ makes the swans delicate and beautiful but easy to break. It may suggest that the closeness the swans stand for is fragile. ‘Stilling’ suggests the water, and the mood, calming down.", d:3}
     ]},
@@ -86,7 +86,7 @@ POEMS.push({
     {ao:"AO2", h:"Form", pts:[
       {h:"Tercets that become a couplet", t:"Six three-line stanzas lead to a final two-line stanza. The shift to a pair of lines could echo the hands coming together, although that is one reading and does not prove the couple are fully reconciled.", d:2},
       {h:"Free verse", t:"There is no regular rhyme or metre, so the poem sounds like quiet speech. Long sentences run across stanza breaks, as if the walk and the movement of the swans carry on over the gaps.", d:1},
-      {h:"The extended image", t:"The poem builds one long comparison between the swans and the couple, from the swans’ synchronised movement to the final simile of wings. The comparison is never stated, so the reader makes the link.", d:3}
+      {h:"The extended image", t:"The poem builds one long comparison between the swans and the couple, from the swans’ synchronised movement to the final simile of wings. It is not spelled out until that simile, so for most of the poem the reader makes the link.", d:3}
     ]},
     {ao:"AO3", h:"Context", pts:[
       {h:"The collection", t:"The poem comes from Skirrid Hill (2005), whose publisher highlights separation, divorce, borders and life-stage changes. That makes a poem ending in touch stand out among those divisions, but it does not mean the speakers are divorcing.", d:2},
@@ -118,7 +118,7 @@ POEMS.push({
      k:"The later body image, hands that ‘swum’, is gentler.",
      rv:{a:"One reading: the earth ‘gulping for breath’ is the couple’s strain made physical. It is too waterlogged to recover, and so are they.", b:"Another reading: ‘gulping’ is also what the earth does when it drinks. The ground may be taking in the rain, which hints at recovery as well as pain."},
      arg:"Sheers uses the drowning landscape to mirror the strain in the couple’s relationship without ever naming it.",
-     into:"The ground is personified in ‘gulping for breath at our feet’, and ‘gulping’ is a bodily, desperate verb, its hard g sounds catching in the throat. The earth is so ‘waterlogged’ that it seems to be drowning, which may reflect a couple overwhelmed by feeling. Placing this ‘at our feet’ keeps the struggle close to them while they remain ‘silent’, so the poem shows distress through setting rather than speech.",
+     into:"The ground is personified in ‘gulping for breath at our feet’, and ‘gulping’ is a bodily, desperate verb, its hard opening g catching in the throat. The earth is so ‘waterlogged’ that it seems to be drowning, which may reflect a couple overwhelmed by feeling. Placing this ‘at our feet’ keeps the struggle close to them while they remain ‘silent’, so the poem shows distress through setting rather than speech.",
      st:"Is the earth drowning, or just drinking after the rain?"},
     {q:"as we skirted the lake, silent and apart", l:"6", w:"skirted", methods:["verb with double meaning","adjectives","alliteration"], must:true,
      m:"They walk round the edge of the lake, and ‘skirted’ may also suggest avoiding something. They are together but ‘apart’.",

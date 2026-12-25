@@ -41,7 +41,7 @@ UNSEEN.push({
   ]
 });
 UNSEEN.push({
-  id:"birthday", title:"A Birthday", poet:"Christina Rossetti", life:"1830–1894", pub:"1862",
+  id:"birthday", title:"A Birthday", poet:"Christina Rossetti", life:"1830–1894", pub:"1861",
   rights:"pd", source:"",
   set:"s00", role:"B", level:"Accessible",
   heads:["I"], form:"Two octaves (eight-line stanzas) with a refrain-like final line",
@@ -55,7 +55,7 @@ UNSEEN.push({
     {s:2, ask:"What seems to happen? Say the situation in one plain sentence.", ans:"A woman says her heart is happier than a bird, a fruit tree or a shell, because her love has come to her, and then she demands a splendid celebration."},
     {s:3, ask:"What is surprising? Look for an odd word, a contrast, a change of tone or time.", ans:"Stanza 1 is made of comparisons; stanza 2 suddenly gives orders (‘Raise’, ‘Hang’, ‘Carve’, ‘Work’). The ‘birthday’ is of her life, not a normal birthday."},
     {s:4, ask:"What might the poem really be about?", ans:"One reading: love gives her a new life, so her joy is too big for ordinary comparisons and has to be made public and lavish."},
-    {s:5, ask:"Test it. Do the patterns support the idea?", ans:"Yes. ‘My heart is’ repeats three times, each image bigger; ‘gladder than all these’ tops them; the luxury of silk, gold and peacocks goes beyond nature; the final line completes the sentence the poem has been building."},
+    {s:5, ask:"Test it. Do the patterns support the idea?", ans:"Yes. ‘My heart is like’ repeats three times, and ‘gladder than all these’ then tops all three images; the luxury of silk, gold and peacocks goes beyond nature; the final line completes the sentence the poem has been building."},
     {s:6, ask:"Select 3–4 pieces of evidence, then name a method.", ans:"‘My heart is like a singing bird’ (simile and repetition); ‘gladder than all these’ (comparative); ‘Raise me a dais of silk and down;’ (imperative); ‘the birthday of my life’ (metaphor of rebirth)."}
   ],
   q1:"In ‘A Birthday’, how does the poet present the speaker’s feelings about love? [24 marks]",

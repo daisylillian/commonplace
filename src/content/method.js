@@ -46,7 +46,7 @@ const HEDGES = [
  {h:"Tracking the turn", items:["At first … ; later, however, …","The poem shifts when …","By the final stanza, …","The ending revises the opening because …","What looked like … now reads as …"]},
  {h:"Method to meaning", items:["The word ‘…’ suggests …","Placing ‘…’ at the end of the line emphasises …","The repetition of ‘…’ makes … harder to ignore.","By choosing … rather than …, the poet …","The image of … presents … as …"]},
  {h:"Being precise about the voice", items:["The speaker seems …","The speaker’s attitude to … is …","We hear only the speaker’s version of …","The speaker may not be entirely reliable when …","The poem lets us see something the speaker does not."]},
- {h:"Comparing (27.2 and Section B)", items:["Both poets use … ; however, …","Whereas … , …","Similarly, …","In contrast, …","The same method has a different effect: …","Both poems suggest …, but they differ over …"]},
+ {h:"Comparing (28.2 and Section B)", items:["Both poets use … ; however, …","Whereas … , …","Similarly, …","In contrast, …","The same method has a different effect: …","Both poems suggest …, but they differ over …"]},
  {h:"Qualifying a claim", items:["This is only partly true, because …","To some extent, …","Although …, the poem also …","It would be too simple to say …","On one hand … ; on the other, …"]}
 ];
 
@@ -60,7 +60,7 @@ const PITFALLS = [
  {x:"‘The poet is lonely.’", fix:"Say ‘the speaker seems…’: the voice is constructed.", from:""},
  {x:"‘This makes the reader feel sad.’", fix:"Name the tone, meaning or emphasis the choice creates.", from:""},
  {x:"‘The enjambment makes it flow.’", fix:"Say what the line break emphasises, if it matters.", from:""},
- {x:"Spending too long on 27.2.", fix:"It is worth 8 marks. One or two developed comparisons of methods, both poems in each.", from:"Examiners 2023, 2024"},
+ {x:"Spending too long on 28.2.", fix:"It is worth 8 marks. One or two developed comparisons of methods, both poems in each.", from:"Examiners 2023, 2024"},
  {x:"Two mini-essays with no comparison.", fix:"Keep the question’s idea in every paragraph and use a connective to join the poems.", from:"Examiners 2023"},
  {x:"Choosing the comparison poem you remember best.", fix:"Choose the poem that fits the exact question. Test it against the four route tests.", from:"Examiners 2025"},
  {x:"Inventing a fact the poem does not give (a death, an illness, a gender).", fix:"Stay with what the words establish and use ‘may’ for the rest.", from:"Examiners 2023"},

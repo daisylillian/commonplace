@@ -1,0 +1,32 @@
+/* ---------- the scale on a computer (Daisy, 25 Dec 2026: at 100% the page looked zoomed in) ----------
+   From 1101px up: smaller type on a page that is no narrower, a shorter header, and the introduction beside its heading, so
+   that a page begins on the first screen of a 1520 by 650 window. The same numbers as the sister sites. Phones, small laptop
+   windows, Present and the boards keep their sizes. */
+@media (min-width:1101px){
+ :root{--page:clamp(1320px,84vw,1520px);--tiny:12.5px}
+ :root:not([data-present],[data-board],[data-boardmode]){--fs:15px}
+ :root[data-size="s"]:not([data-present],[data-board],[data-boardmode]){--fs:13.5px}
+ :root[data-size="l"]:not([data-present],[data-board],[data-boardmode]){--fs:17px}
+ :root[data-size="xl"]:not([data-present],[data-board],[data-boardmode]){--fs:19.5px}
+ :root[data-read="clear"][data-size="m"]:not([data-present],[data-board],[data-boardmode]){--fs:17px}
+ /* a poem is read at length: it stays near 17px */
+ .poem{font-size:1.14rem}
+ /* the header: name and tools closer together */
+ .bar-in{gap:4px 28px;padding-block:9px 6px}
+ .crest{height:38px}.tools{padding-block:5px 7px}
+ .tools .tog,.tools .seg button{font-size:12px;letter-spacing:.06em}
+ .tabs{gap:2px 15px}.ntab{font-size:1.1rem}
+ /* a heading, with its introduction on the same line */
+ .head .h2{font-size:2.9rem;margin-bottom:3px}
+ .head:has(>.h2+.lede){grid-template-columns:minmax(0,max-content) minmax(300px,1fr);column-gap:36px;row-gap:4px;padding-bottom:12px}
+ .head:has(>.h2+.lede)>*{grid-column:1/-1}
+ .head:has(>.h2+.lede)>:is(.kick,.h2){grid-column:1!important}
+ .head:has(>.h2+.lede)>:is(.ix-of,.h2+.lede){grid-column:2!important;justify-self:start}
+ .head>.h2+.lede{align-self:end;font-size:1.13rem;line-height:1.42;margin:0 0 5px}
+ /* the top of a poem page */
+ .ph{padding-bottom:10px}.ph h2{font-size:2.9rem}.ph .num{font-size:3.6rem}.ph .acts{padding-top:0;align-self:end}
+ .ph-emb{width:92px}
+ .coldban{margin-top:10px;padding:6px 6px 6px 16px}
+ .pg:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:20px 44px;margin-top:16px}
+ .pcard.has-emb{margin-top:12px}
+}

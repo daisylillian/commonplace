@@ -1,0 +1,35 @@
+/* Tap the beat (#play.beat). Lines cut into syllables with |, and one natural way of saying them:
+   ^ before a syllable you would lean on, ~ before one that could go either way. Words must match the poem.
+   {p poem, l first line, t lines, ask what to listen for, why what the beat does, say a sentence for an essay} */
+const BEATS=[
+ {p:"wwtp",l:1,t:["^When we ~two ^part|ed","In ^si|lence and ^tears,","Half ^bro|ken-|^heart|ed","To ^se|ver for ^years,","^Pale grew thy ^cheek and ^cold,"],
+  ask:"Four lines share one pattern. What does the fifth line do to it?",
+  why:"The first four lines have two beats each, like something said through held breath. Line 5 starts straight in on ‘Pale’ and takes a third beat. The pattern gives way just as Byron reaches the cold cheek.",
+  say:"Byron keeps to two beats a line until ‘Pale grew thy cheek and cold’, where the heavy first word makes the coldness feel like a shock."},
+ {p:"lp",l:1,t:["The ^foun|tains ^min|gle ~with the ^ri|ver","And the ^ri|vers ~with the ^O|cean,","The ^winds of ^Hea|ven ^mix for ^ev|er","~With a ^sweet e|^mo|tion;"],
+  ask:"Which line is over soonest?",
+  why:"The lines rock along lightly, as the waters and winds do. The fourth is cut short, so there is a small gap after ‘emotion’. Shelley ends the whole stanza the same way, on the short line ‘Why not I with thine?’, and the gap waits for an answer.",
+  say:"Shelley’s light, rocking rhythm makes union sound natural, and the short last line of the stanza leaves a silence for the other person to fill."},
+ {p:"porph",l:40,t:["~Three ^times her ^lit|tle ^throat a|^round,","And ^stran|gled ^her. No ^pain felt ^she;"],
+  ask:"Does the beat react to what is happening?",
+  why:"It doesn’t. There are four beats a line here, just as there were when he was describing the rain. The full stop comes in the middle of line 41, but the beat walks straight past it. The rhythm is as calm as he is, which is the frightening part.",
+  say:"Browning keeps the same steady four beats through the murder, so the speaker sounds as calm killing Porphyria as he did describing the weather."},
+ {p:"s29",l:1,t:["I ^think of ^thee! – my ^thoughts do ^twine and ^bud"],
+  l2:11,t2:["^Drop ^hea|vi|ly ^down, – ^burst, ^shat|tered, ^ev|ery|~where!"],
+  ask:"Compare the two lines. Where do the strong beats crowd together?",
+  why:"Line 1 goes weak, strong, weak, strong, and grows as evenly as a vine. In line 11 the strong beats land side by side: ‘Drop heavily’, ‘burst, shattered’. The tidy pattern breaks as the vines do.",
+  say:"The even rhythm of the first line is broken by the heavy stresses of ‘Drop heavily down, – burst, shattered’, so the line itself seems to come down."},
+ {p:"nt",l:13,t:["Since ^then, ~keen ^les|sons that ^love de|^ceives,","And ^wrings with ^wrong, have ^shaped to ^me"],
+  ask:"Which two words in the second line want to be said hardest?",
+  why:"‘Wrings’ and ‘wrong’ take two strong beats with only a small word between them, and they begin with the same sound. You have to press on both. The speaker’s flat voice lets some of the hurt through.",
+  say:"The stresses on ‘wrings’ and ‘wrong’ make the reader press on the two bitterest words in the line."},
+ {p:"fb",l:20,t:["She ^does the ^work a|^bout the ^house","As ^well as ^most, but ^like a ^mouse:"],
+  l2:45,t2:["The ^soft young ^down of ^her, the ^brown,","The ^brown of ^her – her ^eyes, her ^hair, her ^hair!"],
+  ask:"The farmer starts evenly. What happens to the beat by the last line?",
+  why:"The first pair goes as steadily as housework, four beats to a line. At the end of the poem his words begin to repeat, and the last line runs on to a fifth beat with ‘her hair, her hair!’ He can’t stop where the pattern says he should.",
+  say:"Mew gives the last line an extra beat with the repeated ‘her hair!’, which suggests that the farmer is losing control of his voice."},
+ {p:"ss",l:12,t:["^Hey ^Singh, ver ^yoo ^bin?","Yor ^le|mons are ^limes","yor ba|^na|nas are ^plan|tain,"],
+  ask:"Could you clap this? Who is speaking?",
+  why:"The shoppers speak in a chant, almost a playground one. It is funny to say aloud, and it lets the complaint bounce off. Singh is thinking about his bride upstairs, not his lemons.",
+  say:"Nagra gives the shoppers a bouncy chant, so their complaints sound comic beside the quiet talk that ends the poem."}
+];

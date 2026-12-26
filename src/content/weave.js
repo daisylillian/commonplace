@@ -33,7 +33,7 @@ const WEAVE={
   {s:"ab",t:"Pictures of space make a small moment feel enormous.",qa:"like a satellite",qb:"I space-walk through the empty bedrooms,"},
   {s:"b",t:"The ending is left open: it could go well or badly.",qb:"to fall or fly."},
   {s:"a",t:"The speaker looks back over many years.",qa:"It is eighteen years ago,"}],
-  model:"Both poems show a child growing away from a parent, but Day-Lewis’s father learns ‘letting go’, whereas Armitage’s speaker tests the freedom himself, ‘to fall or fly’."},
+  model:"Both poems show a child growing away from a parent, but Day-Lewis’s father learns ‘letting go’, whereas Armitage’s speaker tests that freedom in person, ‘to fall or fly’."},
  "er-cmg":{c:[
   {s:"ab",t:"Small, exact details show how much this person is loved.",qa:"The same three plates, the tin cups painted blue.",qb:"the skin of his finger is smooth and thick"},
   {s:"a",t:"The older relatives are young again.",qa:"My mother, twenty-three, in a sprigged dress"},
@@ -44,7 +44,7 @@ const WEAVE={
   model:"Both poets move towards an older relative, but Causley’s parents wait across a ‘drifted stream’, whereas Waterhouse’s grandfather is there to touch, with ‘his good heart’ still beating."},
  "nt-ws":{c:[
   {s:"ab",t:"Two people are beside water with little to say to each other.",qa:"And some words played between us to and fro",qb:"as we skirted the lake, silent and apart,"},
-  {s:"a",t:"The scene comes back in memory and nothing in it has changed.",qa:"And a pond edged with greyish leaves."},
+  {s:"a",t:"The scene comes back in memory, as cold and bleak as before.",qa:"And a pond edged with greyish leaves."},
   {s:"b",t:"Nature gives the couple an example to follow.",qb:"They mate for life"},
   {s:"b",t:"Their bodies make peace before they find the words.",qb:"swum the distance between us"},
   {s:"a",t:"A smile becomes something lifeless.",qa:"The smile on your mouth was the deadest thing"},

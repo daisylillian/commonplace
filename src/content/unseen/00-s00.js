@@ -30,9 +30,9 @@ UNSEEN.push({
     {g:"7", t:"Hardy presents grief as a longing so strong that the speaker half-convinces himself the dead woman is calling, before the poem’s form slowly takes that hope away. The repeated ‘call to me, call to me’ has a lilting, falling rhythm, as if the voice is coaxing him back to the time ‘when our day was fair’; the past tense admits that the fair day is over. In the third stanza certainty frays into a question, ‘Or is it only the breeze’, and the strange coinage ‘wan wistlessness’ seems to dissolve the woman into the air even as he names her. The final stanza enacts that loss: its lines shrink, the rhythm stumbles (‘Thus I; faltering forward’) and the falling ‘Leaves’ echo his own decline. Yet the last line, ‘And the woman calling’, will not let her go, so the poem ends suspended between delusion and devotion."}
   ],
   pits:[
-    "Do not say the woman is really calling to him. Stanza 3 raises the doubt, so write ‘he hears, or believes he hears’.",
-    "Do not skip stanza 1’s admission that she ‘had changed’ before she died. It makes the longing more complicated than simple adoration.",
-    "Do not list the rhyme scheme without saying what the broken last stanza does to the feeling."
+    "Don’t say the woman is really calling to him. Stanza 3 raises the doubt, so write ‘he hears, or believes he hears’.",
+    "Don’t skip stanza 1’s admission that she ‘had changed’ before she died. It makes the longing more complicated than simple adoration.",
+    "Don’t list the rhyme scheme without saying what the broken last stanza does to the feeling."
   ],
   explode:[
     {q:"how you call to me, call to me,", m:"The voice calls again and again, as if he cannot stop hearing it.", i:"The doubled phrase sounds like an echo, which is how a voice sounds when you are not sure where it comes from.", f:"Yearning, and perhaps a little desperation.", a:"Hardy may be showing that grief is partly a sound the mind keeps replaying.", k:"Link to the ending: the voice is still ‘calling’ in the last line, so the poem is a loop.", arg:"Hardy presents grief as a longing that rewrites the past, so the dead woman is wanted as she was ‘at first’, not as she became.", into:"The doubled ‘call to me, call to me’ matters because the second phrase adds no new information, only sound, so it reads like an echo rather than a statement. The repetition suggests that the speaker cannot tell where the voice comes from, and perhaps that his mind keeps replaying it. Because the stanza goes on to admit she ‘had changed’, the call seems to pull him towards an earlier, simpler woman. The pattern returns in the last line, where ‘the woman calling’ shows that the loop never breaks.", st:"Is the voice a comfort to the speaker, or a torment he cannot escape?"},
@@ -41,7 +41,7 @@ UNSEEN.push({
   ]
 });
 UNSEEN.push({
-  id:"birthday", title:"A Birthday", poet:"Christina Rossetti", life:"1830–1894", pub:"1862",
+  id:"birthday", title:"A Birthday", poet:"Christina Rossetti", life:"1830–1894", pub:"1861",
   rights:"pd", source:"",
   set:"s00", role:"B", level:"Accessible",
   heads:["I"], form:"Two octaves (eight-line stanzas) with a refrain-like final line",
@@ -55,7 +55,7 @@ UNSEEN.push({
     {s:2, ask:"What seems to happen? Say the situation in one plain sentence.", ans:"A woman says her heart is happier than a bird, a fruit tree or a shell, because her love has come to her, and then she demands a splendid celebration."},
     {s:3, ask:"What is surprising? Look for an odd word, a contrast, a change of tone or time.", ans:"Stanza 1 is made of comparisons; stanza 2 suddenly gives orders (‘Raise’, ‘Hang’, ‘Carve’, ‘Work’). The ‘birthday’ is of her life, not a normal birthday."},
     {s:4, ask:"What might the poem really be about?", ans:"One reading: love gives her a new life, so her joy is too big for ordinary comparisons and has to be made public and lavish."},
-    {s:5, ask:"Test it. Do the patterns support the idea?", ans:"Yes. ‘My heart is’ repeats three times, each image bigger; ‘gladder than all these’ tops them; the luxury of silk, gold and peacocks goes beyond nature; the final line completes the sentence the poem has been building."},
+    {s:5, ask:"Test it. Do the patterns support the idea?", ans:"Yes. ‘My heart is like’ repeats three times, and ‘gladder than all these’ then tops all three images; the luxury of silk, gold and peacocks goes beyond nature; the final line completes the sentence the poem has been building."},
     {s:6, ask:"Select 3–4 pieces of evidence, then name a method.", ans:"‘My heart is like a singing bird’ (simile and repetition); ‘gladder than all these’ (comparative); ‘Raise me a dais of silk and down;’ (imperative); ‘the birthday of my life’ (metaphor of rebirth)."}
   ],
   q1:"In ‘A Birthday’, how does the poet present the speaker’s feelings about love? [24 marks]",
@@ -70,9 +70,9 @@ UNSEEN.push({
     {g:"7", t:"Rossetti presents love as a joy so complete that ordinary comparison cannot hold it. The first stanza stacks three similes, each beginning ‘My heart is like’, so the repetition builds momentum; the images of a nest, fruit and shell are all natural and abundant, and ‘bent with thickset fruit’ suggests a fullness almost too heavy to bear. The comparative ‘gladder than all these’ then outstrips them, as if language has run out. In the second stanza the voice turns from describing to commanding: ‘Raise me a dais of silk and down’ is an imperative that makes her feeling a public occasion, and the luxurious materials (‘gold and silver grapes’) suggest a love worth more than anything natural. The metaphor ‘the birthday of my life’ may suggest that love has given her a second beginning, and the closing line, with its settled statement ‘my love is come to me’, gives the poem a confidence the earlier similes only approach."}
   ],
   pits:[
-    "Do not just say ‘it is a happy poem’. Say how the movement from similes to commands shows joy growing.",
-    "Do not treat the three similes as separate points; they work as a pattern of repetition with a build-up.",
-    "Do not assume the speaker is a particular person or that the love is a husband. The poem does not tell us."
+    "Don’t just say ‘it is a happy poem’. Say how the movement from similes to commands shows joy growing.",
+    "Don’t treat the three similes as separate points; they work as a pattern of repetition with a build-up.",
+    "Don’t assume the speaker is a particular person or that the love is a husband. The poem does not tell us."
   ],
   explode:[
     {q:"My heart is like a singing bird", m:"Her heart feels as light and joyful as a bird that has found a safe place.", i:"A simile from nature; the bird’s ‘nest’ in the next line adds shelter and security.", f:"Lightness, freedom and trust.", a:"Rossetti begins with the simplest possible comparison and then outdoes it.", k:"Link to ‘gladder than all these’: the opening image is the one she later surpasses.", arg:"Rossetti presents love as a joy so large that it needs a rising series of comparisons, and she begins with the simplest.", into:"The simile ‘My heart is like a singing bird’ is deliberately plain, almost a child’s comparison, and ‘singing’ gives joy a sound. The next line places the bird’s ‘nest’ in a ‘watered shoot’, which suggests safety as well as delight, so her happiness feels secure. Because the same opening is repeated for the apple-tree and the shell, this first image becomes the lowest step of a staircase that climbs to ‘gladder than all these’.", st:"Is her joy simple, or is she struggling to contain it?"},

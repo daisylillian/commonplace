@@ -22,7 +22,7 @@ POEMS.push({
     "knuckles":["the joints of the fingers","" ],
     "romance":["a love affair, or an over-sweet, idealised picture of something","must"],
     "headlines":["the big titles of news stories","must"],
-    "heartful":["a made-up word: as much as a heart can hold","must"],
+    "heartful":["a rare word, built like ‘handful’: as much as a heart can hold","must"],
     "real":["genuine, solid, true to life (the speaker asks if digging is more so)",""],
     "waterbutt":["a barrel that collects rainwater from a roof","must"],
     "Still":["here: even so; despite that","must"],
@@ -65,7 +65,7 @@ POEMS.push({
   ao:[
     {ao:"AO2", h:"Language", pts:[
       {q:"his knuckles singing", l:3, h:"Singing knuckles", t:"Cold hands warming up can sting or throb, so ‘singing’ may turn that discomfort into sound. It shows the body speaking, and suggests that the hand that digs is already the hand that writes.", d:1},
-      {q:"my heartful of headlines", l:7, h:"A heartful of headlines", t:"‘Heartful’ is a made-up word that puts public news inside the speaker’s feelings. The repeated /h/ sound links heart and headlines, so the speaker is full of other people’s troubles as well as her own.", d:2},
+      {q:"my heartful of headlines", l:7, h:"A heartful of headlines", t:"‘Heartful’ is a rare word, built like ‘handful’, that puts public news inside the speaker’s feelings. The repeated /h/ sound links heart and headlines, so the speaker is full of other people’s troubles as well as her own.", d:2},
       {q:"pouring air and light into an envelope", l:13, h:"The impossible envelope", t:"You cannot really fit air and light into an envelope. The verb ‘pouring’ makes a letter sound generous and overflowing, so words become a way to give someone a whole world. The poem does this itself by letting us see the garden in words.", d:3},
       {q:"icy miles", l:15, h:"Icy miles", t:"‘Icy’ keeps the cold of February, snow and ice alive in the last line. Connection is real, but the distance has not gone away.", d:2}
     ]},
@@ -82,7 +82,7 @@ POEMS.push({
     ]},
     {ao:"AO3", h:"Context", pts:[
       {t:"The title puts the letters in Yorkshire. Dooley has described moving from Yorkshire to London, so a country-city contrast has a real background. But the poem never says the speaker is the poet, or that she lives in London.", h:"Country and city", d:1},
-      {t:"The poem sits in a world of screens and news, where people spend a lot of time ‘feeding words onto a blank screen’. A handwritten letter set beside that shows how a personal message differs from public news, and the ending reminds us that news can also be a shared experience.", h:"Letters and screens", d:2},
+      {t:"The poem sits in a world of screens and news, where people spend a lot of time ‘feeding words onto a blank screen’. A handwritten letter set beside that shows how a personal message differs from public news, and the ending shows that news can also be a shared experience.", h:"Letters and screens", d:2},
       {t:"The poem never says how the two people are related. ‘It’s not romance’ could refuse a love-story label, or could refuse an over-sweet picture of country life. Do not guess a relationship; say what the text allows.", h:"Careful with the relationship", d:3}
     ]},
     {ao:"AO1", h:"Interpretations", pts:[
@@ -107,7 +107,7 @@ POEMS.push({
      a:"The letter grows out of nature rather than being set against it.",
      k:"The enjambment holds ‘indoors’ back to the next line, as if he is crossing a threshold. The ending sends messages ‘across’ the miles in the same spirit.",
      w:"return", methods:["enjambment","verb sequence"], must:true,
-     rv:{a:"One reading: he sees the lapwings and at once thinks of her. The news is a small gift, showing how close they are.", b:"A more cautious reading: the lapwings may be less about her than about him. The writing could be a habit or duty, with the birds the real excitement."}, arg:"Dooley suggests that love shows itself as the instinct to share small, ordinary discoveries with someone who is far away.", into:"The sequence ‘the first lapwings return and came / indoors to write to me’ moves in quick steps from seeing to going in to writing. The enjambment holds ‘indoors’ at the start of the next line, which may make us feel the man crossing a threshold from cold to warmth. The return of the birds is also a return of contact, and the poem’s ending, with messages crossing ‘the icy miles’, completes that movement.", st:"Is the letter about the speaker, or about the man’s own delight?"},
+     rv:{a:"One reading: he sees the lapwings and at once thinks of her. The news is a small gift, showing how close they are.", b:"A more cautious reading: the lapwings may be less about her than about him. The writing could be a habit or duty, with the birds the real excitement."}, arg:"Dooley suggests that love shows itself as the instinct to share small, ordinary discoveries with someone who is far away.", into:"The sequence ‘the first lapwings return and came / indoors to write to me’ moves in quick steps from seeing to going in to writing. The enjambment holds ‘indoors’ at the start of the next line, which may make us feel the man crossing a threshold from cold to warmth. The return of the birds is also a return of contact, and the poem’s ending, with messages crossing ‘the icy miles’, completes that movement.", st:"The letter is about birds, not about love. Make the case that it is a love letter."},
     {q:"his knuckles singing / as they reddened in the warmth", l:"3–4",
      m:"His cold hands warm up and redden. ‘Singing’ may mean they sting or throb.",
      i:"Touch turned into sound: pain that is also lively and musical.",
@@ -130,8 +130,8 @@ POEMS.push({
      f:"Crowded and pressured, perhaps tired, though she keeps working (‘feeding’).",
      a:"Dooley gives the ‘city’ speaker a heart and body too, so the contrast with the gardener is not simple.",
      k:"‘The same news’ at the end brings headlines back as something shared, not only a burden.",
-     w:"heartful", methods:["neologism","alliteration","metaphor"], must:true,
-     rv:{a:"One reading: she is overwhelmed by news. A ‘heartful of headlines’ is a crowded mind, and the ‘blank screen’ is the emptiness of her work.", b:"Another reading: ‘heartful’ makes the news personal. Behind the weary tone she may care, and ‘feeding’ words sounds dutiful, even nurturing."}, arg:"Dooley presents the speaker as weighed down by the public world, which makes the private act of receiving a letter matter more.", into:"‘Heartful’ is an invented word that pours public news straight into the speaker’s feelings, and the repeated /h/ in ‘heartful of headlines’ locks heart and headlines together. She is ‘feeding words onto a blank screen’, a verb that suggests both duty and care, so she may be tired rather than cold. The later ‘same news’ turns this burden into something she shares, which softens the contrast with the gardener.", st:"Is the speaker’s city life really emptier than the gardener’s?"},
+     w:"heartful", methods:["unusual word choice","alliteration","metaphor"], must:true,
+     rv:{a:"One reading: she is overwhelmed by news. A ‘heartful of headlines’ is a crowded mind, and the ‘blank screen’ is the emptiness of her work.", b:"Another reading: ‘heartful’ makes the news personal. Behind the weary tone she may care, and ‘feeding’ words sounds dutiful, even nurturing."}, arg:"Dooley presents the speaker as weighed down by the public world, which makes the private act of receiving a letter matter more.", into:"‘Heartful’ is an unusual word, built like ‘handful’, that pours public news straight into the speaker’s feelings, and the repeated /h/ in ‘heartful of headlines’ locks heart and headlines together. She is ‘feeding words onto a blank screen’, a verb that suggests both duty and care, so she may be tired rather than cold. The later ‘same news’ turns this burden into something she shares, which softens the contrast with the gardener.", st:"The gardener digs, plants, breaks and clears. What verbs has the speaker got to set against those?"},
     {q:"Is your life more real because you dig and sow?", l:"9",
      m:"She asks whether his life is more genuine because it is physical and close to the land.",
      i:"Digging and sowing stand for a simple, rooted way of living.",
@@ -139,7 +139,7 @@ POEMS.push({
      a:"The poem questions its own temptation to praise country life.",
      k:"‘You wouldn’t say so’ answers her; but it is her version of his reply, not his own words.",
      w:"real", methods:["rhetorical question","comparative"], must:true,
-     rv:{a:"One reading: the question admires him. She wonders whether a life close to the earth is truer than her screen-bound one.", b:"Another reading: it is a half-challenge. ‘more real’ might hide envy or a wish to be told she is not missing out."}, arg:"Dooley uses the speaker’s question to test whether country life is truly more authentic, then suggests the question matters less than the connection.", into:"The question ‘Is your life more real because you dig and sow?’ ends the middle stanza like a hinge, and the stanza break afterwards gives a pause for thought. ‘Real’ is the key word: it implies that her own life, spent among headlines, might be less so. The poem never answers directly. Instead, ‘Still’ shifts the attention from whose life is truer to what he gives her, which may be the more generous kind of answer.", st:"Does the poem answer its own question, or simply change the subject?"},
+     rv:{a:"One reading: the question admires him. She wonders whether a life close to the earth is truer than her screen-bound one.", b:"Another reading: it is a half-challenge. ‘more real’ might hide envy or a wish to be told she is not missing out."}, arg:"Dooley uses the speaker’s question to test whether country life is truly more authentic, then suggests the question matters less than the connection.", into:"The question ‘Is your life more real because you dig and sow?’ ends the middle stanza like a hinge, and the stanza break afterwards gives a pause for thought. ‘Real’ is the key word: it implies that her own life, spent among headlines, might be less so. The poem never answers directly. Instead, ‘Still’ shifts the attention from whose life is truer to what he gives her, which may be the more generous kind of answer.", st:"The question is about somebody else’s life. Rewrite it so that it is honestly about the speaker’s own."},
     {q:"pouring air and light into an envelope", l:"13",
      m:"His letter brings his world to her: fresh air and daylight, packed into paper.",
      i:"Liquid poured into a small container: generous, overflowing, and impossible.",
@@ -155,7 +155,7 @@ POEMS.push({
      a:"Dooley ends on connection in progress, not on reunion.",
      k:"It gathers up knuckles, screen and envelope into one image of communication.",
      w:"tap", methods:["personification","connotation"], must:true,
-     rv:{a:"One reading: ‘our souls’ is mutual and hopeful. Two people far apart send small signals and, across the distance, are connected.", b:"Another reading: ‘icy miles’ and ‘tap out’ show the strain. The connection works, but thinly, and they are really alone, in ‘different houses’."}, arg:"Dooley ends on connection that is mutual but fragile, suggesting that closeness across distance depends on continual effort rather than arriving once and for all.", into:"In ‘our souls tap out messages across the icy miles’, ‘our’ makes the exchange two-way, and ‘tap out’ suggests patient, patterned effort, like keys or signals. The adjective ‘icy’, however, keeps February’s cold in the final line, so the bond is shown at work, not finished. The image gathers up the gardener’s knuckles, the speaker’s screen and the envelope, which may be why the poem can end on connection without pretending the distance has gone.", st:"Does ‘icy’ undermine the closeness of ‘our souls’, or give it value?"}
+     rv:{a:"One reading: ‘our souls’ is mutual and hopeful. Two people far apart send small signals and, across the distance, are connected.", b:"Another reading: ‘icy miles’ and ‘tap out’ show the strain. The connection works, but thinly, and they are really alone, in ‘different houses’."}, arg:"Dooley ends on connection that is mutual but fragile, suggesting that closeness across distance depends on continual effort rather than arriving once and for all.", into:"In ‘our souls tap out messages across the icy miles’, ‘our’ makes the exchange two-way, and ‘tap out’ suggests patient, patterned effort, like keys or signals. The adjective ‘icy’, however, keeps February’s cold in the final line, so the bond is shown at work, not finished. The image gathers up the gardener’s knuckles, the speaker’s screen and the envelope, which may be why the poem can end on connection without pretending the distance has gone.", st:"Put this line next to the last line of ‘Winter Swans’. Which two people are closer, and how do you know?"}
   ],
   debate:{q:"Does the poem end with real closeness, or only with the hope of it?",
     a:{h:"Real closeness", pts:["‘Our’ is plural and shared, so the two people act together.","They watch ‘the same news’ at night, so they share the same moment even in ‘different houses’.","The letter does what the poem says: it brings the garden to her."], ev:["our souls tap out messages across the icy miles.","watching the same news in different houses,","pouring air and light into an envelope."]},
@@ -209,7 +209,7 @@ POEMS.push({
     "Line 5 checks the mood (‘It’s not romance’); line 9 asks the central question; line 11 turns with ‘Still, it’s you’; the last line joins their souls across ‘icy miles’.",
     "The poem seems to suggest that distance does not stop closeness when people keep paying attention to each other.",
     "Patterns: ‘he’ becomes ‘you’ and then ‘our’; outside (cold, garden) moves indoors (letter, news); ‘headlines’ and ‘screen’ return as ‘the same news’. Sharpen it: the two lives are different but not opposed.",
-    "Opening ‘digging his garden’ (1) · turn ‘Still, it’s you’ (11) · ending ‘our souls tap out messages’ (15). Methods: enjambment, a made-up word (‘heartful’), an impossible image (‘pouring air and light’), pronoun shift."
+    "Opening ‘digging his garden’ (1) · turn ‘Still, it’s you’ (11) · ending ‘our souls tap out messages’ (15). Methods: enjambment, an unusual word (‘heartful’), an impossible image (‘pouring air and light’), pronoun shift."
   ],
   onoff:{q:"pouring air and light into an envelope",
     ao2:"The verb ‘pouring’ and the impossible image of air and light in an envelope make the gardener’s letter sound generous and full of life, so it can carry his world to her.",
@@ -219,5 +219,5 @@ POEMS.push({
     {l:5, w:"The poem’s check on itself", t:"‘It’s not romance’ stops us reading the poem as a love story and shows the speaker is wary of sweetness."},
     {l:11, w:"The pivot", t:"‘Still’ turns doubt into gratitude and leads the sentence into the last stanza."}
   ],
-  secret:"The words ‘word’ and ‘world’ in lines 12 and 13 differ by a single letter, as if a letter really could carry a whole world."
+  secret:"The words ‘word’ and ‘world’, both in line 12, differ by a single letter, as if a letter really could carry a whole world."
 });

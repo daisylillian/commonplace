@@ -1,16 +1,16 @@
 /* ================= STEP BY STEP: one poem, five short steps ================= */
 /* Loaded after 01-commonplace.css, so these rules may override the older .sb… rules. Labels are sentence case. */
 .sbv .sbstem .mono,.sbv .sbwho .mono,.sbv .sbarrow .mono,.sbv .sbtone .mono,.sbv .sbtn summary .mono,.sbv .sbswap .mono,.sbv .sbpara .mono,.sbv .sbkq .mono,.sbv .sbkick span,.sbv .sbnav .mono,.sbv .sb3l .src,.sbv .sbms .mono{text-transform:none;letter-spacing:.02em}
-.sbv .sbstem .mono{font-size:.74rem}
-.sbv .sbkick span{font-family:var(--f-mono);font-size:.78rem;color:var(--navy);font-weight:600;margin-right:4px}
-.sbv .sbhear{text-transform:none;letter-spacing:.02em;font-size:.72rem}
+.sbv .sbstem .mono{font-size:max(var(--tiny),.74rem)}
+.sbv .sbkick span{font-family:var(--f-mono);font-size:max(var(--tiny),.78rem);color:var(--navy);font-weight:600;margin-right:4px}
+.sbv .sbhear{text-transform:none;letter-spacing:.02em;font-size:max(var(--tiny),.72rem)}
 .sbv details > summary{cursor:pointer}
 
 /* ---------- the bar: poem, five steps, change poem ---------- */
 .sbbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;align-items:center;padding:12px 0 16px;margin-bottom:20px;border-bottom:1px dashed var(--rule)}
 .sbwhich{display:flex;gap:10px;align-items:center;min-width:0}
 .sbwhich b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.25rem;line-height:1.15}
-.sbon{display:block;font-size:.8rem;color:var(--ink-3)}
+.sbon{display:block;font-size:max(var(--tiny),.8rem);color:var(--ink-3)}
 .emb.sbpe{width:46px;height:auto;flex:none}
 .emb.sbpe.big{width:64px}
 .sbdots{list-style:none;margin:0;padding:0;display:flex;gap:0;justify-content:flex-end;min-width:0}
@@ -18,7 +18,7 @@
 .sbdots li + li::before{content:"";position:absolute;left:-50%;right:50%;top:17px;border-top:2px dotted var(--rule);z-index:0}
 .sbdots button{position:relative;z-index:1;display:grid;justify-items:center;gap:3px;width:100%;padding:0 2px;background:none;border:0;color:var(--ink-2)}
 .sbdots .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink-3);background:var(--paper);font-family:var(--f-display);font-size:1.1rem;transition:transform .2s}
-.sbdots .t{font-size:.76rem;line-height:1.15;text-align:center}
+.sbdots .t{font-size:max(var(--tiny),.76rem);line-height:1.15;text-align:center}
 .sbdots .part .n{border-color:var(--navy);background:linear-gradient(to top,var(--mark-bg) 50%,var(--paper) 50%)}
 .sbdots .done .n{background:var(--ok);border-color:var(--ok);color:var(--leaf)}
 .sbdots [aria-current="step"] .n{border-color:var(--navy);background:var(--navy-fill);color:var(--on-navy);transform:scale(1.12)}
@@ -34,7 +34,7 @@
 .sbpick button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy-wash)}
 .sbpick .emb.sbpe{width:34px}
 .sbpick.u{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.sbpk{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:.68rem;font-family:var(--f-mono);background:var(--ok);color:var(--leaf);border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
+.sbpk{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:max(var(--tiny),.68rem);font-family:var(--f-mono);background:var(--ok);color:var(--leaf);border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
 .sbun{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border:1.5px solid var(--navy);border-radius:50%;color:var(--navy);font-family:var(--f-display);font-size:1rem;transform:rotate(-6deg)}
 .sbun.big{width:52px;height:52px;font-size:1.6rem}
 .sbuo{display:grid;gap:3px;flex:none;grid-row:span 2;align-self:center}.sbuo .emb.sbpe{width:44px}
@@ -57,7 +57,7 @@
 .sbsaved{margin-top:6px;font-size:.84rem}
 .sbsay{font-family:var(--f-display);font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.35;margin:0 0 8px}
 .sbwho{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
-.sbwho .mono{display:block;font-size:.74rem;color:var(--ink-3)}
+.sbwho .mono{display:block;font-size:max(var(--tiny),.74rem);color:var(--ink-3)}
 .sbdo{margin:0 0 10px}
 .sbpl{display:block;font-family:var(--sbf);font-size:.84rem;line-height:1.35;color:var(--ink-3);margin:1px 0 5px}
 .sbpc .sbptools{margin:8px 0}
@@ -72,7 +72,7 @@
 .sbfold > summary::after{content:"+";margin-left:auto;font-family:var(--f-mono);font-size:1.1rem;color:var(--ink-3);transition:transform .2s}
 .sbfold[open] > summary::after{transform:rotate(45deg)}
 .sbfold > summary:hover{background:var(--navy-wash)}
-.sbft{font-family:var(--f-mono);font-size:.72rem;font-weight:400;color:var(--tc,var(--ink-3))}
+.sbft{font-family:var(--f-display);font-size:0.94rem;font-weight:400;color:var(--tc,var(--ink-3))}
 .sbfold[data-t="u"] .sbft{--tc:var(--l-l)}
 .sbfold[data-t="x"] .sbft{--tc:var(--stretch)}
 .sbfb2{padding:4px 14px 14px;min-width:0}
@@ -93,7 +93,7 @@
 .sbtone circle{fill:var(--paper);stroke:var(--navy);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:sbpop .3s both;animation-delay:calc(.25s + var(--i)*.15s)}
 @keyframes sbdraw{to{stroke-dashoffset:0}}
 @keyframes sbpop{from{transform:scale(0)}to{transform:scale(1)}}
-.sbtone figcaption .mono{font-size:.72rem;color:var(--ink-3)}
+.sbtone figcaption .mono{font-size:max(var(--tiny),.72rem);color:var(--ink-3)}
 .sbtone ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
 .sbtone li{font-size:.86rem;padding:1px 8px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
 .sbtone li .mono{margin-right:5px}
@@ -107,7 +107,7 @@
 .sb3l li::before{content:counter(l);position:absolute;left:10px;top:10px;font-family:var(--f-display);font-size:1.5rem;line-height:1;color:var(--navy)}
 .sb3l li.key{border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--mark-bg)}
 .sb3l blockquote{font-size:1.22rem;margin:0}
-.sb3l .src{font-family:var(--f-mono);font-size:.74rem;color:var(--ink-3);margin:2px 0 4px}
+.sb3l .src{font-family:var(--f-display);font-size:0.96rem;color:var(--ink-3);margin:2px 0 4px}
 .sbkey{color:var(--rose)}
 .sb3l .row{margin-top:6px}
 .sbml2{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -126,7 +126,7 @@
 .sbparat{font-family:var(--f-hand,var(--f-display));font-size:1.2rem;line-height:1.55;margin:4px 0 10px}
 @keyframes sbslip{from{opacity:0;transform:translateY(8px) rotate(1deg)}to{opacity:1;transform:rotate(-.4deg)}}
 .sbms{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.sbms .mono{display:block;font-size:.72rem;color:var(--ink-3)}
+.sbms .mono{display:block;font-size:max(var(--tiny),.72rem);color:var(--ink-3)}
 
 /* compare */
 .sbpairs2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -160,7 +160,7 @@
 .sbpc2.cur{border-color:var(--navy);box-shadow:3px 3px 0 var(--navy-wash)}
 .sbpc2.all{background:linear-gradient(transparent 70%,var(--mark-bg) 70%) var(--paper)}
 .sbpct b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.05rem;line-height:1.2}
-.sbpct span{font-size:.82rem;color:var(--ink-3)}
+.sbpct span{font-size:max(var(--tiny),.82rem);color:var(--ink-3)}
 .sbmini{display:flex;gap:4px}
 .sbmini i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink-3)}
 .sbmini i.half{background:var(--mark-bg);border-color:var(--navy)}
@@ -175,7 +175,7 @@
 @media (max-width:640px){
   .sbbar{grid-template-columns:minmax(0,1fr)}
   .sbdots{justify-content:space-between}
-  .sbdots .t{font-size:.66rem}
+  .sbdots .t{font-size:max(var(--tiny),.66rem)}
   .sbjob2{grid-template-columns:minmax(0,1fr)}
   .sbbd div{grid-template-columns:minmax(0,1fr);gap:0}
   .sbcard{padding:14px 12px 16px}

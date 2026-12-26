@@ -11,7 +11,7 @@
 .f15-p span{font-family:var(--f-display);font-style:italic;font-size:.92rem;line-height:1.12;max-width:11ch;text-wrap:balance}
 .f15-p:hover .emb,.f15-p:focus-visible .emb{transform:rotate(-4deg) scale(1.08)}
 .f15-p:hover span{color:var(--rose);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-@media (max-width:600px){.f15-r{margin:0 -8px}.f15-p span{font-size:.76rem}.f15-p .emb{width:min(66%,52px)}}
+@media (max-width:600px){.f15-r{margin:0 -8px}.f15-p span{font-size:max(var(--tiny),.76rem)}.f15-p .emb{width:min(66%,52px)}}
 
 /* ---------- emblems beside the poems they stand for ---------- */
 .venn .v-emb{position:static;display:block;width:clamp(52px,7vw,84px);height:auto;margin:0 auto 2px}

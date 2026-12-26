@@ -6,8 +6,8 @@
 .mk-star{transform-origin:39px 8px;animation:mkTwinkle 6s ease-in-out infinite}
 @keyframes mkTwinkle{0%,82%,100%{transform:rotate(0) scale(1)}88%{transform:rotate(45deg) scale(1.25)}94%{transform:rotate(90deg) scale(1)}}
 .mk-t{display:grid;gap:2px;text-align:left;min-width:0}
-.mark .wm{font-family:var(--f-display);font-size:1.75rem;font-weight:500;letter-spacing:.015em;text-transform:none;line-height:1;color:var(--gilt-b);padding:0;border:0;white-space:nowrap}
-.mark small{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--cloth-ink-2);line-height:1.25}
+.mark .wm{font-family:var(--f-display);font-size:1.75rem;font-weight:500;letter-spacing:.015em;text-transform:none;font-variant-caps:normal;line-height:1;color:var(--gilt-b);padding:0;border:0;white-space:nowrap}
+.mark small{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none;font-variant-caps:normal;color:var(--cloth-ink-2);line-height:1.25}
 .mark:hover .wm{color:var(--cloth-ink)}
 .mark:hover .mk-glyph{color:var(--cloth-ink)}
 
@@ -21,14 +21,14 @@
 
 .menu-btn{display:none}
 .menu-btn svg{width:15px;height:15px}
-.mb-now{font-family:var(--f-body);font-style:italic;text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--cloth-ink-2)}
+.mb-now{font-family:var(--f-body);font-style:italic;text-transform:none;font-variant-caps:normal;letter-spacing:0;font-size:max(var(--tiny),.82rem);color:var(--cloth-ink-2)}
 .menu-btn[aria-expanded="true"] .mb-now{color:inherit}
 /* the Menu folds like Hereafter's: Title page, then group headings that open a grid of cards */
 .menu{flex-basis:100%;display:block;padding:10px 0 8px;border-top:1px solid var(--cloth-rule)}
 .menu[hidden]{display:none}
 .menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--gilt-b);border-radius:2px;font-family:var(--f-display);font-size:1.2rem;color:var(--gilt-b);text-align:left}
 .mg{margin-top:6px}
-.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--cloth-rule);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-b);cursor:pointer;text-align:left}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--cloth-rule);border-radius:2px;background:none;font-family:var(--f-mono);font-size:max(var(--tiny),.75rem);letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-b);cursor:pointer;text-align:left}
 .menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
 .menu .mg-h:hover{border-color:var(--gilt-b)}
@@ -37,7 +37,7 @@
 .mg-l[hidden]{display:none}
 .menu .ntab{display:grid;align-content:start;text-align:left;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--cloth-rule);border-radius:2px;white-space:normal;color:var(--cloth-ink)}
 .menu .ntab:hover{border-color:var(--cloth-ink-2)}
-.menu .ntab small{font-family:var(--f-body);font-size:.82rem;line-height:1.25;color:var(--cloth-ink-2);font-style:italic}
+.menu .ntab small{font-family:var(--f-body);font-size:max(var(--tiny),.82rem);line-height:1.25;color:var(--cloth-ink-2);font-style:italic}
 .menu .ntab[aria-current="true"]{color:var(--gilt-b);border-color:var(--gilt-b)}
 .menu .ntab[aria-current="true"]::after{display:none}
 @media (min-width:360px) and (max-width:640px){.mg-l{grid-template-columns:1fr 1fr}}
@@ -48,7 +48,7 @@
 /* tools: one row */
 .tools{gap:8px 10px}
 .showhint{font-family:var(--f-body);font-style:italic;font-size:.92rem;color:var(--ink-3);margin-left:4px;white-space:nowrap}
-.srch kbd{font-family:var(--f-mono);font-size:.6rem;border:1px solid currentColor;border-radius:2px;padding:0 4px;opacity:.6;margin-left:2px}
+.srch kbd{font-family:var(--f-mono);font-size:max(var(--tiny),.6rem);border:1px solid currentColor;border-radius:2px;padding:0 4px;opacity:.6;margin-left:2px}
 .srch svg{width:13px;height:13px}
 .mobtools .srch kbd,.mobtools .srch span{display:none}
 
@@ -61,10 +61,10 @@
 .dp-g .note{margin:0}
 
 /* quieter labels: eyebrows in italic, not capitals */
-.kick{font-family:var(--f-body);font-style:italic;font-weight:500;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--rose)}
+.kick{font-family:var(--f-body);font-style:italic;font-weight:500;font-size:1rem;letter-spacing:0;text-transform:none;font-variant-caps:normal;color:var(--rose)}
 .sbv .kick{font-size:.98rem}
-.head::after,.ph::after{content:var(--today,"");font-family:var(--f-body);font-style:italic;font-size:.88rem;letter-spacing:0;text-transform:none}
-.lab{font-family:var(--f-body);font-style:italic;font-size:.9rem;letter-spacing:0;text-transform:none}
+.head::after,.ph::after{content:var(--today,"");font-family:var(--f-body);font-style:italic;font-size:.88rem;letter-spacing:0;text-transform:none;font-variant-caps:normal}
+.lab{font-family:var(--f-body);font-style:italic;font-size:.9rem;letter-spacing:0;text-transform:none;font-variant-caps:normal}
 
 /* collapsible panels on the long pages */
 details.panel>summary{list-style:none;cursor:pointer}
@@ -76,10 +76,9 @@ details.panel>summary:hover h3{color:var(--navy)}
 details.panel>summary:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
 details.panel:not([open]){padding-bottom:14px}
 details.panel:not([open])>summary .ph3{margin-bottom:0}
-.pn-peek{font-family:var(--f-body);font-style:italic;color:var(--ink-3);font-size:.95rem;font-weight:400;margin-left:auto;padding-left:10px}
-details.panel[open] .pn-peek{display:none}
+
 .pn-all{display:flex;justify-content:flex-end;margin:-6px 0 10px}
-.facts dt{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.facts dt{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none;font-variant-caps:normal;color:var(--ink-3)}
 @media (max-width:1320px){.tabs{gap:2px 14px}.ntab{font-size:1.05rem}.tsep{margin-inline:-2px}}
 
 /* the ex libris: glyph, ways in, who's reading */
@@ -99,16 +98,16 @@ details.panel[open] .pn-peek{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .way.pri{background:#B5473F;border-color:#B5473F}}
 .way:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 /* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
-.way b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
+.way b{font-family:var(--f-display);font-weight:600;font-size:1.12rem;line-height:1.15}
 .bookplate .q{margin-top:6px}
 .bp-show{display:grid;gap:4px;justify-items:center}
 .bookplate .seg{flex-wrap:nowrap}
 .bookplate .seg button{padding-inline:9px}
 .bookplate .hint{text-align:center}
 .bp-sw{margin:2px 0 0}
-.tp-begun .ed{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none}
-.door .tab{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none}
-.lotd>.mono{font-family:var(--f-body);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--rose)}
+.tp-begun .ed{font-family:var(--f-body);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none;font-variant-caps:normal}
+.door .tab{font-family:var(--f-body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none;font-variant-caps:normal}
+.lotd>.mono{font-family:var(--f-body);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;font-variant-caps:normal;color:var(--rose)}
 @media (max-width:1100px){.srch kbd{display:none}}
 
 /* the quotation bank, folded by poem */
@@ -126,14 +125,11 @@ details.panel[open] .pn-peek{display:none}
 .qf-t span{font-style:italic;color:var(--ink-3);font-size:.92rem}
 .qfold .qcards{padding:4px 14px 16px;margin-top:0}
 .ufold .ucards{padding:6px 14px 16px}
-.tk-g{font-style:italic;color:var(--rose);font-size:.92rem;margin:0}
-.tk-more{margin-top:6px}
-.tk-more>summary{cursor:pointer;font-style:italic;color:var(--navy);font-size:.95rem}
-.tk-more[open]>summary{margin-bottom:6px}
+
 .wk-more>summary{cursor:pointer;font-style:italic;color:var(--navy);font-size:.98rem;padding:2px 0}
 .wk-more[open]>summary{margin-bottom:6px}
 .wk-more{display:grid;gap:6px}
-.x-kob h3,.x-picker summary,.x-qcard dt,.x-kob dt,.x-kof,.cnote .mono{font-family:var(--f-body);font-style:italic;text-transform:none;letter-spacing:0;font-weight:500}
+.x-kob h3,.x-picker summary,.x-qcard dt,.x-kob dt,.x-kof,.cnote .mono{font-family:var(--f-body);font-style:italic;text-transform:none;font-variant-caps:normal;letter-spacing:0;font-weight:500}
 .x-kob h3{font-size:1rem;color:var(--rose)}
 .x-picker summary,.x-qcard dt,.x-kob dt,.cnote .mono{font-size:.95rem}
 .head::after,.ph::after{right:46px}
@@ -175,7 +171,7 @@ details.panel[open] .pn-peek{display:none}
 @media (max-width:640px){
   .ttog,.mobtools,#mobtools{display:none!important}
   .bar-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 12px}
-  .bar-in .menu-btn{grid-column:1/-1;width:100%;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:.72rem}
+  .bar-in .menu-btn{grid-column:1/-1;width:100%;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:max(var(--tiny),.72rem)}
   .bar-in .menu-btn .mb-now{display:inline;font-size:1rem}
   .bar-in .menu{grid-column:1/-1}   /* the open Menu spans the bar, so the wordmark stays in place (cross-site set F) */
   .tools,.tools.open{display:flex!important;flex-wrap:wrap;gap:10px;padding:12px 16px}
@@ -207,17 +203,17 @@ details.panel[open] .pn-peek{display:none}
 .hp-g summary::-webkit-details-marker{display:none}
 .hp-g summary::before{content:"+";font-family:var(--f-mono);color:var(--rose);width:1em}
 .hp-g[open] summary::before{content:"−"}
-.hp-g summary .mono{font-size:.7rem;color:var(--ink-3)}
+.hp-g summary .mono{font-size:max(var(--tiny),.7rem);color:var(--ink-3)}
 .hp-g ul{list-style:none;margin:0 0 14px;padding:0 0 0 1.6em;display:grid;gap:10px}
 .hp-g li{line-height:1.55}
 .hp-g li b{font-family:var(--f-display);font-weight:600;color:var(--navy)}
 .hp-g li svg{width:1.05em;height:1.05em;vertical-align:-.15em;display:inline-block;color:var(--rose)}
-.hp-go{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);min-height:28px;padding:2px 9px;margin-left:4px;vertical-align:.1em}
+.hp-go{font-family:var(--f-mono);font-size:max(var(--tiny),.66rem);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);min-height:28px;padding:2px 9px;margin-left:4px;vertical-align:.1em}
 .hp-go:hover{border-color:var(--ink)}
 .hp-keys{display:grid;gap:8px;margin:0 0 14px;padding-left:1.6em}
 .hp-keys div{display:grid;grid-template-columns:7em 1fr;gap:10px;align-items:baseline}
 .hp-keys dd{margin:0}
-.hp-keys kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--ink-3);border-bottom-width:2px;padding:1px 6px;border-radius:3px}
+.hp-keys kbd{font-family:var(--f-mono);font-size:max(var(--tiny),.75rem);border:1px solid var(--ink-3);border-bottom-width:2px;padding:1px 6px;border-radius:3px}
 #hdlg{width:min(860px,calc(100vw - 24px))}
 #hdlg .dlg-top{margin-bottom:4px}#hdlg .dlg-top h2{font-size:clamp(1.8rem,4vw,2.4rem)}
 .hp-sec p{margin:0 0 10px;padding-left:1.6em}.hp-sec .btn{margin:0 0 14px 1.6em}
@@ -233,7 +229,7 @@ details.panel[open] .pn-peek{display:none}
 .mk-glyph{width:38px;height:32px}
 .mark .wm{font-size:1.6rem}
 .mark small{font-size:.88rem}
-@media (min-width:1101px){.tools .tog,.tools .seg button{font-size:.7rem;letter-spacing:.07em}.tools .tog{padding:6px 9px}.tools .seg button{padding:7px 10px}}
+@media (min-width:1101px){.tools .tog,.tools .seg button{font-size:max(var(--tiny),.7rem);letter-spacing:.07em}.tools .tog{padding:6px 9px}.tools .seg button{padding:7px 10px}}
 .tools .srch kbd{display:none}
 #t-present::before,#t-recall::before{content:"";width:9px;height:9px;flex:none;border:1.5px solid currentColor;border-radius:50%}
 #t-present[aria-pressed="true"]::before,#t-recall[aria-pressed="true"]::before{background:var(--rose);border-color:var(--rose)}
@@ -249,7 +245,7 @@ details.panel[open] .pn-peek{display:none}
 
 /* the toolbar, matched with the sister books (Daisy, 2 Dec 2026): Hereafter's spaced capitals for the buttons and the small labels (Show, Class, Menu);
    the hint after Show shows only while the row fits (fitHint); from tablets up, the Class label and How to use stay in the strip, which wraps like the others when it must */
-.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:max(var(--tiny),.66rem);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .bar-in .menu-btn{letter-spacing:.12em}
 .tools .showhint.hint-off{display:none}
 
@@ -259,7 +255,7 @@ details.panel[open] .pn-peek{display:none}
   .seg button,.tog,.btn,.opt{min-height:44px}
   .btn.sm,button.chip{min-height:40px}
   .tools .tog,.tools .seg button,.bar-in .menu-btn{min-height:40px}
-  .tools .tog,.tools .seg button{font-size:.7rem}
+  .tools .tog,.tools .seg button{font-size:max(var(--tiny),.7rem)}
   .tools,.tools.open{gap:8px}
   .tools > .tog,.tools > .disp > .tog{padding-inline:9px}
 }

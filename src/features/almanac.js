@@ -38,17 +38,20 @@ const AL_PETAL='<svg viewBox="0 0 20 20"><path d="M10 2C16 6 16 14 10 18C4 14 4 
 function alPetals(n){alSpawn("al-petal",AL_PETAL,n,6000,k=>({left:(Math.random()*96)+"vw",animationDelay:(Math.random()*1.6)+"s",transform:`rotate(${Math.random()*360}deg)`,width:(10+Math.random()*10)+"px"}))}
 
 /* ---------- the flyleaf: the list of secrets, with riddles ---------- */
-function flyleafPiece(){const n=D_X.filter(x=>(U.eggs||[]).includes(x)).length;
-  return whoPiece()+cardPiece()+gradePiece()+`<button type="button" class="d-piece d-p5 fly-piece" data-go="play.flyleaf"><span class="d-tape" aria-hidden="true"></span>
-    <span class="d-art" aria-hidden="true">${spot("flyleaf")}</span>
-    <h3 class="h3">The flyleaf</h3><p>${D_X.length} secrets, each with a riddle pencilled inside the cover. <b>${n} of ${D_X.length} found.</b></p></button>`}
 /* the bookplate, and as much of the last owner's letter as the secrets found so far have brought out (OWNER) */
 function ownerHTML(n){const O=typeof OWNER!=="undefined"?OWNER:null;if(!O)return "";const got=O.letter.filter(x=>n>=x.at),nx=O.letter.find(x=>n<x.at);
   return `<section class="own"><div class="own-plate"><p class="mono">${esc(O.plate[0])}</p><p class="own-name">${esc(O.plate[1])}</p><p>${esc(O.plate[2])}</p></div>
+    ${plateHTML()}
     <div class="own-letter"><p class="lab">A letter, in pieces</p>${got.map(x=>`<p class="d-hand">${esc(x.t)}</p>`).join("")}${nx?`<p class="note">${got.length?`The next piece turns up at ${nx.at} secrets.`:"Find one secret and the first piece of the letter turns up."}</p>`:""}<p class="note">${esc(O.note)}</p></div></section>`}
+/* the pupil's own plate, under hers: a name and one of the fifteen drawings. U.notes.plate = {n name, e emblem} */
+const plateX=()=>{const x=U.notes.plate;return x&&typeof x==="object"&&!Array.isArray(x)?x:{}};
+const plateArt=()=>POEM(plateX().e)?plateX().e:"";
+function plateHTML(){const X=plateX(),e=plateArt();return `<div class="own-plate mine"><p class="mono">And now to</p><div class="own-pic">${emb(e||"birthday")||emb("fol")}</div><input class="inp own-in" data-in="plateN" maxlength="30" aria-label="Your name for the bookplate" placeholder="your name" autocomplete="off" value="${esc(X.n||"")}"><details><summary>Change the drawing</summary><div class="own-e" role="group" aria-label="Choose a drawing">${POEMS.map(p=>`<button type="button" data-act="plateE" data-v="${p.id}" aria-pressed="${e===p.id}" aria-label="The drawing from ‘${esc(p.title)}’">${emb(p.id)}</button>`).join("")}</div></details><p class="note">Kept on this device. It shows on the title page too.</p></div>`}
+IN.plateN=t=>{U.notes.plate=Object.assign({},plateX(),{n:t.value.slice(0,30)});save()};
+ACT.plateE=b=>{U.notes.plate=Object.assign({},plateX(),{e:b.dataset.v});save();const p=$(".own-pic");if(p)p.innerHTML=emb(b.dataset.v);$$(".own-e button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};
 function flyleafView(){const got=new Set(U.eggs||[]),n=D_X.filter(x=>got.has(x)).length;
-  return `${dBack}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">The book’s last owner pencilled riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
-  ${ownerHTML(n)}<ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p></div></li>`).join("")}</ol>
+  return `${dBackS}<header class="head"><p class="kick">Pencilled inside the cover</p><h2 class="h2">The flyleaf</h2><p class="lede">The book’s last owner pencilled riddles on the blank page at the front of the book. Each one points to a secret hidden somewhere in these pages. Where a riddle says type, type the word anywhere on a page, or on a phone type it into Search and press Enter. ${n} of ${D_X.length} found${n===D_X.length?": the book is illuminated.":"."}</p></header>
+  ${ownerHTML(n)}<ol class="fly-list">${D_FLY.map(([k,t,r],i)=>`<li class="${got.has(k)?"got":""}"><span class="fly-n">${i+1}</span><div><p class="fly-t">${got.has(k)?"✓ "+esc(t):"?"}</p><p class="fly-r">${esc(r).replace(/ \/ /g,"<br>")}</p>${got.has(k)?"":`<details class="fly-w"><summary>A plainer clue</summary><p>${esc(FLY_WARM[k])}</p></details>`}</div></li>`).join("")}</ol>
   <p class="note" style="margin-top:14px">Also hidden: seven small hands (the manicule hunt) and a sealed secret on every poem’s “Did you know?” panel.</p>`}
 
 /* ---------- secrets you type: kiss, swans, priceless ---------- */
@@ -98,7 +101,7 @@ function alRecord(){const r=ROUTE;if(!r||r.v==="home")return;const key=r.key;con
     if(POEMS.every(p=>U.notes.seen[p.id])&&!(U.eggs||[]).includes("x.fifteen"))setTimeout(()=>{alPetals(14);flyCard("x.fifteen","All fifteen","","","You have opened every poem in the cluster. In 1512 Erasmus told students to read everything once before choosing what to keep. Next, keep the lines you would quote with ☞.")},600)}
   save()}
 function alAgo(iso){const d=(Date.now()-new Date(iso))/6e4;if(!(d>=0))return "";if(d<2)return "just now";if(d<60)return Math.round(d)+" min ago";if(d<1440)return Math.round(d/60)+" h ago";const n=Math.round(d/1440);return n===1?"yesterday":n+" days ago"}
-function trailHTML(){const T=alTrail().slice(0,14);
+function trailHTML(){const T=alTrail().slice(0,10);
   return `<section class="home-sec al-trail"><div class="row"><p class="kick" style="flex:1">Your trail</p>${T.length?`<button type="button" class="btn sm" data-act="alTrailClear">Clear the trail</button>`:""}</div>
    ${T.length?`<p class="note">The last pages you opened, newest first.</p><ol class="trail">${T.map((x,i)=>{const [h,t,at]=x.split("\t");const v=h.split(".")[0];const P=v==="poem"?POEM(h.split(".")[1]):null;
      return `<li style="--i:${i}"><button type="button" data-go="${esc(h)}">${P?`<span class="tr-emb">${emb(P.id)}</span>`:`<span class="tr-dot" aria-hidden="true"></span>`}<span class="tr-t">${esc(t||h)}</span><span class="tr-at">${esc(alAgo(at))}</span></button></li>`}).join("")}</ol>`:`<p class="note">Nothing yet. The pages you open will be listed here.</p>`}
@@ -107,7 +110,7 @@ ACT.alTrailClear=()=>{U.notes.trail=[];save();rerender()};
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>_b(a,b)+trailHTML()}
 
 /* ---------- the timeline of the fifteen ---------- */
-const AL_BDAY={wwtp:[1,22],lp:[8,4],porph:[5,7],s29:[3,6],nt:[6,2],fb:[11,15],wa:[4,27],er:[8,24],fol:[4,13],mad:[5,26],bywm:[12,23]};   /* poets' birthdays, month and day */
+const AL_BDAY=Object.fromEntries(Object.entries(BIRTHDAYS).map(([id,[n]])=>[id,[Math.floor(n/100),n%100]]));   /* poets' birthdays, month and day (src/content/year.js) */
 const AL_ERAS=[["Romantic",1780,1837],["Victorian",1837,1901],["Edwardian",1901,1914],["Modern",1914,1980],["Contemporary",1980,2030]];
 const AL_EVENTS=[
  [1837,"Victoria becomes queen","The Victorian poems are written in an age of strict public manners and private feeling."],
@@ -292,35 +295,38 @@ function whoView(){const W=V.who||(V.who={i:0,sc:{}});const back=`<p class="d-ba
   if(!W.r){const best=Math.max(...POEMS.map(p=>W.sc[p.id]||0));const top=POEMS.filter(p=>(W.sc[p.id]||0)===best);W.r=top[Math.floor(Math.random()*top.length)].id}
   const p=POEM(W.r);
   return `${back}<header class="head"><p class="kick">A quiz, entirely unscientific</p><h2 class="h2">Which poem are you?</h2></header>
-   <div class="who-card" style="--pc:${esc(p.colour||"var(--rose)")}"><span class="d-tape" aria-hidden="true"></span><span class="who-emb">${emb(p.id)}</span><p class="al-c-k">You are…</p><h3>‘${esc(p.title)}’</h3><p class="who-by">${esc(p.poet)}, ${esc(String(p.pub))}</p><p class="who-a">${esc(AL_WHO_A[p.id]||"")}</p>
+   <div class="who-card" style="--pc:${esc(p.colour||"var(--rose)")}"><span class="d-tape" aria-hidden="true"></span><span class="who-emb">${emb(p.id)}</span><p class="al-c-k">You are…</p><h3>‘${esc(p.title)}’</h3><p class="who-by">${esc(p.poet)}, ${esc(String(p.pub))}</p><p class="who-a">${esc(AL_WHO_A[p.id]||"")}</p>${WHO_FAIR[p.id]?`<div class="who-f"><p class="who-l">‘${esc(WHO_FAIR[p.id][0].replace(/[,.;:]$/,""))}’</p><p>${esc(WHO_FAIR[p.id][1])}</p></div>`:""}
     <div class="row"><button type="button" class="btn pri" data-go="poem.${p.id}">Read your poem</button><button type="button" class="btn" data-act="whoAgain">Ask again</button></div></div>`}
 ACT.whoPick=b=>{const W=V.who;const [,os]=AL_WHO_Q[W.i];os[+b.dataset.j][1].forEach(id=>{W.sc[id]=(W.sc[id]||0)+1});W.i++;rerender()};
 ACT.whoAgain=()=>{V.who=null;rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="who"?whoView():_p(a,b)}
-function whoPiece(){return `<button type="button" class="d-piece d-p6 who-piece" data-go="play.who"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true">${spot("who")}</span>
-  <h3 class="h3">Which poem are you?</h3><p>Six light-hearted questions, then a poem to go and read.</p></button>`}
 
 /* ---------- the seals of the book: small things done, shown as wax seals in My book ---------- */
 function alSeals(){const ex=Object.values(U.ex||{}).some(o=>o&&Object.keys(o).length),seen=POEMS.filter(p=>U.notes.seen&&U.notes.seen[p.id]).length,st=POEMS.filter(p=>U.studied[p.id]).length,
   cl=Object.values(U.notes.clinic||{}).filter(v=>String(v).trim().length>15).length,drc=Object.values(U.notes.drc||{}).some(o=>o&&["d","r","c"].every(k=>String(o[k]||"").trim())),
   fly=D_X.filter(x=>(U.eggs||[]).includes(x)).length,pl=Object.values(dPlay()).some(v=>+v>0);
   return [["✳","First explosion","Explode a line and write in a lens",ex],["☞","Keeper","Keep five lines",U.saved.length>=5],["✓","Five studied","Mark five poems studied",st>=5],["15","All fifteen","Open every poem",seen===15],
-   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any Scrapbook game",pl]]}
+   ["⚖","Close reader","Five claims weighed in a row",(U.eggs||[]).includes("x.close")],["✎","Clinician","Repair three sentences",cl>=3],["3","Three goes","Draft, revise and compare one paragraph",drc],["✉\uFE0E","Secret keeper","Find five secrets on the flyleaf",fly>=5],["★","Player","Score in any game",pl]]}
 function sealsHTML(){const L=alSeals(),n=L.filter(x=>x[3]).length;
   return `<section class="home-sec al-seals-s"><p class="kick">The seals of the book · ${n} of ${L.length}</p><p class="note">One seal for each of these, once you have done it.</p>
    <ul class="al-seals">${L.map(([g,t,d,on])=>`<li class="${on?"on":""}"><span class="al-seal" aria-hidden="true">${g}</span><b>${esc(t)}</b><span>${esc(d)}</span><span class="sr">${on?"Earned":"Not yet"}</span></li>`).join("")}</ul></section>`}
 {const _b=VIEWS.book;VIEWS.book=(a,b)=>{const h=_b(a,b);const i=h.lastIndexOf('<section class="home-sec al-trail">');return i<0?h+sealsHTML():h.slice(0,i)+sealsHTML()+h.slice(i)}}
 
 /* ---------- revision postcards (Play): a quotation on the front, your note on the back ---------- */
-function alCards(){const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
+/* today's five: chosen by the date from every poem's anchors, the ones with nothing on the back first */
+const pcKey=(p,l)=>"c_"+p+"_"+String(l).replace(/[^\w]/g,"_");
+function pcFive(){const d=new Date(),day=d.toDateString();if(V.pcDay===day&&V.pc5)return V.pc5;V.pcDay=day;const N=U.notes.cards||{},seed=d.getFullYear()*372+d.getMonth()*31+d.getDate(),blank=c=>String(N[pcKey(c.p,c.l)]||"").trim()?1:0;
+  const L=POEMS.flatMap(p=>p.anchors.map(a=>({p:p.id,q:a[0],l:String(a[1])}))).map((c,i)=>[blank(c),dRnd(i+1,seed%997),c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  const out=[];L.forEach(c=>{if(out.length<5&&!out.some(x=>x.p===c.p))out.push(c)});return V.pc5=out}
+const pcSrc=()=>V.pcSrc==="kept"&&U.saved.length?"kept":V.pcSrc==="poem"?"poem":"five";
+function alCards(){if(pcSrc()==="five")return pcFive();const kept=U.saved.map(s=>({p:s.p,q:s.q,l:String(s.l||"")})).filter(x=>POEM(x.p));
   const P=POEM(V.pcP)||POEM(S.lastPoem)||POEMS[0];const anch=P.anchors.map(a=>({p:P.id,q:a[0],l:String(a[1])}));
   return V.pcSrc==="kept"&&kept.length?kept:anch}
-function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key="c_"+c.p+"_"+String(c.l).replace(/[^\w]/g,"_");const kept=U.saved.length;
+function cardView(){const L=alCards(),i=((V.pcI||0)%L.length+L.length)%L.length,c=L[i],p=POEM(c.p),key=pcKey(c.p,c.l);const kept=U.saved.length;
   return `<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>
-  <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">A quotation on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself; print the ones worth keeping.</p></header>
-  <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"poem",[["poem","A poem’s anchors"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
-   ${V.pcSrc==="kept"&&kept?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
+  <header class="head"><p class="kick">Wish you were here</p><h2 class="h2">Revision postcards</h2><p class="lede">On the back, tell yourself what the line shows and which one word to zoom in on. Five cards a day, and the ones you have not written come first.</p></header>
+  <div class="filters"><div class="frow"><span class="lab">From</span><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",pcSrc(),[["five","Today’s five"],["poem","One poem"]].concat(kept?[["kept",`My kept lines (${kept})`]]:[]))}</span>
+   ${pcSrc()!=="poem"?"":alPoemSel("pc-p","pcP",p.id,false)}</div></div>
   <div class="pc-wrap"><div class="pc${V.pcFlip?" flip":""}" style="--pc:${esc(p.colour||"var(--rose)")}">
    <div class="pc-face pc-front"><span class="pc-stamp">${emb(p.id)}<i>P${p.n}</i></span><span class="pc-mark" aria-hidden="true"><b>${esc(p.title)}</b><i>line ${esc(c.l)}</i></span>
     <p class="pc-q">${esc(c.q).replace(/ \/ /g,"<br>")}</p><p class="pc-by">‘${esc(p.title)}’ · ${esc(p.poet)}</p></div>
@@ -333,16 +339,13 @@ CH.pcP=t=>{V.pcP=t.value;V.pcI=0;V.pcFlip=false;rerender();const s=$("#pc-p");s&
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip){const t=$(".pc-back textarea");t&&setTimeout(()=>t.focus({preventScroll:true}),500)}}};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="card"?cardView():_p(a,b)}
-function cardPiece(){return `<button type="button" class="d-piece d-p7 pc-piece" data-go="play.card"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true">${spot("card")}</span>
-  <h3 class="h3">Revision postcards</h3><p>A quotation on the front and your own note on the back. Turn it over to test yourself, and print the ones you want.</p></button>`}
 
 /* ---------- the season on the title page: a few things drift down (leaves, snow, blossom or seeds); catch one ---------- */
 function alSeason(){const m=new Date().getMonth();return m>=8&&m<=10?"leaf":m===11||m<=1?"snow":m<=4?"blossom":"seed"}
 const AL_DRIFT={leaf:'<svg viewBox="0 0 24 24"><path d="M12 2C18 6 20 14 12 22C4 14 6 6 12 2Z"/><path class="v" d="M12 4V21"/></svg>',snow:'<svg viewBox="0 0 24 24"><path class="v" d="M12 2V22M3 7L21 17M21 7L3 17"/></svg>',
  blossom:'<svg viewBox="0 0 24 24"><g><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15" cy="18" r="4"/><circle cx="9" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle class="c" cx="12" cy="12" r="2.5"/></svg>',seed:'<svg viewBox="0 0 24 24"><path class="v" d="M12 22V10M12 10L6 3M12 10L18 3M12 10L12 2M12 10L4 8M12 10L20 8"/></svg>'};
 const AL_CATCH={leaf:["nt","fallen from an ash","‘Neutral Tones’, Thomas Hardy","Hardy’s leaves have already fallen and gone grey before the poem starts: the relationship is over before we arrive."],
- snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, like the argument the couple have just had."],
+ snow:["ws","clouds had given","‘Winter Swans’, Owen Sheers","The weather has spent itself, and the couple walk without talking."],
  blossom:["s29","twine and bud","‘Sonnet 29’, Elizabeth Barrett Browning","Her thoughts grow like vines round a tree. In spring everything buds; in the sonnet she wants the real tree, not the leaves."],
  seed:["er","three suns","‘Eden Rock’, Charles Causley","A summer picnic in a strange, bright light."]};
 function alDrift(){if(ROUTE.v!=="home"||dQuiet())return;const v=$("#v-home");if(!v||v.classList.contains("still")||$(".al-drift",v))return;const k=alSeason();
@@ -377,16 +380,17 @@ function alPlan(){const R0=alRp(),today=alDay(new Date());let end=R0.date?alDay(
   const N=Math.max(3,Math.min(56,Math.round((end-today)/864e5)));const days=Array.from({length:N},()=>[]);
   const order=[];POEMS.forEach(p=>{if(!order.includes(p.id))order.push(p.id);const q=p.pairs&&p.pairs[0]&&p.pairs[0].w;if(q&&!order.includes(q))order.push(q)});
   const span=Math.max(1,Math.floor(N*.6)),gap=Math.max(2,Math.floor(N*.3)),aDay={};
-  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));aDay[id]=d;const p=POEM(id);
-    days[d].push(["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
-    days[Math.min(N-1,d+gap)].push(["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
-  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));days[Math.max(0,d)].push(["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"write.drc"])});
-  for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (27.1), 30 minutes","cold"]);
-  days[N-1].push(["mock","A timed mock: plan Section B, then 27.1 and 27.2","mock"]);
+  /* a poem already studied is only recalled; each task goes on the least busy day near where it should fall, so no day piles up */
+  const put=(d,t)=>{let b=null;for(let x=Math.max(0,d-1);x<=Math.min(N-1,d+3);x++)if(b===null||days[x].length<days[b].length)b=x;if(days[b].length>=5)for(let x=0;x<N-1;x++)if(days[x].length<days[b].length)b=x;days[b].push(t);return b};
+  order.forEach((id,i)=>{const d=Math.min(N-1,Math.floor(i*span/order.length));const p=POEM(id),known=!!U.studied[id]&&!R0.done["learn."+id];aDay[id]=known?d:put(d,["learn."+id,`Meet ‘${p.title}’: read it cold, then explode the turn`,"poem."+id]);
+    put(Math.min(N-2,aDay[id]+gap),["recall."+id,`Recall ‘${p.title}’ from memory, then check`,"soon."+id])});
+  STRONG_PAIRS.slice(0,Math.min(STRONG_PAIRS.length,Math.ceil(N/4))).forEach((e,i)=>{const d=Math.min(N-2,Math.max(aDay[e.a]||0,aDay[e.b]||0)+1+(i%2));put(Math.max(0,d),["pair."+i,`Compare ‘${POEM(e.a).title}’ and ‘${POEM(e.b).title}’: one paragraph`,"face."+e.a+"."+e.b])});
+  for(let d=2;d<N-1;d+=4)days[d].push(["uns."+d,"Read an unseen poem cold (28.1), 30 minutes","cold"]);
+  days[N-1].push(["mock","A timed Section C mock: 28.1 and 28.2","mock"]);
   return {today,end,N,days}}
 VIEWS.planner=()=>{const R0=alRp(),P=alPlan(),done=R0.done;const all=P.days.flat(),n=all.filter(t=>done[t[0]]).length;
   const dl=d=>{const x=new Date(P.today);x.setDate(x.getDate()+d);return x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
-  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later to pull it back from memory, because the second, harder go is the one that sticks. Unseen practice and comparisons are mixed in, so no two days are the same.</p></header>
+  return `<header class="head"><p class="kick">From today to the exam</p><h2 class="h2">The revision planner</h2><p class="lede">Every poem twice: once to meet it, and again a few days later from memory. Poems you have marked as studied go straight to memory. Unseen practice and comparisons are mixed in.</p></header>
    <div class="filters"><div class="frow"><label class="lab" for="rp-d">Exam date</label><input class="inp" type="date" id="rp-d" data-ch="rpDate" value="${esc(R0.date||"")}" style="max-width:200px"><span class="note">${R0.date?`${P.N} days of revision`:"No date yet, so here are two weeks. Add your exam date to fit the plan to it."}</span></div></div>
    <div class="rp-bar" role="img" aria-label="${n} of ${all.length} tasks done"><i style="width:${all.length?(n/all.length*100).toFixed(1):0}%"></i></div><p class="mono muted">${n} of ${all.length} done</p>
    <ol class="rp">${P.days.map((T,d)=>T.length?`<li class="${d===0?"today":""}"><p class="rp-d"><b>${d===0?"Today":d===1?"Tomorrow":"Day "+(d+1)}</b><span>${dl(d)}</span></p><ul>${T.map(([k,t,h])=>`<li class="${done[k]?"done":""}"><button type="button" class="rp-t" data-act="rpTick" data-k="${esc(k)}" aria-pressed="${!!done[k]}" aria-label="Done: ${esc(t)}"></button><span>${esc(t)}</span><button type="button" class="btn sm" data-go="${esc(h)}">Go</button></li>`).join("")}</ul></li>`:"").join("")}</ol>
@@ -402,28 +406,25 @@ const AL_GG_N=8;
 /* plain-English tells: teaching heuristics drawn from these models, not AQA descriptors */
 const AL_GG_TELL={"4":"One point at a time, a quotation, and what it ‘shows’.","6":"Zooms in on a word and explores its effect, with the poems linked.","8":"An argument about the whole poem, weighing what a choice might mean."};
 function ggDeal(){const ps=shuffle(POEMS.filter(p=>(p.page.write.models||[]).length>1)).slice(0,AL_GG_N);
-  return {r:ps.map(p=>{const M=p.page.write.models,j=Math.floor(Math.random()*M.length);return {p:p.id,j}}),i:0,pick:null,sc:0,ann:false}}
-function ggView(){const G=V.gg||(V.gg=ggDeal());const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play">← Back to the Scrapbook</button></p>`;
+  return {r:ps.map(p=>{const M=p.page.write.models,j=Math.floor(Math.random()*M.length);return {p:p.id,j}}),i:0,pick:null,sc:0,ann:false,log:[]}}
+function ggView(){const G=V.gg||(V.gg=ggDeal());const back=dBack;
   const head=`<header class="head"><p class="kick">Be the examiner</p><h2 class="h2">Guess the grade</h2><p class="lede">${AL_GG_N} model paragraphs from across the anthology, each written at grade 4, 6 or 8. Read one, decide, then see what gave it away.</p></header>`;
   if(G.i>=G.r.length){const P=dPlay(),best=+P.grade||0;if(G.sc>best){P.grade=G.sc;save()}
-    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" Full marks.":G.sc>=5?" A sharp marker.":" Try again: look for what each sentence does."}</p><div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
+    return back+head+`<div class="al-done"><p class="al-c-q">You graded ${G.sc} of ${G.r.length} correctly.${G.sc===G.r.length?" Full marks.":""}</p>${(()=>{const hi=G.log.filter(x=>x[1]>x[0]).length,lo=G.log.filter(x=>x[1]<x[0]).length;return hi+lo?`<p>${[hi?`You were generous to ${hi}`:"",lo?`${hi?"":"You were "}hard on ${lo}`:""].filter(Boolean).join(" and ")}. ${hi>=lo?"A long word or a neat quotation can hide a point that is never explained. Look for what is said about the quotation.":"Plain writing can still carry a strong idea. Look for the argument before the style."}</p>`:""})()}<div class="row"><button type="button" class="btn pri" data-act="ggAgain">Mark a new pile</button></div></div>`}
   const R=G.r[G.i],p=POEM(R.p),M=p.page.write.models,x=M[R.j],g=String(x.level).replace(/\D/g,""),gs=M.map(m=>String(m.level).replace(/\D/g,""));
   const done=G.pick!=null,ann=done&&G.ann;
   return back+head+`<div class="al-claim gg"><span class="qc-emb" aria-hidden="true">${emb(p.id)}</span><p class="al-c-k">Paragraph ${G.i+1} of ${G.r.length} · ‘${esc(p.title)}’ · score ${G.sc}</p>
     <p class="gg-q">${esc(p.page.write.q)}</p>
     <div class="gg-para model${ann?" ann":""}">${x.parts.map(pt=>`<p>${pt.s.map(z=>`<span class="sn">${esc(z[0])}${z[1]?`<span class="tag">${esc(z[1])}</span>`:""}</span>`).join(" ")}</p>`).join("")}</div>
     <div class="gg-opts">${gs.map(v=>`<button type="button" class="al-opt${done&&v===g?" right":done&&v===G.pick?" wrong":""}" data-act="ggPick" data-v="${v}"${done?" disabled":""}><b>Grade ${v}</b></button>`).join("")}</div>
-    ${done?`<div class="al-why"><p><b>${G.pick===g?"Yes":"Not quite"}: grade ${g}${x.word?", "+esc(x.word):""}.</b> ${esc(AL_GG_TELL[g]||"")}</p>
+    ${done?`<div class="al-why"><p><b>${G.pick===g?"Yes":"Not quite"}: grade ${g}${x.word?", "+esc(x.word):""}.</b> ${esc(AL_GG_TELL[g]||"")}</p>${g!=="8"&&p.page.write.fix?`<p>${esc(p.page.write.fix)}</p>`:""}
       <div class="row"><button type="button" class="btn sm" data-act="ggAnn">${G.ann?"Hide the labels":"Show what each sentence does"}</button><button type="button" class="btn sm pri" data-act="ggNext">${G.i+1<G.r.length?"Next paragraph":"See your score"}</button></div></div>`:`<p class="note">Read it as an examiner would: what does each sentence do?</p>`}
   </div><p class="note">The grade labels describe the quality of writing in these teacher-written models, not a guaranteed mark. The tells are rules of thumb.</p>`}
-ACT.ggPick=b=>{const G=V.gg;if(G.pick!=null)return;const R=G.r[G.i],x=POEM(R.p).page.write.models[R.j];G.pick=b.dataset.v;if(G.pick===String(x.level).replace(/\D/g,""))G.sc++;rerender()};
+ACT.ggPick=b=>{const G=V.gg;if(G.pick!=null)return;const R=G.r[G.i],x=POEM(R.p).page.write.models[R.j];G.pick=b.dataset.v;G.log.push([+String(x.level).replace(/\D/g,""),+G.pick]);if(G.pick===String(x.level).replace(/\D/g,""))G.sc++;rerender()};
 ACT.ggAnn=()=>{V.gg.ann=!V.gg.ann;rerender()};
 ACT.ggNext=()=>{const G=V.gg;G.i++;G.pick=null;G.ann=false;rerender()};
 ACT.ggAgain=()=>{V.gg=ggDeal();rerender()};
 {const _p=VIEWS.play;VIEWS.play=(a,b)=>a==="grade"?ggView():_p(a,b)}
-function gradePiece(){const b=+dPlay().grade||0;return `<button type="button" class="d-piece d-p6 gg-piece" data-go="play.grade"><span class="d-tape" aria-hidden="true"></span>
-  <span class="d-art" aria-hidden="true">${spot("grade")}</span>
-  <h3 class="h3">Guess the grade</h3><p>Read a model paragraph and decide whether it is grade 4, 6 or 8.${b?` <b>Best: ${b} of ${AL_GG_N}.</b>`:""}</p></button>`}
 
 /* typed secrets on a phone: type the word into Search and press Enter (search still opens its top result as usual) */
 const AL_TYPED=["commonplace","kiss","swans","priceless","iamb","love","hardy","kite","orbit","vines","movie","leveret","suns"];
@@ -440,6 +441,8 @@ function crumbs(r){
   if(r.v==="home")TRAIL.length=0;
   else if(r.v==="steps"){n.hidden=true;n.innerHTML="";return}
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&r.v==="classroom"&&cur.key.startsWith("classroom"))cur.key=r.key;
+  else if(cur&&cur.t===dPlace())cur.key=r.key;   /* the same tool on another poem is still one place */
   else{TRAIL.push({key:r.key,t:dPlace(),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;

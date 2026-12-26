@@ -1,0 +1,31 @@
+/* THE GAMES PAGE'S TOP ROW, THE SCRAPBOOK, and what the games ask at the end */
+.gtop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:16px}.gtop .sl-td{margin:0;max-width:none;width:100%}.rv-td .spot{width:74px;flex:none}.rv-td.due{border-color:var(--rose)}
+/* things to make */
+.sc-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 30px;margin:18px 0 26px}.sc-m.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+.sc-b{display:grid;grid-template-columns:92px 1fr;gap:14px;text-align:left;align-items:center}.sc-b .spot{width:92px;height:auto;transition:transform .3s}.sc-b>span{display:grid;gap:2px;justify-items:start}.sc-b b{font-family:var(--f-display);font-weight:500;font-size:1.34rem;line-height:1.15}.sc-b span span{color:var(--ink-2)}button.sc-b:hover b{color:var(--rose)}button.sc-b:hover .spot{transform:rotate(-4deg)}
+@media (max-width:1240px){.sc-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the wall */
+.sc-w{border-top:1px solid var(--ink);padding-top:10px}.sc-l{columns:5 210px;column-gap:26px;padding:16px 4px 6px}
+.sc-i{position:relative;display:grid;gap:3px;break-inside:avoid;width:100%;margin:0 0 30px;padding:20px 16px 12px;text-align:left;background:var(--leaf);border:1px solid var(--rule);transform:rotate(var(--r));transition:transform .25s}.sc-i:is(button):hover{transform:rotate(0);border-color:var(--ink);z-index:2}
+.sc-i .d-tape{left:var(--t)}.sc-i i{color:var(--ink-3);font-size:1rem;line-height:1.25;margin-top:5px}.sc-i em{font-style:italic}
+.sc-i.bo{background:var(--slip);color:var(--slip-ink);font-family:var(--f-display);font-size:1.16rem;line-height:1.35;border-color:rgba(20,26,48,.3)}.sc-i.bo i,.sc-i.pc i{color:inherit;opacity:.78}
+.sc-i.let,.sc-i.six{font-family:var(--f-hand);font-size:1.2rem;line-height:1.36}.sc-i.let i,.sc-i.six i{font-family:var(--f-display)}
+.sc-i.pc{background:var(--d-paper2,var(--slip));color:var(--ink);grid-template-columns:1fr 54px;align-items:start}.sc-i.pc .emb{grid-column:2;grid-row:1;width:54px;height:auto;border:1px dashed currentColor;padding:3px}.sc-i.pc>span:not(.d-tape){grid-column:1;grid-row:1}.sc-i.pc i{grid-column:1/-1}
+.sc-i.wv{padding:14px 12px 10px}.sc-i.wv .wv-cloth{width:100%;height:auto}.sc-i.ct{text-align:center;justify-items:center}.sc-i.ct>span:not(.d-tape){font-size:3rem;color:var(--rose);line-height:1}
+.rd-mini u{aspect-ratio:1;text-decoration:none}.rd-mini u:not(.on){background:color-mix(in srgb,var(--c) 17%,var(--paper))}
+.sc-l.none{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.none .sc-i{background:none;border:1.5px dashed var(--rule);min-height:104px;margin:0;align-content:center;justify-items:center;text-align:center;color:var(--ink-3);padding:14px}.none .sc-i i{color:var(--ink-3);opacity:1;margin:0;grid-column:1/-1;font-family:var(--f-body);font-size:1rem}
+.sc-s{border-top:1px solid var(--ink);padding-top:10px;margin-top:24px}
+/* games: what comes after an answer */
+.mm-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}.d-pc.spare{opacity:.55}.d-pc.spare .d-pinhead{visibility:hidden}
+@media (min-width:900px){#d-board{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.d-one{display:grid;gap:8px;text-align:left;width:100%}.d-one p{margin:0}.d-win:has(.d-one,.d-lost){max-width:760px}.d-lost{width:100%;text-align:left}.d-lost p{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:7px 0;border-bottom:1px solid var(--rule)}.d-lost i{display:block;color:var(--ink-3)}
+.d-bo-q{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:8px}.d-bo-q[hidden]{display:none}.d-bo-q p{margin:0}
+.who-f{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}.who-l{font-family:var(--f-display);font-size:1.3rem;margin:0 0 2px}.who-f p{margin:0 0 4px}
+.fly-w summary{color:var(--ink-3);font-style:italic;cursor:pointer;min-height:26px}.fly-w p{margin:0}
+@media (max-width:820px){.gtop,.sc-m,.sc-m.two{grid-template-columns:minmax(0,1fr)}.sc-l{columns:2 140px;column-gap:18px}.sc-l.none{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-why{grid-template-columns:minmax(0,1fr)}.sc-b{grid-template-columns:78px 1fr}.sc-b .spot{width:78px}}
+/* a game in play has the page to itself */
+.gm{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px 44px;align-items:start}.gm .qz{margin-top:14px;max-width:none}.gm-a{padding-top:20px;display:grid;gap:16px;justify-items:center}.gm-a .spot{width:200px;height:auto}.gm-a label{display:grid;gap:4px;width:100%;color:var(--ink-2);font-style:italic}
+@media (max-width:820px){.gm{grid-template-columns:minmax(0,1fr)}.gm-a{grid-template-columns:auto 1fr;order:-1;padding:0}.gm-a .spot{width:84px}.gm .qz{margin-top:0}.gm-a:not(:has(label)){display:none}}
+/* poem titles on buttons read as titles, not as commands */
+.d-opt{font-family:var(--f-display);font-size:1.2rem;letter-spacing:0;text-transform:none;line-height:1.2}.d-opt .emb{width:70px;height:52px;margin:-4px 0}
+@media (min-width:821px){.sh-cols{grid-template-columns:1fr 1fr;gap:26px}.sh-col{grid-template-columns:repeat(3,minmax(0,1fr))}.sh-col+.sh-col{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-e{min-height:132px}.sh-e .emb{width:min(130px,100%)}.sh-t{min-height:84px}}

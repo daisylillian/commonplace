@@ -1,11 +1,11 @@
 /* Play shelf games: Emblem match, Odd one out, Matchmaker */
-.d-p5{--r:.7deg} .d-p6{--r:-1deg;background:var(--d-paper2)} .d-p7{--r:1.1deg}
+  
 .sh-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 14px;margin-top:12px}
 .sh-col{display:grid;gap:10px;align-content:start}
 .sh-e,.sh-t{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px 10px;background:var(--leaf);border:1px solid var(--rule);box-shadow:2px 3px 0 var(--shadow);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
 .sh-e .emb{width:min(84px,100%);height:auto}
 .sh-t{flex-direction:column;gap:2px;text-align:center}
-.sh-t .mono{color:var(--ink-3);font-size:.62rem}
+.sh-t .mono{color:var(--ink-3);font-size:max(var(--tiny),.62rem)}
 .sh-e.sel{outline:2.5px solid var(--cornflower);outline-offset:2px;transform:translateY(-2px)}
 .sh-e.done,.sh-t.done{background:var(--slip);color:var(--slip-ink);cursor:default}
 .sh-t.done .mono{color:var(--slip-ink)}
@@ -20,6 +20,6 @@
 .sh-lone{display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding:12px 14px;background:var(--slip);color:var(--slip-ink);border:1px solid var(--rule)}
 .sh-lone .emb{width:72px;flex:none}
 .sh-lone div{display:grid;gap:2px;min-width:0}
-.sh-lone .mono{color:var(--slip-ink);font-size:.62rem}
+.sh-lone .mono{color:var(--slip-ink);font-size:max(var(--tiny),.62rem)}
 @media (max-width:480px){.sh-cols{gap:8px}.sh-e .emb{width:64px}}
 @media (prefers-reduced-motion:reduce){.sh-t.shake{animation:none}}

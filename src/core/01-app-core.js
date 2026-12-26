@@ -23,7 +23,7 @@ function load(){
   if(old&&typeof old==="object"){if(old.S&&!lsGet("cp-set"))o.S=old.S;if(old.U)Object.keys(U_FIELDS).forEach(f=>{if(o.U[f]===undefined&&old.U[f]!==undefined)o.U[f]=old.U[f]})}
   return o}
 const STORED=load();
-const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
+const S=Object.assign({show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,wh:true,spacing:"normal",contrast:false,big:false},STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 {const D0={show:1,year:"10",size:"m",ov:"off",ovA:45,theme:"auto",rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards"};Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in D0?D0[k]:null})}
 delete S.aim;
@@ -40,7 +40,7 @@ const fid=path=>"f-"+path.replace(/[^\w-]/g,"-");
 const ta=(path,ph,rows,label)=>`<textarea class="ta" id="${fid(path)}" data-store="${esc(path)}" rows="${rows||3}" placeholder="${esc(ph||"")}" aria-label="${esc(label||ph||"Your notes")}">${esc(getPath(path)||"")}</textarea>`;
 
 /* view state kept in memory */
-const V={pt:{},cold:{},hit:{},focus:{},exLvl:null,disp:false,game:null,cls:"donow",clsQ:"w9",clsPair:0,qf:{},tk:"",themeHead:"D",u272set:"s00",drill:"nt",coldPick:"voice",hideTitle:true,m:"learn",mPoem:"wwtp",u271:"voice",pairNamed:"wwtp",pairHead:"",showAllModels:{}};
+const V={pt:{},cold:{},hit:{},focus:{},exLvl:null,disp:false,game:null,cls:"donow",clsQ:"w9",clsPair:0,qf:{},tk:"",themeHead:"D",u272set:"s00",drill:"nt",coldPick:"",hideTitle:true,m:"learn",mPoem:"wwtp",u271:"voice",pairNamed:"wwtp",pairHead:"",showAllModels:{}};
 
 /* ---------- icons ---------- */
 const IC={
@@ -75,8 +75,8 @@ function allLines(p){const t=textOf(p);return t?t.stanzas.flat():[]}
 const rightsBadge=p=>p.rights==="pending"?'<span class="badge pend">Permission pending</span>':p.rights==="pd"?'<span class="badge">Public domain</span>':"";
 const hds=(arr,on)=>arr.map(k=>`<span class="hd${on?" on":""}" data-k="${k}" title="${esc(HEAD(k).name+" "+HEAD(k).sub)}">${k}</span>`).join("");
 const pname=id=>{const p=ANY(id);return p?"‘"+p.title+"’":""};
-/* at Must know everything on show is must-know, so the tag would only repeat itself */
-const lvlChip=d=>d===1&&S.show===1?"":`<span class="lvl">${SHOWNAME[d]}</span>`;
+/* the core layer needs no tag: only Useful and Stretch extras are marked */
+const lvlChip=d=>d===1?"":`<span class="lvl">${SHOWNAME[d]}</span>`;
 
 /* ---------- speech ---------- */
 let VOICE=null;
@@ -98,7 +98,7 @@ let T=null;
 const fmt=s=>{s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function clockHTML(id,mins,label,always){
   const run=T&&T.id===id;const left=run?T.left:mins*60;
-  return `<div class="row${always?"":" timed"}"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run?"Resume":"Start")} timer</button><button class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
+  return `<div class="row${always?"":" timed"}"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run&&T.left<mins*60?"Resume":"Start")} timer</button><button class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
 }
 setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});if(T.left<=0){T.running=false;toast("Time");$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
 
@@ -126,7 +126,7 @@ function rankPartners(a,head){
   return POEMS.filter(p=>p.id!==a).map(B=>{
     let s=0;const why=[];const sp=pairInfo(a,B.id),rt=routeInfo(a,B.id);
     if(sp){s+=6;why.push("one of the six strong pairs")}
-    if(rt){s+=4;why.push("a less obvious route with leverage")}
+    if(rt){s+=4;why.push("a less obvious pair, with plenty to argue about")}
     if((A.pair&&A.pair[0]===B.id)||(B.pair&&B.pair[0]===a)){s+=2;if(!sp)why.push("suggested on the poem card")}
     if(head){const x=A.mx[head],y=B.mx[head];if(y===0){s-=4}else{s+=x+y;why.push(`${y===2?"a strong":"a partial"} route for ${HEAD(head).name.toLowerCase()}`)}}
     const shared=A.heads.filter(k=>B.heads.includes(k));s+=shared.length;
@@ -190,14 +190,16 @@ function fitPanel(){const p=$("#disp-panel");if(!p)return;p.style.left=p.style.r
 addEventListener("resize",()=>{fitHint();fitPanel()},{passive:true});
 try{document.fonts&&document.fonts.ready.then(()=>{fitHint();fitPanel()})}catch(e){}
 /* the tabs: one row, grouped like Hereafter's (the poems · the unseen · writing and the exam · your book and the classroom) */
-const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads: Intimacy, Distance, Power, Family, Memory"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
+const TABS=[[["poems","Poems","The fifteen poems, each with its full page"],["pairs","Pairs","Which poems to compare, and how"],["themes","Themes","The five heads, and an index of shared images"],["quotes","Quotes","Every must-know quotation, to explode and keep"],["ko","Organisers","A one-page knowledge organiser for each poem"],["recall","Games","Quizzes and your review queue"]],
  [["unseen","Unseen","Section C: the practice poems in pairs"],["cold","Read cold","Meet a poem with nothing but the words"]],
  [["method","The Method","Six steps for any poem"],["write","Write","Plan and write a Section B answer"],["exam","Exam room","Past questions, model answers, grade routes"],["ao","AO guide","What earns marks"]],
- [["book","My notebook","The lines and words you have kept"],["play","Scrapbook","Blackout poems, the red thread, ransom notes"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
+ [["book","My notebook","The lines and words you have kept"],["play","Scrapbook","Things to make, and things hidden"],["classroom","Classroom","For teachers: boards for the front of the room"]]];
 const TABOF={poem:"poems",toolkit:"unseen",u271:"unseen",u272:"unseen",hedging:"unseen",pitfalls:"unseen",mock:"unseen",umodels:"unseen",pastq:"exam",models:"exam",routes:"exam",feedback:"exam"};
 const ABOUT_LINKS=[["help","How to use","Every tool, in ten lines"],["steps.teachers","For teachers","Teacher notes, lesson ideas and the boards"],["resources","Resources","Videos and links"]];
 const tabsHTML=menu=>TABS.map(g=>g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("")).join(menu?"":`<span class="tsep" aria-hidden="true"></span>`);
-function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
+/* the games have #play.… addresses but live on the Games page; these few belong to the Scrapbook */
+const SCRAPS=["blackout","card","cert","flyleaf","who"];
+function syncTabs(r){const cur=r.v==="play"&&r.a&&!SCRAPS.includes(r.a)?"recall":TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":r.v==="steps"?"Step by step":""}}
 /* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
 const MENU_GROUPS=["Learn the poems","The unseen","Writing and the exam","Yours"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`;
@@ -218,7 +220,8 @@ function dispPanel(){
      <button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
      <button type="button" class="tog" data-act="setTimed" aria-pressed="${timedOn()}" title="Show timers, the timed Method and the mock">Timed tasks</button>
      <button type="button" class="tog" data-act="tglS" data-k="first" aria-pressed="${S.first}" title="Poems you have not studied open as a cold read, with notes hidden">First reading</button>
-     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button></div>
+     <button type="button" class="tog" data-act="tglS" data-k="cn" aria-pressed="${S.cn}" title="A short note above poems about violence, control or grief">Content notes</button>
+     <button type="button" class="tog" data-act="tglS" data-k="wh" aria-pressed="${S.wh}" title="A dotted line under hard words in the notes: press one for its meaning">Word help</button></div>
      <p class="note">Recall hides key words and covers answers. First reading opens each poem you haven’t studied as a cold read, so you meet it as an unseen first.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
@@ -245,19 +248,28 @@ const VIEWS={},AFTER={};
 const SECTION={exam:"exam",pastq:"exam",models:"exam",routes:"exam",feedback:"exam",ko:"anth",teachers:"",resources:"",play:"anth",home:"",poems:"anth",poem:"anth",pairs:"anth",themes:"anth",quotes:"anth",recall:"anth",write:"anth",ao:"anth",unseen:"uns",cold:"uns",u271:"uns",u272:"uns",toolkit:"uns",hedging:"uns",pitfalls:"uns",mock:"uns",umodels:"uns",method:"meth",steps:"step",book:"book",classroom:"cls",help:""};
 const SUB={
  exam:[["exam","Exam room"],["pastq","Past questions"],["models","Model answers"],["routes","Grade routes"],["feedback","Examiners say"]],
- uns:[["unseen","The bank"],["cold","Read cold"],["u271","27.1: one poem"],["u272","27.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
+ uns:[["unseen","The bank"],["cold","Read cold"],["u271","28.1: one poem"],["u272","28.2: compare two"],["toolkit","Toolkit"],["hedging","Hedging bank"],["pitfalls","Pitfalls"],["umodels","Models"],["mock","Mock"]]
 };
 const SECS=[["anth","poems","Anthology"],["uns","unseen","Unseen"],["meth","method","The Method"],["exam","exam","Exam room"],["book","book","My commonplace book"]];
-let LASTKEY="",ROUTE={v:"home",a:"",b:""};
+let LASTVIEW=false,LASTKEY="",ROUTE={v:"home",a:"",b:""};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:h}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 /* phrase headings (cross-site set B): the first page heading in PHRASES becomes its kicker, and the phrase the heading */
 /* the index entry beside a page's name: “Of memory; see also Quotations”, as a commonplace book was indexed (src/content/index-heads.js) */
 function ixEntry(t){const X=typeof INDEX_HEADS!=="undefined"?INDEX_HEADS[t]:null;if(!X)return "";
-  return `<p class="ix-of"><i>${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
+  return `<p class="ix-of"><i data-d="2">${esc(X.of)}.</i> <span class="ix-see">See also ${X.see.map(([v,l])=>`<button type="button" class="link" data-go="${v}">${esc(l)}</button>`).join(", ")}</span></p>`}
 function cpPhrase(html){const P=typeof PHRASES!=="undefined"?PHRASES:{};let done=false;
   return html.replace(/<p class="kick">([^]*?)<\/p>(\s*)<h2 class="h2">([^<]*)<\/h2>/,(m,k,sp,t)=>{const ph=P[t.trim()];if(!ph||done)return m;done=true;
     const keep=/^(Section|Paper)\b/.test(k.replace(/<[^>]*>/g,""))?" · "+k:"";return `<p class="kick">${t.trim()}${keep}</p>${ixEntry(t.trim())}${sp}<h2 class="h2 has-ph" data-place="${t.trim()}">${ph}</h2>`})}
+/* a redraw replaces the page's HTML, which would drop the keyboard back to the top: remember the control that was in use, and return to it
+   (or to its neighbour of the same kind, or to the page's heading) unless the action has already moved the focus somewhere better */
+const fAttrs=el=>[...el.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
+function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===document.body||!m||!m.contains(e))return null;const t=e.tagName.toLowerCase(),d=fAttrs(e),act=e.dataset.act?`${t}[data-act="${CSS.escape(e.dataset.act)}"]`:"",of=s=>[...m.querySelectorAll(s)].indexOf(e);
+  let c=null;try{c=/^(textarea|input)$/.test(t)?[e.selectionStart,e.selectionEnd]:null}catch(x){}
+  return {id:e.id,sel:d?t+d:"",at:d?of(t+d):0,act,actAt:act?of(act):0,c}}
+function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
+  const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
+  const h=ok($("#main #sh-msg"))||ok($("#main h2"))||m;if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true})}}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
@@ -265,21 +277,29 @@ function render(keep){
   ROUTE=r;LASTKEY=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cpPhrase(html)}catch(e){console.error(e)}
+  /* the way back sits on the same line as the page's small label, so the page itself starts higher */
+  html=html.replace(/<p class="d-back[^"]*">(<button[^]*?<\/button>)<\/p>\s*<header class="head"><p class="kick">/,'<header class="head has-back"><p class="kick">$1 ');
+  html=html.replace(/‘Sonnet 29 – ‘I think of thee!’’/g,"‘Sonnet 29 – “I think of thee!”’");
   if(S.recall&&!["steps","classroom","help"].includes(r.v))html=RECALL_BAN+html;
+  const fw=keep||same?focusWas():null,moved=!fw&&LASTVIEW&&!!focusWas();LASTVIEW=true;
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}">${html}</div>`;
   subnav(r);syncBar(r);
   if(r.v==="steps")V.sbFrom=r.key;else if(r.v==="home")V.sbFrom=null;
   {const pl=$("#sbpill");if(pl)pl.hidden=!(r.v!=="steps"&&V.sbFrom)}
   syncTabs(r);closeMenu();
-  try{foldPanels(r)}catch(e){console.error(e)}
+  try{foldPanels(r);foldSecs(r);flipWatch()}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{crumbs(r)}catch(e){console.error(e)}
   try{pageNext(r)}catch(e){console.error(e)}
   setStick();
-  if(keep||same)window.scrollTo(0,y);
+  if(keep||same){window.scrollTo(0,y);const w=$(".d-win,.al-done,.up-own");if(w&&!V.won&&!w.closest(".d-tied")){const q=w.getBoundingClientRect();if(q.top<130||q.bottom>innerHeight)window.scrollTo(0,Math.max(0,q.top+scrollY-(innerHeight-Math.min(q.height,innerHeight*.6))/2));w.tabIndex=-1;w.focus({preventScroll:true})}V.won=!!w}
+  else if(r.v==="poem"&&r.b&&leafGo(r.b,true))window.scrollTo(0,0);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
+  focusBack(fw);
+  /* a new page opened from a control on the old one: start at its heading, as a fresh page would, so a screen reader reads the title */
+  if(moved&&(!document.activeElement||document.activeElement===document.body)){const h=$("#main h2,#main h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 }
 const rerender=()=>render(true);
 function subnav(r){
@@ -301,7 +321,7 @@ function subStrip(n,centre){
 window.addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)},{passive:true});
 function setStick(){const b=$(".bar");const st=getComputedStyle(b).position==="sticky";const p=st?headPin(b):0;R.style.setProperty("--bar-pin",p+"px");R.style.setProperty("--stick",(st?b.offsetHeight-p+14:60)+"px")}
 window.addEventListener("resize",setStick);
-window.addEventListener("hashchange",()=>render(false));
+window.addEventListener("hashchange",()=>{const fc=$("#fly-card");if(fc)fc.hidden=true;/* a secret found on the last page does not follow you to the next */render(false)});
 
 /* ---------- events ---------- */
 const ACT={},IN={},CH={};
@@ -340,7 +360,7 @@ ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings()};
 ACT.setRate=b=>{S.rate=+b.dataset.v;applySettings()};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(b.dataset.k==="cn")rerender()};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(b.dataset.k==="cn"||b.dataset.k==="wh")rerender()};
 ACT.ttog=b=>{const t=$("#tools");t.classList.toggle("open");b.setAttribute("aria-expanded",String(t.classList.contains("open")))};
 ACT.stopSpeak=()=>{try{speechSynthesis.cancel()}catch(e){}$("#speaking").hidden=true};
 ACT.hear=b=>{
@@ -382,7 +402,7 @@ ACT.word=b=>{const k=b.dataset.w;const pc=b.closest(".pcard")||document;const pe
   const ln=b.closest(".ln");if(ln)ln.insertAdjacentHTML("beforeend",`<span class="wpop" role="note"><b>${w}</b> ${m} ${add}</span>`);
   if(d)d.innerHTML=`<b>${w}</b> — ${m}${ln?"":` <span style="margin-left:6px">${add}</span>`}`};
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m,h:""});save();toast("Added to your word list")}else toast("Already in your word list")};
-ACT.showLines=b=>{const id=b.dataset.p;V.hit[id]=b.dataset.ln.split(",").map(Number);const st=ptState(id);st.focus=false;rerender();const el=document.getElementById(`L-${id}-${V.hit[id][0]}`);if(el)el.scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})};
+ACT.showLines=b=>{const id=b.dataset.p;V.side[id]="poem";V.hit[id]=b.dataset.ln.split(",").map(Number);const st=ptState(id);st.focus=false;rerender();const el=document.getElementById(`L-${id}-${V.hit[id][0]}`);if(el)el.scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})};
 
 /* ---------- turn diagram ---------- */
 function turnSVG(p){

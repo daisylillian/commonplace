@@ -1,0 +1,8 @@
+/* pairs nobody expects */
+.odp-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(26px,4vw,56px);margin-top:12px;align-items:start}
+.odp-p{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:var(--leaf)}.odp-p>div{padding:16px 18px 20px}.odp-p>div+div{border-left:1px solid var(--ink)}.odp-p .emb{width:min(100%,150px);height:auto}
+.odp-p h4{margin:8px 0 2px;font-family:var(--f-display);font-weight:500;font-size:1.2rem;line-height:1.2}.odp-p p{margin:0;font-family:var(--f-display);font-size:1.15rem;line-height:1.35;color:var(--rose)}
+.odp-w{display:grid;gap:12px}.odp-w h4,.odp-w p{margin:0}.odp-w h4:focus{outline:none}
+@media screen and (max-width:900px){.odp-b{grid-template-columns:minmax(0,1fr)}}
+/* Step by step, step 4: the quick check has no reading beside it, so it takes the row */
+.sbjob-grid:not(:has(.sbread)) .sbside{grid-column:1/-1}

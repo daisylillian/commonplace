@@ -18,7 +18,7 @@ function wvCloth(rows,o){o=o||{};const C=20,X=9,Y=6,W=C*X,H=rows.length*Y*4;
 const wvLoom=(k,o)=>wvCloth(WEAVE[k].c.map(c=>o?{s:c.s}:null));
 function wvStart(k){V.wv={k,n:0,score:0,pick:null,order:shuffle(WEAVE[k].c.map((_,i)=>i)),res:[]}}
 function wvList(){const P=dPlay(),L=wvPairs(),done=L.filter(p=>+P[wvKey(p.k)]).length;
-  return `${shHead("Scrapbook · comparison","Weave a comparison","Choose two poems. Sort six claims: true of one poem, of the other, or of both? Each answer weaves a band of cloth, and the bands where both colours meet are where your comparison begins.")}
+  return `${shHead("Games · comparison","Weave a comparison","Choose two poems. Sort six claims: true of one poem, of the other, or of both? Each answer weaves a band of cloth, and the bands where both colours meet are where your comparison begins.")}
   <p class="note" style="margin-top:12px">${done?`${done} of ${L.length} cloths woven. Come back to any pair to weave it again without a knot.`:"Ten pairs, ten patterns. No two cloths come out the same."}</p>
   <div class="wv-grid">${L.map(p=>{const A=POEM(p.a),B=POEM(p.b),b=+P[wvKey(p.k)]||0;return `<button type="button" class="wv-sw${b?" done":""}" data-go="play.weave.${p.k}">${wvLoom(p.k,b)}<span class="wv-n"><b>${esc(A.title)}</b><i>with</i><b>${esc(B.title)}</b><span class="mono">${b?`Best: ${b} of 6`:esc(p.idea)}</span></span></button>`}).join("")}</div>`}
 function wvView(k){
@@ -28,7 +28,7 @@ function wvView(k){
   const loom=`<div class="wv-loom">${wvCloth(rows,{fresh:G.pick&&!over?G.n:-1})}<p class="wv-key"><span class="a">${emb(A.id)}<span>${esc(A.title)}</span></span><span class="b">${emb(B.id)}<span>${esc(B.title)}</span></span></p></div>`;
   const back=`<p class="d-back"><button type="button" class="btn sm" data-go="play.weave">← All ten pairs</button></p>`;
   if(over){const both=W.c.filter(c=>c.s==="ab"),j=G.join||"whereas",J=WV_JOINS.find(x=>x[0]===j)||WV_JOINS[2];
-    return `${back}<header class="head"><p class="kick">Scrapbook · comparison</p><h2 class="h2">Weave a comparison</h2><p class="lede">${G.score===N?"Not one knot in it.":`${G.score} of ${N} first time. ${G.score<N-2?"The knots show you which lines to look at again.":"A good, honest cloth."}`} Now join the poems in a sentence.</p></header>
+    return `${back}<header class="head"><p class="kick">Games · comparison</p><h2 class="h2">Weave a comparison</h2><p class="lede">${G.score===N?"Not one knot in it.":`${G.score} of ${N} first time. ${G.score<N-2?"The knots show you which lines to look at again.":"A good, honest cloth."}`} Now join the poems in a sentence.</p></header>
     <div class="wv-play">${loom}<div class="wv-side">
       <div class="wv-threads"><div class="ab"><p class="lab">What they share</p><ul>${both.map(c=>`<li>${esc(c.t)}</li>`).join("")}</ul></div>
         <div class="a"><p class="lab">Only ‘${esc(A.title)}’</p><ul>${W.c.filter(c=>c.s==="a").map(c=>`<li>${esc(c.t)}</li>`).join("")}</ul></div>
@@ -41,17 +41,13 @@ function wvView(k){
       <div class="row" style="margin-top:14px"><button type="button" class="btn pri" data-act="planPair" data-a="${A.id}" data-b="${B.id}">Plan an essay on this pair</button><button type="button" class="btn sm" data-act="wvAgain">Weave it again</button></div></div></div>`}
   const c=W.c[G.order[G.n]],p=G.pick,name={a:"‘"+A.title+"’",b:"‘"+B.title+"’",ab:"Both poems"};
   const opt=(s,html)=>`<button type="button" class="wv-o ${s}${p?(s===c.s?" ok":s===p?" bad":""):""}" data-act="wvPick" data-s="${s}"${p?' aria-disabled="true"':""}>${html}</button>`;
-  return `${back}<header class="head"><p class="kick">Scrapbook · comparison · thread ${G.n+1} of ${N}</p><h2 class="h2">Weave a comparison</h2><p class="lede">This claim is true. Which poem is it true of?</p></header>
+  return `${back}<header class="head"><p class="kick">Games · comparison · thread ${G.n+1} of ${N}</p><h2 class="h2">Weave a comparison</h2><p class="lede">This claim is true. Which poem is it true of?</p></header>
   <div class="wv-play">${loom}<div class="wv-side"><p class="wv-claim">${esc(c.t)}</p>
     <div class="wv-opts" role="group" aria-label="Which poem is the claim true of?">${opt("a",`${emb(A.id)}<span>${esc(A.title)}</span>`)}${opt("ab","<span>Both</span>")}${opt("b",`${emb(B.id)}<span>${esc(B.title)}</span>`)}</div>
-    ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"A knot in the thread."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
+    ${p?`<div class="d-msg" id="sh-msg" tabindex="-1"><p><b>${p===c.s?"Yes.":"Not this one."}</b> ${esc(name[c.s])}. ${c.s==="ab"?"The words that prove it:":"Here is the proof:"}</p>${c.qa?`<p class="wv-q a">“${esc(c.qa)}”</p>`:""}${c.qb?`<p class="wv-q b">“${esc(c.qb)}”</p>`:""}</div>
       <div class="row"><button type="button" class="btn pri" data-act="wvNext">${G.n===N-1?"Take it off the loom":"Next thread"}</button></div>`:`<p class="note" data-d="1">Not sure? Think of one line from each poem and test the claim against it.</p>`}</div></div>`}
 ACT.wvPick=b=>{const G=V.wv;if(!G||G.pick)return;const c=WEAVE[G.k].c[G.order[G.n]];G.pick=b.dataset.s;const ok=G.pick===c.s;G.res[G.n]={s:c.s,miss:!ok};if(ok)G.score++;rerender();shFocus()};
 ACT.wvNext=()=>{const G=V.wv;G.n++;G.pick=null;if(G.n>=WEAVE[G.k].c.length)shSave(wvKey(G.k),Math.max(1,G.score));rerender();window.scrollTo(0,0)};
 ACT.wvAgain=()=>{wvStart(V.wv.k);rerender()};
 ACT.wvJoin=b=>{V.wv.join=b.dataset.v;rerender()};
-{const _v=shelfView,_p=shelfPieces;
- shelfView=(a,b)=>a==="weave"?wvView(b):_v(a,b);
- shelfPieces=()=>{const n=wvPairs().filter(p=>+dPlay()[wvKey(p.k)]).length;return `<button type="button" class="d-piece d-p6" data-go="play.weave"><span class="d-tape" aria-hidden="true"></span>
-      <span class="d-art" aria-hidden="true">${spot("weave")}</span>
-      <h3 class="h3">Weave a comparison</h3><p>Two poems, six claims, one piece of cloth. Then write the sentence that ties them together.${n?` <b>${n} of 10 woven.</b>`:""}</p></button>`+_p()}}
+{const _v=shelfView;shelfView=(a,b)=>a==="weave"?wvView(b):_v(a,b)}

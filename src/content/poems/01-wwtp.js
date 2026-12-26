@@ -99,7 +99,7 @@ POEMS.push({
     {ao:"AO2", h:"Structure", pts:[
       {q:"In secret we met – / In silence I grieve,", l:"25–26", h:"We becomes I", t:"The two lines have matching shapes, so the changes stand out: ‘we’ becomes ‘I’, and ‘met’ (past) becomes ‘grieve’ (now). This is where the reader finally understands all the earlier silence.", d:2},
       {q:"With silence and tears.", l:"32", h:"Circular ending", t:"The last line almost repeats line 2, so the poem ends where it began. But ‘In’ has become ‘With’: the silence is no longer the mood of one moment, it is something he would carry into any meeting. One reading is that the ending is circular in shape but heavier in feeling.", d:3},
-      {q:"If I should meet thee / After long years,", l:"29–30", h:"Past, present, future", t:"The poem moves from past (stanza 1) to present (stanzas 2–3) to an imagined future. The future is only a ‘Should’: nothing is promised. Time moves forward but the feeling does not.", d:2}
+      {q:"If I should meet thee / After long years,", l:"29–30", h:"Past, present, future", t:"The poem moves from past (stanza 1) to present (stanzas 2–3) to an imagined future. The meeting is only a ‘should’: nothing is promised. Time moves forward but the feeling does not.", d:2}
     ]},
     {ao:"AO2", h:"Form", pts:[
       {h:"Song-like stanzas", t:"Four equal stanzas of eight short lines, rhymed ABABCDCD. The short lines and regular rhyme sound song-like, and the speaker keeps returning to the same feelings. One reading is that the tidy pattern is the composure he shows to the world over private grief.", d:1},
@@ -135,7 +135,7 @@ POEMS.push({
      k:"It starts a pattern of cold: ‘cold’, ‘Colder’, ‘chill’ (10), ‘shudder’ (19). The cold moves from her body to his.",
      w:"Colder", methods:["tactile imagery","comparative","inversion"], must:true,
      rv:{a:"Read as rejection, the cold kiss is her verdict: ‘Colder’ may show that she has already withdrawn her love and he feels it on his lips.", b:"Against that, the coldness may be his memory colouring the scene. Looking back in grief, he could be reading the whole farewell as a warning because he knows how it ended."},
-     arg:"Byron makes the kiss, the usual sign of love, into the clearest evidence that affection has died, though only the speaker tells us so.", into:"Byron saves the sharpest chill for the kiss: ‘Pale grew thy cheek and cold, / Colder thy kiss’. The comparative ‘Colder’ opens a new line, so it feels like a further step down, and the inverted word order puts her coldness first. This may be memory colouring the scene, since the speaker already knows the ending; the cold later reaches his own ‘brow’, so her withdrawal becomes his suffering.", st:"Is the cold kiss her rejection, or his grief rewriting the memory?"},
+     arg:"Byron makes the kiss, the usual sign of love, into the clearest evidence that affection has died, though only the speaker tells us so.", into:"Byron saves the sharpest chill for the kiss: ‘Pale grew thy cheek and cold, / Colder thy kiss’. The comparative ‘Colder’ opens a new line, so it feels like a further step down, and the inverted word order puts her coldness first. This may be memory colouring the scene, since the speaker already knows the ending; the cold later reaches his own ‘brow’, so her withdrawal becomes his suffering.", st:"Find every cold or pale word in the poem. Who is cold by the end: her, or him?"},
     {q:"Sunk chill on my brow –", l:"10",
      m:"The morning dew settles coldly on his forehead. ‘Sunk’ suggests heaviness, and the brow is where worry shows.",
      i:"Cold moisture on the skin, like a cold sweat, or tears.",
@@ -144,7 +144,7 @@ POEMS.push({
      k:"‘It felt like the warning’ (11) echoes ‘foretold’ (7): he reads the past through what he feels now.",
      w:"chill", methods:["tactile imagery","natural imagery"], must:false,
      rv:{a:"One reading: the chill on his brow is a warning from nature, as if the morning itself were telling him what was coming.", b:"A less mystical reading: ‘Sunk chill’ may be a physical, even bodily detail, cold sweat or tears, so the weather is simply how grief feels now, not a sign from anywhere."},
-     arg:"Byron lets the cold pass from her body to his, so that her withdrawal becomes the speaker’s own lasting suffering.", into:"The dew ‘Sunk chill on my brow’, and the verb ‘Sunk’ gives the cold a downward weight, as though the morning presses grief into him. The coldness that belonged to her cheek and kiss now settles on his skin, so the poem moves from what he saw to what he feels. It then admits that this ‘felt like the warning / Of what I feel now’, which may show him reading the past backwards through present pain.", st:"Does the morning really warn him, or does grief only make it seem so?"},
+     arg:"Byron lets the cold pass from her body to his, so that her withdrawal becomes the speaker’s own lasting suffering.", into:"The dew ‘Sunk chill on my brow’, and the verb ‘Sunk’ gives the cold a downward weight, as though the morning presses grief into him. The coldness that belonged to her cheek and kiss now settles on his skin, so the poem moves from what he saw to what he feels. It then admits that this ‘felt like the warning / Of what I feel now’, which may show him reading the past backwards through present pain.", st:"‘It felt like the warning / Of what I feel now.’ Which came first, the warning or the feeling? Argue it from the tenses."},
     {q:"Thy vows are all broken, / And light is thy fame;", l:"13–14",
      m:"He accuses her of breaking every solemn promise. ‘Fame’ means reputation, and ‘light’ suggests she lacks seriousness or morals.",
      i:"Promises as objects that shatter; a reputation with no weight to it.",
@@ -162,7 +162,7 @@ POEMS.push({
      k:"It develops the deathly ‘Pale… cold’ (5) and leads to ‘In silence I grieve’ (26).",
      w:"knell", methods:["metaphor","auditory imagery","semantic field of death"], must:true,
      rv:{a:"Read as a bereavement, the ‘knell’ turns the sound of her name into a funeral bell. The love has died, and each mention rings it again.", b:"Against that, a funeral is a public ritual where grief is allowed, and he has none of that. The bell may mock him: everyone else hears only a name, while he alone hears a death."},
-     arg:"Byron treats the end of love as a bereavement, but one the speaker is denied the public ritual to mourn.", into:"The metaphor ‘A knell to mine ear’ turns her name into a funeral bell, and the slow, heavy monosyllable ‘knell’ seems to toll on the page. A funeral, though, is where grief is allowed, so the image may sharpen his loneliness: others hear gossip, while he alone hears a death. It links the deathly ‘Pale’ and ‘cold’ of the first stanza to the closing ‘In silence I grieve’.", st:"Does a ‘knell’ honour the love, or announce that it is dead?"},
+     arg:"Byron treats the end of love as a bereavement, but one the speaker is denied the public ritual to mourn.", into:"The metaphor ‘A knell to mine ear’ turns her name into a funeral bell, and the slow, heavy monosyllable ‘knell’ seems to toll on the page. A funeral, though, is where grief is allowed, so the image may sharpen his loneliness: others hear gossip, while he alone hears a death. It links the deathly ‘Pale’ and ‘cold’ of the first stanza to the closing ‘In silence I grieve’.", st:"Put this knell beside the ‘silence’ of the last line. Which is harder for him to bear?"},
     {q:"They know not I knew thee, / Who knew thee too well –", l:"21–22",
      m:"The people gossiping do not know he was her lover. He knew her ‘too well’: a closeness that now hurts.",
      i:"Someone listening in silence to a conversation that means far more to him than to anyone else in the room.",
@@ -171,7 +171,7 @@ POEMS.push({
      k:"Explained by ‘In secret we met’ (25). The ‘we’ of line 1 has split into ‘they’ and ‘I’.",
      w:"knew", methods:["pronoun contrast","repetition","irony"], must:true,
      rv:{a:"One reading: he is proud of his private knowledge. ‘They’ gossip without understanding, and he alone knew her ‘too well’.", b:"Another reading: ‘too well’ is a wound, not a boast. The closeness that made the love real is exactly what now makes his silence unbearable, and the line may be almost a confession."},
-     arg:"Byron sets a gossiping ‘they’ against a silent ‘I’, so that the speaker’s private knowledge becomes both his pride and his punishment.", into:"The pronouns divide the world: ‘They know not I knew thee, / Who knew thee too well’. Society speaks freely and knows nothing, while the one who knows must say nothing. The repeated ‘knew’ may be proud, but ‘too well’ turns closeness into a wound, as if intimacy is what now makes his silence unbearable. Read beside ‘In secret we met’, the line shows why his grief has no audience.", st:"Is ‘too well’ a boast about intimacy, or a confession of pain?"},
+     arg:"Byron sets a gossiping ‘they’ against a silent ‘I’, so that the speaker’s private knowledge becomes both his pride and his punishment.", into:"The pronouns divide the world: ‘They know not I knew thee, / Who knew thee too well’. Society speaks freely and knows nothing, while the one who knows must say nothing. The repeated ‘knew’ may be proud, but ‘too well’ turns closeness into a wound, as if intimacy is what now makes his silence unbearable. Read beside ‘In secret we met’, the line shows why his grief has no audience.", st:"Take out ‘too’ and read the line again. Say what one small word was doing."},
     {q:"In secret we met – / In silence I grieve,", l:"25–26",
      m:"They met secretly; now he mourns alone, in silence. ‘we’ becomes ‘I’, and ‘met’ (past) becomes ‘grieve’ (present).",
      i:"Two people meeting in private, then one person mourning alone.",
@@ -189,7 +189,7 @@ POEMS.push({
      k:"It echoes ‘for years’ (4) and anticipates ‘After long years’ (30).",
      w:"rue", methods:["repetition","future tense"], must:false,
      rv:{a:"One reading: ‘Long, long’ is devotion that will not fade. To rue her for years is a way of keeping her, and the love survives as regret.", b:"Another reading: ‘rue’ is regret, not longing. He may be sentencing himself, and her, to a long grudge, so what lasts is hurt pride rather than love."},
-     arg:"Byron suggests that what lasts after the love is regret and resentment, not tenderness, so the speaker’s grief may be a form of grudge.", into:"‘Long, long shall I rue thee’ slows the line with its doubled adjective, and the future ‘shall’ turns the feeling into a sentence he passes on himself. ‘Rue’ means regret, which is not quite longing: it looks back on a mistake. One reading is that his devotion survives only as regret, and echoes of ‘for years’ and ‘After long years’ suggest the poem’s time stretches ahead without relief.", st:"Does ‘rue’ keep her memory alive, or show that he wants it gone?"}
+     arg:"Byron suggests that what lasts after the love is regret and resentment, not tenderness, so the speaker’s grief may be a form of grudge.", into:"‘Long, long shall I rue thee’ slows the line with its doubled adverb, and the future ‘shall’ turns the feeling into a sentence he passes on himself. ‘Rue’ means regret, which is not quite longing: it looks back on a mistake. One reading is that his devotion survives only as regret, and echoes of ‘for years’ and ‘After long years’ suggest the poem’s time stretches ahead without relief.", st:"This speaker and Hardy’s both look back after years. Which of them has learnt something? Use a line from each."}
   ],
   debate:{
     q:"Does the ending preserve love, or only pain?",
@@ -233,7 +233,7 @@ POEMS.push({
   },
   lines:[
     {l:3, w:"‘Half broken-hearted’", t:"‘Half’ may mean only partly broken, or two damaged people, or feeling that is not equal on both sides. Do not claim it proves just one of these."},
-    {l:29, w:"If I should meet thee", t:"The only future in the poem is imagined. It is a ‘should’, not a promise, so the ending does not tell us they meet."}
+    {l:29, w:"If I should meet thee", t:"The future meeting is only imagined. It is a ‘should’, not a promise, so the ending does not tell us they meet."}
   ],
   secret:"The woman is never named in the poem, and its first readers were given a misleading date as well: the poem hides its secret on the page and in its publication history."
 });

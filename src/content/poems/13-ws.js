@@ -73,7 +73,7 @@ POEMS.push({
   ao:[
     {ao:"AO2", h:"Language", pts:[
       {q:"the waterlogged earth / gulping for breath at our feet", l:4, h:"The ground that cannot breathe", t:"The saturated ground is imagined as a living thing struggling for air. This personification makes the landscape feel stifled and tense, which may match the pressure between the couple. It is a reading that the poem leaves unexplained.", d:1},
-      {q:"silent and apart", l:6, h:"Together yet separate", t:"‘We’ shows that there is a pair, but ‘apart’ shows that they are not close. The sound of the three words, with sibilance in ‘silent’, is quiet and hushed. The poem gives no reason for the silence, so it could suggest hurt, anger or difficulty speaking.", d:1},
+      {q:"silent and apart", l:6, h:"Together yet separate", t:"‘We’ shows that there is a pair, but ‘apart’ shows that they are not close. The soft s sounds of ‘skirted’ and ‘silent’ make the line quiet and hushed. The poem gives no reason for the silence, so it could suggest hurt, anger or difficulty speaking.", d:1},
       {q:"icebergs of white feather", l:11, h:"Cold and hidden", t:"The swans’ white bodies are compared to icebergs, which suggests cold, bulk and something hidden below the surface. It may hint at the unspoken feelings between the couple, though that is only one reading.", d:2},
       {q:"porcelain over the stilling water", l:14, h:"Beautiful but breakable", t:"‘Porcelain’ makes the swans delicate and beautiful but easy to break. It may suggest that the closeness the swans stand for is fragile. ‘Stilling’ suggests the water, and the mood, calming down.", d:3}
     ]},
@@ -86,7 +86,7 @@ POEMS.push({
     {ao:"AO2", h:"Form", pts:[
       {h:"Tercets that become a couplet", t:"Six three-line stanzas lead to a final two-line stanza. The shift to a pair of lines could echo the hands coming together, although that is one reading and does not prove the couple are fully reconciled.", d:2},
       {h:"Free verse", t:"There is no regular rhyme or metre, so the poem sounds like quiet speech. Long sentences run across stanza breaks, as if the walk and the movement of the swans carry on over the gaps.", d:1},
-      {h:"The extended image", t:"The poem builds one long comparison between the swans and the couple, from the swans’ synchronised movement to the final simile of wings. The comparison is never stated, so the reader makes the link.", d:3}
+      {h:"The extended image", t:"The poem builds one long comparison between the swans and the couple, from the swans’ synchronised movement to the final simile of wings. It is not spelled out until that simile, so for most of the poem the reader makes the link.", d:3}
     ]},
     {ao:"AO3", h:"Context", pts:[
       {h:"The collection", t:"The poem comes from Skirrid Hill (2005), whose publisher highlights separation, divorce, borders and life-stage changes. That makes a poem ending in touch stand out among those divisions, but it does not mean the speakers are divorcing.", d:2},
@@ -109,7 +109,7 @@ POEMS.push({
      rv:{a:"One reading: the line is relief. The clouds have ‘given their all’ and are spent, so the hard time is over and a lull has begun.", b:"Another reading: the clouds may be like the couple, emptied of everything. The dash leaves a pause, and what comes next may be only exhaustion."},
      arg:"Sheers lets the weather set a mood of exhaustion before the couple appear, so their trouble is felt rather than explained.",
      into:"‘The clouds had given their all’ personifies the sky as something spent, and the pluperfect ‘had given’ places the effort already in the past. The dash leaves the line hanging, as if the speaker too has run out of words. One reading is that the clouds mirror the couple’s emotional exhaustion; if so, the final gesture, small beside this ‘all’, gains weight from how little energy remains.",
-     st:"Is the break in the rain a rest after crisis or just exhaustion?"},
+     st:"Retell this stanza as if the clouds were the couple."},
     {q:"the waterlogged earth / gulping for breath at our feet", l:"4–5", w:"gulping", methods:["personification","verb"], must:true,
      m:"The soaked ground seems to be struggling for air.",
      i:"Earth and water are locked together, like something drowning.",
@@ -118,7 +118,7 @@ POEMS.push({
      k:"The later body image, hands that ‘swum’, is gentler.",
      rv:{a:"One reading: the earth ‘gulping for breath’ is the couple’s strain made physical. It is too waterlogged to recover, and so are they.", b:"Another reading: ‘gulping’ is also what the earth does when it drinks. The ground may be taking in the rain, which hints at recovery as well as pain."},
      arg:"Sheers uses the drowning landscape to mirror the strain in the couple’s relationship without ever naming it.",
-     into:"The ground is personified in ‘gulping for breath at our feet’, and ‘gulping’ is a bodily, desperate verb, its hard g sounds catching in the throat. The earth is so ‘waterlogged’ that it seems to be drowning, which may reflect a couple overwhelmed by feeling. Placing this ‘at our feet’ keeps the struggle close to them while they remain ‘silent’, so the poem shows distress through setting rather than speech.",
+     into:"The ground is personified in ‘gulping for breath at our feet’, and ‘gulping’ is a bodily, desperate verb, its hard opening g catching in the throat. The earth is so ‘waterlogged’ that it seems to be drowning, which may reflect a couple overwhelmed by feeling. Placing this ‘at our feet’ keeps the struggle close to them while they remain ‘silent’, so the poem shows distress through setting rather than speech.",
      st:"Is the earth drowning, or just drinking after the rain?"},
     {q:"as we skirted the lake, silent and apart", l:"6", w:"skirted", methods:["verb with double meaning","adjectives","alliteration"], must:true,
      m:"They walk round the edge of the lake, and ‘skirted’ may also suggest avoiding something. They are together but ‘apart’.",
@@ -129,7 +129,7 @@ POEMS.push({
      rv:{a:"One reading: ‘skirted’ means walking round the edge, so they keep to a safe margin. ‘silent and apart’ makes distance the whole mood.", b:"Another reading: they are walking together all the same. they ‘skirted’ the lake rather than leaving it, which could suggest that something still holds them there."},
      arg:"Sheers presents the couple as physically together but emotionally distant, using one verb to carry avoidance.",
      into:"In ‘as we skirted the lake, silent and apart’, the verb ‘skirted’ means walking round an edge but also dodging a subject, so the lake can be read as the thing they cannot discuss. The adjectives ‘silent and apart’ are held at the line’s end, a pair that mirrors the pair of walkers. The soft s sounds of ‘skirted’ and ‘silent’ make the line hush, adding to the unease the swans will interrupt.",
-     st:"Is their silence anger, grief or simply habit?"},
+     st:"Track ‘we’, ‘you’, ‘I’ and ‘our’ through the poem. Which one does the mending?"},
     {q:"a show of tipping in unison.", l:"8", w:"unison", methods:["noun","assonance"], must:true,
      m:"The swans put on a display, all dipping their heads at once.",
      i:"The birds move together, which contrasts with the walkers’ separation.",
@@ -146,7 +146,7 @@ POEMS.push({
      f:"Reassurance that balance can be recovered, but only after tipping.",
      a:"Sheers hints that a relationship in trouble can come back upright.",
      k:"‘Rough weather’ recalls the opening rain.",
-     rv:{a:"One reading: the swans right themselves like boats, so balance returns after trouble. It hints that the couple too can recover.", b:"Another reading: boats only ‘right’ after a rocking in ‘rough weather’. The simile reminds us that stability is won through danger, not guaranteed."},
+     rv:{a:"One reading: the swans right themselves like boats, so balance returns after trouble. It hints that the couple too can recover.", b:"Another reading: boats only ‘right’ after a rocking in ‘rough weather’. The simile suggests that stability is won through danger, not guaranteed."},
      arg:"Sheers suggests that recovery follows disturbance, as the swans’ steadying hints that the relationship may also right itself.",
      into:"The simile ‘like boats righting in rough weather’ is carefully timed: it comes as the swans rise after dipping, and ‘righting’ implies a prior tipping. The ‘rough weather’ echoes the opening rain, so the natural world and the relationship share one weather system. One reading is that stability here is won, not given, since a boat must first be nearly overturned; the couple’s recovery may be earned in the same way.",
      st:"If a boat can right itself, was the couple ever really in danger?"},
@@ -159,7 +159,7 @@ POEMS.push({
      rv:{a:"One reading: the remark is a hopeful hint, and ‘They mate for life’ opens a door. The swans become beautiful, porcelain-delicate.", b:"Another reading: ‘porcelain’ is breakable. The remark could be a reproach, and the speaker’s silence shows it lands uneasily."},
      arg:"Sheers presents lasting love as beautiful but fragile, offered through a remark that the speaker cannot answer.",
      into:"The only speech in the poem is the remark that swans ‘mate for life’, left without explanation: it may be hope, hint or reproach. The swans then become ‘porcelain’, a metaphor that makes them white and glossy but breakable, and the enjambment lets that fragility settle. ‘I didn’t reply’ follows bluntly, so the silence continues, yet the idea of lifelong partnership has been placed between them.",
-     st:"Is ‘mate for life’ a hope, a hint or a reproach?"},
+     st:"These are the only words anybody says. Why might the poet leave out the reply?"},
     {q:"I noticed our hands, that had, somehow, / swum the distance between us", l:"17–18", w:"somehow", methods:["personification","metaphor","commas","enjambment"], must:true,
      m:"The speaker notices that their hands have already come together, as if without anyone deciding.",
      i:"Hands are given swimming, like the swans: the gap becomes water that can be crossed.",
@@ -179,7 +179,7 @@ POEMS.push({
      rv:{a:"One reading: the ending is peaceful reconciliation. The hands fold like wings, and the couple come to rest together.", b:"Another reading: wings settle after flight, and flight can start again. The calm may be only a pause, with nothing yet said."},
      arg:"Sheers ends on a calm image of partnership rather than a promise, so reconciliation is shown as rest, not a cure.",
      into:"The closing simile, ‘like a pair of wings settling after flight’, echoes the swans and makes the hands a pair, not two separate parts. ‘Settling’ is gentle and slow, suggesting tension easing. But wings that settle after flight can lift again, so the peace may be temporary, and the couplet’s completeness is a calm rather than a guarantee. The ending answers ‘unison’ and ‘apart’ with a human image of union.",
-     st:"Is the folded-wings ending a lasting reconciliation or just a pause?"}
+     st:"Wings fold after one flight and before the next. How sure is this ending?"}
   ],
   debate:{q:"Does the ending show a couple reunited, or only a moment of peace?",
     a:{h:"Reunited", pts:["The hands move together without being asked, as the swans did.","The simile of wings shows two becoming a pair.","The ending is calm and settled."], ev:["swum the distance between us","like a pair of wings settling after flight."]},
@@ -227,7 +227,7 @@ POEMS.push({
         ["The images of fragility are also telling: ‘porcelain’ makes Sheers’s hope delicate, while Hardy’s ‘Like an ominous bird a-wing’ turns a grin into a threat, so for Sheers danger is a possibility but for Hardy it is already realised.","AO2 · comparative imagery"],
         ["Form supports the difference. Hardy’s tightly rhymed quatrains lock the scene in place, while Sheers’s unrhymed tercets let sentences run across stanza breaks, and the closing couplet may suggest two hands coming together, though it does not guarantee it.","AO2 · form as meaning"],
         ["A reader might argue that Hardy’s speaker has lost faith in feeling altogether, whereas Sheers’s speaker is open to it again.","AO1 · exploratory, hedged judgement"],
-        ["Context can nuance this: Sheers’s collection is concerned with separation, which makes its small act of contact more striking, but the poem itself never explains what caused the silence.","AO3 · context, tentatively used"]
+        ["Context makes this less simple: Sheers’s collection is concerned with separation, which makes its small act of contact more striking, but the poem itself never explains what caused the silence.","AO3 · context, tentatively used"]
       ]}
     ],
     fix:"To lift the 4 to a 6, open with a comparative idea and zoom in on one word in each poem instead of describing the poems one after the other."},

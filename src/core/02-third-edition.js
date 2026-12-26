@@ -383,7 +383,7 @@ function poemHTML(p,opt){
       <span class="rh" aria-hidden="true">${r}</span><span class="tn" data-t="${te}" aria-hidden="true">${{P:"past",N:"now",F:"next"}[te]?te:""}</span>
       <button type="button" class="exl" data-act="explode" data-p="${p.id}" data-l="${n}" aria-label="Explode line ${n}" title="Explode this line">${IC.burst}</button>
       <button type="button" class="keep" data-act="keep" data-p="${p.id}" data-q="${esc(ln)}" data-l="${n}" aria-pressed="${kept}" aria-label="Keep line ${n}" title="Keep this line">${kept?IC.kept:IC.keep}</button>
-      ${t.gloss?`<span class="gl">${esc(t.gloss[n-1]||"")}</span>`:""}${annAt[n]?`<span class="an" aria-label="Note"><i>${esc(annAt[n])}</i></span>`:""}
+      ${t.gloss?`<span class="gl">${esc(t.gloss[n-1]||"")}</span>`:""}${annAt[n]?`<span class="an" aria-label="Note"><i>${esc(annAt[n])}</i></span>`:""}${st.marg&&!opt.cold?mgAt(p,n):""}
     </div>`}).join("")+`</div>`).join("")+`</div>`;
 }
 function poemCard(p,opt){
@@ -395,7 +395,7 @@ function poemCard(p,opt){
   const hear=`<button type="button" class="tog" data-act="hear" data-k="poem" data-p="${p.id}" title="Read the poem aloud">${IC.hear} Hear it</button>`;
   const canPat=!!PATTERNS[p.id]&&(!opt.cold||opt.study||un>=5),canAnn=unitsOf(p.id).some(u=>u.ann)&&(!opt.cold||opt.study||un>=6);
   const tools=opt.cold?tg("focus","One stanza",0,"Show one stanza at a time")+(canAnn?tg("ann","Notes",0,"Short notes beside the key lines"):"")+(canPat?tg("pat","Patterns",0,"Trace a pattern of words through the poem"):"")+hear:
-   (t.gloss?tg("gloss","Plain English",0,"A plain-English version beside each line"):"")+tg("words","Words",0,"Dotted words have short definitions")+(canAnn?tg("ann","Notes",0,"Short notes beside the key lines"):"")+(canPat?tg("pat","Patterns",2,"Trace a pattern of words through the poem"):"")+(t.rhyme?tg("rhyme","Rhyme",2,"Rhyme letters in the margin"):"")+(t.tense?tg("tense","Time",2,"Past, now or imagined future, line by line"):"")+(t.stress?tg("stress","Stresses",3,"One natural reading of the stressed syllables"):"")+tg("focus","One stanza",0,"Show one stanza at a time")+hear;
+   (t.gloss?tg("gloss","Plain English",0,"A plain-English version beside each line"):"")+tg("words","Words",0,"Dotted words have short definitions")+(canAnn?tg("ann","Notes",0,"Short notes beside the key lines"):"")+(MARGINS[p.id]?tg("marg","Margins",0,"Two earlier readers disagree in the margins. Whose side are you on?"):"")+(canPat?tg("pat","Patterns",2,"Trace a pattern of words through the poem"):"")+(t.rhyme?tg("rhyme","Rhyme",2,"Rhyme letters in the margin"):"")+(t.tense?tg("tense","Time",2,"Past, now or imagined future, line by line"):"")+(t.stress?tg("stress","Stresses",3,"One natural reading of the stressed syllables"):"")+tg("focus","One stanza",0,"Show one stanza at a time")+hear;
   const nst=t.stanzas.length,fs=V.focus[p.id]||0;const pat=patOf(p);
   const pats=pat&&(canPat)?`<div class="patrow" role="group" aria-label="Choose a pattern">${PATTERNS[p.id].map(x=>`<button type="button" class="chip pchip" data-act="pickPat" data-p="${p.id}" data-v="${x.k}" aria-pressed="${x.k===pat.k}" style="--pc:var(--${x.c})"><i aria-hidden="true"></i>${esc(x.name)}</button>`).join("")}</div><p class="patnote" style="--pc:var(--${pat.c})">${esc(pat.note)}</p>`:"";
   return `<div class="pcard${EMB[p.id]&&!opt.cold?" has-emb":""}">${EMB[p.id]&&!opt.cold?`<span class="pc-emb">${emb(p.id)}</span>`:""}
@@ -459,7 +459,7 @@ function depthSVG(){
     ${METHOD.map((m,i)=>{const [x,y]=P[i];return st(m,x,y,x,y<90?y-24:y+32,"middle")}).join("")}
   </svg><figcaption class="note">Read downwards. Name a method only when you reach the bottom: meaning first.</figcaption></figure>`;
 }
-ACT.jumpStep=b=>{const el=document.getElementById("ms-"+b.dataset.n);if(el){el.scrollIntoView({behavior:S.calm?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400)}};
+ACT.jumpStep=b=>{if($("#main .msl")){ACT.mStep({dataset:{v:b.dataset.n},closest:()=>null});return}const el=document.getElementById("ms-"+b.dataset.n);if(el){el.scrollIntoView({behavior:S.calm?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400)}};
 
 /* ---------- two threads: the shape of a comparison ---------- */
 function threadsSVG(){
@@ -562,10 +562,10 @@ function exBeyond(o){
   const named=terms.length?`<div class="xb-box" data-d="2"><p class="lab">Name the method ${aoTag("AO2")}</p><ul class="xb-terms">${terms.map(({m,t})=>`<li><b>${esc(m)}</b>${t?` ${esc(t.d)}`:""}</li>`).join("")}</ul><p class="note">Name it only to explain what it does here.</p></div>`:"";
   const pr=!un&&P&&P.page.pairs[0],PB=pr&&POEM(pr.id);
   const pair=PB?`<div class="xb-box" data-d="2"><p class="lab">Set it beside a partner</p><p><button type="button" class="xb-poem" data-go="poem.${PB.id}">${emb(PB.id,"sm")}‘${esc(PB.title)}’</button> ${esc(pr.sim)}</p>${pr.frame?`<p class="frame">${esc(pr.frame)}</p>`:""}</div>`:"";
-  const st=(u.rv||u.st)?`<details class="xb-st" data-d="3"${S.show===3?" open":""}><summary><span class="lvl">Stretch</span> Two readings, and a question to argue</summary>
+  const st=(u.rv||u.st)?`<details class="xb-st" data-d="3"${S.show===3?" open":""}><summary><span class="lvl">Stretch</span> Two readings, and something harder</summary>
     ${u.rv?`<div class="xb-rv"><div><p class="mono">Reading A</p><p>${esc(u.rv.a)}</p></div><div><p class="mono">Reading B</p><p>${esc(u.rv.b)}</p></div></div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:""}
     ${u.k?`<p class="xb-zoom"><span class="mono">Zoom</span> Write one sentence on the single word ‘${esc(u.k)}’. What would the line lose without it?</p>`:""}
-    ${u.st?`<p class="xb-q"><span class="mono">Argue it</span>${esc(u.st)}</p>`:""}</details>`:"";
+    ${u.st?`<p class="xb-q"><span class="mono">Go further</span>${esc(u.st)}</p>`:""}</details>`:"";
   return `<section class="xb" aria-label="Beyond the lenses"><p class="kick">Beyond the lenses · use it</p>
     ${u.arg?`<div class="xb-box xb-arg"><p class="lab">It helps prove ${aoTag("AO1")}</p><p class="xb-claim">${esc(u.arg)}</p></div>`:""}
     ${chain}${named}${pair}

@@ -5,7 +5,7 @@
 @media (max-width:1100px),(max-height:480px){
  .reach{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) 6px 0;height:calc(46px + env(safe-area-inset-top,0px));background:var(--cloth);color:var(--cloth-ink);border-bottom:1px dashed var(--cloth-rule);box-shadow:0 1px 0 var(--ink);animation:rc-in .22s ease-out}
  .rc-menu{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:0 10px;text-align:left}
- .rc-m{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+ .rc-m{font-family:var(--f-mono);font-size:max(var(--tiny),.7rem);letter-spacing:.12em;text-transform:uppercase}
  .rc-now{font-family:var(--f-body);font-style:italic;font-size:1rem;color:var(--cloth-ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .reach[data-nomenu] .rc-menu svg,.reach[data-nomenu] .rc-m{display:none}
  .rc-ib{flex:none;width:46px;display:grid;place-items:center}
@@ -22,7 +22,7 @@
  .reach{position:fixed;right:18px;bottom:18px;z-index:44}
  .rc-menu,.rc-ib:not(.rc-top){display:none}
  .reach .rc-top{display:grid;justify-items:center;gap:1px;min-width:52px;padding:8px 6px 6px;background:var(--leaf);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--leaf-2);font-family:var(--f-body);font-style:italic}
- .rc-t{font-size:.78rem}
+ .rc-t{font-size:max(var(--tiny),.78rem)}
  .reach .rc-top:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 @media (min-width:1101px) and (min-height:481px){.bar{top:calc(env(safe-area-inset-top,0px) - var(--bar-pin,0px))}#menu{max-height:calc(100dvh - 150px);overflow:auto}}
@@ -46,3 +46,5 @@
 .frow-go{margin-left:auto}
 @media (max-width:900px){.frow-go{margin-left:94px}}
 @media (max-width:640px){.lab-2{margin-left:0}}
+/* headings and messages take the focus after a page or an answer changes: no ring, because they are not controls */
+#main:focus,#main :is(h1,h2,#sh-msg)[tabindex="-1"]:focus{outline:none}

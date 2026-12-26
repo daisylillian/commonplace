@@ -43,12 +43,12 @@ const NEXT_PAGE={
  write:[["See a model answer","The same moves, in full paragraphs.",'data-go="models"'],["Past questions","Pick another and plan it.",'data-go="pastq"']],
  method:[["Try it on an unseen poem","Read one cold, step by step.",'data-go="cold"'],["Try it on the anthology","Any of the fifteen.",'data-go="poems"']],
  unseen:[["Read one cold","One poem, no notes, the Method beside you.",'data-go="cold"'],["Toolkit","What to look for, and what to call it.",'data-go="toolkit"']],
- cold:[["Answer a 27.1 question","One poem, 24 marks.",'data-go="u271"'],["Toolkit","What to look for, and what to call it.",'data-go="toolkit"']],
- u271:[["Compare it with a second poem","Question 27.2, 8 marks.",'data-go="u272"'],["Pitfalls","The mistakes that cost marks.",'data-go="pitfalls"']],
+ cold:[["Answer a 28.1 question","One poem, 24 marks.",'data-go="u271"'],["Toolkit","What to look for, and what to call it.",'data-go="toolkit"']],
+ u271:[["Compare it with a second poem","Question 28.2, 8 marks.",'data-go="u272"'],["Pitfalls","The mistakes that cost marks.",'data-go="pitfalls"']],
  u272:[["See a model","A comparison of methods, in full.",'data-go="umodels"'],["Sit a mock","Both unseen questions, against the clock.",'data-go="mock"']],
  toolkit:[["Use it on a poem","Read one cold.",'data-go="cold"'],["Hedging bank","Ways to say perhaps.",'data-go="hedging"']],
  hedging:[["Use one in an answer","One poem, 24 marks.",'data-go="u271"'],["Pitfalls","The mistakes that cost marks.",'data-go="pitfalls"']],
- pitfalls:[["Answer a 27.1 question","One poem, 24 marks.",'data-go="u271"'],["See the models","Answers that avoid them.",'data-go="umodels"']],
+ pitfalls:[["Answer a 28.1 question","One poem, 24 marks.",'data-go="u271"'],["See the models","Answers that avoid them.",'data-go="umodels"']],
  umodels:[["Write your own","One poem, 24 marks.",'data-go="u271"'],["Sit a mock","Both unseen questions, against the clock.",'data-go="mock"']],
  mock:[["Compare with a model","See the same moves in full.",'data-go="umodels"'],["Pitfalls","Check your answer for these.",'data-go="pitfalls"']],
  exam:[["Past questions","Pick one and plan it.",'data-go="pastq"'],["See a model answer","What the marks look like on the page.",'data-go="models"']],
@@ -61,3 +61,6 @@ const NEXT_PAGE={
  resources:[["The fifteen poems","Open any one of them.",'data-go="poems"'],["The Method","One way to meet any poem.",'data-go="method"']]};
 function pageNext(r){const m=$("#main .view"),o=NEXT_PAGE[r.v];if(!o||!m||m.querySelector(".nextstep"))return;
   const [a,b]=o;m.insertAdjacentHTML("beforeend",`<section class="nextstep pg-next"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button><button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button></div></section>`)}
+/* paper is white and cannot be tapped: print in the light colours, and open the folds on the exam pages (elsewhere, what is open on the screen is what prints) */
+{let was=null,shut=[];window.addEventListener("beforeprint",()=>{was=R.getAttribute("data-theme");R.setAttribute("data-theme","light");shut=["exam","ao","method","examday"].includes(ROUTE.v)?$$("#main details:not([open])"):[];shut.forEach(d=>d.open=true)});
+ window.addEventListener("afterprint",()=>{if(was)R.setAttribute("data-theme",was);else R.removeAttribute("data-theme");shut.forEach(d=>d.open=false);shut=[]})}

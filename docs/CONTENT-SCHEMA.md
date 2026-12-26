@@ -113,6 +113,14 @@ UNSEEN_SETS.push({id:"s01", a:"raincoat", b:"sundays", idea:"parental love and u
 - `src/content/resources.js`: `PUPIL_RES`, the pupils' Resources shelves; each item `{t, src, d, yt:"v:ID"|"l:PLAYLIST", or url, poem?, d2?, d3?}`.
 - `src/content/models-c.js`: `MODELS_C`, Section C model answers `{g, a, b, t1, t2, lift}` tagged [AO1] [AO2] [CMP].
 
+### Added in the Christmas round (25 Dec 2026)
+Each file opens with a comment that gives its exact shape. `tools/check.mjs` checks every quotation in them, and stops with an error if a new content file is not on its list.
+- `images.js`: `IMAGES` (sixteen images and their lines), `SLIP_WAYS`. `voices.js`: `REPLY`, `UPGRADES`. `class-notes.js`: `TNOTE`, a teacher's note for each poem.
+- `drills.js`: `DRILL_PARTNER`, `DRILL_THESIS`, `DRILL_CONTEXT`. `play-notes.js`: `EMB_WHY`, `WHO_FAIR`, `FLY_WARM`. `word-play.js`: `WORD_ONE`, `TURN_ALSO`, `ENDS`, `SHADES`. `lessons.js`: `HOOK`, an opening question for each poem.
+- `margins.js`: `MARGINS`. `moves.js`: `MOVES`, what each plate acts out. `sixteen.js`: `SIXTEEN`, moves to borrow. `year.js`: `YEAR_DAYS`.
+- `beats.js`: `BEATS`, lines cut into syllables. `stage.js`: `STAGE`, who can hear the speaker. `odd-pairs.js`: `ODD_PAIRS`.
+- `word-help.js`: `WORD_HELP`, `["form|other form", "plain meaning"]`, for hard words in the guide's own notes. Terms belong in `glossary.js`, which word help also reads.
+
 ## `weave.js`: `WEAVE`; `index-heads.js`: `INDEX_HEADS`, `OWNER`
 `WEAVE["a-b"]` for each entry in `PAIRS`: six claims `{s:"a"|"b"|"ab", t, qa, qb}` with the exact words that prove each one, and a `model` sentence. `INDEX_HEADS`: page name to `{of, see:[[route, words]]}`. `OWNER`: the bookplate and the letter (`at` = how many secrets bring out each piece).
 

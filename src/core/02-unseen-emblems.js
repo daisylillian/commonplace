@@ -77,7 +77,12 @@ const SPOT={
  hands:`<path class="b" d="M34 34H66C74 34 74 24 66 22H60C54 22 52 26 46 28L34 30M66 34H106C114 34 114 46 106 46H72M72 46C80 47 80 57 71 57M70 57C77 59 75 67 67 66.6M66 67C70 71 66 76 60 75H46C41 75 38 72 34 71"/><path class="r" d="M34 24V78H12V24ZM18 34h.1M18 50h.1M18 66h.1"/>`,
  flyleaf:`<path class="b" d="M10 12C26 6 46 8 58 16V82C46 74 26 72 10 78ZM58 16C70 8 92 6 110 12V78C92 72 70 74 58 82Z"/><path class="r" d="M22 26H46V56H22ZM34 50C27 45 26 38 30 36.6C32.4 36 34 38 34 40C34 38 35.6 36 38 36.6C42 38 41 45 34 50Z"/><path class="r" d="M84 22C74 32 74 40 84 48C94 40 94 32 84 22ZM84 30V60"/>`
 };
+Object.assign(SPOT,{
+ upgrade:`<path class="b" d="M8 22H52M8 34H44M8 46H50"/><path class="r" d="M66 22H112M66 34H104M66 46H114M66 58H98"/><path class="r" d="M89 88V70M80 79L89 69L98 79"/><path class="b" d="M20 62L40 80M40 62L20 80"/>`,
+ reply:`<path class="b" d="M10 26H82V78H10ZM10 26L46 56L82 26"/><path class="r" d="M108 60C112 36 100 18 74 14M84 5L73 14L83 24"/><path class="r" d="M46 74C38 68 38 61 42.6 60C45 59.6 46 61 46 63C46 61 47 59.6 49.4 60C54 61 54 68 46 74Z"/>`
+});
 const SPOT_WASH={
+ upgrade:`<path class="wr" d="M64 14H118V66H64Z"/>`,reply:`<path class="wb" d="M12 28H84V80H12Z"/>`,
  sb1:`<path class="wy" d="M62 24C48 12 28 10 10 15V79C28 74 48 76 62 87C76 76 96 74 114 79V15C96 10 76 12 62 24Z"/>`,
  sb2:`<path class="wr" d="M62 84C34 65 17 49 17 31C17 16 29 9 41 9C51 9 58 14 62 23C66 14 73 9 83 9C95 9 107 16 107 31C107 49 90 65 62 84Z"/>`,
  sb3:`<path class="wy" d="M6 9H80V25H6ZM6 38H66V54H6ZM6 67H86V83H6Z"/>`,
@@ -104,4 +109,30 @@ const SPOT_WASH={
  hands:`<path class="wb" d="M36 36H68C76 36 76 26 68 24H62C56 24 54 28 48 30L36 32ZM36 36H108C116 36 116 48 108 48H74C82 49 82 59 73 59C79 61 77 69 69 69C72 73 68 78 62 77H48C43 77 40 74 36 73Z"/><path class="wr" d="M36 26V80H14V26Z"/>`,
  flyleaf:`<path class="wy" d="M12 14C28 8 48 10 60 18V84C48 76 28 74 12 80Z"/><path class="wr" d="M24 28H48V58H24ZM86 24C76 34 76 42 86 50C96 42 96 34 86 24Z"/>`
 };
+/* the sixteen headings of the index of images (src/content/images.js) */
+Object.assign(SPOT,{
+ "im-water":`<path class="b" d="M6 40C16 30 26 30 36 40S56 50 66 40S86 30 96 40S110 46 116 40M6 58C16 48 26 48 36 58S56 68 66 58S86 48 96 58S110 64 116 58M18 76C28 66 38 66 48 76S68 86 78 76S94 68 102 74"/><path class="r" d="M62 6C54 16 52 20 54 25C57 31 67 31 70 25C72 20 70 16 62 6Z"/>`,
+ "im-birds":`<path class="b" d="M8 34C24 18 40 20 56 40C64 22 84 12 104 16C94 22 86 30 78 42C84 48 86 54 84 60C74 56 66 56 58 62C50 54 40 50 26 52C36 46 42 44 46 42C34 32 22 30 8 34Z"/><path class="r" d="M20 74c6-6 10-6 14 0 4-6 8-6 14 0M74 80c5-5 8-5 11 0 3-5 6-5 11 0"/>`,
+ "im-cold":`<path class="b" d="M60 6V84M22 26L98 64M98 26L22 64M60 20L50 10M60 20L70 10M60 70L50 80M60 70L70 80M34 32L20 38M34 32L32 18M86 58L100 52M86 58L88 72M86 32L88 18M86 32L100 38M34 58L20 52M34 58L32 72"/><circle class="r" cx="60" cy="45" r="7"/>`,
+ "im-hands":`<path class="b" d="M4 58C20 56 28 48 40 46L62 42C68 41 70 48 64 50L50 53M64 48L82 38C88 35 92 41 87 45L68 58M68 57L86 50C92 48 94 55 89 57L68 68C56 74 40 74 28 72L4 76"/><path class="r" d="M116 20C102 20 96 26 88 28M84 40C80 34 84 28 92 26M116 40C108 42 100 46 92 48"/>`,
+ "im-hair":`<path class="b" d="M50 4C36 18 74 24 60 38C46 52 74 56 62 70M70 4C84 18 46 24 60 38"/><path class="b" d="M60 38C74 50 48 58 60 70"/><path class="r" d="M50 70H72M52 76H70M54 76C50 82 50 86 48 88M61 76V89M68 76C72 82 72 86 74 88"/>`,
+ "im-walking":`<path class="b" d="M22 70C14 62 16 50 24 50S36 60 32 70C30 76 26 75 22 70ZM20 84c3-4 8-4 10 0-2 5-8 5-10 0Z"/><path class="b" d="M58 46C50 38 52 26 60 26S72 36 68 46C66 52 62 51 58 46ZM57 60c3-4 8-4 10 0-2 5-8 5-10 0Z"/><path class="r" d="M96 24C90 18 92 8 98 8S106 16 104 24C102 28 99 28 96 24ZM95 35c2-3 6-3 8 0-2 4-6 4-8 0Z"/>`,
+ "im-earth":`<path class="b" d="M4 66C26 58 44 66 60 64S96 58 116 66M14 78C34 74 44 80 60 78S92 74 108 78"/><path class="r" d="M62 6V44M52 6H72M50 44H74C76 58 70 66 62 72C54 66 48 58 50 44Z"/>`,
+ "im-light":`<circle class="r" cx="60" cy="45" r="16"/><path class="b" d="M60 20V5M60 70V85M35 45H12M85 45H108M42 27L28 13M78 27L92 13M42 63L28 77M78 63L92 77"/>`,
+ "im-night":`<path class="b" d="M70 8C48 12 38 32 46 52C54 72 78 80 98 66C76 66 62 50 62 34C62 22 66 14 70 8Z"/><path class="r" d="M22 20V34M15 27H29M96 22V34M90 28H102M20 66V76M15 71H25"/>`,
+ "im-trees":`<path class="b" d="M56 88C58 66 56 54 58 40M58 56C46 48 36 46 28 34M58 46C70 38 80 36 88 24M58 40C54 28 56 18 60 6M38 42C36 34 38 28 40 22M78 32C76 24 78 18 80 12"/><path class="r" d="M84 56c6-6 12-6 15 0-6 4-11 4-15 0ZM24 62c6-6 12-6 15 0-6 4-11 4-15 0ZM76 80c6-6 12-6 15 0-6 4-11 4-15 0Z"/>`,
+ "im-eyes":`<path class="b" d="M8 48C32 18 88 18 112 48C88 76 32 76 8 48Z"/><circle class="b" cx="60" cy="47" r="16"/><circle class="r" cx="60" cy="47" r="6"/><path class="r" d="M24 24L18 14M44 15L41 4M76 15L79 4M96 24L102 14"/>`,
+ "im-silence":`<path class="b" d="M12 14C40 8 82 8 106 14C112 28 112 44 106 58C88 62 66 63 50 62L30 80L34 61C26 60 18 59 12 58C6 44 6 28 12 14Z"/><path class="r" d="M34 38H40M56 38H62M78 38H84"/>`,
+ "im-thread":`<path class="b" d="M22 12H66M22 78H66M28 12V78M60 12V78"/><path class="r" d="M28 24L60 30M28 34L60 40M28 44L60 50M28 54L60 60M60 60C84 66 74 34 92 32C110 30 112 52 98 54C88 56 88 78 114 76"/>`,
+ "im-climbing":`<path class="b" d="M6 84L48 22L62 42L74 28L114 84"/><path class="r" d="M34 84L56 34M48 84L68 40M38 74L51 76M43 63L56 65M48 52L61 54"/><path class="b" d="M40 34C46 38 50 32 56 34"/>`,
+ "im-clothes":`<path class="b" d="M4 14C40 22 80 22 116 14"/><path class="r" d="M46 20L52 40L34 76C50 84 72 84 88 76L70 40L76 20M52 40H70M46 20C52 30 70 30 76 20"/><path class="b" d="M44 12V26M78 12V26"/>`,
+ "im-time":`<path class="b" d="M32 8H88M32 82H88M38 8C38 30 56 36 56 45S38 60 38 82M82 8C82 30 64 36 64 45S82 60 82 82"/><path class="r" d="M48 26C54 24 66 24 72 26C68 34 62 36 60 42V66M46 78C50 68 70 68 74 78Z"/>`
+});
+Object.assign(SPOT_WASH,{
+ "im-water":`<path class="wb" d="M8 42C18 32 28 32 38 42S58 52 68 42S88 32 98 42S112 48 118 42V84H8Z"/>`,"im-birds":`<path class="wb" d="M10 36C26 20 42 22 58 42C66 24 86 14 106 18C96 24 88 32 80 44C86 50 88 56 86 62C76 58 68 58 60 64C52 56 42 52 28 54C38 48 44 46 48 44C36 34 24 32 10 36Z"/>`,
+ "im-cold":`<circle class="wb" cx="62" cy="47" r="30"/>`,"im-hands":`<path class="wy" d="M6 60C22 58 30 50 42 48L66 44L88 40L90 58L70 70C58 76 42 76 30 74L6 78Z"/>`,"im-hair":`<path class="wy" d="M52 6C40 18 48 30 58 40C48 52 50 62 54 72H72C76 60 74 50 64 40C76 30 80 18 72 6Z"/>`,
+ "im-walking":`<path class="wy" d="M4 90C30 70 60 40 86 6H116C96 44 70 70 44 90Z"/>`,"im-earth":`<path class="wy" d="M4 68C28 60 46 68 62 66S98 60 118 68V90H4Z"/>`,"im-light":`<circle class="wy" cx="63" cy="48" r="19"/>`,"im-night":`<path class="wy" d="M72 10C50 14 40 34 48 54C56 74 80 82 100 68C78 68 64 52 64 36C64 24 68 16 72 10Z"/>`,
+ "im-trees":`<path class="wy" d="M8 84H112V92H8Z"/><circle class="wb" cx="60" cy="30" r="24"/>`,"im-eyes":`<circle class="wb" cx="62" cy="49" r="17"/>`,"im-silence":`<path class="wb" d="M14 16C42 10 84 10 108 16C114 30 114 46 108 60C90 64 68 65 52 64L32 82L36 63C28 62 20 61 14 60C8 46 8 30 14 16Z"/>`,"im-thread":`<path class="wr" d="M30 22H62V64H30Z"/>`,
+ "im-climbing":`<path class="wb" d="M8 86L50 24L64 44L76 30L116 86Z"/>`,"im-clothes":`<path class="wr" d="M48 22L54 42L36 78C52 86 74 86 90 78L72 42L78 22C72 32 54 32 48 22Z"/>`,"im-time":`<path class="wy" d="M50 28H72L62 44V68L76 80H46L60 68V44Z"/>`
+});
 const spot=(id,cls)=>SPOT[id]?`<svg class="emb spot${cls?" "+cls:""}" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="em-w">${SPOT_WASH[id]||""}</g><g filter="url(#cp-crayon)">${SPOT[id]}</g></svg>`:"";

@@ -1,0 +1,57 @@
+/* The poems to know best (features/few.js), what you have written (features/gather.js) and word help (features/wordhelp.js) */
+.few{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px 48px;align-items:start;margin-top:6px}
+.few-ring{position:relative;aspect-ratio:1;width:100%;max-width:440px;margin:0 auto}
+.few-k{text-align:center;margin:0}
+.few-ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.few-ring>svg path{fill:none;stroke-width:.7;stroke-linecap:round}
+.few-ring>svg path.r{stroke:var(--rose)}
+.few-ring>svg path.b{stroke:var(--navy);stroke-opacity:.45;stroke-width:.4}
+.few-ring>svg path.new{stroke-dasharray:1;animation:few-draw .7s ease-out both}
+@keyframes few-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.few-n{position:absolute;transform:translate(-50%,-50%);width:76px;display:grid;justify-items:center;gap:0;padding:2px 0;color:var(--ink-2);font-family:var(--f-display);font-size:.88rem;line-height:1.1}
+.few-n svg{width:44px;height:44px;opacity:.55}
+.few-n:hover svg,.few-n.ok svg,.few-n.on svg{opacity:1}
+.few-n.on{color:var(--ink);font-weight:600}
+.few-n.on span{border-bottom:2px solid var(--rose)}
+.few-n.on svg{background:var(--paper);outline:1.5px solid var(--rose);outline-offset:1px}
+.few-l{list-style:none;margin:12px 0 14px;padding:0;border-top:1px solid var(--rule)}
+.few-l li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.few-l svg{width:36px;height:36px}
+.few-l b{display:block;font-family:var(--f-display);font-weight:600}
+.few-l span{color:var(--ink-2);font-size:.92rem}
+.few-t ul{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.few-t li{border-top:1px solid var(--rule);padding:9px 0 12px;display:grid;align-content:start;justify-items:start;gap:3px}
+.few-t li>b{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.few-t li p{margin:0 0 4px;font-size:.95rem;color:var(--ink-2)}
+.few-b{color:var(--rose)}
+.few-t li:not(.v2) .few-b{color:var(--ink-2)}
+@media (max-width:1100px){.few{gap:16px 28px;grid-template-columns:minmax(0,430px) minmax(0,1fr)}.few-t ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){.few{grid-template-columns:minmax(0,1fr)}.few-n{width:58px;font-size:.76rem}.few-n svg{width:36px;height:36px}.few-t ul{grid-template-columns:minmax(0,1fr)}}
+:root[data-calm] .few-ring>svg path.new{animation:none}
+@media (prefers-reduced-motion:reduce){.few-ring>svg path.new{animation:none}}
+
+.view .gt{display:block}
+.view .gt-g{margin:0;padding:0;background:none;border:0;border-top:1px solid var(--rule)}
+.view .gt-g:last-of-type{border-bottom:1px solid var(--rule)}
+.gt-g>summary{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;list-style:none}
+.gt-g>summary::-webkit-details-marker{display:none}
+.gt-g>summary svg,.gt-e{width:32px;height:32px;flex:none}
+.gt-e{display:grid;place-items:center;color:var(--rose);font-size:1.2rem}
+.gt-g>summary b{font-family:var(--f-display);font-weight:600;font-size:1.1rem}
+.gt-g>summary .note{margin:0 0 0 auto}
+.gt-g>summary::after{content:"";width:8px;height:8px;margin:0 4px 0 2px;border:solid var(--ink-2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.gt-g[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.gt-g ul{list-style:none;margin:0 0 14px;padding:0 0 0 44px}
+.gt-g li{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:4px 20px;align-items:start;padding:8px 0;border-top:1px dotted var(--rule)}
+.gt-g li p{margin:0}
+.gt-l{color:var(--ink-2);font-style:italic}
+.gt-v{white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}
+@media screen and (max-width:760px){.gt-g ul{padding-left:0}.gt-g li{grid-template-columns:minmax(0,1fr)}.gt-g li .btn{justify-self:start}}
+
+.whp{display:inline;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;padding:0;margin:0;border:0;border-bottom:1.5px dotted var(--def);background:none;cursor:help;position:relative}
+.whp:hover,.whp[aria-expanded="true"]{color:var(--def);border-bottom-style:solid}
+.whp::after{content:"";position:absolute;inset:-4px -2px}
+.whp-pop{position:absolute;z-index:30;left:0;top:0;width:max-content;max-width:min(320px,calc(100vw - 24px));margin:0;font-style:normal;text-align:left;text-indent:0;letter-spacing:normal;font-weight:400}
+#main .whp-pop,#main .whp-pop>span,#main .whp-pop .btn{color:var(--ink);font-size:.95rem}
+#main .whp-pop .btn{font-size:.74rem}
+@media print{.whp{border-bottom:0}.whp-pop{display:none}}

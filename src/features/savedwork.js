@@ -19,7 +19,7 @@ const SW_EXACT={
  "cp-u-eggs":["secrets","eggs"],"cp-set":["settings","settings"]};
 const SW_PAT=[[/^cp-u-./,"notes","nest"]];   /* notes, ex, plan, u271, u272, mock, bookNotes and any later field */
 /* what the page writes for itself at start-up (the settings in 01-app-core.js): on this device they count as "not set", so a file's choice wins */
-const SW_DEFAULTS={show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true};
+const SW_DEFAULTS={show:1,year:"10",size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",timed:null,chosen:false,rate:0.95,lastPoem:"wwtp",pg:"order",pv:"cards",first:false,reach:0,cn:true,wh:true};
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const swScalar=x=>x===null||swS(x)||swN(x)||swB(x);
 /* a nested object of notes: strings, numbers, booleans or short lists of them at the leaves; no deeper than 8; no __proto__ */
@@ -139,6 +139,17 @@ function swErr(r){switch(r.err){
  case "nothing":return "This file has no saved work from Commonplace in it.";
  default:return "This doesn’t look like saved work from Commonplace. If you copied it, make sure you copied all of it, from the first { to the last }."}}
 const SW_PASTEHINT=" If you can, choose the saved file instead.";
+/* each poem keeps its own plan, and U.plan is the one in hand. Two devices can have different poems in hand, so line the file up with
+   this device first: the file's plan for the poem in hand here goes in cp-u-plan, its others in cp-u-notes.plans. Then like meets like. */
+function swLinePlans(F){if(!PLAN_EACH)return F;swFlush();const here=swObj(lsGet("cp-u-plan")||""),theirs=swObj(F["cp-u-plan"]||"");if(!here)return F;
+ const a=planPoem(here),b=theirs?planPoem(theirs):"";if(a===b)return F;
+ const N=swObj(F["cp-u-notes"]||"{}");if(!N||(N.plans!==undefined&&!swIsO(N.plans)))return F;
+ const all=Object.assign({},N.plans||{}),mine=all[a],R=Object.assign({},F);delete all[a];
+ if(theirs&&planWrote(theirs))all[b]=Object.assign({},theirs,{named:b});
+ if(swIsO(mine))R["cp-u-plan"]=JSON.stringify(Object.assign({},mine,{named:a}));else delete R["cp-u-plan"];
+ if(Object.keys(all).length)N.plans=all;else delete N.plans;
+ if(Object.keys(N).length)R["cp-u-notes"]=JSON.stringify(N);else delete R["cp-u-notes"];
+ return R}
 /* what an import would do. picks: {category: "here"|"file"} for values that differ. differ: [{k, path}] one per clashing item */
 function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here",f=F[k];
@@ -158,7 +169,7 @@ function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things
  P.total=Object.keys(P.writes).length;return P}
 function swRead(text,pasted){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true);return}
  const r=swParse(text);if(r.err){swSay("in",swErr(r)+(pasted&&r.err==="notjson"?SW_PASTEHINT:""),true);return}
- SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
+ r.F=swLinePlans(r.F);SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
 function swReadFile(file){if(file.size>SW_MAXFILE){swSay("in",swErr({err:"big"}),true);return}swSay("in","Reading the file…");
  (file.text?file.text():new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsText(file)}))
   .then(swRead,()=>swSay("in","That file couldn’t be opened. Try saving it again.",true))}
@@ -188,8 +199,8 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("cp-sw-return"
 
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"cp-set":"Settings","cp-u-saved":"Kept lines","cp-u-words":"Word list","cp-u-eggs":"Secrets found","cp-u-studied":"Poems studied","cp-u-rc":"Review records",
- "cp-u-notes":"Your notes","cp-u-ex":"Explosion notes","cp-u-meth":"Method steps","cp-u-plan":"Plans","cp-u-u271":"Unseen 27.1","cp-u-u272":"Unseen 27.2","cp-u-mock":"Mock","cp-u-bookNotes":"Notes on kept lines","cp-u-self":"Self-assessment","cp-u-sbs":"Step by step"};
-const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
+ "cp-u-notes":"Your notes","cp-u-ex":"Explosion notes","cp-u-meth":"Method steps","cp-u-plan":"Plans","cp-u-u271":"Unseen 28.1","cp-u-u272":"Unseen 28.2","cp-u-mock":"Mock","cp-u-bookNotes":"Notes on kept lines","cp-u-self":"Self-assessment","cp-u-sbs":"Step by step"};
+const SW_SET={show:"Show level",year:"Class",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",timed:"Timed tasks",rate:"Reading speed",lastPoem:"Last poem opened",pg:"Poems: grouping",pv:"Poems: layout",first:"First reading",reach:"Reached so far",cn:"Content notes",wh:"Word help",spacing:"Line and letter spacing",contrast:"High contrast",big:"Bigger buttons",recall:"Recall"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="cp-set")return base+" · "+(SW_SET[path[0]]||path[0]);

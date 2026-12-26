@@ -57,7 +57,7 @@ function soonBody(Z){const s=Z.step;
       :`<button type="button" class="cover d-soon-cover" data-act="soonRev" data-i="${i}">Say it, then tap to check</button>`}</div></li>`}).join("")}</ul>`;
   if(s===3){const M=Z.model;if(!M)return `<p class="d-soon-sub">No model is ready for this one yet.</p>`;
     if(M.u){const u=UN(M.u);return `<p class="d-soon-sub">Read it once, slowly. Notice where the writer puts the idea: first, before any quotation.</p>
-      <p class="d-soon-mq"><b>27.1</b> ${esc(M.q)}</p><div class="d-soon-model"><p class="mono">‘${esc(u.title)}’ · ${esc(u.poet)} · ${esc(M.m.level)}${M.m.word?" · "+esc(M.m.word):""}</p><p>${esc(M.m.text)}</p></div>
+      <p class="d-soon-mq"><b>28.1</b> ${esc(M.q)}</p><div class="d-soon-model"><p class="mono">‘${esc(u.title)}’ · ${esc(u.poet)} · ${esc(M.m.level)}${M.m.word?" · "+esc(M.m.word):""}</p><p>${esc(M.m.text)}</p></div>
       <p class="note">It is one model, not the only way: you could write a different, equally good answer.</p>`}
     const P=POEM(M.pid),m=M.m,ss=m.parts.flatMap(x=>x.s);
     return `<p class="d-soon-sub">Read it once, slowly. The notes in the margin say what each sentence is doing; that is the part to copy, not the words.</p>
@@ -72,6 +72,8 @@ function soonBody(Z){const s=Z.step;
      <div class="row"><button type="button" class="btn pri" data-go="cold">Read a poem cold</button><button type="button" class="btn" data-go="method">The Method</button><button type="button" class="btn" data-go="hedging">Hedging bank</button></div>`;
   else if(wp)next=`<p class="d-soon-next"><b>Your next step:</b> go back to ‘${esc(wp.title)}’. ${weak?`Explode the line you missed, “${esc(weak.q.replace(/ \/ /g," / "))}”, then`:"Read it once aloud, then"} play the ransom note game to test it again tomorrow.</p>
      <div class="row"><button type="button" class="btn pri" data-go="poem.${wp.id}">Open ‘${esc(wp.title)}’</button>${weak?`<button type="button" class="btn" data-act="explode" data-p="${wp.id}" data-l="${parseInt(weak.l)||""}" data-q="${esc(weak.q)}">${IC.burst} Explode it</button>`:""}<button type="button" class="btn" data-go="play.ransom">Ransom note</button></div>`;
+  else if(!Object.keys(Z.got).length&&!Object.keys(Z.rc).length)next=`<p class="d-soon-next"><b>Your next step:</b> you haven’t marked any answers yet, so there is nothing to go on. Go back to the four quotations: say each one, tap to check, then be honest.</p>
+     <div class="row"><button type="button" class="btn pri" data-act="soonStep" data-n="2">Cover and recall</button></div>`;
   else next=`<p class="d-soon-next"><b>Your next step:</b> nothing slipped, so test yourself harder. Write one comparison paragraph from memory in ten minutes, with no notes open, then check it against the model.</p>
      <div class="row"><button type="button" class="btn pri" data-go="write">Write a paragraph</button><button type="button" class="btn" data-go="recall">Games</button></div>`;
   const tot=Z.dn.length+Z.qs.length,ok=Object.values(Z.got).filter(v=>v===1).length+Object.values(Z.rc).filter(v=>v===1).length;

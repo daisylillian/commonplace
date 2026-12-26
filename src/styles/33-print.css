@@ -1,0 +1,13 @@
+/* any page printed from the browser: the work, without the controls (sheets, boards, letters and the pupil's poem have rules of their own) */
+@media print{
+ html,body{background:#fff!important}
+ :is(.bar,.subnav,.colophon,.d-rib-w,.overlay,.ruler,.speaking,.toast,.nextstep,.recall-ban,#reach,#sbpill,.al-ul),#main :is(.btn,.d-back,.opt-k,.bt-ps,.coldban,.ptools,.ln .exl,.ln .keep,.dr-ck,.seg){display:none!important}
+ main{max-width:none!important;padding:0!important;margin:0!important}
+ .view{padding:0!important;min-height:0!important}
+ .head{margin-top:0!important}
+ .spr-two{max-height:none!important;overflow:visible!important}.spr{grid-template-columns:minmax(0,1fr)!important}.spr-l,.wd-ta{position:static!important}
+ .sg-all{display:flex!important;gap:24px}.sg-all>section{flex:1;min-width:0}.sg-all li button{grid-template-columns:40px 1fr!important;padding:4px 0!important;gap:8px!important}
+ .dr-steps>li,.arg-c,.odp-b,.wd-ar,.bt,.ht{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ textarea.ta{background:#fff;min-height:90px}
+}

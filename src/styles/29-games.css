@@ -1,0 +1,20 @@
+/* games: number keys, and what is still shaky */
+.opt-k{margin-top:10px}
+@media (hover:hover) and (min-width:821px){.qz .opts{counter-reset:o}.qz .opts .opt{counter-increment:o}.qz .opts .opt::before{content:counter(o);font-style:italic;color:var(--ink-3);margin-right:12px}}
+@media (hover:none),(max-width:820px){.opt-k{display:none}}
+.shk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:0 40px}
+.shk-l>section{display:grid;grid-template-columns:76px 1fr auto;gap:4px 16px;align-items:start;border-top:1px solid var(--rule);padding:14px 0}
+.shk-l .emb{width:76px;height:auto}.shk-l h4{margin:0;font-family:var(--f-display);font-weight:500;font-size:1.2rem}.shk-l p{margin:2px 0 0}.shk-l p i{color:var(--ink-2)}
+.shk-l summary{cursor:pointer;min-height:26px;color:var(--ink-3);font-style:italic}.shk-l ul{margin:4px 0 0;padding-left:18px;font-family:var(--f-display)}
+@media screen and (max-width:480px){.shk-l>section{grid-template-columns:56px 1fr}.shk-l .emb{width:56px}.shk-l>section>.btn{grid-column:2;justify-self:start}}
+/* right and wrong are never told by colour alone */
+.opt.right::before,.qz .opts .opt.right.right::before{content:"✓";color:inherit;font-style:normal;margin-right:10px}
+.opt.wrong::before,.qz .opts .opt.wrong.wrong::before{content:"✗";color:inherit;font-style:normal;margin-right:10px;display:inline-block}
+.dots i.no{background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}
+.pl-kept{margin:6px 0 10px}.pl-kept .link{min-height:26px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}.pl-kept .link:hover{color:var(--navy);text-decoration-color:currentColor}
+/* laptop: the three points of a plan stand side by side, and a quotation's four buttons stay on one line */
+@media screen and (min-width:1160px){
+ .moves:has(>.move:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ .moves:has(>.move:nth-child(3):last-child) .grid2{grid-template-columns:minmax(0,1fr)}
+ .qc>.row{gap:6px}.qc>.row .btn.sm{padding-inline:6px}
+}

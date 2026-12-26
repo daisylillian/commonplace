@@ -3,9 +3,9 @@ const BIG_QUESTION = "How do poets show that love can connect people while also 
 const ERAS = [
   {k:"1816–19", name:"Romantic feeling", ids:["wwtp","lp"], note:"emotion and nature as truth"},
   {k:"1836–50", name:"Victorian voices", ids:["porph","s29"], note:"dramatic monologue · love sonnet"},
-  {k:"1898–1912", name:"Marriage and gender", ids:["nt","fb"], note:"disillusion · a wife’s confinement"},
+  {k:"1898–1912", name:"Love gone wrong", ids:["nt","fb"], note:"disillusion · a wife’s confinement"},
   {k:"1962–66", name:"Family change", ids:["wa","fol"], note:"parents and children"},
-  {k:"1987–2000", name:"Identity and family", ids:["lfy","er","mad","bywm","cmg"], note:""},
+  {k:"1988–2002", name:"Identity and family", ids:["lfy","er","mad","bywm","cmg"], note:""},
   {k:"2005–07", name:"Hybridity and distance", ids:["ws","ss"], note:""}
 ];
 
@@ -18,7 +18,7 @@ const PAIRS = [
   {a:"er", b:"cmg", idea:"love for older relatives", diff:"idealised reunion ↔ embodied discovery"},
   {a:"nt", b:"ws", idea:"strained love and nature", diff:"permanent decay ↔ recovered balance"},
   {a:"fol", b:"wa", idea:"changing roles between parent and child", diff:"the child overtakes the father ↔ the father lets the son go"},
-  {a:"bywm", b:"er", idea:"seeing parents as young", diff:"a daughter imagines her mother’s freedom ↔ a son meets his parents’ ghosts"},
+  {a:"bywm", b:"er", idea:"seeing parents as young", diff:"a daughter imagines her mother’s freedom ↔ a son sees his young parents across a stream"},
   {a:"lfy", b:"s29", idea:"closeness across distance", diff:"letters and news bridge the gap ↔ presence beats imagining"},
   {a:"lp", b:"ss", idea:"desire and wooing, with humour", diff:"an argument for love ↔ a lived, comic marriage"}
 ];
@@ -85,6 +85,6 @@ const DONOW = [
   {q:"What turns the roles around in ‘Follower’?", a:"‘But today’: the father now stumbles behind the son."},
   {q:"Which two poems are told by a speaker who kills or confines the person they love?", a:"‘Porphyria’s Lover’ (kills) and ‘The Farmer’s Bride’ (confines)."},
   {q:"What do the swans do that the couple in ‘Winter Swans’ cannot at first?", a:"Move in unison (‘tipping in unison’); the couple’s hands later move together."},
-  {q:"Name the five themes on the map.", a:"Intimacy and desire, Distance and loss, Power and autonomy, Family and identity, Memory and change."},
+  {q:"Name the five themes this guide uses.", a:"Intimacy and desire, Distance and loss, Power and autonomy, Family and identity, Memory and change."},
   {q:"What do you check first when choosing a second poem?", a:"That it fits the exact focus of the question, with 2–3 secure references."}
 ];
